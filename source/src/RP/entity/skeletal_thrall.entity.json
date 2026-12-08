@@ -17,7 +17,7 @@
         "evolution_corrupted": "textures/entity/remodel_low_tier/skeletal_thrall_corrupted"
       },
       "geometry": {
-        "default": "geometry.gravebound.skeletal_thrall",
+        "default": "geometry.gravebound.skeletal_thrall_base",
         "elite": "geometry.gravebound.skeletal_thrall_elite",
         "champion": "geometry.gravebound.skeletal_thrall_champion",
         "legendary": "geometry.gravebound.skeletal_thrall_legendary",

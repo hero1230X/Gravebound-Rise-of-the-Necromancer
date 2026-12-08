@@ -17,7 +17,7 @@
         "evolution_corrupted": "textures/entity/remodel_low_tier/crypt_guardian_corrupted"
       },
       "geometry": {
-        "default": "geometry.gravebound.crypt_guardian",
+        "default": "geometry.gravebound.crypt_guardian_base",
         "elite": "geometry.gravebound.crypt_guardian_elite",
         "champion": "geometry.gravebound.crypt_guardian_champion",
         "legendary": "geometry.gravebound.crypt_guardian_legendary",
