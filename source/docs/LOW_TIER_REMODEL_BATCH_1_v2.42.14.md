@@ -1,22 +1,28 @@
-# Low-tier undead remodel — Batch 1
+# Low-tier remodel batch 1 — superseded / rejected
 
-This batch begins the full roster remodel from the lowest-ranked units upward. Bone Archer remains the approved visual benchmark from the previous work.
+**Status: Not approved for release.** The current models and preview are retained as source history only. They must not be treated as satisfying the accepted creature directions.
 
-## Design direction
-The three silhouettes deliberately do not share one body plan:
-- Skeletal Thrall: upright infantry, dark iron cuirass, split funerary tabard and exposed skull.
-- Crypt Stalker: low six-limbed hunter, long carapace, split jaw and spined back.
-- Crypt Guardian: broad quadruped, heavy layered shell, forward ram-skull and counterweight tail.
+## Findings in the current source
+- **Skeletal Thrall:** compact humanoid, built from a generic torso, skull, four limbs and spine details. The current geometry does not yet express the proposed Gravebound Warden identity or include its executioner weapon.
+- **Crypt Stalker:** the base geometry has eight leg bones (four bilateral pairs). The builder comment incorrectly calls it six-limbed.
+- **Crypt Guardian:** the base geometry is a six-legged shell creature with a ram skull and tail mace. This is not the approved Guardian concept.
 
-Bone is used as anatomy and armour detail rather than covering every surface. Dark iron, worn cloth/leather and restrained soul-light carry the visual identity.
+## Approved redesign targets
 
-## Files changed
-- `src/RP/models/entity/` — base, rank and seven evolution geometry forms for each of the three species.
-- `src/RP/textures/entity/remodel_low_tier/` — 12 dedicated material atlases.
-- `src/RP/entity/` — geometry and texture bindings updated.
-- `tests/test_visual_evolution_models.py` — recognizes these three as standalone remodeled model lines.
+### Crypt Stalker — Ossuary Hunter
+A low-profile, elongated six-limbed insectoid crypt predator. Use a small narrow skull (no pig snout), split jaw with needle teeth, backward horns and cyan soul sensors. Give it a long segmented spine and abdomen, distinct rib sections, dark membranes and dorsal blades. The three limb pairs must have different functions and silhouettes: hooked front hunting claws, middle stabilizers and powerful rear jumping limbs. Hide strips and bone plates should support the anatomy, not replace it.
 
-Behavior Pack entity definitions and combat logic were not changed in this batch.
+Its evolution forms must change anatomy: spectral limbs and exposed soul channels, an expanded carapace and dorsal crown, and corrupted asymmetric growths.
 
-## Acceptance gate
-Import into a copy of a Minecraft Bedrock Android world. Test standard, elite, champion, legendary and all seven evolution forms. Check idle, movement, attack and hurt animations; confirm no missing geometry or textures in Content Log. Do not treat the geometry preview as proof of runtime rendering.
+### Crypt Guardian — Tombbound Colossus
+A towering bipedal undead tomb construct, not a quadruped, chest-with-legs or ram beast. Suspend a narrow skull inside an architectural ossuary arch, with a broken crown and chains. Build a huge exposed rib cage around a floating soul heart. Use a segmented spine, stone slabs and two massive articulated arms with oversized articulated hands, plus thick articulated legs and stone feet. An ossuary back-frame, chains and tomb fragments complete the silhouette.
+
+Its evolution forms must change anatomy: floating rib segments and spectral joints, an expanded cathedral-like skeletal crown and reinforced structure, and corrupted core growths and asymmetric mutations.
+
+### Skeletal Thrall — proposed Gravebound Warden
+The latest written proposal is an ancient fallen soldier raised by necromancy, with an elongated skull and strong jaw, partial corroded funerary helmet, burial cloth, asymmetrical iron/leather armour, a bronze necromantic seal, one armoured gauntlet, a wrapped skeletal arm and a Grave Cleaver executioner weapon. This concept is still awaiting explicit approval; do not implement its geometry before approval.
+
+## Implementation gate
+Replace the first-pass meshes rather than recolouring them. Update the corresponding idle, movement, attack and hurt animation tracks to match each new rig. Build distinct standard, elite, champion and legendary forms, plus seven evolution forms with real anatomical differences. Preserve entity identifiers, Behavior Pack gameplay, rank/doctrine aliases and the existing separate rank/evolution render channels.
+
+A generated geometry preview is not proof of Bedrock rendering. Complete the Android acceptance checklist in a copied world before claiming runtime success.
