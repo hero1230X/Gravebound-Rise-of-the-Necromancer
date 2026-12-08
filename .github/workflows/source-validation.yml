@@ -1,0 +1,42 @@
+name: Source Validation
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "source/**"
+      - ".github/workflows/source-validation.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+      - name: Install Python test dependencies
+        working-directory: source
+        run: python -m pip install --upgrade pytest pillow
+      - name: Check Behavior Pack script syntax
+        working-directory: source
+        run: node --check src/BP/scripts/main.js
+      - name: Run Python source tests
+        working-directory: source
+        run: python -m pytest -q
+      - name: Run AI targeting tests
+        working-directory: source
+        run: node tests/test_ai_targeting.js
+      - name: Run squad coordination tests
+        working-directory: source
+        run: node tests/test_squad_coordination.js
