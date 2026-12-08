@@ -6185,8 +6185,6 @@
       "loop": false,
       "animation_length": 0.45,
       "bones": {
-        "loop": false,
-        "animation_length": 0.45,
         "skull": {
           "rotation": [
             -18,
@@ -6207,8 +6205,6 @@
       "loop": false,
       "animation_length": 0.25,
       "bones": {
-        "loop": false,
-        "animation_length": 0.25,
         "thorax": {
           "rotation": [
             0,
