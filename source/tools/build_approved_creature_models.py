@@ -174,9 +174,7 @@ def main():
     for entity,acts in specs.items():
         for action,spec in acts.items():
             name=f"animation.gravebound.{entity}.{action}"
-            if entity=="crypt_stalker" and action in ("attack","hurt"):
-                bones=spec
-            elif entity=="crypt_guardian" and action in ("attack","hurt"):
+            if entity in ("crypt_stalker","crypt_guardian") and action in ("attack","hurt"):
                 bones={k:v for k,v in spec.items() if k not in ("loop","animation_length")}
             else:bones=spec.get("bones",{})
             entry={"loop":spec.get("loop",False)}
