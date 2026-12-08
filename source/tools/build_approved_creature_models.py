@@ -166,7 +166,7 @@ def main():
       "hurt":{"loop":False,"animation_length":0.25,"thorax":{"rotation":[0,0,14]},"abdomen":{"rotation":[0,0,-10]}},
     },
     "crypt_guardian":{
-      "idle":{"loop":True,"bones":{"spine":{"position":[0,"math.sin(query.anim_time * 1.5) * 0.25",0]},"soul_core":{"scale":["1 + math.sin(query.anim_time * 2) * 0.08","1 + math.sin(query.anim_time * 2) * 0.08",1]},"chains":{"rotation":[0,0,"math.sin(query.anim_time) * 2]}}},
+      "idle":{"loop":True,"bones":{"spine":{"position":[0,"math.sin(query.anim_time * 1.5) * 0.25",0]},"soul_core":{"scale":["1 + math.sin(query.anim_time * 2) * 0.08","1 + math.sin(query.anim_time * 2) * 0.08",1]},"chains":{"rotation":[0,0,"math.sin(query.anim_time) * 2"]}}},
       "move":{"loop":True,"bones":{"arm_l":{"rotation":["math.sin(query.anim_time * 7) * 10",0,0]},"arm_r":{"rotation":["math.sin(query.anim_time * 7 + 3.14) * 10",0,0]},"leg_l":{"rotation":["math.sin(query.anim_time * 7) * 22",0,0]},"leg_r":{"rotation":["math.sin(query.anim_time * 7 + 3.14) * 22",0,0]}}},
       "attack":{"loop":False,"animation_length":0.7,"arm_l":{"rotation":[-95,0,0]},"arm_r":{"rotation":[-95,0,0]},"spine":{"rotation":[-12,0,0]}},
       "hurt":{"loop":False,"animation_length":0.3,"spine":{"rotation":[0,0,10]},"ossuary_arch":{"rotation":[0,0,-6]}},
