@@ -1,0 +1,51 @@
+name: Build Approved Creature Models
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - "source/tools/build_approved_creature_models.py"
+permissions:
+  contents: write
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Generate three creature model families and animation rigs
+        run: python source/tools/build_approved_creature_models.py
+      - name: Validate generated JSON and rig references
+        run: |
+          python - <<'PY'
+          import json, pathlib
+          root=pathlib.Path("source/src/RP")
+          entities=("skeletal_thrall","crypt_stalker","crypt_guardian")
+          for entity in entities:
+              geo=json.loads((root/"models/entity"/f"{entity}_approved.geo.json").read_text())["minecraft:geometry"]
+              ids={g["description"]["identifier"] for g in geo}
+              assert len(geo)==11, (entity,len(geo))
+              client=json.loads((root/"entity"/f"{entity}.entity.json").read_text())["minecraft:client_entity"]["description"]
+              for key,value in client["geometry"].items():
+                  assert value in ids, (entity,key,value)
+              for g in geo:
+                  names={b["name"] for b in g["bones"]}
+                  for b in g["bones"]:
+                      assert not b.get("parent") or b["parent"] in names, (entity,g["description"]["identifier"],b["name"])
+                      for c in b.get("cubes",[]):
+                          assert all(n>0 for n in c["size"]), (entity,b["name"],c)
+          anim=json.loads((root/"animations/gravebound.animation.json").read_text())["animations"]
+          for entity in entities:
+              for action in ("idle","move","attack","hurt"):
+                  assert f"animation.gravebound.{entity}.{action}" in anim
+          print("11 geometries per creature; client references, parent bones, cubes and animation entries validated")
+          PY
+      - name: Commit generated models and rigs
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add source/src/RP/models/entity/*_approved.geo.json source/src/RP/animations/gravebound.animation.json source/src/RP/entity/*.entity.json
+          git commit -m "Build approved Thrall, Stalker and Guardian models" || echo "No changes"
+          git push
