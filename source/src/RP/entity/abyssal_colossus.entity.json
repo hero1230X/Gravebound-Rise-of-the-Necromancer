@@ -1,0 +1,84 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "gravebound:abyssal_colossus",
+      "materials": {
+        "default": "entity_alphatest"
+      },
+      "textures": {
+        "default": "textures/entity/abyssal_colossus",
+        "elite": "textures/entity/variants/abyssal_colossus_elite",
+        "champion": "textures/entity/variants/abyssal_colossus_champion",
+        "legendary": "textures/entity/variants/abyssal_colossus_legendary",
+        "evolution_standard": "textures/entity/evolution/standard_armour",
+        "evolution_spectral": "textures/entity/evolution/spectral_armour",
+        "evolution_royal": "textures/entity/evolution/royal_armour",
+        "evolution_corrupted": "textures/entity/evolution/corrupted_armour"
+      },
+      "geometry": {
+        "default": "geometry.gravebound.abyssal_colossus",
+        "elite": "geometry.gravebound.abyssal_colossus_elite",
+        "champion": "geometry.gravebound.abyssal_colossus_champion",
+        "legendary": "geometry.gravebound.abyssal_colossus_legendary",
+        "champion_harbinger": "geometry.gravebound.abyssal_colossus_champion_harbinger",
+        "legendary_harbinger": "geometry.gravebound.abyssal_colossus_legendary_harbinger",
+        "champion_plague_oracle": "geometry.gravebound.abyssal_colossus_champion_plague_oracle",
+        "legendary_plague_oracle": "geometry.gravebound.abyssal_colossus_legendary_plague_oracle",
+        "champion_ravager": "geometry.gravebound.abyssal_colossus_champion",
+        "legendary_ravager": "geometry.gravebound.abyssal_colossus_legendary",
+        "champion_oathbreaker": "geometry.gravebound.abyssal_colossus_champion",
+        "legendary_oathbreaker": "geometry.gravebound.abyssal_colossus_legendary",
+        "champion_bastion": "geometry.gravebound.abyssal_colossus_champion",
+        "legendary_bastion": "geometry.gravebound.abyssal_colossus_legendary",
+        "champion_grave_sentinel": "geometry.gravebound.abyssal_colossus_champion",
+        "legendary_grave_sentinel": "geometry.gravebound.abyssal_colossus_legendary",
+        "champion_veil_stalker": "geometry.gravebound.abyssal_colossus_champion",
+        "legendary_veil_stalker": "geometry.gravebound.abyssal_colossus_legendary",
+        "champion_riftblade": "geometry.gravebound.abyssal_colossus_champion",
+        "legendary_riftblade": "geometry.gravebound.abyssal_colossus_legendary",
+        "champion_soul_sniper": "geometry.gravebound.abyssal_colossus_champion",
+        "legendary_soul_sniper": "geometry.gravebound.abyssal_colossus_legendary",
+        "champion_bone_ballista": "geometry.gravebound.abyssal_colossus_champion",
+        "legendary_bone_ballista": "geometry.gravebound.abyssal_colossus_legendary",
+        "champion_grave_cantor": "geometry.gravebound.abyssal_colossus_champion",
+        "legendary_grave_cantor": "geometry.gravebound.abyssal_colossus_legendary",
+        "champion_soul_shepherd": "geometry.gravebound.abyssal_colossus_champion",
+        "legendary_soul_shepherd": "geometry.gravebound.abyssal_colossus_legendary",
+        "evolution_standard": "geometry.gravebound.abyssal_colossus_evolution_standard",
+        "evolution_spectral_ascendant": "geometry.gravebound.abyssal_colossus_evolution_spectral_ascendant",
+        "evolution_royal_ascendant": "geometry.gravebound.abyssal_colossus_evolution_royal_ascendant",
+        "evolution_corrupted_ascendant": "geometry.gravebound.abyssal_colossus_evolution_corrupted_ascendant",
+        "evolution_spectral_exalted": "geometry.gravebound.abyssal_colossus_evolution_spectral_exalted",
+        "evolution_royal_exalted": "geometry.gravebound.abyssal_colossus_evolution_royal_exalted",
+        "evolution_corrupted_exalted": "geometry.gravebound.abyssal_colossus_evolution_corrupted_exalted"
+      },
+      "render_controllers": [
+        "controller.render.gravebound",
+        "controller.render.gravebound_evolution"
+      ],
+      "animations": {
+        "idle": "animation.gravebound.abyssal_colossus.idle",
+        "move": "animation.gravebound.abyssal_colossus.move",
+        "attack": "animation.gravebound.abyssal_colossus.attack",
+        "hurt": "animation.gravebound.abyssal_colossus.hurt"
+      },
+      "scripts": {
+        "animate": [
+          {
+            "idle": "query.modified_move_speed <= 0.02 && variable.attack_time <= 0.0"
+          },
+          {
+            "move": "query.modified_move_speed > 0.02 && variable.attack_time <= 0.0"
+          },
+          {
+            "attack": "variable.attack_time > 0.0"
+          },
+          {
+            "hurt": "query.hurt_time > 0.0"
+          }
+        ]
+      }
+    }
+  }
+}
