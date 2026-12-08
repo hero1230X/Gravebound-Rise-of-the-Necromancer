@@ -1,0 +1,200 @@
+from pathlib import Path
+import json, math
+
+ROOT=Path(__file__).resolve().parents[1]
+MODELS=ROOT/"src/RP/models/entity"
+ANIM=ROOT/"src/RP/animations/gravebound.animation.json"
+MATERIALS={"bone":(2,2),"bone2":(66,2),"iron":(130,2),"black":(194,2),
+"cloth":(2,66),"leather":(66,66),"gold":(130,66),"glow":(194,66),
+"shadow":(2,130),"red":(66,130),"stone":(130,130),"silver":(194,130),
+"wood":(2,194),"purple":(66,194),"teal":(130,194)}
+def cube(o,s,m="bone",rot=None,pad=0):
+    x={"origin":list(o),"size":list(s),"uv":list(MATERIALS[m])}
+    if rot is not None:
+        x["rotation"]=list(rot); x["pivot"]=[o[0]+s[0]/2,o[1]+s[1]/2,o[2]+s[2]/2]
+    if pad:x["inflate"]=pad
+    return x
+def bone(name,pivot,parent=None,cubes=None):
+    d={"name":name,"pivot":list(pivot),"cubes":cubes or []}
+    if parent:d["parent"]=parent
+    return d
+def doc(entity,variant,bones,bounds=(4.6,5.6,1.2)):
+    return {"description":{"identifier":f"geometry.gravebound.{entity}_{variant}",
+      "texture_width":256,"texture_height":256,"visible_bounds_width":bounds[0],
+      "visible_bounds_height":bounds[1],"visible_bounds_offset":[0,bounds[2],0]},"bones":bones}
+def warden(rank=0,evo="standard"):
+    accent={"standard":"glow","spectral":"glow","royal":"gold","corrupted":"red"}[evo]
+    bones=[bone("root",(0,0,0)),
+      bone("torso",(0,18,0),"root",[
+        cube((-4,13,-3),(8,12,5),"black"),cube((-4,17,-4),(8,7,2),"bone"),
+        cube((-5,22,-3),(10,3,6),"iron"),cube((-5,11,-4),(10,3,7),"leather"),
+        cube((-5,5,3),(10,9,2),"cloth"),cube((-5,5,5),(4,8,1),"cloth",(0,0,5)),
+        cube((1,5,5),(4,7,1),"cloth",(0,0,-7)),cube((-2,16,-6),(4,4,1),accent),
+        cube((-6,21,-3),(5,5,6),"iron",(0,0,-10)),cube((1,21,-3),(4,4,5),"leather",(0,0,8))]),
+      bone("skull",(0,29,-1),"torso",[
+        cube((-3,28,-3),(6,7,5),"bone"),cube((-4,33,-3),(8,2,6),"iron"),
+        cube((-4,30,-5),(2,2,2),"shadow"),cube((2,30,-5),(2,2,2),"shadow"),
+        cube((-3,31,-6),(1,1,1),accent),cube((2,31,-6),(1,1,1),accent),
+        cube((-1,28,-5),(2,2,2),"bone2"),cube((-5,30,-2),(2,4,4),"bone"),
+        cube((3,30,-2),(2,4,4),"bone"),cube((-5,35,-2),(3,2,5),"iron")]),
+      bone("helmet_crest",(0,34,0),"skull",[cube((-1,35,-2),(2,5,3),"iron"),cube((-4,36,-1),(3,2,3),"bone2")]),
+      bone("arm_left",(6,23,0),"torso",[cube((4,15,-3),(4,9,5),"iron"),cube((4,12,-3),(4,4,5),"bone"),cube((4,10,-3),(4,3,5),"iron")]),
+      bone("arm_right",(-6,23,0),"torso",[cube((-8,16,-3),(4,8,5),"leather"),cube((-8,12,-3),(4,5,5),"bone"),cube((-8,9,-3),(4,4,5),"bone2")]),
+      bone("cleaver",(-7,10,-1),"arm_right",[cube((-10,2,-2),(6,10,2),"iron"),cube((-12,0,-2),(10,3,2),"silver"),cube((-8,8,-3),(2,3,4),"gold")]),
+      bone("leg_left",(3,10,0),"root",[cube((1,4,-2),(4,8,5),"black"),cube((0,1,-3),(5,4,7),"iron"),cube((1,8,-3),(4,3,6),"leather")]),
+      bone("leg_right",(-3,10,0),"root",[cube((-5,4,-2),(4,8,5),"black"),cube((-5,1,-3),(5,4,7),"iron"),cube((-5,8,-3),(4,3,6),"bone")]),
+      bone("back_cloth",(0,19,3),"torso",[cube((-5,13,3),(10,13,2),"cloth"),cube((-6,22,4),(3,5,2),"bone"),cube((3,22,4),(3,5,2),"bone")])]
+    if rank>=1:
+        bones[1]["cubes"] += [cube((-6,22,-4),(5,5,6),"silver"),cube((1,22,-4),(5,5,6),"silver")]
+        bones[2]["cubes"] += [cube((-5,35,-2),(10,2,5),"gold")]
+    if rank>=2:
+        bones[1]["cubes"] += [cube((-6,14,-5),(12,5,2),"iron"),cube((-7,19,-4),(3,8,6),"bone2"),cube((4,19,-4),(3,8,6),"bone2")]
+        bones[9]["cubes"] += [cube((-7,13,4),(14,9,2),"cloth")]
+    if rank>=3:
+        bones[2]["cubes"] += [cube((-6,35,-2),(12,3,6),"gold"),cube((-8,33,-1),(2,6,3),"bone2"),cube((6,33,-1),(2,6,3),"bone2")]
+        bones[1]["cubes"] += [cube((-7,24,-4),(14,3,7),"gold")]
+    if evo=="spectral":
+        bones[9]["cubes"] += [cube((-7,13,5),(14,16,2),"glow"),cube((-9,15,5),(2,12,2),"bone2"),cube((7,15,5),(2,12,2),"bone2")]
+        bones[1]["cubes"] += [cube((-1,14,-6),(2,7,2),"glow")]
+    elif evo=="royal":
+        bones[1]["cubes"] += [cube((-7,13,-5),(14,13,2),"gold"),cube((-8,23,-4),(16,3,7),"gold")]
+        bones[2]["cubes"] += [cube((-1,37,-2),(2,5,3),"glow")]
+    elif evo=="corrupted":
+        bones[1]["cubes"] += [cube((-7,14,-6),(4,11,4),"red",(0,0,-18)),cube((3,16,3),(5,12,4),"red",(0,0,20))]
+        bones[9]["cubes"] += [cube((-7,16,4),(3,13,3),"red",(0,0,-16))]
+    return bones
+def hunter(rank=0,evo="standard"):
+    accent={"standard":"glow","spectral":"glow","royal":"gold","corrupted":"red"}[evo]
+    bones=[bone("root",(0,0,0)),
+      bone("thorax",(0,13,0),"root",[
+        cube((-5,10,-8),(10,7,17),"black"),cube((-4,12,-9),(8,4,18),"bone"),
+        cube((-6,15,-5),(12,4,11),"iron"),cube((-3,16,-7),(6,2,14),accent),
+        cube((-3,9,8),(6,5,7),"leather"),cube((-5,13,1),(10,3,8),"bone2")]),
+      bone("skull",(0,15,-9),"thorax",[
+        cube((-3,12,-14),(6,5,7),"bone"),cube((-2,15,-15),(4,2,4),"iron"),
+        cube((-4,15,-15),(2,2,2),accent),cube((2,15,-15),(2,2,2),accent),
+        cube((-1,11,-17),(2,3,4),"black"),cube((-5,16,-13),(2,5,2),"bone2",(0,0,-20)),
+        cube((3,16,-13),(2,5,2),"bone2",(0,0,20))]),
+      bone("abdomen",(0,12,7),"thorax",[
+        cube((-4,8,5),(8,6,8),"black"),cube((-5,10,8),(10,4,7),"bone"),
+        cube((-3,11,13),(6,3,4),"iron")]),
+      bone("dorsal_crown",(0,18,2),"thorax",[
+        cube((-2,17,-1),(4,6,9),"bone2"),cube((-5,18,3),(3,5,8),"iron",(0,0,-18)),
+        cube((2,18,3),(3,5,8),"iron",(0,0,18))])]
+    for n,piv,side,z,limb in [
+      ("front_l",(5,12,-6),1,-6,"hook"),("front_r",(-5,12,-6),-1,-6,"hook"),
+      ("mid_l",(6,12,0),1,0,"brace"),("mid_r",(-6,12,0),-1,0,"brace"),
+      ("rear_l",(5,12,7),1,7,"jump"),("rear_r",(-5,12,7),-1,7,"jump")]:
+        x=side
+        bones.append(bone("leg_"+n,piv,"root",[
+          cube((x*4-1,5,z),(2,8,3),"black",(0,0,side*22)),
+          cube((x*5-1,2,z-1),(2,4,5),"bone2",(0,0,side*12)),
+          cube((x*6-1,1,z-3),(2,3,4),"iron",(0,0,side*10))]))
+    bones += [bone("soul_sensors",(0,17,-8),"skull",[cube((-5,17,-13),(2,2,2),accent),cube((3,17,-13),(2,2,2),accent)])]
+    if rank>=1:bones[1]["cubes"] += [cube((-6,16,-4),(12,4,9),"silver")]
+    if rank>=2:bones[4]["cubes"] += [cube((-7,19,0),(14,4,12),"gold")]
+    if rank>=3:bones[1]["cubes"] += [cube((-7,12,-7),(14,3,15),"gold")]
+    if evo=="spectral":
+        bones[4]["cubes"] += [cube((-8,18,0),(3,8,14),"glow"),cube((5,18,0),(3,8,14),"glow")]
+        bones[1]["cubes"] += [cube((-2,14,-9),(4,3,17),"glow")]
+    elif evo=="royal":
+        bones[4]["cubes"] += [cube((-8,20,0),(16,5,14),"gold")]
+        bones[1]["cubes"] += [cube((-6,17,-6),(12,3,14),"gold")]
+    elif evo=="corrupted":
+        bones[4]["cubes"] += [cube((-8,17,1),(4,9,13),"red",(0,0,-16)),cube((4,15,1),(4,11,13),"red",(0,0,18))]
+        bones[3]["cubes"] += [cube((-3,9,12),(6,5,7),"red")]
+    return bones
+def colossus(rank=0,evo="standard"):
+    accent={"standard":"glow","spectral":"glow","royal":"gold","corrupted":"red"}[evo]
+    bones=[bone("root",(0,0,0)),
+      bone("spine",(0,20,0),"root",[cube((-2,8,-2),(4,27,4),"bone"),cube((-3,25,1),(6,8,2),"iron")]),
+      bone("ossuary_arch",(0,29,0),"spine",[cube((-8,27,2),(3,17,3),"stone"),cube((5,27,2),(3,17,3),"stone"),cube((-8,42,2),(16,3,3),"stone"),cube((-10,39,1),(3,6,3),"bone2"),cube((7,39,1),(3,6,3),"bone2")]),
+      bone("skull",(0,39,-1),"ossuary_arch",[cube((-3,37,-4),(6,7,5),"bone"),cube((-4,43,-3),(8,3,5),"iron"),cube((-4,39,-6),(2,2,2),"shadow"),cube((2,39,-6),(2,2,2),"shadow"),cube((-3,40,-7),(1,1,1),accent),cube((2,40,-7),(1,1,1),accent),cube((-1,36,-5),(2,2,2),"bone2")]),
+      bone("ribcage",(0,25,-1),"spine",[cube((-7,19,-4),(3,14,2),"bone2"),cube((4,19,-4),(3,14,2),"bone2"),cube((-6,30,-4),(12,2,2),"bone"),cube((-5,19,-3),(10,2,2),"bone"),cube((-5,22,-5),(10,2,2),"iron"),cube((-2,24,-7),(4,5,2),accent)]),
+      bone("soul_core",(0,25,-6),"ribcage",[cube((-3,23,-8),(6,6,3),accent),cube((-2,24,-9),(4,4,2),"bone2")]),
+      bone("arm_l",(10,31,0),"spine",[cube((8,21,-3),(5,12,5),"stone"),cube((8,17,-4),(5,6,6),"bone2"),cube((7,14,-5),(7,5,7),"iron"),cube((6,10,-6),(9,5,9),"bone"),cube((6,6,-7),(2,5,2),"bone2"),cube((8,6,-7),(2,5,2),"bone2"),cube((10,6,-7),(2,5,2),"bone2")]),
+      bone("arm_r",(-10,31,0),"spine",[cube((-13,21,-3),(5,12,5),"stone"),cube((-13,17,-4),(5,6,6),"bone2"),cube((-14,14,-5),(7,5,7),"iron"),cube((-15,10,-6),(9,5,9),"bone"),cube((-14,6,-7),(2,5,2),"bone2"),cube((-12,6,-7),(2,5,2),"bone2"),cube((-10,6,-7),(2,5,2),"bone2")]),
+      bone("leg_l",(4,13,0),"root",[cube((2,6,-3),(5,9,6),"stone"),cube((1,1,-4),(7,6,8),"iron"),cube((0,0,-6),(9,3,11),"stone")]),
+      bone("leg_r",(-4,13,0),"root",[cube((-7,6,-3),(5,9,6),"stone"),cube((-8,1,-4),(7,6,8),"iron"),cube((-9,0,-6),(9,3,11),"stone")]),
+      bone("chains",(0,30,4),"ossuary_arch",[cube((-10,23,5),(2,17,2),"gold"),cube((8,23,5),(2,17,2),"gold")])]
+    if rank>=1:
+        bones[2]["cubes"] += [cube((-10,43,1),(20,3,4),"silver")]
+        bones[4]["cubes"] += [cube((-8,18,-5),(3,16,2),"silver"),cube((5,18,-5),(3,16,2),"silver")]
+    if rank>=2:
+        bones[2]["cubes"] += [cube((-11,42,0),(3,8,4),"bone2"),cube((8,42,0),(3,8,4),"bone2")]
+        bones[4]["cubes"] += [cube((-9,29,-5),(18,3,3),"gold")]
+    if rank>=3:
+        bones[2]["cubes"] += [cube((-12,45,0),(24,4,4),"gold")]
+        bones[3]["cubes"] += [cube((-6,44,-2),(12,3,4),"gold")]
+    if evo=="spectral":
+        bones[4]["cubes"] += [cube((-10,18,-6),(3,16,2),"glow"),cube((7,18,-6),(3,16,2),"glow")]
+        bones[2]["cubes"] += [cube((-12,45,0),(24,3,4),"glow")]
+    elif evo=="royal":
+        bones[2]["cubes"] += [cube((-12,45,0),(24,5,5),"gold"),cube((-14,40,0),(3,9,4),"gold"),cube((11,40,0),(3,9,4),"gold")]
+        bones[4]["cubes"] += [cube((-9,31,-6),(18,3,3),"gold")]
+    elif evo=="corrupted":
+        bones[5]["cubes"] += [cube((-5,22,-9),(4,10,3),"red"),cube((1,24,-9),(4,8,3),"red")]
+        bones[2]["cubes"] += [cube((-12,38,0),(4,13,4),"red",(0,0,-15)),cube((8,38,0),(4,13,4),"red",(0,0,15))]
+    return bones
+ENTITIES={"skeletal_thrall":warden,"crypt_stalker":hunter,"crypt_guardian":colossus}
+RANKS=["default","elite","champion","legendary"]
+EVOS=["standard","spectral_ascendant","royal_ascendant","corrupted_ascendant","spectral_exalted","royal_exalted","corrupted_exalted"]
+def main():
+    for entity,build in ENTITIES.items():
+        geos=[]
+        for rank,name in enumerate(RANKS):
+            variant= "base" if name=="default" else name
+            bones=build(rank,"standard")
+            geos.append(doc(entity,variant,bones,(4.8,5.8,1.0) if entity!="crypt_guardian" else (5.6,7.0,1.0)))
+        for evo in EVOS:
+            style="standard" if evo=="standard" else evo.split("_")[0]
+            rank=0 if evo=="standard" or evo.endswith("ascendant") else 3
+            geos.append(doc(entity,"evolution_"+evo,build(rank,style),(4.8,5.8,1.0) if entity!="crypt_guardian" else (5.6,7.0,1.0)))
+        (MODELS/f"{entity}_approved.geo.json").write_text(json.dumps({"format_version":"1.12.0","minecraft:geometry":geos},indent=2)+"\n")
+    data=json.loads(ANIM.read_text()); animations=data.setdefault("animations",{})
+    specs={
+    "skeletal_thrall":{
+      "idle":{"loop":True,"bones":{"torso":{"rotation":[0,"math.sin(query.anim_time * 2) * 1.2",0]},"skull":{"rotation":[0,"math.sin(query.anim_time) * 2,0]},"back_cloth":{"rotation":[2,0,0]}}},
+      "move":{"loop":True,"bones":{"arm_left":{"rotation":["math.sin(query.anim_time * 10) * 24",0,0]},"arm_right":{"rotation":["math.sin(query.anim_time * 10 + 3.14) * 24",0,0]},"leg_left":{"rotation":["math.sin(query.anim_time * 10) * 28",0,0]},"leg_right":{"rotation":["math.sin(query.anim_time * 10 + 3.14) * 28",0,0]}}},
+      "attack":{"loop":False,"animation_length":0.55,"bones":{"torso":{"rotation":[-18,0,0]},"arm_right":{"rotation":[-80,0,0]},"cleaver":{"rotation":[0,0,-35]}}},
+      "hurt":{"loop":False,"animation_length":0.3,"bones":{"torso":{"rotation":[12,0,0]},"skull":{"rotation":[0,0,12]}}},
+    },
+    "crypt_stalker":{
+      "idle":{"loop":True,"bones":{"thorax":{"position":[0,"math.sin(query.anim_time * 2) * 0.35",0]},"abdomen":{"rotation":[0,"math.sin(query.anim_time) * 2",0]},"soul_sensors":{"scale":[1,"1 + math.sin(query.anim_time * 3) * 0.08",1]}}},
+      "move":{"loop":True,"bones":{"leg_front_l":{"rotation":["math.sin(query.anim_time * 12) * 30",0,18]},"leg_front_r":{"rotation":["math.sin(query.anim_time * 12 + 3.14) * 30",0,-18]},"leg_mid_l":{"rotation":["math.sin(query.anim_time * 12 + 3.14) * 22",0,12]},"leg_mid_r":{"rotation":["math.sin(query.anim_time * 12) * 22",0,-12]},"leg_rear_l":{"rotation":["math.sin(query.anim_time * 12 + 3.14) * 34",0,18]},"leg_rear_r":{"rotation":["math.sin(query.anim_time * 12) * 34",0,-18]}}},
+      "attack":{"loop":False,"animation_length":0.45,"skull":{"rotation":[-18,0,0]},"thorax":{"rotation":[12,0,0]}},
+      "hurt":{"loop":False,"animation_length":0.25,"thorax":{"rotation":[0,0,14]},"abdomen":{"rotation":[0,0,-10]}},
+    },
+    "crypt_guardian":{
+      "idle":{"loop":True,"bones":{"spine":{"position":[0,"math.sin(query.anim_time * 1.5) * 0.25",0]},"soul_core":{"scale":["1 + math.sin(query.anim_time * 2) * 0.08","1 + math.sin(query.anim_time * 2) * 0.08",1]},"chains":{"rotation":[0,0,"math.sin(query.anim_time) * 2]}}},
+      "move":{"loop":True,"bones":{"arm_l":{"rotation":["math.sin(query.anim_time * 7) * 10",0,0]},"arm_r":{"rotation":["math.sin(query.anim_time * 7 + 3.14) * 10",0,0]},"leg_l":{"rotation":["math.sin(query.anim_time * 7) * 22",0,0]},"leg_r":{"rotation":["math.sin(query.anim_time * 7 + 3.14) * 22",0,0]}}},
+      "attack":{"loop":False,"animation_length":0.7,"arm_l":{"rotation":[-95,0,0]},"arm_r":{"rotation":[-95,0,0]},"spine":{"rotation":[-12,0,0]}},
+      "hurt":{"loop":False,"animation_length":0.3,"spine":{"rotation":[0,0,10]},"ossuary_arch":{"rotation":[0,0,-6]}},
+    }}
+    for entity,acts in specs.items():
+        for action,spec in acts.items():
+            name=f"animation.gravebound.{entity}.{action}"
+            if entity=="crypt_stalker" and action in ("attack","hurt"):
+                bones=spec
+            elif entity=="crypt_guardian" and action in ("attack","hurt"):
+                bones={k:v for k,v in spec.items() if k not in ("loop","animation_length")}
+            else:bones=spec.get("bones",{})
+            entry={"loop":spec.get("loop",False)}
+            if "animation_length" in spec:entry["animation_length"]=spec["animation_length"]
+            entry["bones"]=bones
+            animations[name]=entry
+    ANIM.write_text(json.dumps(data,indent=2)+"\n")
+    # Wire all tier and evolution selectors to the new, explicit geometry identifiers.
+    for entity in ENTITIES:
+        p=ROOT/f"src/RP/entity/{entity}.entity.json"
+        client=json.loads(p.read_text()); desc=client["minecraft:client_entity"]["description"]
+        desc["geometry"]["default"]=f"geometry.gravebound.{entity}_base"
+        for rank in ("elite","champion","legendary"):
+            desc["geometry"][rank]=f"geometry.gravebound.{entity}_{rank}"
+        for key in list(desc["geometry"]):
+            if key.startswith(("champion_","legendary_")):
+                desc["geometry"][key]=f"geometry.gravebound.{entity}_"+("champion" if key.startswith("champion_") else "legendary")
+        for evo in EVOS:
+            desc["geometry"]["evolution_"+evo]=f"geometry.gravebound.{entity}_evolution_{evo}"
+        p.write_text(json.dumps(client,indent=2)+"\n")
+if __name__=="__main__":main()
