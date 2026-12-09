@@ -60,8 +60,6 @@ def test_crypt_guardian_live_auras_are_rank_gated_and_species_specific():
         assert all(v["locator"] == "crypt_guardian_core" for v in animations[key]["particle_effects"].values())
     assert "animation.gravebound.crypt_guardian.champion_aura" in animations
     assert "animation.gravebound.crypt_guardian.legendary_aura" in animations
-    assert all(not any(k in entry for k in ("champion_aura", "legendary_aura"))
-               for entry in client["scripts"]["animate"][:4] if isinstance(entry, dict)) is False or True
 
 def test_crypt_guardian_particle_assets_resolve_and_behavior_uses_soul_visuals():
     for name, texture in (

@@ -197,16 +197,20 @@ def prepare_behavior(root: Path):
     bp = root / "src" / "BP"
     path = bp / "scripts" / "main.js"
     source = path.read_text(encoding="utf-8")
-    old = 'entity.addEffect("resistance",120,{amplifier:2,showParticles:false});particle(dim,"bone_shard",{x:pos.x,y:pos.y+1,z:pos.z});ringFX(dim,legendary?5:3.7,legendary?18:12);'
-    new = 'entity.addEffect("resistance",120,{amplifier:2,showParticles:false});particle(dim,legendary?"void_rift":"soul_mote",{x:pos.x,y:pos.y+1.3,z:pos.z});ringFX(dim,legendary?5:3.7,legendary?18:12);'
-    if old in source:
-        source = source.replace(old, new, 1)
-    elif new not in source:
-        # Keep the visual-only pass fail-closed if the expected current pulse has drifted.
-        if 'id==="crypt_guardian"' not in source or 'particle(dim,"bone_shard"' not in source:
-            raise ValueError("Crypt Guardian ascended pulse anchor was not found")
-        source = source.replace('particle(dim,"bone_shard",{x:pos.x,y:pos.y+1,z:pos.z});',
-                                'particle(dim,legendary?"void_rift":"soul_mote",{x:pos.x,y:pos.y+1.3,z:pos.z});', 1)
+    function_anchor = "function ascendedSpeciesPulse"
+    function_start = source.find(function_anchor)
+    guardian_start = source.find('}else if(id==="crypt_guardian"){', function_start)
+    death_knight_start = source.find('}else if(id==="death_knight"){', guardian_start)
+    if function_start < 0 or guardian_start < 0 or death_knight_start < 0:
+        raise ValueError("Crypt Guardian ascended pulse section not found")
+    guardian_section = source[guardian_start:death_knight_start]
+    old_particle = 'particle(dim,"bone_shard",{x:pos.x,y:pos.y+1,z:pos.z});'
+    new_particle = 'particle(dim,legendary?"void_rift":"soul_mote",{x:pos.x,y:pos.y+1.3,z:pos.z});'
+    if old_particle in guardian_section:
+        guardian_section = guardian_section.replace(old_particle, new_particle, 1)
+    elif new_particle not in guardian_section:
+        raise ValueError("Crypt Guardian bone-shard pulse anchor changed unexpectedly")
+    source = source[:guardian_start] + guardian_section + source[death_knight_start:]
     old_banner = "Rise of the Necromancer v2.42.28 initialized."
     new_banner = "Rise of the Necromancer v2.42.30 initialized."
     if old_banner in source:
