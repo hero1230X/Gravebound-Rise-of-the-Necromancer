@@ -60,6 +60,7 @@ jobs:
           python -m pytest -q
           node tests/test_ai_targeting.js
           node tests/test_squad_coordination.js
+          node tests/test_rank_appearance.js
       - name: Run legion spawn geometry regression test
         working-directory: source
         run: node tests/test_legion_spawn_geometry.js
