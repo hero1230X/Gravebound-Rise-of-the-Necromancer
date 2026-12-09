@@ -56,3 +56,4 @@ jobs:
           path: source/dist/Gravebound_Rise_of_the_Necromancer_v2.42.23.mcaddon
           if-no-files-found: error
           retention-days: 30
+# Recheck v2.42.23 movement, close summoning and animation compatibility.
