@@ -187,3 +187,5 @@ def test_published_localization_files_are_valid_single_line_key_value_entries():
             assert '\\n' not in value and '\\r' not in value, f'multiline localization value: {path.name}:{number}'
 
 # v2.42.21 model-rig package trigger.
+
+# Revalidate package after the second creature geometry pass.
