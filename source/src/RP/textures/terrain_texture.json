@@ -5,16 +5,24 @@
   "num_mip_levels": 4,
   "texture_data": {
     "gravebound_soul_altar": {
-      "textures": "textures/blocks/soul_altar"
+      "textures": [
+        "textures/blocks/soul_altar"
+      ]
     },
     "gravebound_bone_forge": {
-      "textures": "textures/blocks/bone_forge"
+      "textures": [
+        "textures/blocks/bone_forge"
+      ]
     },
     "gravebound_soul_crucible": {
-      "textures": "textures/blocks/soul_crucible"
+      "textures": [
+        "textures/blocks/soul_crucible"
+      ]
     },
     "gravebound_grave_spire": {
-      "textures": "textures/blocks/grave_spire"
+      "textures": [
+        "textures/blocks/grave_spire"
+      ]
     }
   }
 }
