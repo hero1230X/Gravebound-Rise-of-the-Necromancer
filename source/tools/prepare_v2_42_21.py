@@ -15,7 +15,7 @@ def apply(root:Path)->dict:
     warden=bp/"entities"/"skeletal_thrall.json"
     data=json.loads(warden.read_text(encoding="utf-8"))
     data["minecraft:entity"]["components"]["minecraft:collision_box"]["height"]=3.4
-    warden.write_text(json.dumps(data,indent=2)+"\\n",encoding="utf-8")
+    warden.write_text(json.dumps(data,indent=2)+"\n",encoding="utf-8")
     for pack in (bp,rp):
         p=pack/"manifest.json"
         manifest=json.loads(p.read_text(encoding="utf-8"))
