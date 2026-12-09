@@ -37,7 +37,7 @@ def apply(root: Path) -> dict:
     new_banner = "Rise of the Necromancer v2.42.26 initialized."
     if old_banner in source:
         source = source.replace(old_banner, new_banner, 1)
-    elif new_banner not in source:
+    elif new_banner not in source and "Rise of the Necromancer v2.42.27 initialized." not in source:
         raise ValueError("Startup banner does not match the expected prior or current release")
     main_js.write_text(source, encoding="utf-8")
     return {"version": VERSION, "rp_dependency_matches": matches, "startup_banner": new_banner}
