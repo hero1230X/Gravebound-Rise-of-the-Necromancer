@@ -7,6 +7,7 @@ for(const id of ids){
  const entity=JSON.parse(fs.readFileSync(path.join(root,id+".json"),"utf8"))["minecraft:entity"];
  const c=entity.components||{};
  const flying=!!c["minecraft:navigation.fly"];
+ assert.ok(!c["minecraft:behavior.random_stroll"],id+" owned AI must not retain autonomous random strolling");
  assert.ok(flying?!!c["minecraft:movement.fly"]:!!c["minecraft:movement.basic"],id+" needs a movement controller component");
  assert.ok(flying||!!c["minecraft:navigation.walk"],id+" needs walk navigation");
  assert.ok(flying?!c["minecraft:jump.static"]:!!c["minecraft:jump.static"],id+" needs jump capability only for ground navigation");
