@@ -239,3 +239,5 @@ def test_low_tier_creatures_follow_bone_archer_material_balance():
 # Run the final regression and package pass for the clean Warden rebuild.
 
 # Verify final connected Warden head, neck, shoulder and cleaver geometry.
+
+# Validate the final detailed Warden armour and violet soul accents.
