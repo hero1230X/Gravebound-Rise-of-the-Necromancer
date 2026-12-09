@@ -1,5 +1,5 @@
 name: Package Gravebound Android Add-on
-# v2.42.18 locomotion, Bone Archer rig, follow steering, Thrall atlases and full regression suite
+# v2.42.19 locomotion, Bone Archer rig, follow steering, Thrall atlases and full regression suite
 
 on:
   workflow_dispatch:
@@ -24,10 +24,12 @@ jobs:
           python-version: "3.11"
       - name: Install validation dependencies
         run: python -m pip install pytest pillow
-      - name: Prepare v2.42.18 entity locomotion and Bone Archer rig
+      - name: Prepare v2.42.19 entity locomotion and Bone Archer rig
         run: python source/tools/prepare_v2_42_17.py --root source
       - name: Apply owner-only persistence to naturally despawning allies
         run: python source/tools/prepare_v2_42_18.py --root source
+      - name: Prepare owner interaction, visibility and collision bounds
+        run: python source/tools/prepare_v2_42_19.py --root source
       - name: Paint the approved Skeletal Thrall material atlases
         run: python source/tools/paint_thrall_texture_atlas.py --rp source/src/RP
       - name: Validate JavaScript and full source test suite
@@ -48,7 +50,7 @@ jobs:
       - name: Upload installable add-on
         uses: actions/upload-artifact@v4
         with:
-          name: Gravebound-v2.42.18-Android-mcaddon
-          path: source/dist/Gravebound_Rise_of_the_Necromancer_v2.42.18.mcaddon
+          name: Gravebound-v2.42.19-Android-mcaddon
+          path: source/dist/Gravebound_Rise_of_the_Necromancer_v2.42.19.mcaddon
           if-no-files-found: error
           retention-days: 30

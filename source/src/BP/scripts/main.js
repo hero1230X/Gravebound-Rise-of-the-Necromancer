@@ -2232,6 +2232,23 @@ const INTERACTIVE_COMPONENT={onUse(event){try{if(event.source?.typeId!=="minecra
 system.beforeEvents.startup.subscribe(({itemComponentRegistry})=>{itemComponentRegistry.registerCustomComponent("gravebound:interactive",INTERACTIVE_COMPONENT);});
 world.afterEvents.playerInteractWithBlock.subscribe(event=>{try{const player=event.player,block=event.block;if(handleCryptGateInteraction(player,block))return;const id=block?.typeId;if(id==="gravebound:soul_altar")openRituals(player);else if(id==="gravebound:bone_forge")openEvolution(player);else if(id==="gravebound:soul_crucible")openVault(player);else if(id==="gravebound:grave_spire")openCommands(player);}catch(e){console.warn(`[Gravebound] workstation: ${e}`);}});
 
+function handleOwnedUnitInteraction(event){
+  try{
+    const player=event.player,entity=event.target;
+    if(!player||!entity||!entity.isValid||!GRAVEBOUND_OWNABLE_ENTITY_IDS.has(String(entity.typeId||"")))return;
+    const ownerId=String(entity.getDynamicProperty("gravebound:owner")||"");
+    if(!ownerId||ownerId!==String(player.id)||!entity.hasTag("gb_owned"))return;
+    const current=String(entity.getDynamicProperty("gravebound:command")||"follow");
+    const next=current==="follow"?"guard":"follow";
+    applyCommand(entity,player,next);
+    const name=String(entity.getDynamicProperty("gravebound:unit_name")||entity.typeId.split(":").pop().replace(/_/g," "));
+    say(player,next==="guard"?`${name} is guarding this position. Tap again to resume following.`:`${name} is following you.`);
+    try{soundFX(player.dimension,"ritual_bind",entity.location,0.32,next==="guard"?0.72:1.08);}catch{}
+  }catch(e){console.warn(`[Gravebound] owned undead interaction: ${e}`);}
+}
+world.afterEvents.playerInteractWithEntity.subscribe(handleOwnedUnitInteraction);
+
+
 world.afterEvents.entityDie.subscribe(event=>{
   try{
     const dead=event.deadEntity;if(!dead||dead.typeId==="minecraft:player")return;
@@ -2863,7 +2880,7 @@ function applyDoctrinePersonalityMind(entity,player,target,allies,foes,now,rank,
     case "veil_stalker":
       stance=target&&targetDistance>6?"Circling from the Veil":"Striking from the Flank";
       if(target&&canReposition&&targetDistance>3.5&&targetDistance<18){const side=stableTacticalFlankSide(entity,target),dx=target.location.x-entity.location.x,dz=target.location.z-entity.location.z,len=Math.max(0.01,Math.hypot(dx,dz));const goal={x:entity.location.x+dx/len*1.6-dz/len*3.1*side,y:entity.location.y,z:entity.location.z+dz/len*1.6+dx/len*3.1*side};doctrineSafeNudge(entity,goal,now,0.07);}
-      if(actionReady){entity.addEffect("speed",rank>=3?70:48,{amplifier:rank>=3?1:0,showParticles:false});if(targetDistance>6)entity.addEffect("invisibility",rank>=3?28:18,{amplifier:0,showParticles:false});setActionCooldown();}
+      if(actionReady){entity.addEffect("speed",rank>=3?70:48,{amplifier:rank>=3?1:0,showParticles:false});setActionCooldown();}
       break;
     case "riftblade":
       stance=target&&targetHp<0.72?"Exploiting an Opening":"Measuring the Duel";
@@ -3571,7 +3588,7 @@ function legionHurtReaction(event){
       particle(entity.dimension,"bone_ward",{x:entity.location.x,y:entity.location.y+1,z:entity.location.z});
     }else if(role==="skirmisher"){
       entity.addEffect("speed",65,{amplifier:2,showParticles:false});
-      entity.addEffect("invisibility",22,{amplifier:0,showParticles:false});
+      
       particle(entity.dimension,"wraith_afterimage",{x:entity.location.x,y:entity.location.y+0.8,z:entity.location.z});
     }else if(role==="support"){
       entity.addEffect("regeneration",75,{amplifier:1,showParticles:false});
@@ -3643,7 +3660,7 @@ function doctrinePulse(entity,doctrine,rank,scale=1){
     for(const foe of foes.filter(t=>distance(t.location,pos)<=5.5).slice(0,4)){foe.addEffect("slowness",55,{amplifier:0,showParticles:false});const dx=foe.location.x-pos.x,dz=foe.location.z-pos.z,len=Math.max(0.01,Math.sqrt(dx*dx+dz*dz));try{foe.applyImpulse({x:dx/len*0.09,y:0.025,z:dz/len*0.09});}catch{}}
     ringFX(dim,pos,4.2,18);
   }else if(doctrine==="veil_stalker"){
-    if(target){entity.addEffect("speed",legendary?105:80,{amplifier:legendary?2:1,showParticles:false});entity.addEffect("invisibility",legendary?35:22,{amplifier:0,showParticles:false});const dx=target.location.x-pos.x,dz=target.location.z-pos.z,len=Math.max(0.01,Math.sqrt(dx*dx+dz*dz));const side=stableTacticalFlankSide(entity,target);entity.applyImpulse({x:dx/len*0.035+(-dz/len)*0.15*side,y:0.018,z:dz/len*0.035+(dx/len)*0.15*side});if(len<5.5){target.applyDamage(Math.round((legendary?12:8)*scale),{cause:"magic",damagingEntity:entity});target.addEffect("weakness",60,{amplifier:0,showParticles:false});}particle(dim,"wraith_flame",{x:pos.x,y:pos.y+1,z:pos.z});particle(dim,"void_rift",point(target));}
+    if(target){entity.addEffect("speed",legendary?105:80,{amplifier:legendary?2:1,showParticles:false});const dx=target.location.x-pos.x,dz=target.location.z-pos.z,len=Math.max(0.01,Math.sqrt(dx*dx+dz*dz));const side=stableTacticalFlankSide(entity,target);entity.applyImpulse({x:dx/len*0.035+(-dz/len)*0.15*side,y:0.018,z:dz/len*0.035+(dx/len)*0.15*side});if(len<5.5){target.applyDamage(Math.round((legendary?12:8)*scale),{cause:"magic",damagingEntity:entity});target.addEffect("weakness",60,{amplifier:0,showParticles:false});}particle(dim,"wraith_flame",{x:pos.x,y:pos.y+1,z:pos.z});particle(dim,"void_rift",point(target));}
   }else if(doctrine==="riftblade"){
     if(target){const dx=target.location.x-pos.x,dz=target.location.z-pos.z,len=Math.max(0.01,Math.sqrt(dx*dx+dz*dz));const side=stableTacticalFlankSide(entity,target);entity.addEffect("speed",75,{amplifier:legendary?2:1,showParticles:false});entity.applyImpulse({x:dx/len*0.075+(-dz/len)*0.12*side,y:0.025,z:dz/len*0.075+(dx/len)*0.12*side});if(len<9){target.applyDamage(Math.round((legendary?14:9)*scale),{cause:"magic",damagingEntity:entity});target.addEffect("slowness",legendary?90:65,{amplifier:0,showParticles:false});target.addEffect("weakness",55,{amplifier:0,showParticles:false});}lineFX(dim,{x:pos.x,y:pos.y+1,z:pos.z},point(target),10);}
   }else if(doctrine==="soul_sniper"){
@@ -3695,7 +3712,7 @@ function abilityPulse(entity,ownerProfile){
     }else if(id==="grave_knight"){
       const targets=hostileNear(entity,4.4);if(targets.length){ringFX(entity.dimension,entity.location,3.1,10);for(const t of targets.slice(0,6)){t.applyDamage(Math.round(10*scale),{cause:"entityAttack",damagingEntity:entity});t.addEffect("slowness",45,{amplifier:0,showParticles:false});particle(entity.dimension,"bone_shard",{x:t.location.x,y:t.location.y+0.7,z:t.location.z});}particle(entity.dimension,"blood_hex",{x:entity.location.x,y:entity.location.y+1,z:entity.location.z});}
     }else if(id==="wraith"){
-      entity.addEffect("speed",70,{amplifier:rank>=2?2:1,showParticles:false});entity.addEffect("invisibility",28,{amplifier:0,showParticles:false});particle(entity.dimension,"wraith_flame",{x:entity.location.x,y:entity.location.y+1,z:entity.location.z});
+      entity.addEffect("speed",70,{amplifier:rank>=2?2:1,showParticles:false});particle(entity.dimension,"wraith_flame",{x:entity.location.x,y:entity.location.y+1,z:entity.location.z});
       if(rank>=2){const t=hostileNear(entity,5)[0];if(t){t.applyDamage(Math.round(9*scale),{cause:"magic",damagingEntity:entity});t.addEffect("weakness",45,{amplifier:0,showParticles:false});}}
     }else if(id==="crypt_guardian"){
       for(const a of alliesNear(entity,8)){a.addEffect("resistance",85,{amplifier:rank>=3?1:0,showParticles:false});}
@@ -3729,7 +3746,7 @@ function ascendedSpeciesPulse(entity,id,rank,scale){
     const targets=hostileNear(entity,legendary?6:5).slice(0,legendary?8:6);
     if(targets.length){ringFX(dim,pos,legendary?5.1:4.1,legendary?18:14);for(const t of targets){t.applyDamage(Math.round((legendary?8:5)*scale),{cause:"entityAttack",damagingEntity:entity});t.addEffect("slowness",legendary?95:65,{amplifier:legendary?1:0,showParticles:false});}particle(dim,"blood_hex",{x:pos.x,y:pos.y+1,z:pos.z});if(legendary)entity.addEffect("regeneration",100,{amplifier:1,showParticles:false});}
   }else if(id==="wraith"){
-    entity.addEffect("speed",100,{amplifier:legendary?3:2,showParticles:false});entity.addEffect("invisibility",legendary?45:28,{amplifier:0,showParticles:false});
+    entity.addEffect("speed",100,{amplifier:legendary?3:2,showParticles:false});
     const targets=hostileNear(entity,legendary?7:5).slice(0,legendary?4:2);for(const t of targets){t.applyDamage(Math.round((legendary?10:6)*scale),{cause:"magic",damagingEntity:entity});t.addEffect("weakness",70,{amplifier:0,showParticles:false});particle(dim,"wraith_flame",{x:t.location.x,y:t.location.y+0.8,z:t.location.z});}
     particle(dim,legendary?"void_rift":"wraith_flame",{x:pos.x,y:pos.y+1,z:pos.z});
   }else if(id==="crypt_guardian"){

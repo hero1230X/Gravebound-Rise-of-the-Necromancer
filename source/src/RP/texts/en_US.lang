@@ -54,3 +54,4 @@ entity.gravebound:soul_reaver.name=Soul Reaver
 entity.gravebound:crypt_chariot.name=Crypt Chariot
 entity.gravebound:plague_hierophant.name=Plague Hierophant
 entity.gravebound:archlich.name=Archlich
+action.interact.gravebound_command=Command Undead
