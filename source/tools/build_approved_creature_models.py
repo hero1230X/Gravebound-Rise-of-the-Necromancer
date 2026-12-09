@@ -535,6 +535,7 @@ def main():
     },
     "crypt_guardian":{
       "idle":{"loop":True,"bones":{
+        "root":{"position":[0,"math.sin(query.anim_time * 1.4) * 0.08",0]},
         "spine":{"position":[0,"math.sin(query.anim_time * 1.4) * 0.22",0],"rotation":[0,"math.sin(query.anim_time * 0.8) * 1.1",0]},
         "ossuary_arch":{"rotation":[0,0,"math.sin(query.anim_time * 0.9) * 1.0"]},
         "soul_core":{"scale":["1 + math.sin(query.anim_time * 2) * 0.08","1 + math.sin(query.anim_time * 2) * 0.08",1]},
