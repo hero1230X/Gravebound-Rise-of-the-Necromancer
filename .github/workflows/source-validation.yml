@@ -1,6 +1,8 @@
 name: Source Validation
 
 on:
+  pull_request:
+    branches: [main]
   push:
     branches: [main]
     paths:
@@ -43,6 +45,9 @@ jobs:
       - name: Paint the approved Skeletal Thrall material atlases
         working-directory: source
         run: python tools/paint_thrall_texture_atlas.py --rp src/RP
+      - name: Fail-closed source compatibility and integrity gate
+        working-directory: source
+        run: python tools/release_gate.py --root . --version 2.42.24
       - name: Check Behavior Pack script syntax
         working-directory: source
         run: node --check src/BP/scripts/main.js
