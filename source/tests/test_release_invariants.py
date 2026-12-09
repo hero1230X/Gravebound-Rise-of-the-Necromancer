@@ -199,3 +199,35 @@ def test_published_localization_files_are_valid_single_line_key_value_entries():
 # Verify final Hunter leg attachment geometry.
 
 # Validate latest inboard Hunter hip sockets.
+
+def test_low_tier_creatures_follow_bone_archer_material_balance():
+    material_uv={
+        "bone":(2,2),"bone2":(66,2),"iron":(130,2),"black":(194,2),
+        "cloth":(2,66),"leather":(66,66),"gold":(130,66),"glow":(194,66),
+        "shadow":(2,130),"red":(66,130),"stone":(130,130),"silver":(194,130),
+        "wood":(2,194),"purple":(66,194),"teal":(130,194)
+    }
+    def base_materials(entity):
+        path=RP/'models'/'entity'/f'{entity}_approved.geo.json'
+        data=json.loads(path.read_text(encoding='utf-8'))['minecraft:geometry']
+        model=next(g for g in data if g['description']['identifier'].endswith('_base'))
+        counts={name:0 for name in material_uv}
+        for part in model['bones']:
+            for cube in part.get('cubes',[]):
+                uv=tuple(cube.get('uv',()))
+                for name,coord in material_uv.items():
+                    if uv==coord:
+                        counts[name]+=1
+                        break
+        return counts
+    thrall=base_materials('skeletal_thrall')
+    hunter=base_materials('crypt_stalker')
+    guardian=base_materials('crypt_guardian')
+    for label,counts in (('Warden',thrall),('Hunter',hunter),('Colossus',guardian)):
+        total=sum(counts.values())
+        assert total>0, label
+        assert counts['bone']+counts['bone2'] < total*0.30, (label,counts)
+    assert thrall['iron']+thrall['black']+thrall['cloth']+thrall['leather'] > sum(thrall.values())*0.45
+    assert hunter['black']+hunter['iron']+hunter['leather'] > sum(hunter.values())*0.45
+    assert guardian['stone']+guardian['iron']+guardian['black'] > sum(guardian.values())*0.45
+
