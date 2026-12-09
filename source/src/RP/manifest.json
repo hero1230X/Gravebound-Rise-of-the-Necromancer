@@ -1,13 +1,13 @@
 {
   "format_version": 2,
   "header": {
-    "name": "Gravebound: Rise of the Necromancer \u2014 Resources",
+    "name": "Gravebound: Rise of the Necromancer — Resources",
     "description": "Gravebound: Rise of the Necromancer. Twenty-four undead archetypes with cavalry, arcane, siege and plague corps, bespoke model lines, evolutions, commands and necromantic progression.",
     "uuid": "b5e599d4-ff59-49c3-bb76-e7cdac4d2d4a",
     "version": [
       2,
       42,
-      15
+      16
     ],
     "min_engine_version": [
       1,
@@ -22,7 +22,7 @@
       "version": [
         2,
         42,
-        15
+        16
       ]
     }
   ],
