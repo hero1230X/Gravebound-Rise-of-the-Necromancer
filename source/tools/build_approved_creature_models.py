@@ -174,6 +174,55 @@ def warden(rank=0,evo="standard"):
                           cube((-5,8,-5),(2,3,2),"silver"),cube((3,8,-5),(2,3,2),"silver")]
     bones[7]["cubes"] += [cube((1,5,-3),(2,4,3),"bone2")]
     bones[8]["cubes"] += [cube((-5,5,-3),(2,4,3),"bone2")]
+    # Warden silhouette correction: turn the exposed skeleton into a buried infantryman.
+    # A fitted cuirass, split burial coat, shoulder mantle and uneven greaves carry
+    # the silhouette; ivory remains visible at the face and a few anatomical seams.
+    bones[1]["cubes"] += [
+      cube((-5,17,-7),(10,7,2),"iron"),
+      cube((-6,21,-6),(5,4,3),"iron",(0,0,-12)),
+      cube((2,21,-5),(4,3,3),"leather",(0,0,10)),
+      cube((-5,14,-7),(3,4,2),"leather",(0,0,-8)),
+      cube((2,14,-7),(3,4,2),"leather",(0,0,8)),
+      cube((-1,17,-9),(2,3,1),"gold"),
+      cube((-5,8,-6),(10,2,2),"leather"),
+      cube((-4,5,-7),(8,8,1),"cloth"),
+      cube((-5,4,-7),(3,9,1),"cloth",(0,0,5)),
+      cube((2,3,-7),(3,10,1),"cloth",(0,0,-8))]
+    # Hooded funerary mantle and split coat tails create a recognisable soldier outline.
+    bones[9]["cubes"] += [
+      cube((-6,22,4),(4,8,2),"cloth",(0,0,-12)),
+      cube((2,21,4),(4,8,2),"cloth",(0,0,10)),
+      cube((-7,8,4),(3,13,2),"cloth",(0,0,7)),
+      cube((4,6,4),(3,15,2),"cloth",(0,0,-9)),
+      cube((-7,4,5),(3,7,2),"leather",(0,0,8)),
+      cube((4,3,5),(3,8,2),"cloth",(0,0,-10))]
+    # Unequal armour: one heavy weapon pauldron and gauntlet, one wrapped sleeve.
+    bones[5]["cubes"] += [
+      cube((-10,21,-4),(7,5,6),"iron",(0,0,-16)),
+      cube((-11,17,-4),(5,5,5),"leather"),
+      cube((-11,13,-4),(5,4,5),"iron"),
+      cube((-11,9,-4),(5,4,5),"iron")]
+    bones[4]["cubes"] += [
+      cube((4,20,-2),(4,7,4),"leather"),
+      cube((4,15,-3),(4,5,5),"cloth"),
+      cube((4,11,-3),(4,4,5),"leather")]
+    # Armour the lower legs instead of extending exposed bone down the whole body.
+    bones[7]["cubes"] += [
+      cube((0,5,-4),(6,6,6),"leather"),
+      cube((0,1,-5),(7,3,8),"iron"),
+      cube((1,8,-4),(5,3,6),"iron")]
+    bones[8]["cubes"] += [
+      cube((-6,5,-4),(6,6,6),"iron"),
+      cube((-7,1,-5),(7,3,8),"leather"),
+      cube((-6,8,-4),(5,3,6),"leather")]
+    # Slightly narrow the oversized skull/helm while keeping the broken profile.
+    for part in bones:
+        if part["name"] in ("skull","helmet_crest"):
+            centre=30 if part["name"]=="skull" else 35
+            for c in part.get("cubes",[]):
+                x,y,z=c["origin"];w,h,d=c["size"]
+                c["origin"]=[x*0.86,centre+(y-centre)*0.92,z]
+                c["size"]=[w*0.86,h*0.92,d]
     return reshape(apply_bone_archer_palette("warden",bones),0.94,1.24,0.96)
 def hunter(rank=0,evo="standard"):
     accent={"standard":"glow","spectral":"glow","royal":"gold","corrupted":"red"}[evo]
