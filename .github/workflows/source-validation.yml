@@ -58,3 +58,4 @@ jobs:
       - name: Run legion follow behavior regression test
         working-directory: source
         run: node tests/test_legion_follow_behavior.js
+# Recheck v2.42.23 movement, close summoning and animation compatibility.
