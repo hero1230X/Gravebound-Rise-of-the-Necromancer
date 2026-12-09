@@ -18,6 +18,17 @@ def bone(name,pivot,parent=None,cubes=None):
     d={"name":name,"pivot":list(pivot),"cubes":cubes or []}
     if parent:d["parent"]=parent
     return d
+def reshape(bones,sx=1.0,sy=1.0,sz=1.0):
+    """Scale a complete creature rig around its root without breaking pivots."""
+    for b in bones:
+        b["pivot"]=[b["pivot"][0]*sx,b["pivot"][1]*sy,b["pivot"][2]*sz]
+        for c in b.get("cubes",[]):
+            x,y,z=c["origin"];w,h,d=c["size"]
+            c["origin"]=[x*sx,y*sy,z*sz]
+            c["size"]=[w*sx,h*sy,d*sz]
+            if "pivot" in c:
+                px,py,pz=c["pivot"];c["pivot"]=[px*sx,py*sy,pz*sz]
+    return bones
 def doc(entity,variant,bones,bounds=(4.6,5.6,1.2)):
     return {"description":{"identifier":f"geometry.gravebound.{entity}_{variant}",
       "texture_width":256,"texture_height":256,"visible_bounds_width":bounds[0],
@@ -111,7 +122,12 @@ def warden(rank=0,evo="standard"):
     elif evo=="corrupted":
         bones[1]["cubes"] += [cube((-7,14,-6),(4,11,4),"red",(0,0,-18)),cube((3,16,3),(5,12,4),"red",(0,0,20))]
         bones[9]["cubes"] += [cube((-7,16,4),(3,13,3),"red",(0,0,-16))]
-    return bones
+    # Raise the infantry silhouette while retaining the narrow shoulder line.
+    bones[1]["cubes"] += [cube((-4,20,4),(2,8,2),"bone2"),cube((2,20,4),(2,8,2),"bone2"),
+                          cube((-5,8,-5),(2,3,2),"silver"),cube((3,8,-5),(2,3,2),"silver")]
+    bones[7]["cubes"] += [cube((1,5,-3),(2,4,3),"bone2")]
+    bones[8]["cubes"] += [cube((-5,5,-3),(2,4,3),"bone2")]
+    return reshape(bones,0.94,1.24,0.96)
 def hunter(rank=0,evo="standard"):
     accent={"standard":"glow","spectral":"glow","royal":"gold","corrupted":"red"}[evo]
     bones=[bone("root",(0,0,0)),
@@ -198,7 +214,23 @@ def hunter(rank=0,evo="standard"):
     elif evo=="corrupted":
         bones[4]["cubes"] += [cube((-8,17,1),(4,9,13),"red",(0,0,-16)),cube((4,15,1),(4,11,13),"red",(0,0,18))]
         bones[3]["cubes"] += [cube((-3,9,12),(6,5,7),"red")]
-    return bones
+    # Stretch the predator along its spine and reduce the solid thorax mass.
+    bones[1]["cubes"][0]={"origin":[-4,11,-8],"size":[8,5,17],"uv":list(MATERIALS["black"])}
+    bones[1]["cubes"][1]={"origin":[-3,12,-9],"size":[6,3,18],"uv":list(MATERIALS["bone"])}
+    bones[1]["cubes"][2]={"origin":[-5,15,-5],"size":[10,3,11],"uv":list(MATERIALS["iron"])}
+    bones[3]["cubes"][0]={"origin":[-3.5,9,5],"size":[7,4,8],"uv":list(MATERIALS["black"])}
+    bones[3]["cubes"][1]={"origin":[-4,10,8],"size":[8,3,7],"uv":list(MATERIALS["bone"])}
+    # Additional narrow vertebrae and six separated limb struts make the tripedal pairs readable in profile.
+    bones[1]["cubes"] += [cube((-1,18,-5),(2,2,5),"silver"),cube((-1,17,1),(2,2,5),"bone2"),
+                          cube((-1,15,7),(2,2,5),"silver"),cube((-1,13,13),(2,2,4),"bone2")]
+    bones[2]["cubes"] += [cube((-5,14,-18),(2,2,3),"bone2"),cube((3,14,-18),(2,2,3),"bone2")]
+    for name,side,z in (("leg_front_l",1,-6),("leg_front_r",-1,-6),
+                        ("leg_mid_l",1,0),("leg_mid_r",-1,0),
+                        ("leg_rear_l",1,7),("leg_rear_r",-1,7)):
+        limb=next(b for b in bones if b["name"]==name)
+        limb["cubes"] += [cube((side*7-1,5,z-2),(2,5,3),"bone2",(0,0,side*24)),
+                          cube((side*9-1,2,z-4),(2,4,4),"iron",(0,0,side*32))]
+    return reshape(bones,0.86,0.92,1.34)
 def colossus(rank=0,evo="standard"):
     accent={"standard":"glow","spectral":"glow","royal":"gold","corrupted":"red"}[evo]
     bones=[bone("root",(0,0,0)),
@@ -280,7 +312,18 @@ def colossus(rank=0,evo="standard"):
     elif evo=="corrupted":
         bones[5]["cubes"] += [cube((-5,22,-9),(4,10,3),"red"),cube((1,24,-9),(4,8,3),"red")]
         bones[2]["cubes"] += [cube((-12,38,0),(4,13,4),"red",(0,0,-15)),cube((8,38,0),(4,13,4),"red",(0,0,15))]
-    return bones
+    # Build a taller ossuary vault with layered buttresses and visible chain links.
+    bones[2]["cubes"] += [cube((-12,34,3),(2,14,3),"stone"),cube((10,34,3),(2,14,3),"stone"),
+                          cube((-10,48,1),(20,3,4),"bone2"),cube((-8,51,0),(16,2,4),"stone")]
+    bones[4]["cubes"] += [cube((-7,31,-5),(2,6,3),"bone2",(0,0,-18)),
+                          cube((5,31,-5),(2,6,3),"bone2",(0,0,18)),
+                          cube((-5,25,-6),(2,5,2),"bone2",(0,0,-12)),
+                          cube((3,25,-6),(2,5,2),"bone2",(0,0,12))]
+    bones[5]["cubes"] += [cube((-1,21,-11),(2,2,2),"glow"),cube((-2,27,-10),(4,2,2),"silver")]
+    # Extra masonry courses break up the gauntlets without turning the arms into single blocks.
+    bones[6]["cubes"] += [cube((8,20,-7),(5,2,7),"stone"),cube((9,10,-8),(3,3,3),"bone2")]
+    bones[7]["cubes"] += [cube((-13,20,-7),(5,2,7),"stone"),cube((-13,10,-8),(3,3,3),"bone2")]
+    return reshape(bones,1.08,1.26,1.0)
 ENTITIES={"skeletal_thrall":warden,"crypt_stalker":hunter,"crypt_guardian":colossus}
 RANKS=["default","elite","champion","legendary"]
 EVOS=["standard","spectral_ascendant","royal_ascendant","corrupted_ascendant","spectral_exalted","royal_exalted","corrupted_exalted"]
@@ -290,11 +333,13 @@ def main():
         for rank,name in enumerate(RANKS):
             variant= "base" if name=="default" else name
             bones=build(rank,"standard")
-            geos.append(doc(entity,variant,bones,(4.8,5.8,1.0) if entity!="crypt_guardian" else (5.6,7.0,1.0)))
+            bounds={"skeletal_thrall":(4.8,7.0,1.25),"crypt_stalker":(5.2,5.8,0.95),"crypt_guardian":(6.2,8.8,1.55)}[entity]
+            geos.append(doc(entity,variant,bones,bounds))
         for evo in EVOS:
             style="standard" if evo=="standard" else evo.split("_")[0]
             rank=0 if evo=="standard" or evo.endswith("ascendant") else 3
-            geos.append(doc(entity,"evolution_"+evo,build(rank,style),(4.8,5.8,1.0) if entity!="crypt_guardian" else (5.6,7.0,1.0)))
+            bounds={"skeletal_thrall":(4.8,7.0,1.25),"crypt_stalker":(5.2,5.8,0.95),"crypt_guardian":(6.2,8.8,1.55)}[entity]
+            geos.append(doc(entity,"evolution_"+evo,build(rank,style),bounds))
         (MODELS/f"{entity}_approved.geo.json").write_text(json.dumps({"format_version":"1.12.0","minecraft:geometry":geos},indent=2)+"\n")
     data=json.loads(ANIM.read_text()); animations=data.setdefault("animations",{})
     specs={
