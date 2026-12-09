@@ -235,3 +235,5 @@ def test_low_tier_creatures_follow_bone_archer_material_balance():
 # Re-run after updating the visual evolution manifest-version invariant.
 
 # Validate the rebuilt Warden infantry silhouette and Bone Archer material balance.
+
+# Run the final regression and package pass for the clean Warden rebuild.
