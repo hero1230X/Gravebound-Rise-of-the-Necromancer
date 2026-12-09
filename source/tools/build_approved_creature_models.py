@@ -477,6 +477,7 @@ def main():
     specs={
     "skeletal_thrall":{
       "idle":{"loop":True,"bones":{
+        "root":{"position":[0,"math.sin(query.anim_time * 2) * 0.06",0]},
         "torso":{"position":[0,"math.sin(query.anim_time * 2) * 0.18",0],"rotation":[0,"math.sin(query.anim_time * 1.3) * 1.1",0]},
         "skull":{"rotation":["math.sin(query.anim_time * 1.1) * 1.2","math.sin(query.anim_time * 0.8) * 2.4",0]},
         "helmet_crest":{"rotation":[0,0,"math.sin(query.anim_time * 1.5) * 1.2"]},
@@ -485,6 +486,8 @@ def main():
         "wrapped_shoulder":{"rotation":[0,0,"math.sin(query.anim_time * 1.6) * 1.2"]},
         "cleaver":{"rotation":[0,0,"math.sin(query.anim_time * 1.5) * 2.0"]}}},
       "move":{"loop":True,"bones":{
+        "arm_left":"move":{"loop":True,"bones":{
+        "root":{"position":[0,"math.sin(query.anim_time * 1.8) * 0.04",0]},
         "arm_left":{"rotation":["math.sin(query.anim_time * 9) * 22",0,0]},
         "arm_right":{"rotation":["math.sin(query.anim_time * 9 + 3.14) * 30",0,0]},
         "leg_left":{"rotation":["math.sin(query.anim_time * 9) * 27",0,0]},
@@ -493,12 +496,16 @@ def main():
         "back_cloth":{"rotation":[8,0,"math.sin(query.anim_time * 9) * 7"]},
         "cleaver":{"rotation":[0,0,"-8 + math.sin(query.anim_time * 9 + 3.14) * 8"]}}},
       "attack":{"loop":False,"animation_length":0.72,"bones":{
+        "torso":"attack":{"loop":False,"animation_length":0.72,"bones":{
+        "root":{"position":[0,"math.sin(query.anim_time * 1.8) * 0.04",0]},
         "torso":{"rotation":{"0":[0,0,0],"0.18":[-12,0,-5],"0.36":[18,0,8],"0.52":[-8,0,0],"0.72":[0,0,0]}},
         "arm_right":{"rotation":{"0":[0,0,0],"0.18":[-38,0,-12],"0.36":[-112,0,-8],"0.52":[18,0,5],"0.72":[0,0,0]}},
         "cleaver":{"rotation":{"0":[0,0,0],"0.18":[0,0,-18],"0.36":[0,0,42],"0.52":[0,0,-12],"0.72":[0,0,0]}},
         "skull":{"rotation":{"0":[0,0,0],"0.36":[-8,0,0],"0.72":[0,0,0]}},
         "back_cloth":{"rotation":{"0":[0,0,0],"0.36":[0,0,12],"0.72":[0,0,0]}}}},
       "hurt":{"loop":False,"animation_length":0.34,"bones":{
+        "torso":"hurt":{"loop":False,"animation_length":0.34,"bones":{
+        "root":{"position":[0,"math.sin(query.anim_time * 1.8) * 0.04",0]},
         "torso":{"rotation":{"0":[0,0,0],"0.08":[14,0,8],"0.2":[-5,0,-3],"0.34":[0,0,0]}},
         "skull":{"rotation":{"0":[0,0,0],"0.08":[8,0,14],"0.2":[-4,0,-5],"0.34":[0,0,0]}},
         "arm_left":{"rotation":{"0":[0,0,0],"0.08":[-16,0,8],"0.34":[0,0,0]}},
