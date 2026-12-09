@@ -14,8 +14,8 @@ from release_gate import audit_archive
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 BP = ROOT / "src" / "BP"
 RP = ROOT / "src" / "RP"
-OUT = ROOT / "dist" / "Gravebound_Rise_of_the_Necromancer_v2.42.25.mcaddon"
-EXPECTED = (2, 42, 25)
+OUT = ROOT / "dist" / "Gravebound_Rise_of_the_Necromancer_v2.42.26.mcaddon"
+EXPECTED = (2, 42, 26)
 
 def load(path):
     try:
@@ -106,12 +106,12 @@ def main():
     gate = audit_archive(OUT, EXPECTED)
     print("FINAL ARTIFACT RELEASE GATE: PASSED", gate)
     digest = hashlib.sha256(OUT.read_bytes()).hexdigest()
-    print("PACKAGE VERSION: 2.42.25")
+    print("PACKAGE VERSION: 2.42.26")
     print(f"PACKAGED: {OUT}")
     print(f"SIZE: {OUT.stat().st_size} bytes")
     print(f"SHA256: {digest}")
     print(f"FILES: {len(files)} | JSON: {json_count} | CLIENT ENTITIES: {client_count}")
-    print("MANIFESTS: BP/RP 2.42.25; UUID dependency matched")
+    print("MANIFESTS: BP/RP 2.42.26; UUID dependency matched")
     print("ZIP: readable; both pack roots and unique paths verified")
 
 if __name__ == "__main__":
