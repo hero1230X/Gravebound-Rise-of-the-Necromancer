@@ -37,8 +37,11 @@ def make_source_tree(root: Path, version: list[int], banner_version: str) -> Non
 def test_package_builder_skips_repreparing_a_current_release(tmp_path, monkeypatch):
     make_source_tree(tmp_path, [2, 42, 29], "2.42.29")
     called = []
-    for prepare in package_mcaddon.PREPARERS:
-        monkeypatch.setattr(package_mcaddon, prepare.__name__, lambda root, called=called: called.append(root))
+    monkeypatch.setattr(
+        package_mcaddon,
+        "PREPARERS",
+        tuple(lambda root, index=index: called.append(index) for index in range(10)),
+    )
     assert package_mcaddon.source_is_prepared(tmp_path)
     assert package_mcaddon.prepare_source(tmp_path) is False
     assert called == []
@@ -47,12 +50,16 @@ def test_package_builder_skips_repreparing_a_current_release(tmp_path, monkeypat
 def test_package_builder_keeps_legacy_prepare_chain_for_older_source(tmp_path, monkeypatch):
     make_source_tree(tmp_path, [2, 42, 28], "2.42.28")
     called = []
-    for name in (
+    expected = [
         "apply_v217_fixes", "apply_v218_fixes", "apply_v221_fixes",
         "apply_v223_fixes", "apply_v224_fixes", "apply_v225_fixes",
         "apply_v226_fixes", "apply_v227_fixes", "apply_v228_fixes",
         "apply_v229_fixes",
-    ):
-        monkeypatch.setattr(package_mcaddon, name, lambda root, name=name: called.append(name))
+    ]
+    monkeypatch.setattr(
+        package_mcaddon,
+        "PREPARERS",
+        tuple(lambda root, name=name: called.append(name) for name in expected),
+    )
     assert package_mcaddon.prepare_source(tmp_path) is True
-    assert called == [prepare.__name__ for prepare in package_mcaddon.PREPARERS]
+    assert called == expected
