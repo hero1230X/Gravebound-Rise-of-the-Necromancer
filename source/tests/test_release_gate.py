@@ -38,7 +38,7 @@ def test_release_gate_rejects_missing_geometry():
     data["minecraft:client_entity"]["description"]["geometry"]["default"] = "geometry.gravebound:missing"
     files[path] = json.dumps(data).encode()
     with pytest.raises(GateError, match="MISSING CLIENT GEOMETRY"):
-        audit_source_files(files, (2, 42, 24))
+        audit_source_files(files, (2, 42, 25))
 
 
 def test_release_gate_rejects_missing_texture():
@@ -48,7 +48,7 @@ def test_release_gate_rejects_missing_texture():
     data["minecraft:client_entity"]["description"]["textures"]["default"] = "textures/entity/not_a_real_texture"
     files[path] = json.dumps(data).encode()
     with pytest.raises(GateError, match="MISSING CLIENT TEXTURE"):
-        audit_source_files(files, (2, 42, 24))
+        audit_source_files(files, (2, 42, 25))
 
 
 def test_release_gate_rejects_duplicate_geometry_identifiers():
@@ -59,7 +59,7 @@ def test_release_gate_rejects_duplicate_geometry_identifiers():
     data["minecraft:geometry"].append(first)
     files[path] = json.dumps(data).encode()
     with pytest.raises(GateError, match="DUPLICATE GEOMETRY IDENTIFIER"):
-        audit_source_files(files, (2, 42, 24))
+        audit_source_files(files, (2, 42, 25))
 
 def test_release_gate_accepts_supported_attack_time_variable():
     files = source_files()
