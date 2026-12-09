@@ -85,6 +85,7 @@ def main():
         bad = z.testzip()
         if bad: raise SystemExit(f"Corrupt ZIP member: {bad}")
     digest = hashlib.sha256(OUT.read_bytes()).hexdigest()
+    print("PACKAGE VERSION: 2.42.15")
     print(f"PACKAGED: {OUT}")
     print(f"SIZE: {OUT.stat().st_size} bytes")
     print(f"SHA256: {digest}")
