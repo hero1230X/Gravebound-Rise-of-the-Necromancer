@@ -15,7 +15,7 @@ def source_files():
 
 
 def test_current_prepared_source_passes_the_release_gate():
-    stats = audit_source_files(source_files(), (2, 42, 26))
+    stats = audit_source_files(source_files(), (2, 42, 27))
     assert stats["client_entities"] >= 20
     assert stats["geometry_ids"] >= stats["client_entities"]
 
