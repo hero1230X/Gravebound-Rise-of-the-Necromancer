@@ -506,12 +506,15 @@ def main():
     },
     "crypt_stalker":{
       "idle":{"loop":True,"bones":{
+        "root":{"position":[0,"math.sin(query.anim_time * 2.4) * 0.08",0]},
         "thorax":{"position":[0,"math.sin(query.anim_time * 2.4) * 0.28",0],"rotation":[0,"math.sin(query.anim_time * 1.2) * 1.8",0]},
         "abdomen":{"rotation":[0,"math.sin(query.anim_time * 1.3) * 3.2",0]},
         "skull":{"rotation":["math.sin(query.anim_time * 1.7) * 2.5","math.sin(query.anim_time * 1.1) * 3.5",0]},
         "soul_sensors":{"scale":[1,"1 + math.sin(query.anim_time * 3) * 0.08",1]},
         "dorsal_crown":{"rotation":[0,0,"math.sin(query.anim_time * 1.8) * 2.0"]}}},
       "move":{"loop":True,"bones":{
+        "leg_front_l":"move":{"loop":True,"bones":{
+        "root":{"position":[0,"math.sin(query.anim_time * 1.8) * 0.05",0]},
         "leg_front_l":{"rotation":["math.sin(query.anim_time * 12) * 34",0,18]},
         "leg_front_r":{"rotation":["math.sin(query.anim_time * 12 + 3.14) * 34",0,-18]},
         "leg_mid_l":{"rotation":["math.sin(query.anim_time * 12 + 3.14) * 24",0,12]},
@@ -522,12 +525,16 @@ def main():
         "abdomen":{"rotation":[0,"math.sin(query.anim_time * 12 + 1.2) * 5",0]},
         "dorsal_crown":{"rotation":[0,0,"math.sin(query.anim_time * 12) * 3"]}}},
       "attack":{"loop":False,"animation_length":0.52,"bones":{
+        "thorax":"attack":{"loop":False,"animation_length":0.52,"bones":{
+        "root":{"position":[0,"math.sin(query.anim_time * 1.8) * 0.05",0]},
         "thorax":{"rotation":{"0":[0,0,0],"0.16":[-8,0,0],"0.3":[24,0,0],"0.52":[0,0,0]}},
         "skull":{"rotation":{"0":[0,0,0],"0.16":[-10,0,0],"0.3":[32,0,0],"0.52":[0,0,0]}},
         "abdomen":{"rotation":{"0":[0,0,0],"0.3":[-12,0,0],"0.52":[0,0,0]}},
         "leg_front_l":{"rotation":{"0":[0,0,18],"0.16":[-24,0,18],"0.3":[-48,0,18],"0.52":[0,0,18]}},
         "leg_front_r":{"rotation":{"0":[0,0,-18],"0.16":[-24,0,-18],"0.3":[-48,0,-18],"0.52":[0,0,-18]}}}},
       "hurt":{"loop":False,"animation_length":0.3,"bones":{
+        "thorax":"hurt":{"loop":False,"animation_length":0.3,"bones":{
+        "root":{"position":[0,"math.sin(query.anim_time * 1.8) * 0.05",0]},
         "thorax":{"rotation":{"0":[0,0,0],"0.07":[0,0,15],"0.18":[0,0,-8],"0.3":[0,0,0]}},
         "abdomen":{"rotation":{"0":[0,0,0],"0.07":[0,0,-12],"0.3":[0,0,0]}},
         "skull":{"rotation":{"0":[0,0,0],"0.07":[12,0,0],"0.3":[0,0,0]}},
