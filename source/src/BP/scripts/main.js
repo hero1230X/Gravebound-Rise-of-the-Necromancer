@@ -4748,8 +4748,9 @@ function updateOwnedGuardMovement(){
         const velocity=entity.getVelocity();
         const along=(velocity.x*vx+velocity.z*vz)/d;
         const desired=radius>7.2?0.22:0.12;
-        const push=Math.max(0.018,Math.min(0.075,(desired-along)*0.42));
-        if(push<=0.02)continue;
+        const deficit=desired-along;
+        if(deficit<=0.02)continue;
+        const push=Math.min(0.075,Math.max(0.018,deficit*0.42));
         entity.applyImpulse({x:(vx/d)*push,y:point.y-entity.location.y>0.9&&velocity.y<0.08?0.025:0,z:(vz/d)*push});
       }catch{}
     }
