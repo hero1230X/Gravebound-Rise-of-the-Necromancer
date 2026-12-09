@@ -22,7 +22,7 @@ def test_summoned_allies_are_owner_bound_and_do_not_retaliate_against_owner():
         assert 'minecraft:behavior.follow_owner' in ent['component_groups']['gravebound:follow_owner'], name
         assert 'gravebound:enable_follow_owner' in ent['events'], name
         assert 'gravebound:disable_follow_owner' in ent['events'], name
-        assert any(x.get('filters',{}).get('value')=='monster' for x in comps['minecraft:behavior.nearest_attackable_target']['entity_types']), name
+        assert any(any(y.get('test')=='is_family' and y.get('value')=='monster' for y in x.get('filters',{}).get('any_of',[])) or x.get('filters',{}).get('value')=='monster' for x in comps['minecraft:behavior.nearest_attackable_target']['entity_types']), name
 
 def test_natural_gravebound_hostiles_keep_their_hostile_revenge_ai():
     for name in HOSTILE:
