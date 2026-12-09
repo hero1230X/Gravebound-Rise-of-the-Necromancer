@@ -12,7 +12,7 @@ def apply(root:Path)->dict:
     bp=root/"src"/"BP"; rp=root/"src"/"RP"
     # The rebuilt Warden reaches 52.08 model units (3.255 blocks); keep its
     # physical hitbox tall enough to contain every base and evolution form.
-    for entity_name,height in (("skeletal_thrall",3.4),("crypt_guardian",4.3)):
+    for entity_name,height in (("skeletal_thrall",3.4),("crypt_guardian",4.5)):
         entity_path=bp/"entities"/f"{entity_name}.json"
         data=json.loads(entity_path.read_text(encoding="utf-8"))
         data["minecraft:entity"]["components"]["minecraft:collision_box"]["height"]=height
