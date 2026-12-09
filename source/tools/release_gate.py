@@ -202,15 +202,21 @@ def audit_source_files(files, expected_version=None):
         for forbidden in FORBIDDEN_MOLANG:
             if forbidden in encoded:
                 fail(f"UNSUPPORTED MOLANG QUERY {forbidden} ({name})")
+        aliases = desc.get("animations", {})
         for entry in animate:
             if isinstance(entry, str):
                 aid = entry
+                if aid not in animations and aid not in animation_controllers:
+                    fail(f"ANIMATE REFERENCES UNKNOWN ID {aid} ({name})")
             elif isinstance(entry, dict):
-                aid = next(iter(entry), None)
+                alias = next(iter(entry), None)
+                if alias not in aliases:
+                    fail(f"ANIMATE USES UNDECLARED ALIAS {alias} ({name})")
+                aid = aliases[alias]
+                if isinstance(aid, str) and aid not in animations and aid not in animation_controllers:
+                    fail(f"ANIMATION ALIAS {alias} RESOLVES TO UNKNOWN ID {aid} ({name})")
             else:
                 fail(f"INVALID ANIMATE ENTRY ({name}): {entry!r}")
-            if aid and aid not in animations and aid not in animation_controllers:
-                fail(f"ANIMATE REFERENCES UNKNOWN ID {aid} ({name})")
         for action in REQUIRED_CLIENT_ACTIONS:
             aid = desc.get("animations", {}).get(action)
             if aid:
