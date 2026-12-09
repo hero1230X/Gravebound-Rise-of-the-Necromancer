@@ -206,7 +206,9 @@ def audit_render_controller_links(clients, render_controllers):
                 for array_id, values in group.items():
                     if not isinstance(values, list) or not values:
                         fail(f"EMPTY/INVALID RENDER CONTROLLER ARRAY {rid}/{array_id} ({name})")
-                    array_defs[array_id] = (kind, values)
+                    if not array_id.startswith("Array."):
+                        fail(f"INVALID RENDER ARRAY IDENTIFIER {rid}/{array_id} ({name})")
+                    array_defs[array_id.split(".", 1)[1]] = (kind, values)
                     aliases = {"geometries": geometry_aliases, "textures": texture_aliases, "materials": material_aliases}[kind]
                     prefix = {"geometries": "Geometry", "textures": "Texture", "materials": "Material"}[kind]
                     for value in values:
