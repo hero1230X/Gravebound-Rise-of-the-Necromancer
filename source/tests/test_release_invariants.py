@@ -296,3 +296,24 @@ def test_client_entity_animation_selectors_use_supported_attack_time_variable():
         assert "variable.attack_time" in encoded, path.name
         assert "query.attack_time" not in encoded, path.name
         assert "query.is_attacking" not in encoded, path.name
+
+
+def test_player_prey_assist_and_hunting_squad_storage():
+    assert 'target.addTag("gb_player_marked_prey")' in JS
+    assert 'function openHuntingCommand(player)' in JS
+    assert 'function updateHuntingSquads()' in JS
+    assert 'function openArmyLootChest(player)' in JS
+    assert 'function depositHuntDrops(' in JS
+    assert 'system.runInterval(updateHuntingSquads,40)' in JS
+    assert 'maxDistance:56' in JS
+    assert 'gravebound:hunting_active' in JS
+    for p in BP.glob("entities/*.json"):
+        ent=json.loads(p.read_text())["minecraft:entity"]
+        goal=ent.get("components",{}).get("minecraft:behavior.nearest_attackable_target")
+        if goal:
+            filters=goal["entity_types"][0]["filters"]
+            assert any(x.get("test")=="has_tag" and x.get("value")=="gb_player_marked_prey" for x in filters["any_of"])
+            assert not any(x.get("test")=="has_tag" and x.get("value")=="gb_hunt_prey" for x in filters["any_of"])
+            assert "gravebound:hunting_mode" in ent["component_groups"]
+            assert "gravebound:enable_hunting" in ent["events"]
+            assert "gravebound:disable_hunting" in ent["events"]
