@@ -10,6 +10,12 @@ VERSION=[2,42,21]
 def apply(root:Path)->dict:
     result=apply_v220(root)
     bp=root/"src"/"BP"; rp=root/"src"/"RP"
+    # The rebuilt Warden reaches 52.08 model units (3.255 blocks); keep its
+    # physical hitbox tall enough to contain every base and evolution form.
+    warden=bp/"entities"/"skeletal_thrall.json"
+    data=json.loads(warden.read_text(encoding="utf-8"))
+    data["minecraft:entity"]["components"]["minecraft:collision_box"]["height"]=3.4
+    warden.write_text(json.dumps(data,indent=2)+"\\n",encoding="utf-8")
     for pack in (bp,rp):
         p=pack/"manifest.json"
         manifest=json.loads(p.read_text(encoding="utf-8"))
