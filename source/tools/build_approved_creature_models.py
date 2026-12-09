@@ -77,6 +77,22 @@ def warden(rank=0,evo="standard"):
       cube((-6,17,5),(3,9,2),"leather",(0,0,-8)),
       cube((3,15,5),(3,11,2),"cloth",(0,0,9)),
       cube((-5,8,6),(3,5,2),"bone2"),cube((2,6,6),(3,5,2),"bone2")]
+    # Warden concept corrections: asymmetrical soldier armour, teal burial sash,
+    # exposed rib cage, strong jaw and a single broken funerary helmet plate.
+    bones[1]["cubes"] += [
+      cube((-4,19,-6),(8,2,2),"bone2"),cube((-4,16,-6),(2,4,2),"bone2"),
+      cube((2,16,-6),(2,4,2),"bone2"),cube((-3,13,-6),(6,2,2),"bone2"),
+      cube((-2,10,-5),(4,2,2),"bone2"),cube((-2,20,-7),(4,2,1),"gold"),
+      cube((-5,7,5),(10,3,2),"teal"),cube((-7,4,5),(4,7,2),"teal",(0,0,8)),
+      cube((2,5,5),(4,6,2),"teal",(0,0,-13))]
+    # Right side is the armoured weapon arm; left side remains exposed bone.
+    bones[4]["cubes"] = [cube((5,17,-2),(3,7,3),"bone2"),cube((5,12,-2),(3,5,3),"bone"),cube((5,9,-2),(3,3,3),"bone2")]
+    bones[5]["cubes"] += [cube((-9,17,-4),(6,5,6),"iron",(0,0,-12)),cube((-10,13,-4),(5,5,6),"iron"),cube((-10,10,-4),(5,3,6),"silver"),cube((-11,8,-4),(6,3,6),"iron")]
+    bones[6]["cubes"] += [cube((-13,1,-3),(12,3,3),"iron"),cube((-14,4,-3),(2,5,3),"gold"),cube((-15,0,-3),(14,2,3),"silver")]
+    bones[2]["cubes"] += [cube((-4,27,-6),(8,3,3),"bone2"),cube((-4,26,-7),(2,2,2),"bone"),cube((2,26,-7),(2,2,2),"bone"),cube((-2,25,-6),(4,2,2),"bone2")]
+    bones[3]["cubes"] += [cube((-5,35,-2),(4,2,4),"iron",(0,0,-25)),cube((-7,37,-1),(3,2,4),"bone2",(0,0,-28))]
+    bones[7]["cubes"] += [cube((0,6,-3),(5,4,6),"leather"),cube((0,2,-4),(6,3,8),"iron")]
+    bones[8]["cubes"] += [cube((-6,6,-3),(5,4,6),"bone2"),cube((-6,2,-4),(6,3,8),"cloth")]
     if rank>=1:
         bones[1]["cubes"] += [cube((-6,22,-4),(5,5,6),"silver"),cube((1,22,-4),(5,5,6),"silver")]
         bones[2]["cubes"] += [cube((-5,35,-2),(10,2,5),"gold")]
@@ -164,6 +180,12 @@ def hunter(rank=0,evo="standard"):
     bones[4]["cubes"] += [
       cube((-7,20,1),(3,7,9),"bone2",(0,0,-22)),
       cube((4,20,1),(3,7,9),"bone2",(0,0,22))]
+    # Predator skull: split lower jaw, needle teeth and swept-back horn blades.
+    bones[2]["cubes"] += [cube((-3,10,-17),(6,2,4),"bone2"),cube((-2,9,-19),(1,2,2),"bone"),cube((1,9,-19),(1,2,2),"bone"),cube((-4,11,-18),(2,2,2),"bone2"),cube((2,11,-18),(2,2,2),"bone2"),cube((-5,18,-12),(2,3,6),"bone2",(0,0,-32)),cube((3,18,-12),(2,3,6),"bone2",(0,0,32))]
+    # Distinct dorsal vertebrae and open rib arcs along the thorax.
+    bones[1]["cubes"] += [cube((-6,14,-3),(2,5,9),"bone2",(0,0,-18)),cube((4,14,-3),(2,5,9),"bone2",(0,0,18)),cube((-5,11,3),(2,4,8),"bone2",(0,0,-20)),cube((3,11,3),(2,4,8),"bone2",(0,0,20)),cube((-2,17,1),(4,2,11),"silver")]
+    bones[3]["cubes"] += [cube((-3,8,12),(2,4,5),"bone2",(0,0,-18)),cube((1,8,12),(2,4,5),"bone2",(0,0,18)),cube((-2,9,15),(4,2,3),"bone")]
+    bones[1]["cubes"] += [cube((-6,16,-5),(3,2,2),"glow"),cube((3,16,-5),(3,2,2),"glow")]
     if rank>=1:bones[1]["cubes"] += [cube((-6,16,-4),(12,4,9),"silver")]
     if rank>=2:bones[4]["cubes"] += [cube((-7,19,0),(14,4,12),"gold")]
     if rank>=3:bones[1]["cubes"] += [cube((-7,12,-7),(14,3,15),"gold")]
@@ -232,6 +254,14 @@ def colossus(rank=0,evo="standard"):
       cube((-11,11,5),(2,2,2),"gold"),cube((-11,7,5),(2,2,2),"gold"),
       cube((9,19,5),(2,2,2),"gold"),cube((9,15,5),(2,2,2),"gold"),
       cube((9,11,5),(2,2,2),"gold"),cube((9,7,5),(2,2,2),"gold")]
+    # Colossus: the suspended skull and heart sit inside a true rib vault;
+    # stone-bone buttresses, layered masonry and dangling chain links define scale.
+    bones[2]["cubes"] += [cube((-11,28,2),(3,17,4),"stone",(0,0,-8)),cube((8,28,2),(3,17,4),"stone",(0,0,8)),cube((-9,45,0),(18,3,5),"stone"),cube((-7,47,-1),(14,2,4),"bone2")]
+    bones[4]["cubes"] += [cube((-8,27,-5),(2,10,3),"bone2",(0,0,-22)),cube((6,27,-5),(2,10,3),"bone2",(0,0,22)),cube((-7,20,-5),(2,8,3),"bone2",(0,0,-18)),cube((5,20,-5),(2,8,3),"bone2",(0,0,18)),cube((-5,32,-4),(2,7,3),"bone2",(0,0,-14)),cube((3,32,-4),(2,7,3),"bone2",(0,0,14))]
+    bones[5]["cubes"] += [cube((-2,22,-10),(4,3,3),"glow"),cube((-1,25,-10),(2,2,3),"silver")]
+    bones[6]["cubes"] += [cube((9,31,-5),(6,5,7),"stone"),cube((10,27,-6),(5,4,7),"bone2"),cube((11,8,-8),(2,4,2),"gold"),cube((14,8,-8),(2,4,2),"gold"),cube((11,4,-8),(2,3,2),"gold")]
+    bones[7]["cubes"] += [cube((-15,31,-5),(6,5,7),"stone"),cube((-14,27,-6),(5,4,7),"bone2"),cube((-15,8,-8),(2,4,2),"gold"),cube((-18,8,-8),(2,4,2),"gold"),cube((-15,4,-8),(2,3,2),"gold")]
+    bones[10]["cubes"] += [cube((-10,22,6),(2,2,2),"gold"),cube((-10,18,6),(2,2,2),"gold"),cube((-10,14,6),(2,2,2),"gold"),cube((-10,10,6),(2,2,2),"gold"),cube((8,22,6),(2,2,2),"gold"),cube((8,18,6),(2,2,2),"gold"),cube((8,14,6),(2,2,2),"gold"),cube((8,10,6),(2,2,2),"gold")]
     if rank>=1:
         bones[2]["cubes"] += [cube((-10,43,1),(20,3,4),"silver")]
         bones[4]["cubes"] += [cube((-8,18,-5),(3,16,2),"silver"),cube((5,18,-5),(3,16,2),"silver")]
