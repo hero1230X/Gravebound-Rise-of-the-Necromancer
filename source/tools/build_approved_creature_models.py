@@ -44,6 +44,39 @@ def warden(rank=0,evo="standard"):
       bone("leg_left",(3,10,0),"root",[cube((1,4,-2),(4,8,5),"black"),cube((0,1,-3),(5,4,7),"iron"),cube((1,8,-3),(4,3,6),"leather")]),
       bone("leg_right",(-3,10,0),"root",[cube((-5,4,-2),(4,8,5),"black"),cube((-5,1,-3),(5,4,7),"iron"),cube((-5,8,-3),(4,3,6),"bone")]),
       bone("back_cloth",(0,19,3),"torso",[cube((-5,13,3),(10,13,2),"cloth"),cube((-6,22,4),(3,5,2),"bone"),cube((3,22,4),(3,5,2),"bone")])]
+    # Gravebound Warden silhouette pass: exposed anatomy, uneven funerary armour,
+    # a broken half-helm, layered burial mantle and a readable executioner's cleaver.
+    bones[1]["cubes"] += [
+      cube((-3,18,-5),(6,2,2),"bone2"), cube((-4,15,-5),(2,5,2),"bone2"),
+      cube((2,15,-5),(2,5,2),"bone2"), cube((-3,12,-5),(6,2,2),"bone2"),
+      cube((-6,23,-4),(6,4,6),"iron",(0,0,-16)),
+      cube((2,22,-4),(5,3,6),"leather",(0,0,11)),
+      cube((-5,9,-4),(4,3,5),"silver"), cube((2,10,-4),(3,2,4),"bone2")]
+    bones[2]["cubes"] += [
+      cube((-5,34,-2),(3,4,5),"iron",(0,0,-18)),
+      cube((2,34,-2),(3,2,5),"bone2",(0,0,12)),
+      cube((-2,27,-6),(4,2,2),"bone2"), cube((-4,30,-7),(2,1,1),"glow"),
+      cube((3,30,-7),(2,1,1),"glow")]
+    bones[3]["cubes"] += [
+      cube((-6,27,-2),(5,3,6),"iron",(0,0,-24)),
+      cube((-8,24,-2),(4,3,5),"bone2",(0,0,-18)),
+      cube((-7,20,-3),(3,5,4),"leather")]
+    bones[4]["cubes"] += [
+      cube((4,22,-4),(5,3,6),"iron",(0,0,18)),
+      cube((5,18,-4),(3,5,5),"bone2",(0,0,12)),
+      cube((4,14,-4),(3,3,4),"bone")]
+    bones[5]["cubes"] += [
+      cube((-12,1,-2),(3,2,2),"silver"),cube((-13,3,-2),(2,2,2),"silver"),
+      cube((-11,12,-3),(2,2,3),"iron"),cube((-13,11,-3),(2,2,3),"iron"),
+      cube((-14,8,-3),(2,2,3),"iron")]
+    bones[6]["cubes"] += [
+      cube((0,3,-4),(2,5,2),"bone2"),cube((-1,1,-4),(4,2,2),"silver")]
+    bones[7]["cubes"] += [
+      cube((1,7,-4),(2,3,2),"bone2"),cube((3,6,-4),(2,2,2),"bone2")]
+    bones[9]["cubes"] += [
+      cube((-6,17,5),(3,9,2),"leather",(0,0,-8)),
+      cube((3,15,5),(3,11,2),"cloth",(0,0,9)),
+      cube((-5,8,6),(3,5,2),"bone2"),cube((2,6,6),(3,5,2),"bone2")]
     if rank>=1:
         bones[1]["cubes"] += [cube((-6,22,-4),(5,5,6),"silver"),cube((1,22,-4),(5,5,6),"silver")]
         bones[2]["cubes"] += [cube((-5,35,-2),(10,2,5),"gold")]
@@ -91,6 +124,46 @@ def hunter(rank=0,evo="standard"):
           cube((x*5-1,2,z-1),(2,4,5),"bone2",(0,0,side*12)),
           cube((x*6-1,1,z-3),(2,3,4),"iron",(0,0,side*10))]))
     bones += [bone("soul_sensors",(0,17,-8),"skull",[cube((-5,17,-13),(2,2,2),accent),cube((3,17,-13),(2,2,2),accent)])]
+    # Ossuary Hunter: differentiated six-limb anatomy. Foreclaws hook forward,
+    # middle limbs brace the ribbed thorax, and rear limbs carry the spring mass.
+    for b in bones:
+        n=b["name"]
+        if n=="leg_front_l":
+            b["cubes"] += [cube((5,4,-10),(3,5,3),"bone2",(0,0,-28)),
+                           cube((7,2,-13),(2,4,3),"iron",(0,0,-35)),
+                           cube((4,10,-7),(3,3,4),"silver")]
+        elif n=="leg_front_r":
+            b["cubes"] += [cube((-8,4,-10),(3,5,3),"bone2",(0,0,28)),
+                           cube((-9,2,-13),(2,4,3),"iron",(0,0,35)),
+                           cube((-7,10,-7),(3,3,4),"silver")]
+        elif n=="leg_mid_l":
+            b["cubes"] += [cube((5,7,-1),(4,5,4),"bone2"),
+                           cube((7,3,-1),(3,3,5),"iron",(0,0,-12)),
+                           cube((8,1,-2),(3,2,6),"silver")]
+        elif n=="leg_mid_r":
+            b["cubes"] += [cube((-9,7,-1),(4,5,4),"bone2"),
+                           cube((-10,3,-1),(3,3,5),"iron",(0,0,12)),
+                           cube((-11,1,-2),(3,2,6),"silver")]
+        elif n=="leg_rear_l":
+            b["cubes"] += [cube((4,8,7),(4,6,5),"leather"),
+                           cube((5,4,10),(4,5,5),"bone2",(0,0,-18)),
+                           cube((6,1,13),(3,3,5),"iron",(0,0,-12))]
+        elif n=="leg_rear_r":
+            b["cubes"] += [cube((-8,8,7),(4,6,5),"leather"),
+                           cube((-9,4,10),(4,5,5),"bone2",(0,0,18)),
+                           cube((-9,1,13),(3,3,5),"iron",(0,0,12))]
+    bones[1]["cubes"] += [
+      cube((-6,14,-8),(3,3,12),"bone2",(0,0,-12)),
+      cube((3,14,-8),(3,3,12),"bone2",(0,0,12)),
+      cube((-5,18,-6),(10,2,9),"silver"),
+      cube((-4,8,10),(8,3,4),"leather")]
+    bones[2]["cubes"] += [
+      cube((-3,12,-18),(6,2,3),"bone2"),
+      cube((-4,13,-18),(2,2,2),"glow"),cube((2,13,-18),(2,2,2),"glow"),
+      cube((-2,10,-19),(4,2,3),"iron")]
+    bones[4]["cubes"] += [
+      cube((-7,20,1),(3,7,9),"bone2",(0,0,-22)),
+      cube((4,20,1),(3,7,9),"bone2",(0,0,22))]
     if rank>=1:bones[1]["cubes"] += [cube((-6,16,-4),(12,4,9),"silver")]
     if rank>=2:bones[4]["cubes"] += [cube((-7,19,0),(14,4,12),"gold")]
     if rank>=3:bones[1]["cubes"] += [cube((-7,12,-7),(14,3,15),"gold")]
@@ -117,6 +190,48 @@ def colossus(rank=0,evo="standard"):
       bone("leg_l",(4,13,0),"root",[cube((2,6,-3),(5,9,6),"stone"),cube((1,1,-4),(7,6,8),"iron"),cube((0,0,-6),(9,3,11),"stone")]),
       bone("leg_r",(-4,13,0),"root",[cube((-7,6,-3),(5,9,6),"stone"),cube((-8,1,-4),(7,6,8),"iron"),cube((-9,0,-6),(9,3,11),"stone")]),
       bone("chains",(0,30,4),"ossuary_arch",[cube((-10,23,5),(2,17,2),"gold"),cube((8,23,5),(2,17,2),"gold")])]
+    # Tombbound Colossus: layered grave-architecture, segmented rib vault,
+    # massive unequal pauldrons, articulated gauntlets and hanging chain hardware.
+    bones[1]["cubes"] += [
+      cube((-4,17,-4),(8,3,3),"bone2"),
+      cube((-5,12,-4),(2,8,2),"bone2"),cube((3,12,-4),(2,8,2),"bone2"),
+      cube((-6,20,2),(12,3,3),"stone"),
+      cube((-3,9,-3),(6,3,3),"iron")]
+    bones[2]["cubes"] += [
+      cube((-11,31,1),(3,12,3),"stone",(0,0,-12)),
+      cube((8,31,1),(3,12,3),"stone",(0,0,12)),
+      cube((-12,44,1),(5,3,4),"bone2"),cube((7,44,1),(5,3,4),"bone2"),
+      cube((-7,47,1),(14,2,3),"iron"),
+      cube((-10,35,-1),(3,5,3),"silver"),cube((7,35,-1),(3,5,3),"silver")]
+    bones[3]["cubes"] += [
+      cube((-5,39,-5),(3,4,2),"bone2",(0,0,-12)),
+      cube((2,39,-5),(3,4,2),"bone2",(0,0,12)),
+      cube((-2,36,-7),(4,2,2),"iron"),
+      cube((-5,42,-5),(3,2,2),"stone")]
+    bones[4]["cubes"] += [
+      cube((-8,27,-6),(3,3,3),"bone2"),cube((5,27,-6),(3,3,3),"bone2"),
+      cube((-7,23,-6),(2,4,2),"bone2"),cube((5,23,-6),(2,4,2),"bone2"),
+      cube((-6,19,-6),(2,3,2),"bone2"),cube((4,19,-6),(2,3,2),"bone2"),
+      cube((-2,20,-8),(4,3,2),"glow")]
+    bones[6]["cubes"] += [
+      cube((7,27,-4),(7,4,7),"stone"),cube((6,24,-5),(8,3,8),"iron"),
+      cube((5,18,-5),(3,3,7),"bone2"),cube((11,18,-5),(3,3,7),"bone2"),
+      cube((6,14,-6),(9,3,9),"stone")]
+    bones[7]["cubes"] += [
+      cube((-14,27,-4),(7,4,7),"stone"),cube((-14,24,-5),(8,3,8),"iron"),
+      cube((-13,18,-5),(3,3,7),"bone2"),cube((-7,18,-5),(3,3,7),"bone2"),
+      cube((-14,14,-6),(9,3,9),"stone")]
+    bones[8]["cubes"] += [
+      cube((1,9,-4),(7,3,7),"bone2"),cube((0,4,-5),(8,3,8),"stone"),
+      cube((0,1,-7),(9,2,11),"iron")]
+    bones[9]["cubes"] += [
+      cube((-8,9,-4),(7,3,7),"bone2"),cube((-8,4,-5),(8,3,8),"stone"),
+      cube((-9,1,-7),(9,2,11),"iron")]
+    bones[10]["cubes"] += [
+      cube((-11,19,5),(2,2,2),"gold"),cube((-11,15,5),(2,2,2),"gold"),
+      cube((-11,11,5),(2,2,2),"gold"),cube((-11,7,5),(2,2,2),"gold"),
+      cube((9,19,5),(2,2,2),"gold"),cube((9,15,5),(2,2,2),"gold"),
+      cube((9,11,5),(2,2,2),"gold"),cube((9,7,5),(2,2,2),"gold")]
     if rank>=1:
         bones[2]["cubes"] += [cube((-10,43,1),(20,3,4),"silver")]
         bones[4]["cubes"] += [cube((-8,18,-5),(3,16,2),"silver"),cube((5,18,-5),(3,16,2),"silver")]
