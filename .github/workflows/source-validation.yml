@@ -40,3 +40,6 @@ jobs:
       - name: Run squad coordination tests
         working-directory: source
         run: node tests/test_squad_coordination.js
+      - name: Run legion spawn geometry regression test
+        working-directory: source
+        run: node tests/test_legion_spawn_geometry.js
