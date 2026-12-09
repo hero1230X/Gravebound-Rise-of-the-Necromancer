@@ -33,9 +33,9 @@ assert.ok(script.includes("if(d>64&&legionNavigationNeedsRecovery(e,now))"),"tel
 for(const id of ids){
  const client=JSON.parse(fs.readFileSync(path.join(__dirname,"../src/RP/entity",id+".entity.json"),"utf8"))["minecraft:client_entity"].description;
  const animate=JSON.stringify(client.scripts?.animate||[]);
- assert.ok(animate.includes("query.is_attacking"),id+" uses the supported attack-state query");
+ assert.ok(animate.includes("variable.attack_time"),id+" uses the supported attack progress variable");
  assert.ok(!animate.includes("query.attack_time"),id+" must not use the unsupported attack-time query");
- assert.ok(!animate.includes("variable.attack_time"),id+" must not rely on an uninitialized animation variable");
+ assert.ok(!animate.includes("query.is_attacking"),id+" must not use an unsupported attack query");
 }
 const animations=JSON.parse(fs.readFileSync(path.join(__dirname,"../src/RP/animations/gravebound.animation.json"),"utf8")).animations;
 assert.ok(animations["animation.gravebound.skeletal_thrall.idle"].bones.torso.position,"Thrall idle animation has visible breathing");
