@@ -115,10 +115,10 @@
       },
       "gravebound:follow_owner": {
         "minecraft:behavior.follow_owner": {
-          "priority": 5,
-          "speed_multiplier": 1.35,
-          "start_distance": 4.0,
-          "stop_distance": 2.6,
+          "priority": 4,
+          "speed_multiplier": 1.45,
+          "start_distance": 3.2,
+          "stop_distance": 2.5,
           "can_teleport": false,
           "max_distance": 64
         }
@@ -171,7 +171,7 @@
       },
       "minecraft:collision_box": {
         "width": 1.8,
-        "height": 3.0
+        "height": 3
       },
       "minecraft:movement": {
         "value": 0.37
@@ -231,7 +231,8 @@
       "minecraft:tameable": {},
       "minecraft:mark_variant": {
         "value": 0
-      }
+      },
+      "minecraft:movement.basic": {}
     },
     "events": {
       "gravebound:set_elite": {
