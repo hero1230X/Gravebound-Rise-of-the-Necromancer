@@ -115,10 +115,10 @@
       },
       "gravebound:follow_owner": {
         "minecraft:behavior.follow_owner": {
-          "priority": 5,
-          "speed_multiplier": 1.35,
-          "start_distance": 4.0,
-          "stop_distance": 2.6,
+          "priority": 4,
+          "speed_multiplier": 1.45,
+          "start_distance": 3.2,
+          "stop_distance": 2.5,
           "can_teleport": false,
           "max_distance": 64
         }
@@ -237,7 +237,8 @@
         "attack_interval_max": 2.15,
         "attack_radius": 22,
         "swing": true
-      }
+      },
+      "minecraft:movement.basic": {}
     },
     "events": {
       "gravebound:set_elite": {
