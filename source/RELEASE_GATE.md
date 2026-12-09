@@ -11,6 +11,14 @@ The release gate is deliberately stricter than JSON parsing. It is run against p
 - Missing texture, geometry, animation or render-controller references; render-controller aliases that do not resolve; array expressions whose clamped index can exceed the array.
 - Corrupt PNGs, malformed registered .lang files, unsafe pack paths, duplicate/case-colliding archive paths, symlinks, encrypted ZIP entries, suspicious compression ratios or archive size limits.
 - Any failed Mojang Creator Tools validation, source test, JavaScript syntax check, behavior regression test or final archive audit.
+- Any new Mojang Creator Tools warning not present in the reviewed warning baseline. The baseline is exact and version-controlled: boss attack damage above 50 in five named boss files, 28 currently unused legacy texture files, and the current texture-memory advisory ceiling. Any new path, damage value, warning category or memory increase blocks release.
+
+## Reviewed warning baseline
+
+- Boss damage warnings are accepted only for the listed boss entity files and exact reviewed damage values; changing them requires review of the gameplay balance.
+- Unlinked texture warnings are accepted only for exact legacy file paths. No new unreferenced asset is silently accepted.
+- Texture-memory warnings are retained as performance advisories and capped by the baseline. They are not proof of Android compatibility; reducing this footprint remains a separate optimization task.
+- Texture atlas entries must use schema-compliant arrays, and every atlas path must resolve to a real PNG.
 
 ## Molang policy
 
