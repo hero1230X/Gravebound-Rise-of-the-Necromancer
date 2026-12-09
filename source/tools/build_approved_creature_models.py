@@ -542,6 +542,7 @@ def main():
         "chains":{"rotation":[0,0,"math.sin(query.anim_time * 1.4) * 2.5"]},
         "skull":{"rotation":["math.sin(query.anim_time * 0.8) * 1.5","math.sin(query.anim_time * 0.6) * 1.8",0]}}},
       "move":{"loop":True,"bones":{
+        "root":{"position":[0,"math.sin(query.anim_time * 1.5) * 0.06",0]},
         "arm_l":{"rotation":["math.sin(query.anim_time * 5.5) * 12",0,0]},
         "arm_r":{"rotation":["math.sin(query.anim_time * 5.5 + 3.14) * 12",0,0]},
         "leg_l":{"rotation":["math.sin(query.anim_time * 5.5) * 18",0,0]},
@@ -550,12 +551,14 @@ def main():
         "chains":{"rotation":[0,0,"math.sin(query.anim_time * 5.5) * 4"]},
         "ossuary_arch":{"rotation":[0,0,"math.sin(query.anim_time * 5.5) * 1.2"]}}},
       "attack":{"loop":False,"animation_length":0.9,"bones":{
+        "root":{"position":{"0":[0,0,0],"0.5":[0,-0.08,0],"0.9":[0,0,0]}},
         "spine":{"rotation":{"0":[0,0,0],"0.22":[-8,0,0],"0.5":[20,0,0],"0.72":[-6,0,0],"0.9":[0,0,0]}},
         "arm_l":{"rotation":{"0":[0,0,0],"0.22":[-24,0,-8],"0.5":[-96,0,-18],"0.72":[18,0,4],"0.9":[0,0,0]}},
         "arm_r":{"rotation":{"0":[0,0,0],"0.22":[-24,0,8],"0.5":[-96,0,18],"0.72":[18,0,-4],"0.9":[0,0,0]}},
         "skull":{"rotation":{"0":[0,0,0],"0.5":[-18,0,0],"0.9":[0,0,0]}},
         "chains":{"rotation":{"0":[0,0,0],"0.5":[0,0,12],"0.9":[0,0,0]}}}},
       "hurt":{"loop":False,"animation_length":0.4,"bones":{
+        "root":{"position":{"0":[0,0,0],"0.08":[0,-0.06,0],"0.4":[0,0,0]}},
         "spine":{"rotation":{"0":[0,0,0],"0.08":[0,0,10],"0.22":[0,0,-5],"0.4":[0,0,0]}},
         "skull":{"rotation":{"0":[0,0,0],"0.08":[10,0,0],"0.4":[0,0,0]}},
         "chains":{"rotation":{"0":[0,0,0],"0.08":[0,0,-12],"0.4":[0,0,0]}},
