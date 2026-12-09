@@ -588,7 +588,7 @@ def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--root", type=Path)
     parser.add_argument("--archive", type=Path)
-    parser.add_argument("--version", default="2.42.25")
+    parser.add_argument("--version", default="2.42.26")
     args = parser.parse_args()
     expected = tuple(int(x) for x in args.version.split("."))
     if args.archive:
