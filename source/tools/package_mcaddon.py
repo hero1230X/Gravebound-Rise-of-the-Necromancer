@@ -8,6 +8,7 @@ from prepare_v2_42_21 import apply as apply_v221_fixes
 from prepare_v2_42_23 import apply as apply_v223_fixes
 from prepare_v2_42_24 import apply as apply_v224_fixes
 from paint_thrall_texture_atlas import paint as paint_thrall_texture_atlases
+from release_gate import audit_archive
 
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 BP = ROOT / "src" / "BP"
@@ -100,7 +101,7 @@ def main():
         assert len(names) == len(set(names)), "Duplicate archive paths"
         bad = z.testzip()
         if bad: raise SystemExit(f"Corrupt ZIP member: {bad}")
-    digest = hashlib.sha256(OUT.read_bytes()).hexdigest()
+    gate = audit_archive(OUT, EXPECTED)\n    print("FINAL ARTIFACT RELEASE GATE: PASSED", gate)\n    digest = hashlib.sha256(OUT.read_bytes()).hexdigest()
     print("PACKAGE VERSION: 2.42.24")
     print(f"PACKAGED: {OUT}")
     print(f"SIZE: {OUT.stat().st_size} bytes")
