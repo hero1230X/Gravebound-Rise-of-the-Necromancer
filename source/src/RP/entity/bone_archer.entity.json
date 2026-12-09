@@ -74,7 +74,7 @@
             "move": "query.modified_move_speed > 0.02 && !query.is_attacking"
           },
           {
-            "attack": "query.is_attacking"
+            "attack": "query.attack_time > 0.0 || query.is_attacking"
           },
           {
             "hurt": "query.hurt_time > 0.0"
