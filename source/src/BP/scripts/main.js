@@ -2342,7 +2342,7 @@ world.afterEvents.entityDie.subscribe(event=>{
     const dead=event.deadEntity;if(!dead||dead.typeId==="minecraft:player")return;
     const killer=event.damageSource?.damagingEntity;recordUnitKill(killer,dead);
     const huntOwner=String(dead.getDynamicProperty("gravebound:hunt_owner")||"");
-    if(huntOwner&&killer?.hasTag?.("gb_hunting_member")){const snapshot=HUNT_DROP_SNAPSHOTS.get(String(dead.id))||new Set();HUNT_DROP_SNAPSHOTS.delete(String(dead.id));const dim=dead.dimension,loc={x:dead.location.x,y:dead.location.y,z:dead.location.z};system.runTimeout(()=>depositHuntDrops(dim,loc,huntOwner,snapshot),6);}
+    if(huntOwner&&killer?.hasTag?.("gb_hunting_member")){const snapshot=HUNT_DROP_SNAPSHOTS.get(String(dead.id))||new Map();HUNT_DROP_SNAPSHOTS.delete(String(dead.id));const dim=dead.dimension,loc={x:dead.location.x,y:dead.location.y,z:dead.location.z};system.runTimeout(()=>depositHuntDrops(dim,loc,huntOwner,snapshot),6);}
     if(dead.hasTag("gb_crypt_keybearer"))dropCryptKey(dead,killer);
     if(dead.hasTag("gb_crypt_warden"))completeCryptSite(dead,killer);
     const owner=dead.getDynamicProperty("gravebound:owner");const key=dead.getDynamicProperty("gravebound:unit_key");
