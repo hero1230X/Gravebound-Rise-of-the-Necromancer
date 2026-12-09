@@ -241,3 +241,20 @@ def test_low_tier_creatures_follow_bone_archer_material_balance():
 # Verify final connected Warden head, neck, shoulder and cleaver geometry.
 
 # Validate the final detailed Warden armour and violet soul accents.
+
+def test_low_tier_creature_roles_remain_visually_distinct():
+    generator=(ROOT/'tools'/'build_approved_creature_models.py').read_text(encoding='utf-8')
+    warden=generator[generator.index('def warden('):generator.index('def hunter(')]
+    hunter=generator[generator.index('def hunter('):generator.index('def colossus(')]
+    colossus=generator[generator.index('def colossus('):generator.index('ENTITIES=')]
+    # Warden is an asymmetrical infantry soldier with a cleaver, not an Archer clone.
+    for token in ('coffin_pauldron','wrapped_shoulder','left_tasset','right_tasset','weapon_bracer','cleaver'):
+        assert token in warden
+    assert 'oathbow' not in warden and 'quiver' not in warden and 'bowstring' not in warden
+    # Hunter and Colossus retain their own anatomies and signature structures.
+    for token in ('leg_front_l','leg_mid_l','leg_rear_l','dorsal_crown','soul_sensors'):
+        assert token in hunter
+    for token in ('ossuary_arch','ribcage','soul_core','chains'):
+        assert token in colossus
+    assert 'bone_archer.geo.json' not in warden
+    assert 'def warden' in generator and 'def hunter' in generator and 'def colossus' in generator
