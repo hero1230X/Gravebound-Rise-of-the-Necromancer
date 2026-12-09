@@ -129,6 +129,7 @@ SUPPORTED_QUERY_CONTEXTS = {
     "anim_time": "animations",
     "hurt_time": "entity",
     "modified_move_speed": "entity",
+    "max_health": "entity",
     "variant": "render_controllers",
     "mark_variant": "render_controllers",
 }

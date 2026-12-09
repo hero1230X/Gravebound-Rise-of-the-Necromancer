@@ -3,7 +3,7 @@ name: Package Gravebound Android Add-on
 
 on:
   pull_request:
-    branches: [main]
+    branches: [main, "feature/**"]
   workflow_dispatch:
   push:
     branches: [main]
@@ -41,7 +41,7 @@ jobs:
         run: python source/tools/prepare_v2_42_24.py --root source
       - name: Replace unsupported attack query with variable.attack_time
         run: python source/tools/prepare_v2_42_25.py --root source
-      - name: Paint the approved Skeletal Thrall material atlases
+      - name: Paint the Gravebound Warden faction material atlas
         run: python source/tools/paint_thrall_texture_atlas.py --rp source/src/RP
       - name: Bump repaired security release to v2.42.26
         run: python source/tools/prepare_v2_42_26.py --root source

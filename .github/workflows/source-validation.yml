@@ -2,7 +2,7 @@ name: Source Validation
 
 on:
   pull_request:
-    branches: [main]
+    branches: [main, "feature/**"]
   push:
     branches: [main]
     paths:
@@ -47,7 +47,7 @@ jobs:
       - name: Replace unsupported attack query with variable.attack_time
         working-directory: source
         run: python tools/prepare_v2_42_25.py --root .
-      - name: Paint the approved Skeletal Thrall material atlases
+      - name: Paint the Gravebound Warden faction material atlas
         working-directory: source
         run: python tools/paint_thrall_texture_atlas.py --rp src/RP
       - name: Bump repaired security release to v2.42.26
