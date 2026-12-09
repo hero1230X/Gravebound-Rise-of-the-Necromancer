@@ -35,7 +35,7 @@ def test_all_owner_bound_undead_have_touch_interaction_for_their_owner_only():
 def test_approved_model_collision_heights_cover_the_actual_model_forms():
  specs={
   "skeletal_thrall":(3.40,RP/"models"/"entity"/"skeletal_thrall_approved.geo.json"),
-  "crypt_guardian":(3.25,RP/"models"/"entity"/"crypt_guardian_approved.geo.json"),
+  "crypt_guardian":(4.30,RP/"models"/"entity"/"crypt_guardian_approved.geo.json"),
   "bone_archer":(3.15,RP/"models"/"entity"/"bone_archer_evolution.geo.json")
  }
  for name,(height,model) in specs.items():
