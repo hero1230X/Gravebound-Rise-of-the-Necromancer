@@ -1,0 +1,25 @@
+const assert=require("node:assert/strict");
+const fs=require("node:fs");
+const path=require("node:path");
+const root=path.join(__dirname,"../src/BP/entities");
+const ids=["abyssal_colossus","archlich","ashen_revenant","bone_archer","crypt_chariot","crypt_guardian","crypt_king","crypt_stalker","death_knight","dread_cavalier","eclipse_abomination","grave_arcanist","grave_knight","grave_lancer","grave_seraph","hollow_king","plague_hierophant","skeletal_thrall","soul_colossus","soul_devourer","soul_reaver","soulweaver","void_revenant","wraith"];
+for(const id of ids){
+ const entity=JSON.parse(fs.readFileSync(path.join(root,id+".json"),"utf8"))["minecraft:entity"];
+ const c=entity.components||{};
+ const flying=!!c["minecraft:navigation.fly"];
+ assert.ok(flying?!!c["minecraft:movement.fly"]:!!c["minecraft:movement.basic"],id+" needs a movement controller component");
+ assert.ok(flying||!!c["minecraft:navigation.walk"],id+" needs walk navigation");
+ const follow=entity.component_groups?.["gravebound:follow_owner"]?.["minecraft:behavior.follow_owner"];
+ assert.ok(follow,id+" needs follow_owner goal");
+ assert.equal(follow.can_teleport,false,id+" must walk instead of teleporting");
+ assert.ok(follow.start_distance<=3.5,id+" should stay close to owner");
+}
+const script=fs.readFileSync(path.join(__dirname,"../src/BP/scripts/main.js"),"utf8");
+assert.ok(script.includes("function updateOwnedFollowMovement()"),"script follow steering exists");
+assert.ok(script.includes("system.runInterval(updateOwnedFollowMovement,5)"),"script follow steering runs frequently");
+assert.ok(script.includes("if(isHostileEntity(other))continue"),"nearby hostiles cannot block summoning");
+assert.ok(script.includes("if(d>64&&legionNavigationNeedsRecovery(e,now))"),"teleport is only stuck recovery at extreme range");
+const animations=JSON.parse(fs.readFileSync(path.join(__dirname,"../src/RP/animations/gravebound.animation.json"),"utf8")).animations;
+assert.ok(animations["animation.gravebound.skeletal_thrall.idle"].bones.torso.position,"Thrall idle animation has visible breathing");
+assert.ok(animations["animation.gravebound.skeletal_thrall.move"].bones.leg_left,"Thrall walk cycle exists");
+console.log("Legion movement, follow, combat summoning and Thrall animation checks passed.");
