@@ -68,14 +68,14 @@ def test_mct_report_rejects_unapproved_boss_damage_warning(tmp_path):
 def test_mct_report_rejects_reported_error(tmp_path):
     path = tmp_path / "report.json"
     write_report(path, errors=1, items=[{"type": "error", "generatorId": "BAD", "message": "broken"}])
-    with pytest.raises(ValueError, match="blocking error"):
+    with pytest.raises(ValueError, match="found 1 error"):
         inspect_report(path)
 
 
 def test_mct_report_rejects_test_fail_even_if_error_counter_is_zero(tmp_path):
     path = tmp_path / "report.json"
     write_report(path, items=[{"type": "testFail", "generatorId": "BAD", "message": "failed rule"}])
-    with pytest.raises(ValueError, match="blocking error"):
+    with pytest.raises(ValueError, match="found 1 error"):
         inspect_report(path)
 
 
