@@ -3139,6 +3139,38 @@ function legionBlockAt(dimension,x,y,z){
   try{return dimension.getBlock({x:Math.floor(x),y:Math.floor(y),z:Math.floor(z)});}catch{return undefined;}
 }
 function legionUnsafeBlock(block){return !block||block.isLiquid||LEGION_NAV_HAZARDS.has(String(block.typeId||""));}
+// Block.isSolid is a pre-release API and is not guaranteed by the stable 2.11.0
+// dependency declared by this pack. Use stable Block.isAir plus a small list of
+// non-colliding blocks instead, so ordinary terrain remains spawnable on mobile.
+const LEGION_NAV_PASSABLE_BLOCKS=new Set([
+  "minecraft:short_grass","minecraft:tall_grass","minecraft:fern","minecraft:large_fern","minecraft:deadbush",
+  "minecraft:dandelion","minecraft:poppy","minecraft:blue_orchid","minecraft:allium","minecraft:azure_bluet",
+  "minecraft:red_tulip","minecraft:orange_tulip","minecraft:white_tulip","minecraft:pink_tulip",
+  "minecraft:oxeye_daisy","minecraft:cornflower","minecraft:lily_of_the_valley","minecraft:torch","minecraft:wall_torch",
+  "minecraft:soul_torch","minecraft:soul_wall_torch","minecraft:redstone_torch","minecraft:redstone_wall_torch",
+  "minecraft:redstone_wire","minecraft:lever","minecraft:stone_button","minecraft:polished_blackstone_button",
+  "minecraft:oak_button","minecraft:spruce_button","minecraft:birch_button","minecraft:jungle_button",
+  "minecraft:acacia_button","minecraft:dark_oak_button","minecraft:mangrove_button","minecraft:cherry_button",
+  "minecraft:bamboo_button","minecraft:crimson_button","minecraft:warped_button","minecraft:stone_pressure_plate",
+  "minecraft:oak_pressure_plate","minecraft:spruce_pressure_plate","minecraft:birch_pressure_plate",
+  "minecraft:jungle_pressure_plate","minecraft:acacia_pressure_plate","minecraft:dark_oak_pressure_plate",
+  "minecraft:mangrove_pressure_plate","minecraft:cherry_pressure_plate","minecraft:crimson_pressure_plate",
+  "minecraft:warped_pressure_plate","minecraft:rail","minecraft:powered_rail","minecraft:detector_rail",
+  "minecraft:activator_rail","minecraft:carpet","minecraft:snow_layer","minecraft:vine","minecraft:glow_lichen",
+  "minecraft:tripwire","minecraft:tripwire_hook"
+]);
+function legionBlockPassable(block){
+  try{
+    if(legionUnsafeBlock(block))return false;
+    return block.isAir===true||LEGION_NAV_PASSABLE_BLOCKS.has(String(block.typeId||""));
+  }catch{return false;}
+}
+function legionBlockSupportsEntity(block){
+  try{
+    if(legionUnsafeBlock(block))return false;
+    return block.isAir===false&&!LEGION_NAV_PASSABLE_BLOCKS.has(String(block.typeId||""));
+  }catch{return false;}
+}
 function legionClearanceAt(dimension,x,y,z,height,width){
   const levels=Math.max(2,Math.ceil(height));
   const offsets=[[0,0]];
@@ -3146,7 +3178,7 @@ function legionClearanceAt(dimension,x,y,z,height,width){
   for(const [ox,oz] of offsets){
     for(let level=0;level<levels;level++){
       const block=legionBlockAt(dimension,x+ox,y+level,z+oz);
-      if(legionUnsafeBlock(block)||block.isSolid)return false;
+      if(!legionBlockPassable(block))return false;
     }
   }
   return true;
@@ -3160,7 +3192,7 @@ function findLegionStandingPoint(dimension,x,z,desiredY,entity){
   // Prefer same elevation, then a one-block descent, then a one-block rise.
   for(const delta of [0,-1,1]){
     const floorY=base+delta;
-    const supported=supportOffsets.every(([ox,oz])=>{const b=legionBlockAt(dimension,cx+ox,floorY,cz+oz);return !legionUnsafeBlock(b)&&b.isSolid;});
+    const supported=supportOffsets.every(([ox,oz])=>{const b=legionBlockAt(dimension,cx+ox,floorY,cz+oz);return legionBlockSupportsEntity(b);});
     if(!supported)continue;
     const feetY=floorY+1;
     if(!legionClearanceAt(dimension,cx,feetY,cz,height,width))continue;
@@ -4762,4 +4794,4 @@ system.runInterval(naturalCryptSpawn,3600);
 // Cleanup timed units on chunk load as well as during normal ticking.
 world.afterEvents.entityLoad.subscribe(event=>{try{const e=event.entity;if(consumeOwnerEntityPurge(e))return;if(e.hasTag("gb_temporary")){const until=Number(e.getDynamicProperty("gravebound:temp_until")||0);if(until&&Date.now()>=until)e.kill();}}catch{}});
 
-console.warn("[Gravebound] Rise of the Necromancer v2.42.6 initialized. Individual undead evolution, learned tactical instincts, squad-local General commands, role-assigned manoeuvres, role-aware threat scoring, disciplined target commitment, operator administration, persistent crypts, hunting parties, gravework trials, boss patterns, legion coordination and the themed soul dossier are loaded.");
+console.warn("[Gravebound] Rise of the Necromancer v2.42.15 initialized. Individual undead evolution, learned tactical instincts, squad-local General commands, role-assigned manoeuvres, role-aware threat scoring, disciplined target commitment, operator administration, persistent crypts, hunting parties, gravework trials, boss patterns, legion coordination and the themed soul dossier are loaded.");
