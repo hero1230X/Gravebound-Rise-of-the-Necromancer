@@ -315,5 +315,7 @@ def test_player_prey_assist_and_hunting_squad_storage():
             assert any(x.get("test")=="has_tag" and x.get("value")=="gb_player_marked_prey" for x in filters["any_of"])
             assert not any(x.get("test")=="has_tag" and x.get("value")=="gb_hunt_prey" for x in filters["any_of"])
             assert "gravebound:hunting_mode" in ent["component_groups"]
+            hunt_filters=ent["component_groups"]["gravebound:hunting_mode"]["minecraft:behavior.nearest_attackable_target"]["entity_types"][0]["filters"]["any_of"]
+            assert any(x.get("test")=="has_tag" and x.get("value")=="gb_hunt_prey" for x in hunt_filters)
             assert "gravebound:enable_hunting" in ent["events"]
             assert "gravebound:disable_hunting" in ent["events"]
