@@ -234,7 +234,8 @@
       "minecraft:tameable": {},
       "minecraft:mark_variant": {
         "value": 0
-      }
+      },
+      "minecraft:movement.basic": {}
     },
     "events": {
       "gravebound:set_elite": {
