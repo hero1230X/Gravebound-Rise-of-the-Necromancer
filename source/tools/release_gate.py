@@ -110,6 +110,186 @@ def entity_index(jsons, pack, suffix):
     return result
 
 
+
+# Query allowlist is intentionally narrow and context-aware. Any new query must
+# be checked against the target Bedrock version and added with a regression test.
+SUPPORTED_QUERY_CONTEXTS = {
+    "anim_time": "animations",
+    "hurt_time": "entity",
+    "modified_move_speed": "entity",
+    "variant": "render_controllers",
+    "mark_variant": "render_controllers",
+}
+QUERY_TOKEN = re.compile(r"\b(?:query|q)\.([A-Za-z_][A-Za-z0-9_]*)")
+ALIAS_TOKEN = re.compile(r"\b(Geometry|Texture|Material)\.([A-Za-z_][A-Za-z0-9_]*)")
+ARRAY_TOKEN = re.compile(r"\bArray\.([A-Za-z_][A-Za-z0-9_]*)")
+
+
+def strings_in(value, trail="$"):
+    if isinstance(value, str):
+        yield trail, value
+    elif isinstance(value, dict):
+        for key, child in value.items():
+            yield from strings_in(child, f"{trail}.{key}")
+    elif isinstance(value, list):
+        for index, child in enumerate(value):
+            yield from strings_in(child, f"{trail}[{index}]")
+
+
+def audit_molang_contexts(jsons, rp):
+    for name, document in jsons.items():
+        if not name.startswith(rp + "/"):
+            continue
+        if "/animations/" in name:
+            context = "animations"
+        elif "/entity/" in name and name.endswith(".entity.json"):
+            context = "entity"
+        elif "/render_controllers/" in name:
+            context = "render_controllers"
+        else:
+            context = "other"
+        for trail, value in strings_in(document):
+            for match in QUERY_TOKEN.finditer(value):
+                query = match.group(1)
+                expected_context = SUPPORTED_QUERY_CONTEXTS.get(query)
+                if expected_context is None:
+                    fail(f"UNSUPPORTED MOLANG QUERY query.{query} ({name} {trail})")
+                if context != expected_context:
+                    fail(f"MOLANG QUERY IN WRONG CONTEXT query.{query}: expected {expected_context}, found {context} ({name} {trail})")
+
+
+def audit_bone_graphs(geometries, geometry_parents):
+    for gid, name in geometries.items():
+        graph = geometry_parents[gid]
+        visiting, visited = set(), set()
+        def visit(node):
+            if node in visiting:
+                fail(f"BONE PARENT CYCLE {gid}/{node} ({name})")
+            if node in visited:
+                return
+            visiting.add(node)
+            parent = graph.get(node)
+            if parent:
+                visit(parent)
+            visiting.remove(node)
+            visited.add(node)
+        for bone in graph:
+            visit(bone)
+
+
+def audit_render_controller_links(clients, render_controllers):
+    for name, wrapper in clients.items():
+        desc = wrapper.get("minecraft:client_entity", {}).get("description", {})
+        geometry_aliases = desc.get("geometry", {})
+        texture_aliases = desc.get("textures", {})
+        material_aliases = desc.get("materials", {})
+        for rid in desc.get("render_controllers", []):
+            controller = render_controllers.get(rid)
+            if controller is None:
+                fail(f"MISSING RENDER CONTROLLER {rid} ({name})")
+            arrays = controller.get("arrays", {})
+            array_defs = {}
+            for kind in ("geometries", "textures", "materials"):
+                group = arrays.get(kind, {})
+                if not isinstance(group, dict):
+                    fail(f"INVALID RENDER CONTROLLER ARRAY GROUP {rid}/{kind} ({name})")
+                for array_id, values in group.items():
+                    if not isinstance(values, list) or not values:
+                        fail(f"EMPTY/INVALID RENDER CONTROLLER ARRAY {rid}/{array_id} ({name})")
+                    array_defs[array_id] = (kind, values)
+                    aliases = {"geometries": geometry_aliases, "textures": texture_aliases, "materials": material_aliases}[kind]
+                    prefix = {"geometries": "Geometry", "textures": "Texture", "materials": "Material"}[kind]
+                    for value in values:
+                        if not isinstance(value, str) or not value.startswith(prefix + "."):
+                            fail(f"INVALID {kind.upper()} ARRAY ITEM {rid}/{array_id}: {value!r} ({name})")
+                        alias = value[len(prefix) + 1:]
+                        if alias not in aliases:
+                            fail(f"UNRESOLVED {prefix.upper()} ALIAS {alias} IN {rid}/{array_id} ({name})")
+            for trail, value in strings_in(controller):
+                for array_id in ARRAY_TOKEN.findall(value):
+                    if array_id not in array_defs:
+                        fail(f"UNRESOLVED RENDER ARRAY {array_id} ({rid} {name} {trail})")
+                for prefix, alias in ALIAS_TOKEN.findall(value):
+                    aliases = {"Geometry": geometry_aliases, "Texture": texture_aliases, "Material": material_aliases}[prefix]
+                    if alias not in aliases:
+                        fail(f"UNRESOLVED {prefix.upper()} ALIAS {alias} ({rid} {name} {trail})")
+            for trail, value in strings_in(controller):
+                for array_id, maximum in re.findall(r"Array\.([A-Za-z_][A-Za-z0-9_]*)\s*\[\s*math\.clamp\([^,]+,\s*[-\d.]+,\s*([-\d.]+)\s*\)\s*\]", value):
+                    if array_id not in array_defs:
+                        fail(f"UNRESOLVED RENDER ARRAY {array_id} ({rid} {name})")
+                    max_index = float(maximum)
+                    if max_index < 0 or max_index >= len(array_defs[array_id][1]):
+                        fail(f"RENDER ARRAY INDEX OUT OF RANGE {array_id}[{max_index}] size={len(array_defs[array_id][1])} ({rid} {name})")
+
+
+def audit_localization(files, rp):
+    languages_path = f"{rp}/texts/languages.json"
+    if languages_path not in files:
+        fail(f"MISSING LANGUAGES INDEX: {languages_path}")
+    languages = parse_json(files[languages_path], languages_path)
+    if not isinstance(languages, list) or not languages:
+        fail(f"INVALID LANGUAGES INDEX: {languages_path}")
+    for locale in languages:
+        if not isinstance(locale, str) or not re.fullmatch(r"[A-Za-z0-9_]+", locale):
+            fail(f"INVALID LOCALE IDENTIFIER: {locale!r}")
+        path = f"{rp}/texts/{locale}.lang"
+        if path not in files:
+            fail(f"MISSING REGISTERED LANGUAGE FILE: {path}")
+        try:
+            content = files[path].decode("utf-8")
+        except UnicodeDecodeError as exc:
+            fail(f"LANGUAGE FILE IS NOT UTF-8 {path}: {exc}")
+        for number, line in enumerate(content.splitlines(), 1):
+            if not line.strip():
+                continue
+            if line.lstrip().startswith("#") or "=" not in line:
+                fail(f"MALFORMED LANG ENTRY {path}:{number}: expected key=value")
+            key, value = line.split("=", 1)
+            if not key or key.strip() != key or "\r" in value or "\n" in value:
+                fail(f"MALFORMED LANG ENTRY {path}:{number}")
+
+
+def audit_entity_pairs(jsons, bp, clients):
+    bp_ids = {}
+    for name, wrapper in jsons.items():
+        if not name.startswith(bp + "/entities/") or not name.endswith(".json"):
+            continue
+        identifier = wrapper.get("minecraft:entity", {}).get("description", {}).get("identifier")
+        if identifier:
+            if identifier in bp_ids:
+                fail(f"DUPLICATE BP ENTITY IDENTIFIER {identifier}")
+            bp_ids[identifier] = name
+    rp_ids = {}
+    for name, wrapper in clients.items():
+        identifier = wrapper.get("minecraft:client_entity", {}).get("description", {}).get("identifier")
+        if identifier in rp_ids:
+            fail(f"DUPLICATE RP CLIENT ENTITY IDENTIFIER {identifier}")
+        rp_ids[identifier] = name
+    missing = sorted(set(bp_ids) - set(rp_ids))
+    extra = sorted(set(rp_ids) - set(bp_ids))
+    if missing or extra:
+        fail(f"BP/RP ENTITY IDENTIFIER MISMATCH missing_client={missing} missing_behavior={extra}")
+    return bp_ids
+
+
+def audit_all_animation_rigs(clients, animations, geometry_bones):
+    checked = 0
+    for name, wrapper in clients.items():
+        desc = wrapper.get("minecraft:client_entity", {}).get("description", {})
+        geometry_ids = list(desc.get("geometry", {}).values())
+        for alias, animation_id in desc.get("animations", {}).items():
+            if not isinstance(animation_id, str) or animation_id not in animations:
+                continue
+            animated_bones = set(animations[animation_id].get("bones", {}))
+            if not animated_bones:
+                continue
+            for geometry_id in geometry_ids:
+                rig = geometry_bones.get(geometry_id, set())
+                if not animated_bones.intersection(rig):
+                    fail(f"ANIMATION HAS NO BONES IN GEOMETRY FORM {animation_id} / {geometry_id} ({name}, alias={alias})")
+                checked += 1
+    return checked
+
 def audit_source_files(files, expected_version=None):
     jsons = json_files(files)
     manifests = manifest_check(jsons, expected_version)
