@@ -9,6 +9,7 @@ for(const id of ids){
  const flying=!!c["minecraft:navigation.fly"];
  assert.ok(flying?!!c["minecraft:movement.fly"]:!!c["minecraft:movement.basic"],id+" needs a movement controller component");
  assert.ok(flying||!!c["minecraft:navigation.walk"],id+" needs walk navigation");
+ assert.ok(flying?!c["minecraft:jump.static"]:!!c["minecraft:jump.static"],id+" needs jump capability only for ground navigation");
  const follow=entity.component_groups?.["gravebound:follow_owner"]?.["minecraft:behavior.follow_owner"];
  assert.ok(follow,id+" needs follow_owner goal");
  assert.equal(follow.can_teleport,false,id+" must walk instead of teleporting");
@@ -19,6 +20,11 @@ assert.ok(script.includes("function updateOwnedFollowMovement()"),"script follow
 assert.ok(script.includes("system.runInterval(updateOwnedFollowMovement,5)"),"script follow steering runs frequently");
 assert.ok(script.includes("if(isHostileEntity(other))continue"),"nearby hostiles cannot block summoning");
 assert.ok(script.includes("const rings=[2.7,3.2,3.8,4.4]"),"summons appear in a compact radius around the player");
+assert.ok(script.includes("if(hostileNear(entity,10).length>0)continue"),"follow assist must not override combat target movement");
+assert.ok(script.includes("const velocity=entity.getVelocity();"),"follow assist must account for actual entity velocity");
+assert.ok(script.includes("const desiredSpeed=d>24?0.36:d>12?0.31:d>6?0.25:0.17"),"follow assist uses distance-scaled movement targets");
+assert.ok(script.includes("const lateralCorrection="),"follow assist corrects sideways drift");
+assert.ok(!script.includes("entity.applyImpulse({x:vx/horizontal*strength"),"old fixed follow impulse is removed");
 assert.ok(script.includes("if(d>64&&legionNavigationNeedsRecovery(e,now))"),"teleport is only stuck recovery at extreme range");
 for(const id of ids){
  const client=JSON.parse(fs.readFileSync(path.join(__dirname,"../src/RP/entity",id+".entity.json"),"utf8"))["minecraft:client_entity"].description;
@@ -30,3 +36,13 @@ const animations=JSON.parse(fs.readFileSync(path.join(__dirname,"../src/RP/anima
 assert.ok(animations["animation.gravebound.skeletal_thrall.idle"].bones.torso.position,"Thrall idle animation has visible breathing");
 assert.ok(animations["animation.gravebound.skeletal_thrall.move"].bones.leg_left,"Thrall walk cycle exists");
 console.log("Legion movement, follow, combat summoning and Thrall animation checks passed.");
+
+for(const modelPath of ["bone_archer.geo.json","bone_archer_evolution.geo.json"]){
+ const model=JSON.parse(fs.readFileSync(path.join(__dirname,"../src/RP/models/entity",modelPath),"utf8"));
+ for(const geo of model["minecraft:geometry"]||[]){
+  const bones=Object.fromEntries((geo.bones||[]).map(b=>[b.name,b]));
+  for(const name of ["oathbow_stave","bowstring","drawn_arrow"]){
+   if(bones[name])assert.equal(bones[name].parent,"arm_bow",modelPath+" "+geo.description.identifier+" "+name+" must follow the bow arm");
+  }
+ }
+}

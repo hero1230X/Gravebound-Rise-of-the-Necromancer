@@ -45,10 +45,10 @@ def test_personal_visual_particle_refs_exist():
 
 def test_manifest_versions_are_aligned():
     bm=json.loads((BP/'manifest.json').read_text()); rm=json.loads((RP/'manifest.json').read_text())
-    assert bm['header']['version']==[2,42,16]==rm['header']['version']
-    assert all(x.get('version')==[2,42,16] for x in bm['modules'] if 'version' in x)
-    assert all(x.get('version')==[2,42,16] for x in rm['modules'] if 'version' in x)
-    assert any(d.get('uuid')==rm['header']['uuid'] and d.get('version')==[2,42,16] for d in bm['dependencies'])
+    assert bm['header']['version']==[2,42,17]==rm['header']['version']
+    assert all(x.get('version')==[2,42,17] for x in bm['modules'] if 'version' in x)
+    assert all(x.get('version')==[2,42,17] for x in rm['modules'] if 'version' in x)
+    assert any(d.get('uuid')==rm['header']['uuid'] and d.get('version')==[2,42,17] for d in bm['dependencies'])
 
 
 def test_advanced_targeting_respects_player_priority_and_personal_instincts():
@@ -168,3 +168,20 @@ def test_client_entity_attack_molang_uses_query():
         assert "variable.attack_time" not in text, path
 
 
+
+
+
+def test_published_localization_files_are_valid_single_line_key_value_entries():
+    locales=json.loads((RP/'texts'/'languages.json').read_text(encoding='utf-8'))
+    assert locales, "at least one locale must be registered"
+    for locale in locales:
+        path=RP/'texts'/f'{locale}.lang'
+        assert path.is_file(), f'missing registered locale: {locale}'
+        for number,line in enumerate(path.read_text(encoding='utf-8').splitlines(),1):
+            if not line.strip():
+                continue
+            assert not line.lstrip().startswith('#'), f'comment syntax is not supported: {path.name}:{number}'
+            assert '=' in line, f'expected key=value: {path.name}:{number}'
+            key,value=line.split('=',1)
+            assert key and key.strip()==key, f'invalid localization key: {path.name}:{number}'
+            assert '\\n' not in value and '\\r' not in value, f'multiline localization value: {path.name}:{number}'

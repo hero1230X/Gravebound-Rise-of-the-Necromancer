@@ -4685,6 +4685,7 @@ function updateOwnedFollowMovement(){
   for(const player of world.getAllPlayers()){
     let units=[];
     try{units=ownedUnits(player);}catch{continue;}
+    const now=world.getAbsoluteTime();
     for(const entity of units){
       try{
         if(entity.dimension.id!==player.dimension.id)continue;
@@ -4692,18 +4693,36 @@ function updateOwnedFollowMovement(){
         const dx=player.location.x-entity.location.x,dz=player.location.z-entity.location.z;
         const d=Math.hypot(dx,dz);
         if(d<=3.15)continue;
+        // Let native target/melee/ranged AI own movement during an active encounter.
+        if(hostileNear(entity,10).length>0)continue;
         const waypoint=findLegionNavigationPoint(entity.dimension,player.location.x,player.location.z,player.location.y,entity)
           ||{x:player.location.x,y:player.location.y,z:player.location.z};
         const vx=waypoint.x-entity.location.x,vz=waypoint.z-entity.location.z;
         const horizontal=Math.max(0.01,Math.hypot(vx,vz));
-        const strength=d>24?0.075:d>12?0.052:d>6?0.034:0.018;
-        const vertical=Math.abs(waypoint.y-entity.location.y)>1.1?0.018:0.002;
-        entity.applyImpulse({x:vx/horizontal*strength,y:vertical,z:vz/horizontal*strength});
+        const dirX=vx/horizontal,dirZ=vz/horizontal;
+        const velocity=entity.getVelocity();
+        const forwardSpeed=velocity.x*dirX+velocity.z*dirZ;
+        const desiredSpeed=d>24?0.36:d>12?0.31:d>6?0.25:0.17;
+        const deficit=desiredSpeed-forwardSpeed;
+        if(deficit<=0.025)continue;
+        const maxPush=d>24?0.13:d>12?0.11:d>6?0.085:0.055;
+        const push=Math.max(0.025,Math.min(maxPush,deficit*0.55));
+        const lateralSpeed=velocity.x*dirZ-velocity.z*dirX;
+        const lateralCorrection=Math.max(-0.035,Math.min(0.035,-lateralSpeed*0.18));
+        const heightDelta=waypoint.y-entity.location.y;
+        let vertical=0;
+        if(isLegionFlyer(entity))vertical=Math.max(-0.065,Math.min(0.065,heightDelta*0.045));
+        else if(heightDelta>0.9&&velocity.y<0.08)vertical=0.035;
+        entity.applyImpulse({
+          x:dirX*push+dirZ*lateralCorrection,
+          y:vertical,
+          z:dirZ*push-dirX*lateralCorrection
+        });
+        entity.setDynamicProperty("gravebound:follow_assist_tick",now);
       }catch{}
     }
   }
 }
-
 function updateLegion(){
   for(const player of world.getAllPlayers()){
     const p=getProfile(player);updateGraveworkTrials(player,p);const weaving=p.schools.soulweaving||0;const before=p.mana;p.maxMana=RANKS[p.rank].mana+weaving*22;if(p.mana<p.maxMana)p.mana=Math.min(p.maxMana,p.mana+1+weaving);if(before!==p.mana)saveProfile(player,p);

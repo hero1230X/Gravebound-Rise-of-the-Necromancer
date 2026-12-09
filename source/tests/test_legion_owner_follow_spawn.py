@@ -43,6 +43,8 @@ def test_follow_command_uses_native_owner_pathfinding_without_impulse_competitio
     assert 'function updateOwnedFollowMovement()' in js
     assert 'system.runInterval(updateOwnedFollowMovement,5)' in js
     assert 'findLegionNavigationPoint(entity.dimension,player.location.x,player.location.z,player.location.y,entity)' in js
+    assert 'const velocity=entity.getVelocity();' in js
+    assert 'if(hostileNear(entity,10).length>0)continue' in js
     assert 'if(d>64&&legionNavigationNeedsRecovery(e,now))' in js
 
 def test_summon_spawns_use_safe_spaced_navigation_points():

@@ -1,5 +1,5 @@
 name: Package Gravebound Android Add-on
-# v2.42.16 locomotion, combat summon radius, follow and animation hotfix (query-based attack animation)
+# v2.42.17 locomotion, combat summon radius, follow and animation hotfix (query-based attack animation)
 
 on:
   workflow_dispatch:
@@ -24,6 +24,10 @@ jobs:
           python-version: "3.11"
       - name: Install validation dependencies
         run: python -m pip install pytest pillow
+      - name: Prepare v2.42.17 entity locomotion and Bone Archer rig
+        run: python source/tools/prepare_v2_42_17.py --root source
+      - name: Paint the approved Skeletal Thrall material atlases
+        run: python source/tools/paint_thrall_texture_atlas.py --rp source/src/RP
       - name: Validate JavaScript and full source test suite
         working-directory: source
         run: |
@@ -42,7 +46,7 @@ jobs:
       - name: Upload installable add-on
         uses: actions/upload-artifact@v4
         with:
-          name: Gravebound-v2.42.16-Android-mcaddon
-          path: source/dist/Gravebound_Rise_of_the_Necromancer_v2.42.16.mcaddon
+          name: Gravebound-v2.42.17-Android-mcaddon
+          path: source/dist/Gravebound_Rise_of_the_Necromancer_v2.42.17.mcaddon
           if-no-files-found: error
           retention-days: 30

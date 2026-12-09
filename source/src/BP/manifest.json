@@ -7,7 +7,7 @@
     "version": [
       2,
       42,
-      16
+      17
     ],
     "min_engine_version": [
       1,
@@ -22,7 +22,7 @@
       "version": [
         2,
         42,
-        16
+        17
       ]
     },
     {
@@ -32,7 +32,7 @@
       "version": [
         2,
         42,
-        16
+        17
       ],
       "entry": "scripts/main.js"
     }
@@ -43,16 +43,24 @@
       "version": [
         2,
         42,
-        16
+        17
       ]
     },
     {
       "module_name": "@minecraft/server",
-      "version": "2.11.0"
+      "version": [
+        2,
+        42,
+        17
+      ]
     },
     {
       "module_name": "@minecraft/server-ui",
-      "version": "2.3.0"
+      "version": [
+        2,
+        42,
+        17
+      ]
     }
   ],
   "metadata": {

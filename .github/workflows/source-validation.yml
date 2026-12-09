@@ -28,6 +28,12 @@ jobs:
       - name: Install Python test dependencies
         working-directory: source
         run: python -m pip install --upgrade pytest pillow
+      - name: Prepare v2.42.17 entity locomotion and Bone Archer rig
+        working-directory: source
+        run: python tools/prepare_v2_42_17.py --root .
+      - name: Paint the approved Skeletal Thrall material atlases
+        working-directory: source
+        run: python tools/paint_thrall_texture_atlas.py --rp src/RP
       - name: Check Behavior Pack script syntax
         working-directory: source
         run: node --check src/BP/scripts/main.js
