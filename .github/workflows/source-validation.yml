@@ -59,3 +59,4 @@ jobs:
         working-directory: source
         run: node tests/test_legion_follow_behavior.js
 # Recheck v2.42.23 movement, close summoning and animation compatibility.
+# Final revalidation: v2.42.23 summon spacing, follow and 24-roster animation selectors.
