@@ -50,6 +50,9 @@ jobs:
       - name: Paint the approved Skeletal Thrall material atlases
         working-directory: source
         run: python tools/paint_thrall_texture_atlas.py --rp src/RP
+      - name: Bump repaired security release to v2.42.26
+        working-directory: source
+        run: python tools/prepare_v2_42_26.py --root .
       - name: Validate with Mojang Minecraft Creator Tools
         working-directory: source
         run: |
@@ -73,7 +76,7 @@ jobs:
           retention-days: 7
       - name: Fail-closed source compatibility and integrity gate
         working-directory: source
-        run: python tools/release_gate.py --root . --version 2.42.25
+        run: python tools/release_gate.py --root . --version 2.42.26
       - name: Check Behavior Pack script syntax
         working-directory: source
         run: find src -type f -name '*.js' -print0 | xargs -0 -r -n1 node --check
