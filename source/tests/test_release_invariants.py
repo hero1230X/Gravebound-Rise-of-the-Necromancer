@@ -282,3 +282,4 @@ def test_approved_creature_animations_only_target_existing_rig_bones():
 # Recheck Guardian root motion across idle, movement, attack and hurt states.
 # Revalidate Hunter root tracks against all elite and evolution rig variants.
 # Validate shared root tracks for Warden rank and evolution geometries.
+# Validate removal of superseded duplicate low-tier geometry files.
