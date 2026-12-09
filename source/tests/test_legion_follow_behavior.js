@@ -85,3 +85,25 @@ for(const modelPath of ["bone_archer.geo.json","bone_archer_evolution.geo.json"]
 }
 
 // Re-run validation after the generated creature animation rig commit.
+
+
+// Player-attacked passive prey is valid for the whole legion; autonomous hunting is opt-in per squad member.
+for(const id of ids){
+ const entity=JSON.parse(fs.readFileSync(path.join(root,id+".json"),"utf8"))["minecraft:entity"];
+ const goal=entity.components?.["minecraft:behavior.nearest_attackable_target"];
+ if(goal){
+  const filters=goal.entity_types?.[0]?.filters;
+  assert.ok(filters?.any_of?.some(x=>x.test==="has_tag"&&x.value==="gb_player_marked_prey"),id+" must acquire prey deliberately attacked by the player");
+  assert.ok(!filters?.any_of?.some(x=>x.test==="has_tag"&&x.value==="gb_hunt_prey"),id+" must not autonomously hunt without a squad order");
+  assert.ok(entity.component_groups?.["gravebound:hunting_mode"]?.["minecraft:behavior.nearest_attackable_target"],id+" must have opt-in hunting target AI");
+  assert.ok(entity.events?.["gravebound:enable_hunting"]?.add?.component_groups?.includes("gravebound:hunting_mode"),id+" must enable hunting AI by event");
+  assert.ok(entity.events?.["gravebound:disable_hunting"]?.remove?.component_groups?.includes("gravebound:hunting_mode"),id+" must disable hunting AI by event");
+ }
+}
+assert.ok(script.includes('target.addTag("gb_player_marked_prey")'),"player attacks must mark passive targets for legion assistance");
+assert.ok(script.includes("function openHuntingCommand(player)"),"Legion Command must expose Hunting Squad");
+assert.ok(script.includes("function updateHuntingSquads()"),"hunting squads must scan loaded nearby entities");
+assert.ok(script.includes("maxDistance:56"),"hunting scan must stay within a bounded loaded area");
+assert.ok(script.includes("function openArmyLootChest(player)"),"Army Loot Chest UI must exist");
+assert.ok(script.includes("function depositHuntDrops("),"hunting loot must be deposited from real item drops");
+assert.ok(script.includes("system.runInterval(updateHuntingSquads,40)"),"hunting squad controller must run periodically");
