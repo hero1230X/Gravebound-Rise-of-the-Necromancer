@@ -215,12 +215,12 @@ def hunter(rank=0,evo="standard"):
         bones[4]["cubes"] += [cube((-8,17,1),(4,9,13),"red",(0,0,-16)),cube((4,15,1),(4,11,13),"red",(0,0,18))]
         bones[3]["cubes"] += [cube((-3,9,12),(6,5,7),"red")]
     # Stretch the predator along its spine and reduce the solid thorax mass.
-    bones[1]["cubes"][0]={"origin":[-4,11,-8],"size":[8,5,17],"uv":list(MATERIALS["black"])}
-    bones[1]["cubes"][1]={"origin":[-3,12,-9],"size":[6,3,18],"uv":list(MATERIALS["bone"])}
-    bones[1]["cubes"][2]={"origin":[-5,15,-5],"size":[10,3,11],"uv":list(MATERIALS["iron"])}
-    bones[3]["cubes"][0]={"origin":[-3.5,9,5],"size":[7,4,8],"uv":list(MATERIALS["black"])}
-    bones[3]["cubes"][1]={"origin":[-4,10,8],"size":[8,3,7],"uv":list(MATERIALS["bone"])}
-    # Additional narrow vertebrae and six separated limb struts make the tripedal pairs readable in profile.
+    bones[1]["cubes"][0]={"origin":[-3,11,-9],"size":[6,4,19],"uv":list(MATERIALS["black"])}
+    bones[1]["cubes"][1]={"origin":[-3,12,-10],"size":[6,2,20],"uv":list(MATERIALS["bone"])}
+    bones[1]["cubes"][2]={"origin":[-4,15,-6],"size":[8,2,13],"uv":list(MATERIALS["iron"])}
+    bones[3]["cubes"][0]={"origin":[-3,9,6],"size":[6,4,11],"uv":list(MATERIALS["black"])}
+    bones[3]["cubes"][1]={"origin":[-3,10,8],"size":[6,2,9],"uv":list(MATERIALS["bone"])}
+    # Additional narrow vertebrae keep the thorax skeletal instead of a solid dog-like block.
     bones[1]["cubes"] += [cube((-1,18,-5),(2,2,5),"silver"),cube((-1,17,1),(2,2,5),"bone2"),
                           cube((-1,15,7),(2,2,5),"silver"),cube((-1,13,13),(2,2,4),"bone2")]
     bones[2]["cubes"] += [cube((-5,14,-18),(2,2,3),"bone2"),cube((3,14,-18),(2,2,3),"bone2")]
@@ -228,15 +228,25 @@ def hunter(rank=0,evo="standard"):
                         ("leg_mid_l",1,0),("leg_mid_r",-1,0),
                         ("leg_rear_l",1,7),("leg_rear_r",-1,7)):
         limb=next(b for b in bones if b["name"]==name)
-        limb["cubes"] += [cube((side*7-1,5,z-2),(2,5,3),"bone2",(0,0,side*24)),
-                          cube((side*9-1,2,z-4),(2,4,4),"iron",(0,0,side*32))]
-    return reshape(bones,0.86,0.92,1.34)
+        if "front" in name:
+            limb["cubes"] += [cube((side*5-1,8,-8),(2,3,7),"bone2",(0,side*18,side*15)),
+                              cube((side*8-1,4,-13),(2,2,7),"iron",(0,side*24,side*22)),
+                              cube((side*10-1,1,-18),(2,2,5),"silver",(0,side*14,side*8))]
+        elif "mid" in name:
+            limb["cubes"] += [cube((side*6-3,8,-1),(6,3,2),"bone2",(0,side*8,0)),
+                              cube((side*10-1,4,-2),(7,2,2),"iron",(0,side*10,side*8)),
+                              cube((side*16-1,1,-3),(4,2,5),"silver",(0,side*5,0))]
+        else:
+            limb["cubes"] += [cube((side*5-1,8,7),(2,3,8),"bone2",(0,-side*18,-side*15)),
+                              cube((side*8-1,4,13),(2,2,8),"iron",(0,-side*24,-side*22)),
+                              cube((side*10-1,1,19),(2,2,5),"silver",(0,-side*14,-side*8))]
+    return reshape(bones,0.82,0.90,1.52)
 def colossus(rank=0,evo="standard"):
     accent={"standard":"glow","spectral":"glow","royal":"gold","corrupted":"red"}[evo]
     bones=[bone("root",(0,0,0)),
       bone("spine",(0,20,0),"root",[cube((-2,8,-2),(4,27,4),"bone"),cube((-3,25,1),(6,8,2),"iron")]),
       bone("ossuary_arch",(0,29,0),"spine",[cube((-8,27,2),(3,17,3),"stone"),cube((5,27,2),(3,17,3),"stone"),cube((-8,42,2),(16,3,3),"stone"),cube((-10,39,1),(3,6,3),"bone2"),cube((7,39,1),(3,6,3),"bone2")]),
-      bone("skull",(0,39,-1),"ossuary_arch",[cube((-3,37,-4),(6,7,5),"bone"),cube((-4,43,-3),(8,3,5),"iron"),cube((-4,39,-6),(2,2,2),"shadow"),cube((2,39,-6),(2,2,2),"shadow"),cube((-3,40,-7),(1,1,1),accent),cube((2,40,-7),(1,1,1),accent),cube((-1,36,-5),(2,2,2),"bone2")]),
+      bone("skull",(0,31,-2),"ossuary_arch",[cube((-3,29,-5),(6,7,5),"bone"),cube((-4,35,-4),(8,2,5),"iron"),cube((-4,31,-7),(2,2,2),"shadow"),cube((2,31,-7),(2,2,2),"shadow"),cube((-3,32,-8),(1,1,1),accent),cube((2,32,-8),(1,1,1),accent),cube((-1,28,-6),(2,2,2),"bone2")]),
       bone("ribcage",(0,25,-1),"spine",[cube((-7,19,-4),(3,14,2),"bone2"),cube((4,19,-4),(3,14,2),"bone2"),cube((-6,30,-4),(12,2,2),"bone"),cube((-5,19,-3),(10,2,2),"bone"),cube((-5,22,-5),(10,2,2),"iron"),cube((-2,24,-7),(4,5,2),accent)]),
       bone("soul_core",(0,25,-6),"ribcage",[cube((-3,23,-8),(6,6,3),accent),cube((-2,24,-9),(4,4,2),"bone2")]),
       bone("arm_l",(10,31,0),"spine",[cube((8,21,-3),(5,12,5),"stone"),cube((8,17,-4),(5,6,6),"bone2"),cube((7,14,-5),(7,5,7),"iron"),cube((6,10,-6),(9,5,9),"bone"),cube((6,6,-7),(2,5,2),"bone2"),cube((8,6,-7),(2,5,2),"bone2"),cube((10,6,-7),(2,5,2),"bone2")]),
@@ -258,10 +268,10 @@ def colossus(rank=0,evo="standard"):
       cube((-7,47,1),(14,2,3),"iron"),
       cube((-10,35,-1),(3,5,3),"silver"),cube((7,35,-1),(3,5,3),"silver")]
     bones[3]["cubes"] += [
-      cube((-5,39,-5),(3,4,2),"bone2",(0,0,-12)),
-      cube((2,39,-5),(3,4,2),"bone2",(0,0,12)),
-      cube((-2,36,-7),(4,2,2),"iron"),
-      cube((-5,42,-5),(3,2,2),"stone")]
+      cube((-5,31,-6),(3,4,2),"bone2",(0,0,-12)),
+      cube((2,31,-6),(3,4,2),"bone2",(0,0,12)),
+      cube((-2,28,-8),(4,2,2),"iron"),
+      cube((-5,34,-6),(3,2,2),"stone")]
     bones[4]["cubes"] += [
       cube((-8,27,-6),(3,3,3),"bone2"),cube((5,27,-6),(3,3,3),"bone2"),
       cube((-7,23,-6),(2,4,2),"bone2"),cube((5,23,-6),(2,4,2),"bone2"),
@@ -293,7 +303,12 @@ def colossus(rank=0,evo="standard"):
     bones[5]["cubes"] += [cube((-2,22,-10),(4,3,3),"glow"),cube((-1,25,-10),(2,2,3),"silver")]
     bones[6]["cubes"] += [cube((9,31,-5),(6,5,7),"stone"),cube((10,27,-6),(5,4,7),"bone2"),cube((11,8,-8),(2,4,2),"gold"),cube((14,8,-8),(2,4,2),"gold"),cube((11,4,-8),(2,3,2),"gold")]
     bones[7]["cubes"] += [cube((-15,31,-5),(6,5,7),"stone"),cube((-14,27,-6),(5,4,7),"bone2"),cube((-15,8,-8),(2,4,2),"gold"),cube((-18,8,-8),(2,4,2),"gold"),cube((-15,4,-8),(2,3,2),"gold")]
-    bones[10]["cubes"] += [cube((-10,22,6),(2,2,2),"gold"),cube((-10,18,6),(2,2,2),"gold"),cube((-10,14,6),(2,2,2),"gold"),cube((-10,10,6),(2,2,2),"gold"),cube((8,22,6),(2,2,2),"gold"),cube((8,18,6),(2,2,2),"gold"),cube((8,14,6),(2,2,2),"gold"),cube((8,10,6),(2,2,2),"gold")]
+    # Replace blocky chain bars with articulated hanging links outside the rib vault.
+    bones[10]["cubes"] = []
+    for side in (-1,1):
+        for index,y in enumerate(range(10,43,4)):
+            tilt=24 if index%2==0 else -24
+            bones[10]["cubes"].append(cube((side*12-1,y,5),(2,3,2),"gold",(tilt,0,side*tilt)))
     if rank>=1:
         bones[2]["cubes"] += [cube((-10,43,1),(20,3,4),"silver")]
         bones[4]["cubes"] += [cube((-8,18,-5),(3,16,2),"silver"),cube((5,18,-5),(3,16,2),"silver")]
@@ -313,17 +328,21 @@ def colossus(rank=0,evo="standard"):
         bones[5]["cubes"] += [cube((-5,22,-9),(4,10,3),"red"),cube((1,24,-9),(4,8,3),"red")]
         bones[2]["cubes"] += [cube((-12,38,0),(4,13,4),"red",(0,0,-15)),cube((8,38,0),(4,13,4),"red",(0,0,15))]
     # Build a taller ossuary vault with layered buttresses and visible chain links.
-    bones[2]["cubes"] += [cube((-12,34,3),(2,14,3),"stone"),cube((10,34,3),(2,14,3),"stone"),
-                          cube((-10,48,1),(20,3,4),"bone2"),cube((-8,51,0),(16,2,4),"stone")]
-    bones[4]["cubes"] += [cube((-7,31,-5),(2,6,3),"bone2",(0,0,-18)),
-                          cube((5,31,-5),(2,6,3),"bone2",(0,0,18)),
-                          cube((-5,25,-6),(2,5,2),"bone2",(0,0,-12)),
-                          cube((3,25,-6),(2,5,2),"bone2",(0,0,12))]
+    bones[2]["cubes"] += [cube((-13,14,2),(3,34,4),"stone"),cube((10,14,2),(3,34,4),"stone"),
+                          cube((-12,43,1),(24,3,5),"bone2"),cube((-9,48,0),(18,3,5),"stone")]
+    bones[4]["cubes"] += [cube((-8,29,-6),(2,6,3),"bone2",(0,0,-20)),
+                          cube((6,29,-6),(2,6,3),"bone2",(0,0,20)),
+                          cube((-9,24,-7),(2,5,3),"bone2",(0,0,-16)),
+                          cube((7,24,-7),(2,5,3),"bone2",(0,0,16)),
+                          cube((-8,19,-7),(2,5,3),"bone2",(0,0,-12)),
+                          cube((6,19,-7),(2,5,3),"bone2",(0,0,12)),
+                          cube((-6,15,-5),(2,4,3),"bone2",(0,0,-8)),
+                          cube((4,15,-5),(2,4,3),"bone2",(0,0,8))]
     bones[5]["cubes"] += [cube((-1,21,-11),(2,2,2),"glow"),cube((-2,27,-10),(4,2,2),"silver")]
     # Extra masonry courses break up the gauntlets without turning the arms into single blocks.
     bones[6]["cubes"] += [cube((8,20,-7),(5,2,7),"stone"),cube((9,10,-8),(3,3,3),"bone2")]
     bones[7]["cubes"] += [cube((-13,20,-7),(5,2,7),"stone"),cube((-13,10,-8),(3,3,3),"bone2")]
-    return reshape(bones,1.08,1.26,1.0)
+    return reshape(bones,1.06,1.26,1.0)
 ENTITIES={"skeletal_thrall":warden,"crypt_stalker":hunter,"crypt_guardian":colossus}
 RANKS=["default","elite","champion","legendary"]
 EVOS=["standard","spectral_ascendant","royal_ascendant","corrupted_ascendant","spectral_exalted","royal_exalted","corrupted_exalted"]
