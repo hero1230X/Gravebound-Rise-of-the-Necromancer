@@ -30,12 +30,15 @@ jobs:
           python -m pytest -q
           node tests/test_ai_targeting.js
           node tests/test_squad_coordination.js
+      - name: Run legion spawn geometry regression test
+        working-directory: source
+        run: node tests/test_legion_spawn_geometry.js
       - name: Audit and build Android-importable .mcaddon
         run: python source/tools/package_mcaddon.py
       - name: Upload installable add-on
         uses: actions/upload-artifact@v4
         with:
-          name: Gravebound-v2.42.14-Android-mcaddon
-          path: source/dist/Gravebound_Rise_of_the_Necromancer_v2.42.14.mcaddon
+          name: Gravebound-v2.42.15-Android-mcaddon
+          path: source/dist/Gravebound_Rise_of_the_Necromancer_v2.42.15.mcaddon
           if-no-files-found: error
           retention-days: 30
