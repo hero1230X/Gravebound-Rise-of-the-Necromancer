@@ -152,6 +152,38 @@
         "minecraft:mark_variant": {
           "value": 6
         }
+      },
+      "gravebound:hunting_mode": {
+        "minecraft:behavior.nearest_attackable_target": {
+          "priority": 2,
+          "must_see": false,
+          "reselect_targets": true,
+          "within_radius": 36,
+          "entity_types": [
+            {
+              "filters": {
+                "any_of": [
+                  {
+                    "test": "is_family",
+                    "subject": "other",
+                    "value": "monster"
+                  },
+                  {
+                    "test": "has_tag",
+                    "subject": "other",
+                    "value": "gb_player_marked_prey"
+                  },
+                  {
+                    "test": "has_tag",
+                    "subject": "other",
+                    "value": "gb_hunt_prey"
+                  }
+                ]
+              },
+              "max_dist": 36
+            }
+          ]
+        }
       }
     },
     "components": {
@@ -206,11 +238,6 @@
                   "test": "has_tag",
                   "subject": "other",
                   "value": "gb_player_marked_prey"
-                },
-                {
-                  "test": "has_tag",
-                  "subject": "other",
-                  "value": "gb_hunt_prey"
                 }
               ]
             },
@@ -506,6 +533,20 @@
             "gravebound:visual_spectral_exalted",
             "gravebound:visual_royal_exalted",
             "gravebound:visual_corrupted_exalted"
+          ]
+        }
+      },
+      "gravebound:enable_hunting": {
+        "add": {
+          "component_groups": [
+            "gravebound:hunting_mode"
+          ]
+        }
+      },
+      "gravebound:disable_hunting": {
+        "remove": {
+          "component_groups": [
+            "gravebound:hunting_mode"
           ]
         }
       }
