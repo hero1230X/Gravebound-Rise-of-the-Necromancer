@@ -35,8 +35,8 @@ def inspect_report(path: Path, allowlist_path: Path | None = None) -> dict:
         report = json.loads(path.read_text(encoding="utf-8"))
     except Exception as exc:
         raise ValueError(f"Creator Tools report is missing or invalid JSON: {exc}") from exc
-    if report.get("command") != "validate":
-        raise ValueError("Creator Tools report is not from the validate command")
+    if report.get("schemaVersion") != "1.0.0" or report.get("command") != "validate":
+        raise ValueError("Creator Tools report schema or command is unsupported")
     projects = report.get("projects")
     if not isinstance(projects, list) or not projects:
         raise ValueError("Creator Tools validation did not validate any projects")
@@ -49,8 +49,14 @@ def inspect_report(path: Path, allowlist_path: Path | None = None) -> dict:
     errors = int(report.get("errors", 0))
     warnings = [item for item in items if item.get("type") == "warning"]
     recommendations = int(report.get("recommendations", 0))
+    if not any(item.get("type") == "testPass" for item in items):
+        raise ValueError("Creator Tools report contains no completed validation tests")
+    if int(report.get("warnings", len(warnings))) != len(warnings):
+        raise ValueError("Creator Tools warning summary does not match its detailed report")
     failed = [item for item in items if item.get("type") in {"error", "testFail"}]
     unexpected_warnings = [item for item in warnings if not warning_is_approved(item, allowlist)]
+    recommendation_limit = int(allowlist.get("recommendations_max", 0))
+    recommendation_growth = recommendations > recommendation_limit
     print(f"MOJANG CREATOR TOOLS: projects={len(projects)} errors={errors} warnings={len(warnings)} recommendations={recommendations}")
     if failed:
         seen = set()
@@ -63,8 +69,10 @@ def inspect_report(path: Path, allowlist_path: Path | None = None) -> dict:
     if unexpected_warnings:
         for item in unexpected_warnings:
             print(f"UNAPPROVED CREATOR TOOLS WARNING [{item.get('generatorId')}] {item.get('path') or ''}: {item.get('message')}", file=sys.stderr)
-    if errors or failed or unexpected_warnings:
-        raise ValueError(f"Creator Tools found {errors or len(failed)} error(s) and {len(unexpected_warnings)} unapproved warning(s)")
+    if recommendation_growth:
+        print(f"UNAPPROVED CREATOR TOOLS RECOMMENDATION GROWTH: {recommendations} > {recommendation_limit}", file=sys.stderr)
+    if errors or failed or unexpected_warnings or recommendation_growth:
+        raise ValueError(f"Creator Tools found {errors or len(failed)} error(s), {len(unexpected_warnings)} unapproved warning(s), and recommendation_growth={recommendation_growth}")
     warning_groups = collections.Counter(item.get("generatorId", "unknown") for item in warnings)
     if warning_groups:
         print("APPROVED WARNING BASELINE: " + ", ".join(f"{name}={count}" for name, count in sorted(warning_groups.items())))
