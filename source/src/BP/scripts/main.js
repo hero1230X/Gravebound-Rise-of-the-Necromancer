@@ -4708,6 +4708,53 @@ function updateCryptDiscoveries(){
   }
 }
 
+// Guard orders are spatial anchors, not permission to roam.
+// Unassigned guards make a slow, deterministic four-point patrol around the order location.
+// Assigned multi-unit squads retain their configured formation around the same fixed anchor.
+function updateOwnedGuardMovement(){
+  for(const player of world.getAllPlayers()){
+    let units=[];try{units=ownedUnits(player);}catch{continue;}
+    let profile;try{profile=getProfile(player);}catch{}
+    const now=world.getAbsoluteTime();
+    for(const entity of units){
+      try{
+        if(entity.dimension.id!==player.dimension.id)continue;
+        if(String(entity.getDynamicProperty("gravebound:command")||"follow")!=="guard")continue;
+        const anchor=entity.getDynamicProperty("gravebound:guard_pos");
+        if(!anchor||![anchor.x,anchor.y,anchor.z].every(Number.isFinite))continue;
+        const slot=Number(entity.getDynamicProperty("gravebound:squad_slot")||0)-1;
+        if(profile&&slot>=0&&slot<4&&squadMembers(player,profile,slot,units).length>=2)continue;
+        const nearby=hostileNear(entity,10);
+        if(isUnitActivelyEngaged(entity,now,nearby))continue;
+        const dx=entity.location.x-anchor.x,dz=entity.location.z-anchor.z;
+        const radius=Math.hypot(dx,dz);
+        let target;
+        if(radius>7.2){
+          target={x:anchor.x,y:anchor.y,z:anchor.z};
+        }else{
+          const key=String(entity.getDynamicProperty("gravebound:unit_key")||entity.id||"guard");
+          let hash=0;for(let i=0;i<key.length;i++)hash=(Math.imul(hash,31)+key.charCodeAt(i))|0;
+          const phase=((hash>>>0)%4);
+          const patrolIndex=(Math.floor(now/240)+phase)%4;
+          const angle=patrolIndex*(Math.PI/2);
+          const patrolRadius=3.6;
+          target={x:anchor.x+Math.cos(angle)*patrolRadius,y:anchor.y,z:anchor.z+Math.sin(angle)*patrolRadius};
+        }
+        if(Math.hypot(target.x-entity.location.x,target.z-entity.location.z)<1.65)continue;
+        const point=findLegionNavigationPoint(entity.dimension,target.x,target.z,target.y,entity);
+        if(!point)continue;
+        const vx=point.x-entity.location.x,vz=point.z-entity.location.z;
+        const d=Math.max(0.01,Math.hypot(vx,vz));
+        const velocity=entity.getVelocity();
+        const along=(velocity.x*vx+velocity.z*vz)/d;
+        const desired=radius>7.2?0.22:0.12;
+        const push=Math.max(0.018,Math.min(0.075,(desired-along)*0.42));
+        if(push<=0.02)continue;
+        entity.applyImpulse({x:(vx/d)*push,y:point.y-entity.location.y>0.9&&velocity.y<0.08?0.025:0,z:(vz/d)*push});
+      }catch{}
+    }
+  }
+}
 function updateOwnedFollowMovement(){
   for(const player of world.getAllPlayers()){
     let units=[];
@@ -4830,6 +4877,7 @@ function updateLegion(){
 }
 system.runInterval(updateLegion,40);
 system.runInterval(updateOwnedFollowMovement,5);
+system.runInterval(updateOwnedGuardMovement,20);
 system.runInterval(updateHuntPacks,80);
 system.runInterval(updateCryptEncounters,40);
 system.runInterval(updateCryptDiscoveries,100);
