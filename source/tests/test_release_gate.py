@@ -184,3 +184,25 @@ def test_release_gate_rejects_unreferenced_audio_asset():
     files["Gravebound_RP/sounds/gravebound/unregistered.ogg"] = b"OggS" + b"test"
     with pytest.raises(GateError, match="UNREFERENCED AUDIO ASSETS"):
         audit_source_files(files, (2, 42, 25))
+
+
+def test_release_gate_requires_array_shaped_item_and_terrain_texture_paths():
+    files = source_files()
+    path = "Gravebound_RP/textures/item_texture.json"
+    data = json.loads(files[path])
+    first = next(iter(data["texture_data"]))
+    data["texture_data"][first]["textures"] = data["texture_data"][first]["textures"][0]
+    files[path] = json.dumps(data).encode()
+    with pytest.raises(GateError, match="TEXTURE ATLAS PATHS MUST BE A NONEMPTY ARRAY"):
+        audit_source_files(files, (2, 42, 25))
+
+
+def test_release_gate_rejects_missing_texture_atlas_image():
+    files = source_files()
+    path = "Gravebound_RP/textures/terrain_texture.json"
+    data = json.loads(files[path])
+    first = next(iter(data["texture_data"]))
+    data["texture_data"][first]["textures"] = ["textures/blocks/missing_texture"]
+    files[path] = json.dumps(data).encode()
+    with pytest.raises(GateError, match="MISSING TEXTURE ATLAS IMAGE"):
+        audit_source_files(files, (2, 42, 25))
