@@ -231,3 +231,5 @@ def test_low_tier_creatures_follow_bone_archer_material_balance():
     assert hunter['black']+hunter['iron']+hunter['leather'] > sum(hunter.values())*0.45
     assert guardian['stone']+guardian['iron']+guardian['black'] > sum(guardian.values())*0.45
 
+
+# Re-run after updating the visual evolution manifest-version invariant.
