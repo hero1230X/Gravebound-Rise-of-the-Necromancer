@@ -185,3 +185,5 @@ def test_published_localization_files_are_valid_single_line_key_value_entries():
             key,value=line.split('=',1)
             assert key and key.strip()==key, f'invalid localization key: {path.name}:{number}'
             assert '\\n' not in value and '\\r' not in value, f'multiline localization value: {path.name}:{number}'
+
+# v2.42.21 model-rig package trigger.
