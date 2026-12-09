@@ -28,7 +28,7 @@ def test_release_gate_rejects_unsupported_is_attacking_query():
     animate.append({"animation.gravebound.crypt_stalker.attack": "query.is_attacking"})
     files[path] = json.dumps(data).encode()
     with pytest.raises(GateError, match="UNSUPPORTED MOLANG QUERY"):
-        audit_source_files(files, (2, 42, 24))
+        audit_source_files(files, (2, 42, 25))
 
 
 def test_release_gate_rejects_missing_geometry():
