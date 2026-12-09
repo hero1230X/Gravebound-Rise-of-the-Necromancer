@@ -15,17 +15,17 @@ def source_files():
 
 
 def test_current_prepared_source_passes_the_release_gate():
-    stats = audit_source_files(source_files(), (2, 42, 24))
+    stats = audit_source_files(source_files(), (2, 42, 25))
     assert stats["client_entities"] >= 20
     assert stats["geometry_ids"] >= stats["client_entities"]
 
 
-def test_release_gate_rejects_unsupported_attack_time_query():
+def test_release_gate_rejects_unsupported_is_attacking_query():
     files = source_files()
     path = "Gravebound_RP/entity/crypt_stalker.entity.json"
     data = json.loads(files[path])
     animate = data["minecraft:client_entity"]["description"]["scripts"]["animate"]
-    animate.append({"animation.gravebound.crypt_stalker.attack": "query.attack_time > 0.0"})
+    animate.append({"animation.gravebound.crypt_stalker.attack": "query.is_attacking"})
     files[path] = json.dumps(data).encode()
     with pytest.raises(GateError, match="UNSUPPORTED MOLANG QUERY"):
         audit_source_files(files, (2, 42, 24))
@@ -60,3 +60,12 @@ def test_release_gate_rejects_duplicate_geometry_identifiers():
     files[path] = json.dumps(data).encode()
     with pytest.raises(GateError, match="DUPLICATE GEOMETRY IDENTIFIER"):
         audit_source_files(files, (2, 42, 24))
+
+def test_release_gate_accepts_supported_attack_time_variable():
+    files = source_files()
+    path = "Gravebound_RP/entity/crypt_stalker.entity.json"
+    data = json.loads(files[path])
+    animate = data["minecraft:client_entity"]["description"]["scripts"]["animate"]
+    animate.append({"attack": "variable.attack_time > 0.0"})
+    files[path] = json.dumps(data).encode()
+    audit_source_files(files, (2, 42, 25))
