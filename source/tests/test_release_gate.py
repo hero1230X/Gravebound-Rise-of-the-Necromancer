@@ -125,7 +125,7 @@ def test_release_gate_checks_every_animation_against_every_geometry_form():
     files = source_files()
     path = "Gravebound_RP/entity/skeletal_thrall.entity.json"
     data = json.loads(files[path])
-    data["minecraft:client_entity"]["description"]["geometry"]["elite"] = "geometry.gravebound:crypt_stalker_base"
+    data["minecraft:client_entity"]["description"]["geometry"]["elite"] = "geometry.gravebound.crypt_stalker_base"
     files[path] = json.dumps(data).encode()
     with pytest.raises(GateError, match="ANIMATION HAS NO BONES IN GEOMETRY FORM"):
         audit_source_files(files, (2, 42, 25))
