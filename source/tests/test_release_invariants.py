@@ -158,13 +158,13 @@ if __name__=='__main__':
     for t in tests:
         t(); print('PASS',t.__name__)
     print(f'{len(tests)}/{len(tests)} source invariant tests passed')
-def test_client_entity_attack_molang_uses_variable():
+def test_client_entity_attack_molang_uses_query():
     import glob
     files=glob.glob(str(ROOT / "src/RP/entity/*.entity.json"))
     assert len(files)==24
     for path in files:
         text=Path(path).read_text(encoding="utf-8")
-        assert "query.attack_time" not in text, path
-        assert "variable.attack_time" in text, path
+        assert "query.attack_time" in text, path
+        assert "variable.attack_time" not in text, path
 
 
