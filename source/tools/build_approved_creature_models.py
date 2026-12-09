@@ -234,22 +234,22 @@ def hunter(rank=0,evo="standard"):
         if "front" in name:
             limb["cubes"]=[
               cube((side*3-2,9,-10),(5,5,5),"iron"),
-              cube((side*4-1,7,-14),(4,4,10),"bone2",(0,side*14,side*18)),
-              cube((side*7-1,4,-21),(4,3,10),"iron",(0,side*18,side*18)),
-              cube((side*9-1,1,-27),(3,3,7),"silver",(0,side*18,side*16)),
-              cube((side*10-1,1,-30),(2,2,4),"bone2",(0,side*10,side*8))]
+              cube((side*4-1,7,-14),(4,4,10),"bone2",(0,side*8,side*12)),
+              cube((side*5-1,5,-20),(4,4,10),"iron",(0,side*10,side*10)),
+              cube((side*7-1,2,-25),(3,3,7),"silver",(0,side*12,side*10)),
+              cube((side*8-1,1,-28),(2,2,4),"bone2",(0,side*8,side*6))]
         elif "mid" in name:
             limb["cubes"]=[
               cube((side*3-2,9,-1),(5,5,5),"iron"),
               cube((side*4-1,7,0),(9,4,4),"bone2",(0,side*4,0)),
-              cube((side*11-1,4,0),(9,3,4),"iron",(0,side*6,side*6)),
-              cube((side*18-1,1,-1),(6,3,5),"silver")]
+              cube((side*9-1,5,0),(9,4,4),"iron",(0,side*5,side*4)),
+              cube((side*13-1,3,-1),(7,4,5),"silver")]
         else:
             limb["cubes"]=[
               cube((side*3-2,9,9),(5,5,5),"iron"),
-              cube((side*4-1,7,11),(4,4,9),"bone2",(0,-side*14,-side*16)),
-              cube((side*7-1,4,18),(4,3,10),"iron",(0,-side*18,-side*18)),
-              cube((side*9-1,1,24),(4,3,7),"silver",(0,-side*16,-side*12))]
+              cube((side*4-1,7,11),(4,4,9),"bone2",(0,-side*8,-side*10)),
+              cube((side*5-1,5,18),(4,4,10),"iron",(0,-side*10,-side*10)),
+              cube((side*7-1,2,24),(4,4,7),"silver",(0,-side*10,-side*8))]
     # Exposed sockets visibly join each appendage to the segmented thorax.
     bones[1]["cubes"] += [
       cube((-6,10,-10),(4,5,5),"bone2"),cube((2,10,-10),(4,5,5),"bone2"),
