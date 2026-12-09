@@ -224,22 +224,36 @@ def hunter(rank=0,evo="standard"):
     bones[1]["cubes"] += [cube((-1,18,-5),(2,2,5),"silver"),cube((-1,17,1),(2,2,5),"bone2"),
                           cube((-1,15,7),(2,2,5),"silver"),cube((-1,13,13),(2,2,4),"bone2")]
     bones[2]["cubes"] += [cube((-5,14,-18),(2,2,3),"bone2"),cube((3,14,-18),(2,2,3),"bone2")]
-    for name,side,z in (("leg_front_l",1,-6),("leg_front_r",-1,-6),
-                        ("leg_mid_l",1,0),("leg_mid_r",-1,0),
-                        ("leg_rear_l",1,7),("leg_rear_r",-1,7)):
+    # Rebuild each leg as a connected three-segment appendage. The front hooks
+    # reach forward, middle struts brace laterally, and rear limbs spring back.
+    for name,side in (("leg_front_l",1),("leg_front_r",-1),
+                      ("leg_mid_l",1),("leg_mid_r",-1),
+                      ("leg_rear_l",1),("leg_rear_r",-1)):
         limb=next(b for b in bones if b["name"]==name)
         if "front" in name:
-            limb["cubes"] += [cube((side*5-1,8,-8),(2,3,7),"bone2",(0,side*18,side*15)),
-                              cube((side*8-1,4,-13),(2,2,7),"iron",(0,side*24,side*22)),
-                              cube((side*10-1,1,-18),(2,2,5),"silver",(0,side*14,side*8))]
+            limb["cubes"]=[
+              cube((side*4-1,8,-10),(2,3,8),"black",(0,side*18,side*24)),
+              cube((side*8-1,5,-16),(2,2,8),"bone2",(0,side*22,side*22)),
+              cube((side*11-1,2,-22),(2,2,7),"iron",(0,side*26,side*18)),
+              cube((side*13-1,1,-25),(2,2,4),"silver",(0,side*12,side*8))]
         elif "mid" in name:
-            limb["cubes"] += [cube((side*6-3,8,-1),(6,3,2),"bone2",(0,side*8,0)),
-                              cube((side*10-1,4,-2),(7,2,2),"iron",(0,side*10,side*8)),
-                              cube((side*16-1,1,-3),(4,2,5),"silver",(0,side*5,0))]
+            limb["cubes"]=[
+              cube((side*4-1,8,0),(8,3,3),"black",(0,side*5,0)),
+              cube((side*11-1,5,1),(8,2,3),"bone2",(0,side*7,side*8)),
+              cube((side*18-1,2,2),(6,2,3),"iron",(0,side*4,0)),
+              cube((side*22-1,1,1),(3,2,5),"silver")]
         else:
-            limb["cubes"] += [cube((side*5-1,8,7),(2,3,8),"bone2",(0,-side*18,-side*15)),
-                              cube((side*8-1,4,13),(2,2,8),"iron",(0,-side*24,-side*22)),
-                              cube((side*10-1,1,19),(2,2,5),"silver",(0,-side*14,-side*8))]
+            limb["cubes"]=[
+              cube((side*4-1,8,12),(2,3,8),"black",(0,-side*18,-side*22)),
+              cube((side*7-1,5,19),(2,2,9),"bone2",(0,-side*22,-side*24)),
+              cube((side*10-1,2,26),(2,2,8),"iron",(0,-side*18,-side*18)),
+              cube((side*12-1,1,29),(3,2,5),"silver",(0,-side*10,-side*8))]
+    # Thin dark-teal side membranes bridge the thorax to the middle-leg sockets.
+    bones[1]["cubes"] += [
+      cube((-6,12,-3),(2,1,8),"teal",(0,0,-8)),
+      cube((4,12,-3),(2,1,8),"teal",(0,0,8)),
+      cube((-5,11,7),(2,1,7),"shadow",(0,0,-12)),
+      cube((3,11,7),(2,1,7),"shadow",(0,0,12))]
     return reshape(bones,0.82,0.90,1.52)
 def colossus(rank=0,evo="standard"):
     accent={"standard":"glow","spectral":"glow","royal":"gold","corrupted":"red"}[evo]
@@ -303,12 +317,17 @@ def colossus(rank=0,evo="standard"):
     bones[5]["cubes"] += [cube((-2,22,-10),(4,3,3),"glow"),cube((-1,25,-10),(2,2,3),"silver")]
     bones[6]["cubes"] += [cube((9,31,-5),(6,5,7),"stone"),cube((10,27,-6),(5,4,7),"bone2"),cube((11,8,-8),(2,4,2),"gold"),cube((14,8,-8),(2,4,2),"gold"),cube((11,4,-8),(2,3,2),"gold")]
     bones[7]["cubes"] += [cube((-15,31,-5),(6,5,7),"stone"),cube((-14,27,-6),(5,4,7),"bone2"),cube((-15,8,-8),(2,4,2),"gold"),cube((-18,8,-8),(2,4,2),"gold"),cube((-15,4,-8),(2,3,2),"gold")]
-    # Replace blocky chain bars with articulated hanging links outside the rib vault.
+    # Replace hidden bars with unmistakable front-facing hanging chain links.
+    # Two outer chains run the full vault height; a short pair suspends the core.
     bones[10]["cubes"] = []
     for side in (-1,1):
-        for index,y in enumerate(range(10,43,4)):
-            tilt=24 if index%2==0 else -24
-            bones[10]["cubes"].append(cube((side*12-1,y,5),(2,3,2),"gold",(tilt,0,side*tilt)))
+        for index,y in enumerate(range(8,47,4)):
+            tilt=26 if index%2==0 else -26
+            x=side*17-0.5
+            bones[10]["cubes"].append(cube((x,y,-9),(1,3,2),"gold",(tilt,0,side*tilt)))
+            bones[10]["cubes"].append(cube((x-1,y+1,-9),(3,1,2),"silver",(0,0,side*16)))
+        for index,y in enumerate((36,32,28)):
+            bones[10]["cubes"].append(cube((side*4-0.5,y,-10),(1,3,2),"gold",(26 if index%2==0 else -26,0,side*18)))
     if rank>=1:
         bones[2]["cubes"] += [cube((-10,43,1),(20,3,4),"silver")]
         bones[4]["cubes"] += [cube((-8,18,-5),(3,16,2),"silver"),cube((5,18,-5),(3,16,2),"silver")]
@@ -329,7 +348,10 @@ def colossus(rank=0,evo="standard"):
         bones[2]["cubes"] += [cube((-12,38,0),(4,13,4),"red",(0,0,-15)),cube((8,38,0),(4,13,4),"red",(0,0,15))]
     # Build a taller ossuary vault with layered buttresses and visible chain links.
     bones[2]["cubes"] += [cube((-13,14,2),(3,34,4),"stone"),cube((10,14,2),(3,34,4),"stone"),
-                          cube((-12,43,1),(24,3,5),"bone2"),cube((-9,48,0),(18,3,5),"stone")]
+                          cube((-12,43,1),(24,3,5),"bone2"),cube((-9,48,0),(18,3,5),"stone"),
+                          cube((-12,45,0),(4,10,3),"stone",(0,0,-18)),
+                          cube((8,45,0),(4,10,3),"stone",(0,0,18)),
+                          cube((-7,52,0),(14,2,4),"silver")]
     bones[4]["cubes"] += [cube((-8,29,-6),(2,6,3),"bone2",(0,0,-20)),
                           cube((6,29,-6),(2,6,3),"bone2",(0,0,20)),
                           cube((-9,24,-7),(2,5,3),"bone2",(0,0,-16)),
