@@ -3139,7 +3139,7 @@ function legionBlockAt(dimension,x,y,z){
   try{return dimension.getBlock({x:Math.floor(x),y:Math.floor(y),z:Math.floor(z)});}catch{return undefined;}
 }
 function legionUnsafeBlock(block){return !block||block.isLiquid||LEGION_NAV_HAZARDS.has(String(block.typeId||""));}
-// Block.isSolid is a pre-release API and is not guaranteed by the stable 2.11.0
+// The solidness convenience property is pre-release and is not guaranteed by stable 2.11.0
 // dependency declared by this pack. Use stable Block.isAir plus a small list of
 // non-colliding blocks instead, so ordinary terrain remains spawnable on mobile.
 const LEGION_NAV_PASSABLE_BLOCKS=new Set([
