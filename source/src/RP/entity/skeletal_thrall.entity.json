@@ -81,10 +81,10 @@
             "hurt": "query.hurt_time > 0.0"
           },
           {
-            "champion_aura": "query.variant == 2 || query.variant == 10 || query.variant == 11"
+            "champion_aura": "query.max_health >= 62 && query.max_health < 83"
           },
           {
-            "legendary_aura": "query.variant == 3 || query.variant == 30 || query.variant == 31"
+            "legendary_aura": "query.max_health >= 83"
           }
         ]
       },

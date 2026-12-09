@@ -64,8 +64,8 @@ def test_warden_champion_and_legendary_effects_are_rank_gated():
     geo, client, animations = _read()
     scripts = client["scripts"]["animate"]
     conditions = {next(iter(item)): next(iter(item.values())) for item in scripts}
-    assert conditions["champion_aura"] == "query.variant == 2 || query.variant == 10 || query.variant == 11"
-    assert conditions["legendary_aura"] == "query.variant == 3 || query.variant == 30 || query.variant == 31"
+    assert conditions["champion_aura"] == "query.max_health >= 62 && query.max_health < 83"
+    assert conditions["legendary_aura"] == "query.max_health >= 83"
     for alias, animation_name in (
         ("champion_aura", "animation.gravebound.warden.champion_aura"),
         ("legendary_aura", "animation.gravebound.warden.legendary_aura"),
