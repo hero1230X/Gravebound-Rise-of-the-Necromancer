@@ -30,7 +30,7 @@ def apply(root:Path)->dict:
     old="Rise of the Necromancer v2.42.26 initialized."
     new="Rise of the Necromancer v2.42.27 initialized."
     if old in source:source=source.replace(old,new,1)
-    elif new not in source:raise ValueError("Startup banner does not match v2.42.26 or v2.42.27")
+    elif new not in source and "Rise of the Necromancer v2.42.28 initialized." not in source:raise ValueError("Startup banner does not match v2.42.26, v2.42.27 or v2.42.28")
     main.write_text(source,encoding="utf-8")
     return {"version":VERSION,"entities_without_random_stroll":len(ENTITY_IDS),"components_removed":changed,"rp_dependency_matches":matches}
 if __name__=="__main__":
