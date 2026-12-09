@@ -338,6 +338,7 @@ def apply(root: Path):
         text = test.read_text(encoding="utf-8")
         updated = text.replace("[2,42,28]", "[2,42,30]")
         updated = updated.replace("(2, 42, 28)", "(2, 42, 30)")
+        updated = updated.replace("Rise of the Necromancer v2.42.28 initialized.", "Rise of the Necromancer v2.42.30 initialized.")
         if updated != text:
             test.write_text(updated, encoding="utf-8")
     return {"version": VERSION, "rank_textures": 4, "evolution_textures": 3,
