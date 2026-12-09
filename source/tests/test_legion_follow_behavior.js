@@ -17,6 +17,12 @@ for(const id of ids){
 }
 const script=fs.readFileSync(path.join(__dirname,"../src/BP/scripts/main.js"),"utf8");
 assert.ok(script.includes("function updateOwnedFollowMovement()"),"script follow steering exists");
+assert.ok(script.includes("function updateOwnedGuardMovement()"),"guard duty has a dedicated anchored patrol controller");
+assert.ok(script.includes("system.runInterval(updateOwnedGuardMovement,20)"),"guard patrol controller runs periodically");
+assert.ok(script.includes('const patrolRadius=3.6'),"guard patrol remains inside a compact 3.6-block ring");
+assert.ok(script.includes('if(radius>7.2)'),"guards are pulled back when they leave the assigned region");
+assert.ok(script.includes('squadMembers(player,profile,slot,units).length>=2'),"multi-unit squads retain their squad formation controller");
+
 assert.ok(script.includes("system.runInterval(updateOwnedFollowMovement,5)"),"script follow steering runs frequently");
 assert.ok(script.includes("if(isHostileEntity(other))continue"),"nearby hostiles cannot block summoning");
 assert.ok(script.includes("Math.max(2.7,playerClearance+0.1)"),"ordinary summons use the smallest safe player clearance");
