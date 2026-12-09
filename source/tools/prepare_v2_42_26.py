@@ -35,9 +35,11 @@ def apply(root: Path) -> dict:
     source = main_js.read_text(encoding="utf-8")
     old_banner = "Rise of the Necromancer v2.42.24 initialized."
     new_banner = "Rise of the Necromancer v2.42.26 initialized."
-    if old_banner not in source:
-        raise ValueError("Expected previous startup banner was not found; refusing a silent version mismatch")
-    main_js.write_text(source.replace(old_banner, new_banner, 1), encoding="utf-8")
+    if old_banner in source:
+        source = source.replace(old_banner, new_banner, 1)
+    elif new_banner not in source:
+        raise ValueError("Startup banner does not match the expected prior or current release")
+    main_js.write_text(source, encoding="utf-8")
     return {"version": VERSION, "rp_dependency_matches": matches, "startup_banner": new_banner}
 
 
