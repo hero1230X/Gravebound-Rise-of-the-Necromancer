@@ -74,3 +74,5 @@ def test_wraith_evolution_geometry_is_overlay_only_and_variant_specific():
         assert additions and sum(len(bone.get("cubes",[])) for bone in additions)>0
         signatures.add(json.dumps([(bone["name"],bone.get("cubes",[])) for bone in additions],sort_keys=True))
     assert len(signatures)==7, "each Wraith evolution needs a distinct overlay silhouette"
+
+    assert 'lineFX(dim,origin,beamEnd,16)' in source

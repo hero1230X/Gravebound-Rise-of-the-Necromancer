@@ -335,13 +335,21 @@ function updateWraithSoulRayEntity(entity){
      let blockDistance=Infinity;
      if(blockHit?.block?.location){const b=blockHit.block.location;blockDistance=distance(origin,{x:b.x+0.5,y:b.y+0.5,z:b.z+0.5});}
      setWraithRayPose(entity,"fire");
-     if(first&&isHostileEntity(first.entity)&&blockDistance>(Number(first.distance)||0)+0.65){
-      const hit=first.entity,loc={x:hit.location.x,y:hit.location.y+0.8,z:hit.location.z};
-      lineFX(dim,origin,loc,16);particle(dim,"soul_arc",loc);
-      particle(dim,"soul_mote",{x:(origin.x+loc.x)/2,y:(origin.y+loc.y)/2,z:(origin.z+loc.z)/2});
+     const firstDistance=first?(Number(first.distance)||Infinity):Infinity;
+     const blockedByBlock=!!blockHit?.block?.location&&blockDistance<=firstDistance;
+     const canDamage=!!first&&isHostileEntity(first.entity)&&blockDistance>firstDistance+0.65;
+     const beamEnd=blockedByBlock
+      ?{x:blockHit.block.location.x+0.5,y:blockHit.block.location.y+0.5,z:blockHit.block.location.z+0.5}
+      :first?.entity?.location
+       ?{x:first.entity.location.x,y:first.entity.location.y+0.8,z:first.entity.location.z}
+       :{x:live.location.x,y:live.location.y+0.8,z:live.location.z};
+     lineFX(dim,origin,beamEnd,16);particle(dim,"soul_arc",beamEnd);
+     particle(dim,"soul_mote",{x:(origin.x+beamEnd.x)/2,y:(origin.y+beamEnd.y)/2,z:(origin.z+beamEnd.z)/2});
+     if(canDamage){
+      const hit=first.entity;
       hit.applyDamage(9+rank*2+(rank===3?2:0),{cause:"magic",damagingEntity:entity});
-      hit.addEffect("slowness",32,{amplifier:0,showParticles:false});soundFX(dim,"spell_impact",loc,0.62,0.84);
-     }else particle(dim,"soul_mote",origin);
+      hit.addEffect("slowness",32,{amplifier:0,showParticles:false});soundFX(dim,"spell_impact",beamEnd,0.62,0.84);
+     }else if(blockedByBlock)soundFX(dim,"spell_impact",beamEnd,0.42,0.68);
      system.runTimeout(()=>{
       if(wraithRayCycleValid(entity,cycle,dimensionId)){setWraithRayPose(entity,"idle");entity.setDynamicProperty("gravebound:wraith_ray_busy",false);}
      },5);
