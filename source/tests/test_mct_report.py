@@ -5,10 +5,13 @@ from tools.check_mct_report import inspect_report
 
 
 def write_report(path, *, errors=0, warnings=0, items=None):
+    items = list(items) if items is not None else []
+    if not any(item.get("type") == "testPass" for item in items):
+        items.append({"type": "testPass", "generatorId": "TEST", "message": "Validation completed"})
     path.write_text(json.dumps({
         "schemaVersion": "1.0.0",
         "command": "validate",
-        "projects": [{"name": "test", "items": items or []}],
+        "projects": [{"name": "test", "items": items}],
         "errors": errors,
         "warnings": warnings,
         "recommendations": 0,
