@@ -1805,13 +1805,14 @@ function updateHuntingSquads(){
  for(const dim of allDimensions()){let marked=[];try{marked=dim.getEntities({tags:["gb_hunt_prey"]});}catch{continue;}for(const target of marked){try{if(Number(target.getDynamicProperty("gravebound:hunt_prey_until")||0)<=now){target.removeTag("gb_hunt_prey");target.setDynamicProperty("gravebound:hunt_owner",undefined);}}catch{}}}
 }
 const HUNT_DROP_SNAPSHOTS=new Map();
-function snapshotHuntDrops(target){try{const items=target.dimension.getEntities({location:target.location,maxDistance:4}).filter(e=>e.typeId==="minecraft:item");HUNT_DROP_SNAPSHOTS.set(String(target.id),new Set(items.map(e=>String(e.id))));}catch{HUNT_DROP_SNAPSHOTS.set(String(target.id),new Set());}}
+function snapshotHuntDrops(target){try{const items=target.dimension.getEntities({location:target.location,maxDistance:4}).filter(e=>e.typeId==="minecraft:item"),amounts=new Map();for(const item of items){const stack=item.getComponent("minecraft:item")?.itemStack;if(stack)amounts.set(String(item.id),Number(stack.amount)||0);}HUNT_DROP_SNAPSHOTS.set(String(target.id),amounts);}catch{HUNT_DROP_SNAPSHOTS.set(String(target.id),new Map());}}
 function depositHuntDrops(dimension,location,ownerId,snapshot){
  const player=world.getAllPlayers().find(p=>String(p.id)===String(ownerId));if(!player)return;const p=getProfile(player);let added=0;
- try{for(const item of dimension.getEntities({location,maxDistance:4})){if(item.typeId!=="minecraft:item"||snapshot.has(String(item.id)))continue;
+ try{for(const item of dimension.getEntities({location,maxDistance:4})){if(item.typeId!=="minecraft:item")continue;
   const component=item.getComponent("minecraft:item"),stack=component?.itemStack;if(!stack||!String(stack.typeId).startsWith("minecraft:"))continue;
+  const amount=Math.max(1,Number(stack.amount)||1),delta=Math.max(0,amount-(snapshot.get(String(item.id))||0));if(delta<=0)continue;
   let entry=p.huntingLoot.find(x=>x.typeId===stack.typeId);if(!entry){if(p.huntingLoot.length>=80)continue;entry={typeId:stack.typeId,count:0};p.huntingLoot.push(entry);}
-  const amount=Math.max(1,Number(stack.amount)||1),accepted=Math.min(amount,9999-entry.count);if(accepted<=0)continue;entry.count+=accepted;added+=accepted;
+  const accepted=Math.min(delta,9999-entry.count);if(accepted<=0)continue;entry.count+=accepted;added+=accepted;
   if(accepted===amount)item.remove();else{stack.amount=amount-accepted;component.itemStack=stack;}
  }}catch(e){console.warn(`[Gravebound] hunting loot transfer: ${e}`);}
  if(added){saveProfile(player,p);say(player,`Hunting party delivered ${added} item(s) to the Army Loot Chest.`);}
