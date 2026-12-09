@@ -45,7 +45,7 @@ def test_personal_visual_particle_refs_exist():
 
 def test_manifest_versions_are_aligned():
     bm=json.loads((BP/'manifest.json').read_text()); rm=json.loads((RP/'manifest.json').read_text())
-    assert bm['header']['version']==[2,42,25]==rm['header']['version']
+    assert bm['header']['version']==[2,42,26]==rm['header']['version']
     assert all(x.get('version')==[2,42,25] for x in bm['modules'] if 'version' in x)
     assert all(x.get('version')==[2,42,25] for x in rm['modules'] if 'version' in x)
     assert any(d.get('uuid')==rm['header']['uuid'] and d.get('version')==[2,42,25] for d in bm['dependencies'])
