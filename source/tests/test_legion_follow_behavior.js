@@ -19,6 +19,12 @@ assert.ok(script.includes("function updateOwnedFollowMovement()"),"script follow
 assert.ok(script.includes("system.runInterval(updateOwnedFollowMovement,5)"),"script follow steering runs frequently");
 assert.ok(script.includes("if(isHostileEntity(other))continue"),"nearby hostiles cannot block summoning");
 assert.ok(script.includes("if(d>64&&legionNavigationNeedsRecovery(e,now))"),"teleport is only stuck recovery at extreme range");
+for(const id of ids){
+ const client=JSON.parse(fs.readFileSync(path.join(__dirname,"../src/RP/entity",id+".entity.json"),"utf8"))["minecraft:client_entity"].description;
+ const animate=JSON.stringify(client.scripts?.animate||[]);
+ assert.ok(animate.includes("query.attack_time"),id+" uses the stable attack-time query");
+ assert.ok(!animate.includes("variable.attack_time"),id+" must not rely on an uninitialized animation variable");
+}
 const animations=JSON.parse(fs.readFileSync(path.join(__dirname,"../src/RP/animations/gravebound.animation.json"),"utf8")).animations;
 assert.ok(animations["animation.gravebound.skeletal_thrall.idle"].bones.torso.position,"Thrall idle animation has visible breathing");
 assert.ok(animations["animation.gravebound.skeletal_thrall.move"].bones.leg_left,"Thrall walk cycle exists");
