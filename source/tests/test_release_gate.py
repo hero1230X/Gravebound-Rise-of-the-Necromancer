@@ -206,3 +206,13 @@ def test_release_gate_rejects_missing_texture_atlas_image():
     files[path] = json.dumps(data).encode()
     with pytest.raises(GateError, match="MISSING TEXTURE ATLAS IMAGE"):
         audit_source_files(files, (2, 42, 26))
+
+
+def test_release_gate_rejects_stale_startup_version_banner():
+    files = source_files()
+    path = "Gravebound_BP/scripts/main.js"
+    source = files[path].decode("utf-8")
+    source = source.replace("Rise of the Necromancer v2.42.26 initialized.", "Rise of the Necromancer v2.42.18 initialized.")
+    files[path] = source.encode("utf-8")
+    with pytest.raises(GateError, match="STARTUP VERSION BANNER MISMATCH"):
+        audit_source_files(files, (2, 42, 26))
