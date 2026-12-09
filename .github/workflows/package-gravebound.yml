@@ -1,5 +1,5 @@
 name: Package Gravebound Android Add-on
-# v2.42.17 locomotion, combat summon radius, follow and animation hotfix (query-based attack animation)
+# v2.42.17 locomotion, Bone Archer rig, follow steering, Thrall atlases and full regression suite
 
 on:
   workflow_dispatch:
