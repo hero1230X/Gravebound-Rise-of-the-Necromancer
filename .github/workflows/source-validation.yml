@@ -39,15 +39,18 @@ jobs:
       - name: Prepare v2.42.23 manifests and owner interaction
         working-directory: source
         run: python tools/prepare_v2_42_23.py --root .
-      - name: Repair unsupported Bedrock Molang attack selectors
+      - name: Repair Bedrock attack selectors with supported Molang variable
         working-directory: source
         run: python tools/prepare_v2_42_24.py --root .
+      - name: Replace unsupported attack query with variable.attack_time
+        working-directory: source
+        run: python tools/prepare_v2_42_25.py --root .
       - name: Paint the approved Skeletal Thrall material atlases
         working-directory: source
         run: python tools/paint_thrall_texture_atlas.py --rp src/RP
       - name: Fail-closed source compatibility and integrity gate
         working-directory: source
-        run: python tools/release_gate.py --root . --version 2.42.24
+        run: python tools/release_gate.py --root . --version 2.42.25
       - name: Check Behavior Pack script syntax
         working-directory: source
         run: node --check src/BP/scripts/main.js
