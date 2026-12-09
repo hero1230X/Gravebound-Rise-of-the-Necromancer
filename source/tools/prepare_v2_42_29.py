@@ -353,6 +353,12 @@ def apply(root:Path)->dict:
     if old in source:source=source.replace(old,new,1)
     elif new not in source:raise ValueError("Expected v2.42.28 startup banner before v2.42.29 preparation")
     main.write_text(source,encoding="utf-8")
+    # Align the manifest-version regression with this release.
+    version_test=root/"tests"/"test_visual_evolution_models.py"
+    if version_test.exists():
+        test_source=version_test.read_text(encoding="utf-8")
+        test_source=test_source.replace("[2,42,28]","[2,42,29]")
+        version_test.write_text(test_source,encoding="utf-8")
     # Fail closed on entity, atlas, client mapping and generated geometry references.
     wraith=read(bp/"entities"/"wraith.json")["minecraft:entity"]
     if "minecraft:behavior.melee_attack" in wraith.get("components",{}):raise ValueError("Wraith melee AI component still present")
