@@ -259,3 +259,18 @@ def test_low_tier_creature_roles_remain_visually_distinct():
     assert 'bone_archer.geo.json' not in warden
     assert 'def warden' in generator and 'def hunter' in generator and 'def colossus' in generator
 # Revalidate widened Warden silhouette and exposed Grave Cleaver geometry.
+
+def test_approved_creature_animations_only_target_existing_rig_bones():
+    animations=json.loads((RP/'animations'/'gravebound.animation.json').read_text(encoding='utf-8'))['animations']
+    for entity in ('skeletal_thrall','crypt_stalker','crypt_guardian'):
+        geometry=json.loads((RP/'models'/'entity'/f'{entity}_approved.geo.json').read_text(encoding='utf-8'))['minecraft:geometry'][0]
+        rig={bone['name'] for bone in geometry['bones']}
+        for action in ('idle','move','attack','hurt'):
+            name=f'animation.gravebound.{entity}.{action}'
+            assert name in animations
+            animated=set(animations[name].get('bones',{}))
+            assert animated <= rig, f'{name} references missing bones: {sorted(animated-rig)}'
+    # Preserve distinct locomotion silhouettes: six-legged hunter vs biped infantry/colossus.
+    assert {'leg_front_l','leg_mid_l','leg_rear_l'} <= set(animations['animation.gravebound.crypt_stalker.move']['bones'])
+    assert {'leg_left','leg_right','arm_left','arm_right'} <= set(animations['animation.gravebound.skeletal_thrall.move']['bones'])
+    assert {'leg_l','leg_r','arm_l','arm_r'} <= set(animations['animation.gravebound.crypt_guardian.move']['bones'])
