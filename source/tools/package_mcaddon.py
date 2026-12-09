@@ -101,7 +101,9 @@ def main():
         assert len(names) == len(set(names)), "Duplicate archive paths"
         bad = z.testzip()
         if bad: raise SystemExit(f"Corrupt ZIP member: {bad}")
-    gate = audit_archive(OUT, EXPECTED)\n    print("FINAL ARTIFACT RELEASE GATE: PASSED", gate)\n    digest = hashlib.sha256(OUT.read_bytes()).hexdigest()
+    gate = audit_archive(OUT, EXPECTED)
+    print("FINAL ARTIFACT RELEASE GATE: PASSED", gate)
+    digest = hashlib.sha256(OUT.read_bytes()).hexdigest()
     print("PACKAGE VERSION: 2.42.24")
     print(f"PACKAGED: {OUT}")
     print(f"SIZE: {OUT.stat().st_size} bytes")
