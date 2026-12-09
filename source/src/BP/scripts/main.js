@@ -2416,7 +2416,7 @@ function hostileNear(entity,radius){
   const owner=String(entity.getDynamicProperty("gravebound:owner")||"");
   const now=world.getAbsoluteTime();
   return entity.dimension.getEntities({location:entity.location,maxDistance:radius})
-    .filter(t=>t.id!==entity.id&&t.typeId!=="minecraft:player"&&!t.hasTag("gb_owned")&&(isHostileEntity(t)||hostileFocusPriority(owner,t,now)>0&&entity.getDynamicProperty("gravebound:hunting_active")===true))
+    .filter(t=>t.id!==entity.id&&t.typeId!=="minecraft:player"&&!t.hasTag("gb_owned")&&(isHostileEntity(t)||(t.hasTag("gb_player_marked_prey")&&hostileFocusPriority(owner,t,now)>0)||(entity.getDynamicProperty("gravebound:hunting_active")===true&&t.hasTag("gb_hunt_prey")&&hostileFocusPriority(owner,t,now)>0)))
     .sort((a,b)=>hostileFocusPriority(owner,b,now)-hostileFocusPriority(owner,a,now)||((String(b.id)===String(entity.getDynamicProperty("gravebound:brain_target")||""))?1:0)-((String(a.id)===String(entity.getDynamicProperty("gravebound:brain_target")||""))?1:0)||distance(a.location,entity.location)-distance(b.location,entity.location));
 }
 function markHostileForPlayer(player,target){
