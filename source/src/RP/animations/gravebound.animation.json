@@ -57,6 +57,13 @@
             0,
             "math.sin(query.anim_time * 1.5) * 2.0"
           ]
+        },
+        "root": {
+          "position": [
+            0,
+            "math.sin(query.anim_time * 2) * 0.06",
+            0
+          ]
         }
       }
     },
@@ -115,6 +122,13 @@
             0,
             0,
             "-8 + math.sin(query.anim_time * 9 + 3.14) * 8"
+          ]
+        },
+        "root": {
+          "position": [
+            0,
+            "math.sin(query.anim_time * 1.8) * 0.04",
+            0
           ]
         }
       }
@@ -247,6 +261,13 @@
               0
             ]
           }
+        },
+        "root": {
+          "position": [
+            0,
+            "math.sin(query.anim_time * 1.8) * 0.04",
+            0
+          ]
         }
       }
     },
@@ -339,6 +360,13 @@
               0
             ]
           }
+        },
+        "root": {
+          "position": [
+            0,
+            "math.sin(query.anim_time * 1.8) * 0.04",
+            0
+          ]
         }
       }
     },
