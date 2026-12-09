@@ -40,8 +40,10 @@ def test_follow_command_uses_native_owner_pathfinding_without_impulse_competitio
     assert 'syncOwnedUnitFollowBehavior(e,player,command)' in js
     assert 'tameable.tame(player)' in js
     assert 'gravebound:enable_follow_owner' in js and 'gravebound:disable_follow_owner' in js
-    assert 'if(command==="follow")continue; // Native minecraft:behavior.follow_owner owns movement in Follow mode.' in js
-    assert 'terrainAwareLegionTarget(e,requested,now)' in js
+    assert 'function updateOwnedFollowMovement()' in js
+    assert 'system.runInterval(updateOwnedFollowMovement,5)' in js
+    assert 'findLegionNavigationPoint(entity.dimension,player.location.x,player.location.z,player.location.y,entity)' in js
+    assert 'if(d>64&&legionNavigationNeedsRecovery(e,now))' in js
 
 def test_summon_spawns_use_safe_spaced_navigation_points():
     js=(BP/'scripts'/'main.js').read_text(encoding='utf-8')
