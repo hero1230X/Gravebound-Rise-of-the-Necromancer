@@ -28,7 +28,7 @@ jobs:
       - name: Set up Node.js
         uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
         with:
-          node-version: "20"
+          node-version: "22.16.0"
       - name: Install Python test dependencies
         working-directory: source
         run: python -m pip install --disable-pip-version-check pytest==8.3.5 pillow==11.1.0
@@ -50,6 +50,21 @@ jobs:
       - name: Paint the approved Skeletal Thrall material atlases
         working-directory: source
         run: python tools/paint_thrall_texture_atlas.py --rp src/RP
+      - name: Validate with Mojang Minecraft Creator Tools
+        working-directory: source
+        run: |
+          mkdir -p "$RUNNER_TEMP/gravebound-mct/behavior_packs" "$RUNNER_TEMP/gravebound-mct/resource_packs"
+          cp -a src/BP "$RUNNER_TEMP/gravebound-mct/behavior_packs/Gravebound_BP"
+          cp -a src/RP "$RUNNER_TEMP/gravebound-mct/resource_packs/Gravebound_RP"
+          npx --yes @minecraft/creator-tools@0.23.0 validate -i "$RUNNER_TEMP/gravebound-mct" --json --force > "$RUNNER_TEMP/gravebound-mct-report.json"
+      - name: Preserve Creator Tools validation report
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: gravebound-creator-tools-validation-report
+          path: ${{ runner.temp }}/gravebound-mct-report.json
+          if-no-files-found: ignore
+          retention-days: 7
       - name: Fail-closed source compatibility and integrity gate
         working-directory: source
         run: python tools/release_gate.py --root . --version 2.42.25
