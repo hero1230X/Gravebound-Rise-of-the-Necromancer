@@ -98,3 +98,10 @@ def test_unlinked_legacy_crypt_guardian_atlases_are_removed_from_packaging_sourc
     for name in ("crypt_guardian_standard.png", "crypt_guardian_spectral.png",
                  "crypt_guardian_royal.png", "crypt_guardian_corrupted.png"):
         assert not (legacy / name).exists(), name
+    obsolete = (
+        RP / "textures" / "entity" / "crypt_guardian.png",
+        RP / "textures" / "entity" / "variants" / "crypt_guardian_elite.png",
+        RP / "textures" / "entity" / "variants" / "crypt_guardian_champion.png",
+        RP / "textures" / "entity" / "variants" / "crypt_guardian_legendary.png",
+    )
+    assert all(not path.exists() for path in obsolete)

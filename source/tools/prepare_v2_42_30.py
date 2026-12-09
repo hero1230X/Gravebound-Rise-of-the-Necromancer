@@ -79,6 +79,15 @@ def prepare_textures(rp: Path):
     # Keep the generated 256x256 rank/evolution variants as the only shipped Guardian atlases.
     for old_name in ("crypt_guardian_standard.png", "crypt_guardian_spectral.png", "crypt_guardian_royal.png", "crypt_guardian_corrupted.png"):
         (source_dir / old_name).unlink(missing_ok=True)
+    # Remove older unreferenced atlases superseded by the active rank/evolution mapping.
+    obsolete = (
+        rp / "textures" / "entity" / "crypt_guardian.png",
+        rp / "textures" / "entity" / "variants" / "crypt_guardian_elite.png",
+        rp / "textures" / "entity" / "variants" / "crypt_guardian_champion.png",
+        rp / "textures" / "entity" / "variants" / "crypt_guardian_legendary.png",
+    )
+    for path in obsolete:
+        path.unlink(missing_ok=True)
 
 def prepare_geometry(rp: Path):
     path = rp / "models" / "entity" / "crypt_guardian_approved.geo.json"
