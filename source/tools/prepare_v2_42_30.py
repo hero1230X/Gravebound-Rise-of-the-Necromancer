@@ -196,7 +196,7 @@ def prepare_animations(rp: Path):
     }
     write(path, data)
 
-def prepare_rank_properties(bp: Path):
+def prepare_rank_properties(bp: Path, rp: Path):
     path = bp / "entities" / "crypt_guardian.json"
     data = read(path)
     entity = data["minecraft:entity"]
@@ -223,6 +223,48 @@ def prepare_rank_properties(bp: Path):
             "gravebound:legendary_ward": legendary,
         })
     write(path, data)
+
+    # Grave Knight was added in the previous batch and shares this package gate.
+    # Its rank aura gates use the same synchronized-property approach as Crypt Guardian.
+    knight_path = bp / "entities" / "grave_knight.json"
+    knight_data = read(knight_path)
+    knight_entity = knight_data["minecraft:entity"]
+    knight_properties = knight_entity["description"].setdefault("properties", {})
+    knight_properties.update({
+        "gravebound:champion_ward": {"type": "bool", "default": False, "client_sync": True},
+        "gravebound:legendary_ward": {"type": "bool", "default": False, "client_sync": True},
+    })
+    knight_events = {
+        "gravebound:set_elite": (False, False),
+        "gravebound:set_champion": (True, False),
+        "gravebound:set_legendary": (False, True),
+        "gravebound:appearance_champion_ravager": (True, False),
+        "gravebound:appearance_legendary_ravager": (False, True),
+        "gravebound:appearance_champion_oathbreaker": (True, False),
+        "gravebound:appearance_legendary_oathbreaker": (False, True),
+    }
+    for event_name, (champion, legendary) in knight_events.items():
+        if event_name not in knight_entity.get("events", {}):
+            raise ValueError(f"Grave Knight rank event missing: {event_name}")
+        knight_entity["events"][event_name].setdefault("set_property", {}).update({
+            "gravebound:champion_ward": champion,
+            "gravebound:legendary_ward": legendary,
+        })
+    write(knight_path, knight_data)
+
+    knight_client_path = rp / "entity" / "grave_knight.entity.json"
+    knight_client = read(knight_client_path)
+    knight_description = knight_client["minecraft:client_entity"]["description"]
+    knight_animate = knight_description.setdefault("scripts", {}).setdefault("animate", [])
+    knight_animate[:] = [
+        entry for entry in knight_animate
+        if not (isinstance(entry, dict) and ("champion_aura" in entry or "legendary_aura" in entry))
+    ]
+    knight_animate.extend((
+        {"champion_aura": "query.property('gravebound:champion_ward')"},
+        {"legendary_aura": "query.property('gravebound:legendary_ward')"},
+    ))
+    write(knight_client_path, knight_client)
 
 def prepare_behavior(root: Path):
     bp = root / "src" / "BP"
@@ -280,7 +322,7 @@ def apply(root: Path):
     prepare_particles(rp)
     prepare_client_entity(rp)
     prepare_animations(rp)
-    prepare_rank_properties(root / "src" / "BP")
+    prepare_rank_properties(root / "src" / "BP", rp)
     prepare_behavior(root)
     gate_path = root / "tools" / "release_gate.py"
     gate_text = gate_path.read_text(encoding="utf-8")
