@@ -264,6 +264,30 @@ def audit_localization(files, rp):
 
 
 
+
+def audit_texture_atlases(files, rp):
+    for atlas_name in ("item_texture.json", "terrain_texture.json"):
+        path = f"{rp}/textures/{atlas_name}"
+        if path not in files:
+            fail(f"MISSING TEXTURE ATLAS: {path}")
+        doc = parse_json(files[path], path)
+        expected = "atlas.items" if atlas_name == "item_texture.json" else "atlas.terrain"
+        if doc.get("texture_name") != expected:
+            fail(f"INVALID TEXTURE ATLAS NAME {path}: expected {expected}")
+        texture_data = doc.get("texture_data")
+        if not isinstance(texture_data, dict) or not texture_data:
+            fail(f"INVALID TEXTURE ATLAS DATA: {path}")
+        for alias, entry in texture_data.items():
+            paths = entry.get("textures") if isinstance(entry, dict) else None
+            if not isinstance(paths, list) or not paths:
+                fail(f"TEXTURE ATLAS PATHS MUST BE A NONEMPTY ARRAY: {path}/{alias}")
+            for texture_path in paths:
+                if not isinstance(texture_path, str) or not texture_path.startswith("textures/") or ".." in PurePosixPath(texture_path).parts:
+                    fail(f"INVALID TEXTURE ATLAS PATH: {path}/{alias} -> {texture_path!r}")
+                image_path = f"{rp}/{texture_path}.png"
+                if image_path not in files:
+                    fail(f"MISSING TEXTURE ATLAS IMAGE: {image_path}")
+
 def audit_sound_definitions(files, rp, bp):
     path = f"{rp}/sounds/sound_definitions.json"
     if path not in files:
@@ -425,6 +449,7 @@ def audit_source_files(files, expected_version=None):
     audit_render_controller_links(clients, render_controllers)
     audit_localization(files, rp)
     audit_sound_definitions(files, rp, bp)
+    audit_texture_atlases(files, rp)
     all_rig_animation_checks = 0
     referenced_geometries = set()
     for name, wrapper in clients.items():
