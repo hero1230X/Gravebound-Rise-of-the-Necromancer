@@ -587,6 +587,8 @@ function findLegionSpawnPosition(player,id){
           if(!other||other.id===player.id||other.typeId==="minecraft:player")continue;
           const otherType=String(other.typeId||"");
           if(otherType==="minecraft:item"||otherType==="minecraft:xp_orb"||otherType==="minecraft:area_effect_cloud")continue;
+          // Summoning is a combat action: nearby hostiles must never veto it.
+          if(isHostileEntity(other))continue;
           const gap=distance(point,other.location);
           const otherWidth=legionBodyWidth(other);
           const required=Math.max(1.9,(width+otherWidth)*0.62);
@@ -4679,6 +4681,29 @@ function updateCryptDiscoveries(){
   }
 }
 
+function updateOwnedFollowMovement(){
+  for(const player of world.getAllPlayers()){
+    let units=[];
+    try{units=ownedUnits(player);}catch{continue;}
+    for(const entity of units){
+      try{
+        if(entity.dimension.id!==player.dimension.id)continue;
+        if(String(entity.getDynamicProperty("gravebound:command")||"follow")!=="follow")continue;
+        const dx=player.location.x-entity.location.x,dz=player.location.z-entity.location.z;
+        const d=Math.hypot(dx,dz);
+        if(d<=3.15)continue;
+        const waypoint=terrainAwareLegionTarget(entity,{x:player.location.x,y:player.location.y,z:player.location.z},world.getAbsoluteTime());
+        if(!waypoint)continue;
+        const vx=waypoint.x-entity.location.x,vz=waypoint.z-entity.location.z;
+        const horizontal=Math.max(0.01,Math.hypot(vx,vz));
+        const strength=d>24?0.075:d>12?0.052:d>6?0.034:0.018;
+        const vertical=Math.abs(waypoint.y-entity.location.y)>1.1?0.018:0.002;
+        entity.applyImpulse({x:vx/horizontal*strength,y:vertical,z:vz/horizontal*strength});
+      }catch{}
+    }
+  }
+}
+
 function updateLegion(){
   for(const player of world.getAllPlayers()){
     const p=getProfile(player);updateGraveworkTrials(player,p);const weaving=p.schools.soulweaving||0;const before=p.mana;p.maxMana=RANKS[p.rank].mana+weaving*22;if(p.mana<p.maxMana)p.mana=Math.min(p.maxMana,p.mana+1+weaving);if(before!==p.mana)saveProfile(player,p);
@@ -4713,19 +4738,14 @@ function updateLegion(){
         syncDoctrineAppearance(e);
         if(e.hasTag("gb_temporary")){const until=Number(e.getDynamicProperty("gravebound:temp_until")||0);if(until&&Date.now()>=until){const key=e.getDynamicProperty("gravebound:unit_key");removeRoster(player,key);e.kill();continue;}}
         const command=e.getDynamicProperty("gravebound:command");
-        const nativeFollowReady=syncOwnedUnitFollowBehavior(e,player,command);
+        syncOwnedUnitFollowBehavior(e,player,command);
         if(e.dimension.id===player.dimension.id&&command==="follow"){
           const d=distance(e.location,player.location);
-          // Safe recovery remains as a last resort; ordinary movement belongs to native owner pathfinding.
-          if(!nativeFollowReady&&d>4.2&&d<=30){
-            const requested={x:player.location.x,y:player.location.y,z:player.location.z};
-            const waypoint=terrainAwareLegionTarget(e,requested,now);
-            if(waypoint){
-              const dx=waypoint.x-e.location.x,dz=waypoint.z-e.location.z,horizontal=Math.max(0.01,Math.hypot(dx,dz));
-              try{e.applyImpulse({x:dx/horizontal*0.16,y:Math.abs(waypoint.y-e.location.y)>1?0.025:0.006,z:dz/horizontal*0.16});}catch{}
-            }
+          // Teleport only as stuck recovery at extreme separation, never simply because the player jogged away.
+          if(d>64&&legionNavigationNeedsRecovery(e,now)){
+            const landing=findLegionRecoveryPoint(e,player.location,3.0,5.0);
+            if(landing)e.teleport(landing);
           }
-          if(d>30){const landing=findLegionRecoveryPoint(e,player.location,3.0,5.0);if(landing)e.teleport(landing);}
         }
         if(command==="guard"){
           const guard=e.getDynamicProperty("gravebound:guard_pos");
@@ -4760,6 +4780,7 @@ function updateLegion(){
   }
 }
 system.runInterval(updateLegion,40);
+system.runInterval(updateOwnedFollowMovement,5);
 system.runInterval(updateHuntPacks,80);
 system.runInterval(updateCryptEncounters,40);
 system.runInterval(updateCryptDiscoveries,100);
@@ -4794,4 +4815,4 @@ system.runInterval(naturalCryptSpawn,3600);
 // Cleanup timed units on chunk load as well as during normal ticking.
 world.afterEvents.entityLoad.subscribe(event=>{try{const e=event.entity;if(consumeOwnerEntityPurge(e))return;if(e.hasTag("gb_temporary")){const until=Number(e.getDynamicProperty("gravebound:temp_until")||0);if(until&&Date.now()>=until)e.kill();}}catch{}});
 
-console.warn("[Gravebound] Rise of the Necromancer v2.42.15 initialized. Individual undead evolution, learned tactical instincts, squad-local General commands, role-assigned manoeuvres, role-aware threat scoring, disciplined target commitment, operator administration, persistent crypts, hunting parties, gravework trials, boss patterns, legion coordination and the themed soul dossier are loaded.");
+console.warn("[Gravebound] Rise of the Necromancer v2.42.16 initialized. Individual undead evolution, learned tactical instincts, squad-local General commands, role-assigned manoeuvres, role-aware threat scoring, disciplined target commitment, operator administration, persistent crypts, hunting parties, gravework trials, boss patterns, legion coordination and the themed soul dossier are loaded.");
