@@ -1,5 +1,5 @@
 name: Package Gravebound Android Add-on
-# v2.42.16 locomotion, combat summon radius, follow and animation hotfix
+# v2.42.16 locomotion, combat summon radius, follow and animation hotfix (query-based attack animation)
 
 on:
   workflow_dispatch:
