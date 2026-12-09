@@ -8,6 +8,7 @@ from prepare_v2_42_21 import apply as apply_v221_fixes
 from prepare_v2_42_23 import apply as apply_v223_fixes
 from prepare_v2_42_24 import apply as apply_v224_fixes
 from prepare_v2_42_25 import apply as apply_v225_fixes
+from prepare_v2_42_26 import apply as apply_v226_fixes
 from paint_thrall_texture_atlas import paint as paint_thrall_texture_atlases
 from release_gate import audit_archive
 
@@ -47,6 +48,7 @@ def main():
     apply_v223_fixes(ROOT)
     apply_v224_fixes(ROOT)
     apply_v225_fixes(ROOT)
+    apply_v226_fixes(ROOT)
     paint_thrall_texture_atlases(RP)
     if not BP.is_dir() or not RP.is_dir():
         raise SystemExit("Expected source/src/BP and source/src/RP")
