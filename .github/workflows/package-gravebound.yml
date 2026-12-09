@@ -3,6 +3,7 @@ name: Package Gravebound Android Add-on
 
 on:
   pull_request:
+    branches: [main, "feature/**"]
   workflow_dispatch:
   push:
     branches: [main]
