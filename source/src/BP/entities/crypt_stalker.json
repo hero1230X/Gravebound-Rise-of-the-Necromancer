@@ -191,6 +191,9 @@
         "minecraft:mark_variant": {
           "value": 6
         }
+      },
+      "gravebound:owner_persistent": {
+        "minecraft:persistent": {}
       }
     },
     "components": {
@@ -550,6 +553,13 @@
             "gravebound:visual_spectral_exalted",
             "gravebound:visual_royal_exalted",
             "gravebound:visual_corrupted_exalted"
+          ]
+        }
+      },
+      "gravebound:enable_owner_persistence": {
+        "add": {
+          "component_groups": [
+            "gravebound:owner_persistent"
           ]
         }
       }

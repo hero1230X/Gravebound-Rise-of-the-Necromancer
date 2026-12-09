@@ -540,6 +540,9 @@ function isHostileEntity(e){
   const hostile=["zombie","skeleton","creeper","spider","cave_spider","slime","witch","pillager","vindicator","ravager","guardian","elder_guardian","drowned","husk","stray","phantom","blaze","ghast","magma_cube","hoglin","piglin_brute","enderman","shulker","silverfish","vex","evoker","warden","wither","breeze","bogged","zoglin","zombified_piglin"];
   return hostile.some(x=>id===`minecraft:${x}`);
 }
+const GRAVEBOUND_DESPAWNABLE_OWNER_TYPES=new Set([
+  "gravebound:ashen_revenant","gravebound:crypt_stalker","gravebound:soul_devourer","gravebound:void_revenant"
+]);
 const GRAVEBOUND_OWNABLE_ENTITY_IDS=new Set([
   "gravebound:skeletal_thrall","gravebound:bone_archer","gravebound:grave_knight","gravebound:wraith",
   "gravebound:crypt_guardian","gravebound:death_knight","gravebound:soul_colossus","gravebound:eclipse_abomination",
@@ -612,6 +615,7 @@ function addOwnerData(e,player,key,kind,temporary,boss,imprint){
   e.setDynamicProperty("gravebound:imprint",JSON.stringify(imprint||{quality:"Faint",potential:1,traits:["Faint Echo"]}));
   if(temporary)e.setDynamicProperty("gravebound:temp_until",Date.now()+90000);
   if(boss)e.setDynamicProperty("gravebound:boss_phase",1);
+  if(GRAVEBOUND_DESPAWNABLE_OWNER_TYPES.has(String(e.typeId||"")))e.triggerEvent("gravebound:enable_owner_persistence");
   if(!syncOwnedUnitFollowBehavior(e,player,"follow"))throw new Error("Could not bind the undead to its summoner for follow navigation.");
 }
 function spawnUnit(player,id,opts={}){
@@ -4834,4 +4838,4 @@ system.runInterval(naturalCryptSpawn,3600);
 // Cleanup timed units on chunk load as well as during normal ticking.
 world.afterEvents.entityLoad.subscribe(event=>{try{const e=event.entity;if(consumeOwnerEntityPurge(e))return;if(e.hasTag("gb_temporary")){const until=Number(e.getDynamicProperty("gravebound:temp_until")||0);if(until&&Date.now()>=until)e.kill();}}catch{}});
 
-console.warn("[Gravebound] Rise of the Necromancer v2.42.16 initialized. Individual undead evolution, learned tactical instincts, squad-local General commands, role-assigned manoeuvres, role-aware threat scoring, disciplined target commitment, operator administration, persistent crypts, hunting parties, gravework trials, boss patterns, legion coordination and the themed soul dossier are loaded.");
+console.warn("[Gravebound] Rise of the Necromancer v2.42.18 initialized. Individual undead evolution, learned tactical instincts, squad-local General commands, role-assigned manoeuvres, role-aware threat scoring, disciplined target commitment, operator administration, persistent crypts, hunting parties, gravework trials, boss patterns, legion coordination and the themed soul dossier are loaded.");
