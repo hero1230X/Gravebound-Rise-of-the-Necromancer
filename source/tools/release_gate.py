@@ -290,6 +290,11 @@ def audit_sound_definitions(files, rp, bp):
             sound_name = entry if isinstance(entry, str) else entry.get("name") if isinstance(entry, dict) else None
             if not isinstance(sound_name, str) or not sound_name.startswith("sounds/") or ".." in PurePosixPath(sound_name).parts:
                 fail(f"INVALID SOUND FILE PATH: {event_id} -> {entry!r}")
+            if isinstance(entry, dict):
+                for field in ("pitch", "volume"):
+                    value = entry.get(field, 1.0)
+                    if not isinstance(value, (int, float)) or value <= 0:
+                        fail(f"INVALID SOUND {field.upper()}: {event_id} -> {entry!r}")
             matches = [f"{rp}/{sound_name}{ext}" for ext in (".ogg", ".wav", ".fsb") if f"{rp}/{sound_name}{ext}" in files]
             if len(matches) != 1:
                 fail(f"MISSING OR AMBIGUOUS SOUND ASSET: {event_id} -> {sound_name}")
