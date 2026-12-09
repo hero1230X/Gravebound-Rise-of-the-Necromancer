@@ -473,6 +473,16 @@ def main():
             bounds={"skeletal_thrall":(4.8,7.0,1.25),"crypt_stalker":(5.2,5.8,0.95),"crypt_guardian":(6.2,8.8,1.55)}[entity]
             geos.append(doc(entity,"evolution_"+evo,build(rank,style),bounds))
         (MODELS/f"{entity}_approved.geo.json").write_text(json.dumps({"format_version":"1.12.0","minecraft:geometry":geos},indent=2)+"\n")
+    # Approved full-body rigs now own every rank and evolution geometry for
+    # these three entities. Remove legacy files that publish the same geometry
+    # identifiers with older skeletons; duplicate identifiers make Bedrock
+    # resolve the wrong rig and leave the new animation tracks inert.
+    for entity in ("skeletal_thrall","crypt_stalker","crypt_guardian"):
+        for form in ("elite","champion","legendary","evolution"):
+            legacy=MODELS/f"{entity}_{form}.geo.json"
+            if legacy.exists():
+                legacy.unlink()
+
     data=json.loads(ANIM.read_text()); animations=data.setdefault("animations",{})
     specs={
     "skeletal_thrall":{
