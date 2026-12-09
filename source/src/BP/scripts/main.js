@@ -118,6 +118,42 @@ function applyDoctrineAppearance(entity,pathId,rank){
     return true;
   }catch(e){console.warn(`[Gravebound] appearance ${path.id}: ${e}`);return false;}
 }
+function syncRankAppearance(entity){
+  try{
+    if(!entity||!entity.isValid||entity.hasTag("gb_boss")||entity.hasTag("gb_temporary"))return false;
+    const rank=Math.max(0,Math.min(3,Number(entity.getDynamicProperty("gravebound:rank")||0)));
+    if(rank===0)return true;
+    const pathId=String(entity.getDynamicProperty("gravebound:ascension_path")||"");
+    const path=ASCENSION_PATHS.find(x=>x.id===pathId);
+    const pathIndex=rank>=2&&path&&path.roleKey===legionCombatRole(entity)?ASCENSION_PATHS.findIndex(x=>x.id===pathId):-1;
+    const expected=rank>=2&&pathIndex>=0?(rank===2?10:30)+pathIndex:rank;
+    let current=-1;
+    try{current=Number(entity.getComponent("minecraft:variant")?.value??-1);}catch{}
+    const saved=Number(entity.getDynamicProperty("gravebound:rank_visual")??-1);
+    if(current===expected){
+      if(saved!==expected)entity.setDynamicProperty("gravebound:rank_visual",expected);
+      return true;
+    }
+    if(rank===1)entity.triggerEvent("gravebound:set_elite");
+    else if(rank===2){
+      entity.triggerEvent("gravebound:set_champion");
+      if(pathIndex>=0)applyDoctrineAppearance(entity,pathId,rank);
+    }else if(rank===3){
+      entity.triggerEvent("gravebound:set_legendary");
+      if(pathIndex>=0)applyDoctrineAppearance(entity,pathId,rank);
+    }
+    let applied=-1;
+    try{applied=Number(entity.getComponent("minecraft:variant")?.value??-1);}catch{}
+    if(applied===expected){
+      entity.setDynamicProperty("gravebound:rank_visual",expected);
+      return true;
+    }
+    return false;
+  }catch(e){
+    console.warn(`[Gravebound] rank appearance sync failed: ${e}`);
+    return false;
+  }
+}
 function syncDoctrineAppearance(entity){
   try{
     if(!entity||!entity.isValid||entity.hasTag("gb_boss")||entity.hasTag("gb_temporary"))return;
@@ -620,7 +656,7 @@ function findLegionSpawnPosition(player,id){
 function addOwnerData(e,player,key,kind,temporary,boss,imprint){
   e.addTag(ownerTag(player));e.addTag(unitTag(key));e.addTag(temporary?"gb_temporary":boss?"gb_boss":"gb_legion");e.addTag("gb_owned");
   e.setDynamicProperty("gravebound:owner",player.id);e.setDynamicProperty("gravebound:unit_key",key);e.setDynamicProperty("gravebound:unit_type",kind);
-  e.setDynamicProperty("gravebound:rank",0);e.setDynamicProperty("gravebound:command","follow");e.setDynamicProperty("gravebound:squad",0);
+  e.setDynamicProperty("gravebound:rank",0);e.setDynamicProperty("gravebound:rank_visual",0);e.setDynamicProperty("gravebound:command","follow");e.setDynamicProperty("gravebound:squad",0);
   e.setDynamicProperty("gravebound:imprint",JSON.stringify(imprint||{quality:"Faint",potential:1,traits:["Faint Echo"]}));
   if(temporary)e.setDynamicProperty("gravebound:temp_until",Date.now()+90000);
   if(boss)e.setDynamicProperty("gravebound:boss_phase",1);
@@ -946,6 +982,7 @@ function evolveUnit(player,e,chosenPathId=null){
     e.setDynamicProperty("gravebound:imprint",JSON.stringify(combined));e.setDynamicProperty("gravebound:rank",next);
     applyImprint(e,combined,p);
     e.triggerEvent(next===1?"gravebound:set_elite":next===2?"gravebound:set_champion":"gravebound:set_legendary");
+    syncRankAppearance(e);
     if(next>=2)applyDoctrineAppearance(e,String(e.getDynamicProperty("gravebound:ascension_path")||""),next);
     const rec=p.units.find(x=>x.key===e.getDynamicProperty("gravebound:unit_key"));if(rec){rec.rank=next;if(next===2)rec.ascensionPath=chosenPath.id;rec.mutations=combined.mutations||[];}
     const awakened=recordSoulMutations(p,e,combined.mutations,prior);
@@ -4929,6 +4966,7 @@ function updateLegion(){
             if(now-lastBattleXP>=200){grantUnitExperience(e,"battle",1);e.setDynamicProperty("gravebound:unit_xp_last_battle_tick",now);}
           }else if(wasInBattle)e.setDynamicProperty("gravebound:unit_battle_active",false);
         }
+        syncRankAppearance(e);
         syncDoctrineAppearance(e);
         if(e.hasTag("gb_temporary")){const until=Number(e.getDynamicProperty("gravebound:temp_until")||0);if(until&&Date.now()>=until){const key=e.getDynamicProperty("gravebound:unit_key");removeRoster(player,key);e.kill();continue;}}
         const command=e.getDynamicProperty("gravebound:command");
