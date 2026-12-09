@@ -63,8 +63,8 @@ jobs:
       - name: Upload installable add-on
         uses: actions/upload-artifact@v4
         with:
-          name: Gravebound-v2.42.24-Android-mcaddon
-          path: source/dist/Gravebound_Rise_of_the_Necromancer_v2.42.24.mcaddon
+          name: Gravebound-v2.42.25-Android-mcaddon
+          path: source/dist/Gravebound_Rise_of_the_Necromancer_v2.42.25.mcaddon
           if-no-files-found: error
           retention-days: 30
 # Recheck v2.42.24 movement, close summoning and animation compatibility.
