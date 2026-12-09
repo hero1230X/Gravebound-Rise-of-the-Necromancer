@@ -258,3 +258,4 @@ def test_low_tier_creature_roles_remain_visually_distinct():
         assert token in colossus
     assert 'bone_archer.geo.json' not in warden
     assert 'def warden' in generator and 'def hunter' in generator and 'def colossus' in generator
+# Revalidate widened Warden silhouette and exposed Grave Cleaver geometry.
