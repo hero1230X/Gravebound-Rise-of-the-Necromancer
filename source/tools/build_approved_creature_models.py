@@ -81,7 +81,7 @@ def apply_bone_archer_palette(entity,bones):
     return bones
 
 def warden(rank=0,evo="standard"):
-    accent={"standard":"glow","spectral":"glow","royal":"gold","corrupted":"red"}[evo]
+    accent={"standard":"purple","spectral":"purple","royal":"gold","corrupted":"red"}[evo]
     bones=[
       bone("root",(0,0,0)),
       bone("torso",(0,19,0),"root",[
@@ -147,6 +147,47 @@ def warden(rank=0,evo="standard"):
         cube((1,3,4),(3,11,2),"cloth",(0,0,-9)),
         cube((-4,19,4),(3,6,2),"leather"),
         cube((2,18,4),(3,7,2),"cloth")])]
+    # Fine armour construction follows the Bone Archer's layered model language.
+    # These are narrow fitted plates, straps and cloth pieces, not extra bone blocks.
+    bones += [
+      bone("neck_guard",(0,26,-3),"torso",[
+        cube((-2,25,-4),(4,3,2),"black"),
+        cube((-4,24,-4),(8,2,2),"iron"),
+        cube((-3,27,-4),(6,1,2),"leather")]),
+      bone("weapon_pauldron",(-5,23,0),"torso",[
+        cube((-8,21,-3),(5,4,5),"iron",(0,0,-12)),
+        cube((-9,20,-2),(3,2,4),"silver",(0,0,-10)),
+        cube((-7,24,-3),(4,2,5),"black")]),
+      bone("wrapped_pauldron",(5,23,0),"torso",[
+        cube((4,21,-2),(4,3,4),"leather",(0,0,10)),
+        cube((5,20,-2),(3,2,4),"cloth"),
+        cube((4,24,-1),(4,1,3),"silver")]),
+      bone("pelvis_belt",(0,10,0),"torso",[
+        cube((-4,9,-4),(8,2,2),"leather"),
+        cube((-1,9,-5),(2,2,1),"gold"),
+        cube((-5,8,-3),(2,3,2),"iron"),
+        cube((3,8,-3),(2,3,2),"iron")]),
+      bone("tasset_left",(3,9,0),"torso",[
+        cube((1,4,-5),(3,7,1),"cloth",(0,0,5)),
+        cube((1,5,-6),(2,5,1),"leather"),
+        cube((2,3,-5),(2,2,1),"iron")]),
+      bone("tasset_right",(-3,9,0),"torso",[
+        cube((-4,4,-5),(3,7,1),"cloth",(0,0,-8)),
+        cube((-4,5,-6),(2,5,1),"leather"),
+        cube((-5,3,-5),(2,2,1),"iron")]),
+      bone("greave_left",(3,8,0),"leg_left",[
+        cube((1,5,-4),(4,4,2),"iron"),
+        cube((1,2,-4),(4,4,2),"leather"),
+        cube((0,1,-5),(5,2,2),"silver")]),
+      bone("greave_right",(-3,8,0),"leg_right",[
+        cube((-5,5,-4),(4,4,2),"leather"),
+        cube((-5,2,-4),(4,4,2),"iron"),
+        cube((-6,1,-5),(5,2,2),"silver")]),
+      bone("weapon_gauntlet",(-8,12,0),"arm_right",[
+        cube((-9,11,-5),(4,3,2),"iron"),
+        cube((-10,9,-5),(2,3,2),"silver"),
+        cube((-8,9,-5),(2,3,2),"iron"),
+        cube((-9,8,-5),(3,1,2),"gold")])]
     # The Bound Warden is a burial soldier, not a full skeleton: the skull,
     # a few joints and one exposed forearm remain visible beneath fitted armour.
     if rank>=1:
@@ -190,7 +231,7 @@ def warden(rank=0,evo="standard"):
       cube((-13,9,-8),(3,2,1),"black")]
     return reshape(apply_bone_archer_palette("warden",bones),0.94,1.18,0.96)
 def hunter(rank=0,evo="standard"):
-    accent={"standard":"glow","spectral":"glow","royal":"gold","corrupted":"red"}[evo]
+    accent={"standard":"purple","spectral":"purple","royal":"gold","corrupted":"red"}[evo]
     bones=[bone("root",(0,0,0)),
       bone("thorax",(0,13,0),"root",[
         cube((-5,10,-8),(10,7,17),"black"),cube((-4,12,-9),(8,4,18),"bone"),
@@ -322,7 +363,7 @@ def hunter(rank=0,evo="standard"):
       cube((-5,11,6),(2,1,8),"shadow"),cube((3,11,6),(2,1,8),"shadow")]
     return reshape(apply_bone_archer_palette("hunter",bones),0.82,0.90,1.52)
 def colossus(rank=0,evo="standard"):
-    accent={"standard":"glow","spectral":"glow","royal":"gold","corrupted":"red"}[evo]
+    accent={"standard":"purple","spectral":"purple","royal":"gold","corrupted":"red"}[evo]
     bones=[bone("root",(0,0,0)),
       bone("spine",(0,20,0),"root",[cube((-2,8,-2),(4,27,4),"bone"),cube((-3,25,1),(6,8,2),"iron")]),
       bone("ossuary_arch",(0,29,0),"spine",[cube((-8,27,2),(3,17,3),"stone"),cube((5,27,2),(3,17,3),"stone"),cube((-8,42,2),(16,3,3),"stone"),cube((-10,39,1),(3,6,3),"bone2"),cube((7,39,1),(3,6,3),"bone2")]),
