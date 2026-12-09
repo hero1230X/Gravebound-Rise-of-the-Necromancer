@@ -1,4 +1,5 @@
 name: Package Gravebound Android Add-on
+# v2.42.16 locomotion, follow and animation hotfix
 
 on:
   workflow_dispatch:
