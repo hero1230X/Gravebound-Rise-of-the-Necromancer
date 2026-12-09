@@ -5,7 +5,7 @@ This is a static compatibility/integrity gate, not a substitute for launching
 Minecraft Bedrock. Every check is deterministic and blocks release on failure.
 """
 from __future__ import annotations
-import argparse, io, json, re, struct, zipfile
+import argparse, io, json, re, struct, zipfile, uuid
 from pathlib import Path, PurePosixPath
 
 PACKS = {"BP": "Gravebound_BP", "RP": "Gravebound_RP"}
@@ -69,6 +69,7 @@ def json_files(files):
 
 def manifest_check(jsons, expected_version=None):
     manifests = {}
+    global_uuids = []
     for pack in PACKS.values():
         name = f"{pack}/manifest.json"
         if name not in jsons:
@@ -87,11 +88,20 @@ def manifest_check(jsons, expected_version=None):
             fail(f"MANIFEST MODULES MISSING {name}: {required-module_types}")
         if len(uuids) != len(set(uuids)):
             fail(f"DUPLICATE UUID IN {name}")
+        for value in uuids:
+            try:
+                uuid.UUID(value)
+            except Exception:
+                fail(f"INVALID UUID IN {name}: {value!r}")
+            global_uuids.append(value)
         manifests[pack] = m
+    if len(global_uuids) != len(set(global_uuids)):
+        fail("UUID COLLISION ACROSS BEHAVIOR/RESOURCE PACK MANIFESTS")
     bp, rp = manifests["Gravebound_BP"], manifests["Gravebound_RP"]
     rp_uuid = rp["header"]["uuid"]
-    if not any(d.get("uuid") == rp_uuid and d.get("version") == rp["header"]["version"] for d in bp.get("dependencies", [])):
-        fail("BP DOES NOT DEPEND ON THE MATCHING RP UUID + VERSION")
+    matching_rp = [d for d in bp.get("dependencies", []) if d.get("uuid") == rp_uuid and d.get("version") == rp["header"]["version"]]
+    if len(matching_rp) != 1:
+        fail("BP MUST DEPEND EXACTLY ONCE ON THE MATCHING RP UUID + VERSION")
     for module, version in (("@minecraft/server", "2.11.0"), ("@minecraft/server-ui", "2.3.0")):
         if not any(d.get("module_name") == module and d.get("version") == version for d in bp.get("dependencies", [])):
             fail(f"MISSING/WRONG SCRIPT API DEPENDENCY: {module} {version}")
@@ -463,11 +473,32 @@ def audit_archive(path: Path, expected_version=None):
             names = [i.filename for i in infos]
             if len(names) != len(set(names)):
                 fail("FINAL MCADDON CONTAINS DUPLICATE ZIP PATHS")
-            if z.testzip():
-                fail(f"CORRUPT ZIP MEMBER: {z.testzip()}")
+            if len(infos) > 5000 or sum(i.file_size for i in infos) > 268435456:
+                fail("FINAL MCADDON EXCEEDS SAFE ARCHIVE LIMITS")
+            lowered = {}
+            for info in infos:
+                member = PurePosixPath(info.filename)
+                if member.is_absolute() or ".." in member.parts or "\\" in info.filename:
+                    fail(f"UNSAFE ZIP MEMBER PATH: {info.filename}")
+                key = info.filename.casefold()
+                if key in lowered and lowered[key] != info.filename:
+                    fail(f"CASE-COLLIDING ZIP PATHS: {lowered[key]} / {info.filename}")
+                lowered[key] = info.filename
+                if info.flag_bits & 0x1:
+                    fail(f"ENCRYPTED ZIP MEMBER NOT ALLOWED: {info.filename}")
+                mode = (info.external_attr >> 16) & 0o170000
+                if mode == 0o120000:
+                    fail(f"SYMLINK ZIP MEMBER NOT ALLOWED: {info.filename}")
+                if info.file_size > 67108864:
+                    fail(f"ZIP MEMBER TOO LARGE: {info.filename}")
+                if info.file_size > 1048576 and info.compress_size and info.file_size / info.compress_size > 200:
+                    fail(f"SUSPICIOUS ZIP COMPRESSION RATIO: {info.filename}")
+            bad = z.testzip()
+            if bad:
+                fail(f"CORRUPT ZIP MEMBER: {bad}")
             if "Gravebound_BP/manifest.json" not in names or "Gravebound_RP/manifest.json" not in names:
                 fail("FINAL MCADDON DOES NOT CONTAIN BOTH PACK ROOTS")
-            if any(i.file_size == 0 for i in infos):
+            if any(i.file_size == 0 for i in infos if not i.is_dir()):
                 fail("FINAL MCADDON CONTAINS EMPTY FILES")
             files = {i.filename: z.read(i) for i in infos if not i.is_dir()}
     except zipfile.BadZipFile as exc:
