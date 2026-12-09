@@ -84,7 +84,7 @@ def test_mct_report_rejects_test_fail_even_if_error_counter_is_zero(tmp_path):
 
 def test_mct_report_rejects_empty_project_list(tmp_path):
     path = tmp_path / "report.json"
-    path.write_text(json.dumps({"command": "validate", "projects": [], "errors": 0}), encoding="utf-8")
+    path.write_text(json.dumps({"schemaVersion": "1.0.0", "command": "validate", "projects": [], "errors": 0}), encoding="utf-8")
     with pytest.raises(ValueError, match="did not validate any projects"):
         inspect_report(path)
 
