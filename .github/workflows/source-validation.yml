@@ -55,7 +55,7 @@ jobs:
       - name: Enforce disciplined owned AI and prepare v2.42.27
         working-directory: source
         run: python tools/prepare_v2_42_27.py --root .
-      - name: Prepare v2.42.30 prey-aware combat and hunting squads
+      - name: Prepare v2.42.28 prey-aware combat and hunting squads
         working-directory: source
         run: python tools/prepare_v2_42_28.py --root .
       - name: Prepare v2.42.30 Crypt Guardian rank materials and ward effects

@@ -48,8 +48,26 @@ def test_crypt_guardian_live_auras_are_rank_gated_and_species_specific():
     assert client["animations"]["champion_aura"] == "animation.gravebound.crypt_guardian.champion_aura"
     assert client["animations"]["legendary_aura"] == "animation.gravebound.crypt_guardian.legendary_aura"
     conditions = {next(iter(entry)): next(iter(entry.values())) for entry in client["scripts"]["animate"] if isinstance(entry, dict)}
-    assert conditions["champion_aura"] == "query.variant == 2 || query.variant == 12 || query.variant == 13"
-    assert conditions["legendary_aura"] == "query.variant == 3 || query.variant == 32 || query.variant == 33"
+    assert conditions["champion_aura"] == "query.property('gravebound:champion_ward')"
+    assert conditions["legendary_aura"] == "query.property('gravebound:legendary_ward')"
+    behavior = json.loads((BP / "entities" / "crypt_guardian.json").read_text())["minecraft:entity"]
+    properties = behavior["description"]["properties"]
+    assert properties["gravebound:champion_ward"] == {"type": "bool", "default": False, "client_sync": True}
+    assert properties["gravebound:legendary_ward"] == {"type": "bool", "default": False, "client_sync": True}
+    expected_events = {
+        "gravebound:set_elite": (False, False),
+        "gravebound:set_champion": (True, False),
+        "gravebound:set_legendary": (False, True),
+        "gravebound:appearance_champion_bastion": (True, False),
+        "gravebound:appearance_legendary_bastion": (False, True),
+        "gravebound:appearance_champion_grave_sentinel": (True, False),
+        "gravebound:appearance_legendary_grave_sentinel": (False, True),
+    }
+    for event, (champion, legendary) in expected_events.items():
+        assert behavior["events"][event]["set_property"] == {
+            "gravebound:champion_ward": champion,
+            "gravebound:legendary_ward": legendary,
+        }
     for key, effect in (
         ("animation.gravebound.crypt_guardian.champion_aura", "crypt_guardian_champion_ward"),
         ("animation.gravebound.crypt_guardian.legendary_aura", "crypt_guardian_legendary_ward"),
@@ -73,3 +91,10 @@ def test_crypt_guardian_particle_assets_resolve_and_behavior_uses_soul_visuals()
         assert (RP / (texture + ".png")).is_file()
     script = (BP / "scripts" / "main.js").read_text()
     assert 'particle(dim,legendary?"void_rift":"soul_mote"' in script
+    assert '"property": "entity"' in (ROOT / "tools" / "release_gate.py").read_text()
+
+def test_unlinked_legacy_crypt_guardian_atlases_are_removed_from_packaging_source():
+    legacy = RP / "textures" / "entity" / "remodel_low_tier"
+    for name in ("crypt_guardian_standard.png", "crypt_guardian_spectral.png",
+                 "crypt_guardian_royal.png", "crypt_guardian_corrupted.png"):
+        assert not (legacy / name).exists(), name

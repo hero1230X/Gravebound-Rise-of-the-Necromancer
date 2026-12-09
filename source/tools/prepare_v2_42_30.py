@@ -75,6 +75,10 @@ def prepare_textures(rp: Path):
         if not source.is_file():
             raise FileNotFoundError(f"Crypt Guardian source atlas missing: {source}")
         recolor_texture(source, output / target_name, style)
+    # These original atlas paths are no longer referenced by the Crypt Guardian client entity.
+    # Keep the generated 256x256 rank/evolution variants as the only shipped Guardian atlases.
+    for old_name in ("crypt_guardian_standard.png", "crypt_guardian_spectral.png", "crypt_guardian_royal.png", "crypt_guardian_corrupted.png"):
+        (source_dir / old_name).unlink(missing_ok=True)
 
 def prepare_geometry(rp: Path):
     path = rp / "models" / "entity" / "crypt_guardian_approved.geo.json"
@@ -165,12 +169,11 @@ def prepare_client_entity(rp: Path):
         "legendary_aura": "animation.gravebound.crypt_guardian.legendary_aura",
     })
     animate = description.setdefault("scripts", {}).setdefault("animate", [])
-    for entry in (
-        {"champion_aura": "query.variant == 2 || query.variant == 12 || query.variant == 13"},
-        {"legendary_aura": "query.variant == 3 || query.variant == 32 || query.variant == 33"},
-    ):
-        if entry not in animate:
-            animate.append(entry)
+    animate[:] = [entry for entry in animate if not (isinstance(entry, dict) and ("champion_aura" in entry or "legendary_aura" in entry))]
+    animate.extend((
+        {"champion_aura": "query.property('gravebound:champion_ward')"},
+        {"legendary_aura": "query.property('gravebound:legendary_ward')"},
+    ))
     write(path, data)
 
 def prepare_animations(rp: Path):
@@ -191,6 +194,34 @@ def prepare_animations(rp: Path):
             "0.6": {"effect": "crypt_guardian_legendary_ward", "locator": "crypt_guardian_core"},
         }
     }
+    write(path, data)
+
+def prepare_rank_properties(bp: Path):
+    path = bp / "entities" / "crypt_guardian.json"
+    data = read(path)
+    entity = data["minecraft:entity"]
+    properties = entity["description"].setdefault("properties", {})
+    properties.update({
+        "gravebound:champion_ward": {"type": "bool", "default": False, "client_sync": True},
+        "gravebound:legendary_ward": {"type": "bool", "default": False, "client_sync": True},
+    })
+    event_values = {
+        "gravebound:set_elite": (False, False),
+        "gravebound:set_champion": (True, False),
+        "gravebound:set_legendary": (False, True),
+        "gravebound:appearance_champion_bastion": (True, False),
+        "gravebound:appearance_legendary_bastion": (False, True),
+        "gravebound:appearance_champion_grave_sentinel": (True, False),
+        "gravebound:appearance_legendary_grave_sentinel": (False, True),
+    }
+    events = entity.get("events", {})
+    for name, (champion, legendary) in event_values.items():
+        if name not in events:
+            raise ValueError(f"Crypt Guardian rank event missing: {name}")
+        events[name].setdefault("set_property", {}).update({
+            "gravebound:champion_ward": champion,
+            "gravebound:legendary_ward": legendary,
+        })
     write(path, data)
 
 def prepare_behavior(root: Path):
@@ -249,7 +280,16 @@ def apply(root: Path):
     prepare_particles(rp)
     prepare_client_entity(rp)
     prepare_animations(rp)
+    prepare_rank_properties(root / "src" / "BP")
     prepare_behavior(root)
+    gate_path = root / "tools" / "release_gate.py"
+    gate_text = gate_path.read_text(encoding="utf-8")
+    query_anchor = '    "modified_move_speed": "entity",'
+    if '"property": "entity"' not in gate_text:
+        if query_anchor not in gate_text:
+            raise ValueError("Release-gate Molang property-query anchor not found")
+        gate_text = gate_text.replace(query_anchor, query_anchor + '\n    "property": "entity",', 1)
+        gate_path.write_text(gate_text, encoding="utf-8")
     prepare_manifests(root)
     # Keep version assertions synchronized with the prepared source.
     for test in (root / "tests").glob("*.py"):
