@@ -197,3 +197,5 @@ def test_published_localization_files_are_valid_single_line_key_value_entries():
 # Validate the rebuilt six-joint Hunter appendage rig.
 
 # Verify final Hunter leg attachment geometry.
+
+# Validate latest inboard Hunter hip sockets.
