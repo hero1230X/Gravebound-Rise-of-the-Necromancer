@@ -5,6 +5,7 @@ The release gate is deliberately stricter than JSON parsing. It is run against p
 ## What blocks a release
 
 - Invalid JSON, missing pack roots, malformed manifests, UUID collisions, dependency mismatches, missing script entry points, or mismatched BP/RP entity identifiers.
+- A missing or stale startup log version; the startup banner must exactly match the BP/RP manifest release version.
 - Molang query names outside the reviewed Bedrock allowlist, or queries used outside their supported content context. New queries require a documented Bedrock-version reference and a negative/positive regression test.
 - Missing or duplicate geometry, animation, animation-controller or render-controller identifiers; invalid bone sizes, missing parents or parent cycles.
 - Any animation alias that animates fewer than 40% of its target bones (with a minimum of two, where available) in any geometry form available to that entity.
