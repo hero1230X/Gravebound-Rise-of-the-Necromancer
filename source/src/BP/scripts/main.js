@@ -4692,8 +4692,8 @@ function updateOwnedFollowMovement(){
         const dx=player.location.x-entity.location.x,dz=player.location.z-entity.location.z;
         const d=Math.hypot(dx,dz);
         if(d<=3.15)continue;
-        const waypoint=terrainAwareLegionTarget(entity,{x:player.location.x,y:player.location.y,z:player.location.z},world.getAbsoluteTime());
-        if(!waypoint)continue;
+        const waypoint=findLegionNavigationPoint(entity.dimension,player.location.x,player.location.z,player.location.y,entity)
+          ||{x:player.location.x,y:player.location.y,z:player.location.z};
         const vx=waypoint.x-entity.location.x,vz=waypoint.z-entity.location.z;
         const horizontal=Math.max(0.01,Math.hypot(vx,vz));
         const strength=d>24?0.075:d>12?0.052:d>6?0.034:0.018;
