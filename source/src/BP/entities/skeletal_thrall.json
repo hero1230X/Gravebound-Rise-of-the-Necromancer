@@ -115,10 +115,10 @@
       },
       "gravebound:follow_owner": {
         "minecraft:behavior.follow_owner": {
-          "priority": 5,
-          "speed_multiplier": 1.35,
-          "start_distance": 4.0,
-          "stop_distance": 2.6,
+          "priority": 4,
+          "speed_multiplier": 1.45,
+          "start_distance": 3.2,
+          "stop_distance": 2.5,
           "can_teleport": false,
           "max_distance": 64
         }
@@ -174,7 +174,7 @@
         "height": 1.35
       },
       "minecraft:movement": {
-        "value": 0.25
+        "value": 0.3
       },
       "minecraft:physics": {},
       "minecraft:pushable": {
@@ -210,7 +210,7 @@
         "track_target": true
       },
       "minecraft:behavior.random_stroll": {
-        "priority": 7,
+        "priority": 8,
         "speed_multiplier": 0.75
       },
       "minecraft:behavior.look_at_player": {
