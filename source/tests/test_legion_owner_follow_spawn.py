@@ -44,7 +44,9 @@ def test_follow_command_uses_native_owner_pathfinding_without_impulse_competitio
     assert 'system.runInterval(updateOwnedFollowMovement,5)' in js
     assert 'findLegionNavigationPoint(entity.dimension,player.location.x,player.location.z,player.location.y,entity)' in js
     assert 'const velocity=entity.getVelocity();' in js
-    assert 'if(hostileNear(entity,10).length>0)continue' in js
+    assert 'const nearbyHostiles=hostileNear(entity,10);' in js
+    assert 'if(isUnitActivelyEngaged(entity,now,nearbyHostiles))continue' in js
+    assert 'if(hostileNear(entity,10).length>0)continue' not in js
     assert 'if(d>64&&legionNavigationNeedsRecovery(e,now))' in js
 
 def test_summon_spawns_use_safe_spaced_navigation_points():
@@ -54,6 +56,9 @@ def test_summon_spawns_use_safe_spaced_navigation_points():
     assert 'pos=findLegionSpawnPosition(target,id);' in js
     assert 'player.location.x+2.5' not in js
     assert 'player.location.z+1.5' not in js
+    assert 'Math.max(2.7,playerClearance+0.1)' in js
+    assert 'Math.max(3.5,playerClearance+0.55)' in js
+    assert 'const rings=[2.7,3.2,3.8,4.4]' not in js
 
 
 def test_spawn_geometry_uses_stable_block_air_api_not_prerelease_is_solid():
