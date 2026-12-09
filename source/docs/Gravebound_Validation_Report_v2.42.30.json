@@ -1,0 +1,33 @@
+{
+  "version": "2.42.30",
+  "feature": "Crypt Guardian faction materials and rank-gated ward effects",
+  "active_model": "crypt_guardian_approved.geo.json",
+  "legacy_quadruped_models_used": false,
+  "rank_textures": [
+    "standard",
+    "elite",
+    "champion",
+    "legendary"
+  ],
+  "evolution_textures": [
+    "spectral",
+    "royal",
+    "corrupted"
+  ],
+  "aura_gates": {
+    "champion": [
+      2,
+      12,
+      13
+    ],
+    "legendary": [
+      3,
+      32,
+      33
+    ],
+    "standard": false,
+    "elite": false
+  },
+  "gameplay_changes": false,
+  "runtime_status": "NOT_YET_TESTED_IN_MINECRAFT"
+}
