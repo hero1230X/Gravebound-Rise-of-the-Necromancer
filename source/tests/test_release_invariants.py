@@ -276,3 +276,4 @@ def test_approved_creature_animations_only_target_existing_rig_bones():
     assert {'leg_l','leg_r','arm_l','arm_r'} <= set(animations['animation.gravebound.crypt_guardian.move']['bones'])
 # Re-run complete package validation for v2.42.23 combat-follow and all-form animation updates.
 # Re-run full release checks after rig-matched animation and attack-trigger repairs.
+# Validate the repaired Bone Archer and full creature animation batch.
