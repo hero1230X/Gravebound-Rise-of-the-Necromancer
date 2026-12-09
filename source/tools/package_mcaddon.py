@@ -10,14 +10,15 @@ from prepare_v2_42_24 import apply as apply_v224_fixes
 from prepare_v2_42_25 import apply as apply_v225_fixes
 from prepare_v2_42_26 import apply as apply_v226_fixes
 from prepare_v2_42_27 import apply as apply_v227_fixes
+from prepare_v2_42_28 import apply as apply_v228_fixes
 from paint_thrall_texture_atlas import paint as paint_thrall_texture_atlases
 from release_gate import audit_archive
 
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 BP = ROOT / "src" / "BP"
 RP = ROOT / "src" / "RP"
-OUT = ROOT / "dist" / "Gravebound_Rise_of_the_Necromancer_v2.42.27.mcaddon"
-EXPECTED = (2, 42, 27)
+OUT = ROOT / "dist" / "Gravebound_Rise_of_the_Necromancer_v2.42.28.mcaddon"
+EXPECTED = (2, 42, 28)
 
 def load(path):
     try:
@@ -51,6 +52,7 @@ def main():
     apply_v225_fixes(ROOT)
     apply_v226_fixes(ROOT)
     apply_v227_fixes(ROOT)
+    apply_v228_fixes(ROOT)
     paint_thrall_texture_atlases(RP)
     if not BP.is_dir() or not RP.is_dir():
         raise SystemExit("Expected source/src/BP and source/src/RP")
@@ -110,12 +112,12 @@ def main():
     gate = audit_archive(OUT, EXPECTED)
     print("FINAL ARTIFACT RELEASE GATE: PASSED", gate)
     digest = hashlib.sha256(OUT.read_bytes()).hexdigest()
-    print("PACKAGE VERSION: 2.42.27")
+    print("PACKAGE VERSION: 2.42.28")
     print(f"PACKAGED: {OUT}")
     print(f"SIZE: {OUT.stat().st_size} bytes")
     print(f"SHA256: {digest}")
     print(f"FILES: {len(files)} | JSON: {json_count} | CLIENT ENTITIES: {client_count}")
-    print("MANIFESTS: BP/RP 2.42.26; UUID dependency matched")
+    print("MANIFESTS: BP/RP 2.42.28; UUID dependency matched")
     print("ZIP: readable; both pack roots and unique paths verified")
 
 if __name__ == "__main__":
