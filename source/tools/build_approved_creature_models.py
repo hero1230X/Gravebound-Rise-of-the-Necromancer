@@ -224,36 +224,41 @@ def hunter(rank=0,evo="standard"):
     bones[1]["cubes"] += [cube((-1,18,-5),(2,2,5),"silver"),cube((-1,17,1),(2,2,5),"bone2"),
                           cube((-1,15,7),(2,2,5),"silver"),cube((-1,13,13),(2,2,4),"bone2")]
     bones[2]["cubes"] += [cube((-5,14,-18),(2,2,3),"bone2"),cube((3,14,-18),(2,2,3),"bone2")]
-    # Rebuild each leg as a connected three-segment appendage. The front hooks
-    # reach forward, middle struts brace laterally, and rear limbs spring back.
+    # Six legs use broad overlapping hip sockets and three continuous segments.
+    # Front hooks angle toward the prey, middle legs brace wide, and rear legs
+    # sweep backward to give the hunter a low, insect-predator stance.
     for name,side in (("leg_front_l",1),("leg_front_r",-1),
                       ("leg_mid_l",1),("leg_mid_r",-1),
                       ("leg_rear_l",1),("leg_rear_r",-1)):
         limb=next(b for b in bones if b["name"]==name)
         if "front" in name:
             limb["cubes"]=[
-              cube((side*4-1,8,-10),(2,3,8),"black",(0,side*18,side*24)),
-              cube((side*8-1,5,-16),(2,2,8),"bone2",(0,side*22,side*22)),
-              cube((side*11-1,2,-22),(2,2,7),"iron",(0,side*26,side*18)),
-              cube((side*13-1,1,-25),(2,2,4),"silver",(0,side*12,side*8))]
+              cube((side*3-2,9,-10),(5,5,5),"iron"),
+              cube((side*4-1,7,-14),(4,4,10),"bone2",(0,side*14,side*18)),
+              cube((side*7-1,4,-21),(4,3,10),"iron",(0,side*18,side*18)),
+              cube((side*9-1,1,-27),(3,3,7),"silver",(0,side*18,side*16)),
+              cube((side*10-1,1,-30),(2,2,4),"bone2",(0,side*10,side*8))]
         elif "mid" in name:
             limb["cubes"]=[
-              cube((side*4-1,8,0),(8,3,3),"black",(0,side*5,0)),
-              cube((side*11-1,5,1),(8,2,3),"bone2",(0,side*7,side*8)),
-              cube((side*18-1,2,2),(6,2,3),"iron",(0,side*4,0)),
-              cube((side*22-1,1,1),(3,2,5),"silver")]
+              cube((side*3-2,9,-1),(5,5,5),"iron"),
+              cube((side*4-1,7,0),(9,4,4),"bone2",(0,side*4,0)),
+              cube((side*11-1,4,0),(9,3,4),"iron",(0,side*6,side*6)),
+              cube((side*18-1,1,-1),(6,3,5),"silver")]
         else:
             limb["cubes"]=[
-              cube((side*4-1,8,12),(2,3,8),"black",(0,-side*18,-side*22)),
-              cube((side*7-1,5,19),(2,2,9),"bone2",(0,-side*22,-side*24)),
-              cube((side*10-1,2,26),(2,2,8),"iron",(0,-side*18,-side*18)),
-              cube((side*12-1,1,29),(3,2,5),"silver",(0,-side*10,-side*8))]
-    # Thin dark-teal side membranes bridge the thorax to the middle-leg sockets.
+              cube((side*3-2,9,9),(5,5,5),"iron"),
+              cube((side*4-1,7,11),(4,4,9),"bone2",(0,-side*14,-side*16)),
+              cube((side*7-1,4,18),(4,3,10),"iron",(0,-side*18,-side*18)),
+              cube((side*9-1,1,24),(4,3,7),"silver",(0,-side*16,-side*12))]
+    # Exposed sockets visibly join each appendage to the segmented thorax.
     bones[1]["cubes"] += [
-      cube((-6,12,-3),(2,1,8),"teal",(0,0,-8)),
-      cube((4,12,-3),(2,1,8),"teal",(0,0,8)),
-      cube((-5,11,7),(2,1,7),"shadow",(0,0,-12)),
-      cube((3,11,7),(2,1,7),"shadow",(0,0,12))]
+      cube((-6,10,-10),(4,5,5),"bone2"),cube((2,10,-10),(4,5,5),"bone2"),
+      cube((-6,10,-1),(4,5,5),"iron"),cube((2,10,-1),(4,5,5),"iron"),
+      cube((-6,10,8),(4,5,5),"bone2"),cube((2,10,8),(4,5,5),"bone2")]
+    # Thin dark-teal membranes sit behind the ribbed thorax, not over its bones.
+    bones[1]["cubes"] += [
+      cube((-5,12,-4),(2,1,10),"teal"),cube((3,12,-4),(2,1,10),"teal"),
+      cube((-5,11,6),(2,1,8),"shadow"),cube((3,11,6),(2,1,8),"shadow")]
     return reshape(bones,0.82,0.90,1.52)
 def colossus(rank=0,evo="standard"):
     accent={"standard":"glow","spectral":"glow","royal":"gold","corrupted":"red"}[evo]
