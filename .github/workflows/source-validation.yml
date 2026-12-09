@@ -34,9 +34,9 @@ jobs:
       - name: Apply owner-only persistence to naturally despawning allies
         working-directory: source
         run: python tools/prepare_v2_42_18.py --root .
-      - name: Prepare v2.42.20 manifests and owner interaction
+      - name: Prepare v2.42.21 manifests and owner interaction
         working-directory: source
-        run: python tools/prepare_v2_42_20.py --root .
+        run: python tools/prepare_v2_42_21.py --root .
       - name: Paint the approved Skeletal Thrall material atlases
         working-directory: source
         run: python tools/paint_thrall_texture_atlas.py --rp src/RP
