@@ -1761,7 +1761,7 @@ function startHunting(player,slot,prey){
  if(!members.length){say(player,`${SQUAD_NAMES[slot]} has no loaded members. Assign undead to it first.`);return;}
  for(const e of ownedUnits(player)){try{if(String(e.getDynamicProperty("gravebound:command")||"")==="hunt")applyCommand(e,player,"follow");}catch{}}
  p.hunting={active:true,squadIndex:slot,prey:[...prey],dimension:player.dimension.id,origin:{x:player.location.x,y:player.location.y,z:player.location.z}};
- for(const e of members){try{e.setDynamicProperty("gravebound:command","hunt");e.setDynamicProperty("gravebound:hunting_active",true);e.addTag("gb_hunting_member");syncOwnedUnitFollowBehavior(e,player,"hunt");}catch{}}
+ for(const e of members){try{e.setDynamicProperty("gravebound:command","hunt");e.setDynamicProperty("gravebound:hunting_active",true);e.addTag("gb_hunting_member");syncOwnedUnitFollowBehavior(e,player,"hunt");if(e.typeId!=="gravebound:soulweaver")e.triggerEvent("gravebound:enable_hunting");}catch{}}
  saveProfile(player,p);say(player,`${SQUAD_NAMES[slot]} deployed. Hunting: ${prey.map(x=>x.split(":").pop()).join(", ")}. Loot is sent to the Army Loot Chest.`);
 }
 function stopHunting(player){
@@ -1825,6 +1825,7 @@ function openCommands(player){
 function applyCommand(entity,player,command){
   entity.setDynamicProperty("gravebound:command",command);
   syncOwnedUnitFollowBehavior(entity,player,command);
+  try{if(command==="hunt"&&entity.typeId!=="gravebound:soulweaver")entity.triggerEvent("gravebound:enable_hunting");else entity.triggerEvent("gravebound:disable_hunting");}catch{}
   if(command==="guard")entity.setDynamicProperty("gravebound:guard_pos",player.location);
   else entity.setDynamicProperty("gravebound:guard_pos",undefined);
   if(command!=="hunt"){entity.setDynamicProperty("gravebound:hunting_active",false);try{entity.removeTag("gb_hunting_member");}catch{}}
@@ -3736,7 +3737,7 @@ world.afterEvents.entityHurt.subscribe(event=>{
  }catch(e){console.warn(`[Gravebound] player attack focus: ${e}`);}
 });
 world.afterEvents.entityHurt.subscribe(event=>{
- try{const target=event.hurtEntity,attacker=event.damageSource?.damagingEntity;if(target?.isValid&&target.getDynamicProperty("gravebound:hunt_owner")&&attacker?.hasTag?.("gb_hunting_member")){const hp=target.getComponent("minecraft:health")?.currentValue||0;if(hp<=Math.max(1,Number(event.damage)||0)+0.1)snapshotHuntDrops(target);}}catch{}
+ try{const target=event.hurtEntity,attacker=event.damageSource?.damagingEntity;if(target?.isValid&&target.getDynamicProperty("gravebound:hunt_owner")&&attacker?.hasTag?.("gb_hunting_member"))snapshotHuntDrops(target);}catch{}
 });
 function doctrinePulse(entity,doctrine,rank,scale=1){
   const dim=entity.dimension,pos=entity.location,legendary=rank>=3;
