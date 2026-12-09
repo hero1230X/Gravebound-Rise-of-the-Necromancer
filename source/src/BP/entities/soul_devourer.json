@@ -24,9 +24,23 @@
           "entity_types": [
             {
               "filters": {
-                "test": "is_family",
-                "subject": "other",
-                "value": "monster"
+                "any_of": [
+                  {
+                    "test": "is_family",
+                    "subject": "other",
+                    "value": "monster"
+                  },
+                  {
+                    "test": "has_tag",
+                    "subject": "other",
+                    "value": "gb_player_marked_prey"
+                  },
+                  {
+                    "test": "has_tag",
+                    "subject": "other",
+                    "value": "gb_hunt_prey"
+                  }
+                ]
               },
               "max_dist": 36
             }
@@ -238,17 +252,45 @@
         "entity_types": [
           {
             "filters": {
-              "test": "is_family",
-              "subject": "other",
-              "value": "player"
+              "any_of": [
+                {
+                  "test": "is_family",
+                  "subject": "other",
+                  "value": "player"
+                },
+                {
+                  "test": "has_tag",
+                  "subject": "other",
+                  "value": "gb_player_marked_prey"
+                },
+                {
+                  "test": "has_tag",
+                  "subject": "other",
+                  "value": "gb_hunt_prey"
+                }
+              ]
             },
             "max_dist": 36
           },
           {
             "filters": {
-              "test": "is_family",
-              "subject": "other",
-              "value": "gravebound_allied"
+              "any_of": [
+                {
+                  "test": "is_family",
+                  "subject": "other",
+                  "value": "gravebound_allied"
+                },
+                {
+                  "test": "has_tag",
+                  "subject": "other",
+                  "value": "gb_player_marked_prey"
+                },
+                {
+                  "test": "has_tag",
+                  "subject": "other",
+                  "value": "gb_hunt_prey"
+                }
+              ]
             },
             "max_dist": 36
           }
