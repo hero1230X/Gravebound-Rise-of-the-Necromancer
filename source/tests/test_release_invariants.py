@@ -191,3 +191,5 @@ def test_published_localization_files_are_valid_single_line_key_value_entries():
 # Revalidate package after the second creature geometry pass.
 
 # Re-run tests after connected Hunter limb and exposed Colossus chain rig update.
+
+# Re-run after Colossus clearance update.
