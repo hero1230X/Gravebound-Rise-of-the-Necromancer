@@ -18,6 +18,7 @@ const script=fs.readFileSync(path.join(__dirname,"../src/BP/scripts/main.js"),"u
 assert.ok(script.includes("function updateOwnedFollowMovement()"),"script follow steering exists");
 assert.ok(script.includes("system.runInterval(updateOwnedFollowMovement,5)"),"script follow steering runs frequently");
 assert.ok(script.includes("if(isHostileEntity(other))continue"),"nearby hostiles cannot block summoning");
+assert.ok(script.includes("const rings=[2.7,3.2,3.8,4.4]"),"summons appear in a compact radius around the player");
 assert.ok(script.includes("if(d>64&&legionNavigationNeedsRecovery(e,now))"),"teleport is only stuck recovery at extreme range");
 for(const id of ids){
  const client=JSON.parse(fs.readFileSync(path.join(__dirname,"../src/RP/entity",id+".entity.json"),"utf8"))["minecraft:client_entity"].description;
