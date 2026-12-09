@@ -66,13 +66,13 @@
       "scripts": {
         "animate": [
           {
-            "idle": "query.modified_move_speed <= 0.02 && !query.is_attacking"
+            "idle": "query.modified_move_speed <= 0.02 && query.attack_time <= 0.0"
           },
           {
-            "move": "query.modified_move_speed > 0.02 && !query.is_attacking"
+            "move": "query.modified_move_speed > 0.02 && query.attack_time <= 0.0"
           },
           {
-            "attack": "query.attack_time > 0.0 || query.is_attacking"
+            "attack": "query.attack_time > 0.0"
           },
           {
             "hurt": "query.hurt_time > 0.0"
