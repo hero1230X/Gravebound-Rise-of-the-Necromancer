@@ -63,3 +63,5 @@ def test_bedrock_script_api_dependencies_are_not_confused_with_pack_version():
  assert dependencies.get("@minecraft/server-ui")=="2.3.0"
  rp=json.loads((RP/"manifest.json").read_text(encoding="utf-8"))["header"]
  assert any(d.get("uuid")==rp["uuid"] and d.get("version")==rp["version"] for d in manifest["dependencies"])
+
+# Re-run geometry/collision validations with connected Hunter hips.
