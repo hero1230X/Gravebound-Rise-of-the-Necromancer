@@ -33,6 +33,53 @@ def doc(entity,variant,bones,bounds=(4.6,5.6,1.2)):
     return {"description":{"identifier":f"geometry.gravebound.{entity}_{variant}",
       "texture_width":256,"texture_height":256,"visible_bounds_width":bounds[0],
       "visible_bounds_height":bounds[1],"visible_bounds_offset":[0,bounds[2],0]},"bones":bones}
+def apply_bone_archer_palette(entity,bones):
+    """Keep exposed bone as an accent; follow Bone Archer's dark cloth/armour language."""
+    for b in bones:
+        name=b["name"]
+        for c in b.get("cubes",[]):
+            u,v=c.get("uv",[2,2])
+            material=next((k for k,xy in MATERIALS.items() if list(xy)==[u,v]),"bone")
+            if entity=="warden":
+                if name=="skull":
+                    if material in ("bone","bone2"): material="bone"
+                elif name=="torso":
+                    if material in ("bone","bone2"): material="iron"
+                    x,y,z=c["origin"];w,h,d=c["size"]
+                    if material=="iron" and h<=2 and d<=2 and 13<=y<=20:
+                        material="bone"
+                elif name=="arm_left":
+                    if material in ("bone","bone2"): material="leather"
+                elif name in ("arm_right","cleaver","helmet_crest"):
+                    if material in ("bone","bone2"): material="iron"
+                elif name in ("leg_left","leg_right"):
+                    if material in ("bone","bone2"): material="leather"
+                elif name=="back_cloth":
+                    if material in ("bone","bone2"): material="cloth"
+            elif entity=="hunter":
+                if name=="skull":
+                    if material=="bone2": material="bone"
+                elif name in ("thorax","abdomen"):
+                    if material=="bone": material="black"
+                    elif material=="bone2": material="iron"
+                elif name.startswith("leg_"):
+                    if material in ("bone","bone2"): material="iron"
+                elif name=="dorsal_crown":
+                    if material in ("bone","bone2"): material="silver"
+            elif entity=="colossus":
+                if name=="skull":
+                    if material=="bone2": material="bone"
+                elif name in ("spine","ossuary_arch","ribcage"):
+                    if material=="bone": material="stone"
+                    elif material=="bone2": material="iron"
+                elif name=="soul_core":
+                    if material in ("bone","bone2"): material="silver"
+                elif name.startswith("arm_") or name.startswith("leg_"):
+                    if material=="bone": material="stone"
+                    elif material=="bone2": material="iron"
+            c["uv"]=list(MATERIALS[material])
+    return bones
+
 def warden(rank=0,evo="standard"):
     accent={"standard":"glow","spectral":"glow","royal":"gold","corrupted":"red"}[evo]
     bones=[bone("root",(0,0,0)),
@@ -127,7 +174,7 @@ def warden(rank=0,evo="standard"):
                           cube((-5,8,-5),(2,3,2),"silver"),cube((3,8,-5),(2,3,2),"silver")]
     bones[7]["cubes"] += [cube((1,5,-3),(2,4,3),"bone2")]
     bones[8]["cubes"] += [cube((-5,5,-3),(2,4,3),"bone2")]
-    return reshape(bones,0.94,1.24,0.96)
+    return reshape(apply_bone_archer_palette("warden",bones),0.94,1.24,0.96)
 def hunter(rank=0,evo="standard"):
     accent={"standard":"glow","spectral":"glow","royal":"gold","corrupted":"red"}[evo]
     bones=[bone("root",(0,0,0)),
@@ -259,7 +306,7 @@ def hunter(rank=0,evo="standard"):
     bones[1]["cubes"] += [
       cube((-5,12,-4),(2,1,10),"teal"),cube((3,12,-4),(2,1,10),"teal"),
       cube((-5,11,6),(2,1,8),"shadow"),cube((3,11,6),(2,1,8),"shadow")]
-    return reshape(bones,0.82,0.90,1.52)
+    return reshape(apply_bone_archer_palette("hunter",bones),0.82,0.90,1.52)
 def colossus(rank=0,evo="standard"):
     accent={"standard":"glow","spectral":"glow","royal":"gold","corrupted":"red"}[evo]
     bones=[bone("root",(0,0,0)),
@@ -369,7 +416,7 @@ def colossus(rank=0,evo="standard"):
     # Extra masonry courses break up the gauntlets without turning the arms into single blocks.
     bones[6]["cubes"] += [cube((8,20,-7),(5,2,7),"stone"),cube((9,10,-8),(3,3,3),"bone2")]
     bones[7]["cubes"] += [cube((-13,20,-7),(5,2,7),"stone"),cube((-13,10,-8),(3,3,3),"bone2")]
-    return reshape(bones,1.06,1.26,1.0)
+    return reshape(apply_bone_archer_palette("colossus",bones),1.06,1.26,1.0)
 ENTITIES={"skeletal_thrall":warden,"crypt_stalker":hunter,"crypt_guardian":colossus}
 RANKS=["default","elite","champion","legendary"]
 EVOS=["standard","spectral_ascendant","royal_ascendant","corrupted_ascendant","spectral_exalted","royal_exalted","corrupted_exalted"]
