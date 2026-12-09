@@ -4,7 +4,7 @@ import pytest
 from tools.check_mct_report import inspect_report
 
 
-def write_report(path, *, errors=0, warnings=0, items=None):
+def write_report(path, *, errors=0, warnings=0, recommendations=0, items=None):
     items = list(items) if items is not None else []
     if not any(item.get("type") == "testPass" for item in items):
         items.append({"type": "testPass", "generatorId": "TEST", "message": "Validation completed"})
@@ -14,7 +14,7 @@ def write_report(path, *, errors=0, warnings=0, items=None):
         "projects": [{"name": "test", "items": items}],
         "errors": errors,
         "warnings": warnings,
-        "recommendations": 0,
+        "recommendations": recommendations,
     }), encoding="utf-8")
 
 
@@ -86,4 +86,11 @@ def test_mct_report_rejects_empty_project_list(tmp_path):
     path = tmp_path / "report.json"
     path.write_text(json.dumps({"command": "validate", "projects": [], "errors": 0}), encoding="utf-8")
     with pytest.raises(ValueError, match="did not validate any projects"):
+        inspect_report(path)
+
+
+def test_mct_report_rejects_recommendation_growth(tmp_path):
+    path = tmp_path / "report.json"
+    write_report(path, recommendations=110)
+    with pytest.raises(ValueError, match="recommendation_growth=True"):
         inspect_report(path)
