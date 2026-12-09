@@ -13,6 +13,7 @@ def load(path):
 def test_wraith_is_ranged_and_uses_synced_cast_states():
     entity=load(BP/"entities"/"wraith.json")["minecraft:entity"]
     assert "minecraft:behavior.melee_attack" not in entity["components"]
+    assert all("minecraft:behavior.melee_attack" not in group for group in entity.get("component_groups", {}).values())
     props=entity["description"]["properties"]
     assert all(k in props and props[k]["client_sync"] for k in ("gravebound:aiming","gravebound:charging","gravebound:firing"))
     source=(BP/"scripts"/"main.js").read_text(encoding="utf-8")
@@ -53,3 +54,23 @@ def test_wraith_client_animations_and_material_aliases():
     bones={b["name"] for b in load(RP/"models"/"entity"/"wraith.geo.json")["minecraft:geometry"][0]["bones"]}
     for state in ("aim","charge","fire"):
         assert set(animations["animation.gravebound.wraith."+state]["bones"]).issubset(bones)
+
+
+def test_wraith_evolution_geometry_is_overlay_only_and_variant_specific():
+    base=load(RP/"models"/"entity"/"wraith.geo.json")["minecraft:geometry"][0]
+    base_bones={bone["name"]:bone for bone in base["bones"]}
+    models=load(RP/"models"/"entity"/"wraith_evolution.geo.json")["minecraft:geometry"]
+    assert len(models)==7
+    signatures=set()
+    for geometry in models:
+        by_name={bone["name"]:bone for bone in geometry["bones"]}
+        assert set(base_bones).issubset(by_name)
+        for name,bone in base_bones.items():
+            overlay=by_name[name]
+            assert overlay.get("pivot")==bone.get("pivot")
+            assert overlay.get("parent")==bone.get("parent")
+            assert overlay.get("cubes",[])==[], f"{geometry['description']['identifier']} duplicated base bone {name}"
+        additions=[bone for bone in geometry["bones"] if bone["name"] not in base_bones]
+        assert additions and sum(len(bone.get("cubes",[])) for bone in additions)>0
+        signatures.add(json.dumps([(bone["name"],bone.get("cubes",[])) for bone in additions],sort_keys=True))
+    assert len(signatures)==7, "each Wraith evolution needs a distinct overlay silhouette"

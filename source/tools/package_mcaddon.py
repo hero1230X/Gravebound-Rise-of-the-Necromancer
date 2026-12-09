@@ -119,7 +119,7 @@ def main():
     print(f"SIZE: {OUT.stat().st_size} bytes")
     print(f"SHA256: {digest}")
     print(f"FILES: {len(files)} | JSON: {json_count} | CLIENT ENTITIES: {client_count}")
-    print("MANIFESTS: BP/RP 2.42.28; UUID dependency matched")
+    print("MANIFESTS: BP/RP 2.42.29; UUID dependency matched")
     print("ZIP: readable; both pack roots and unique paths verified")
 
 if __name__ == "__main__":

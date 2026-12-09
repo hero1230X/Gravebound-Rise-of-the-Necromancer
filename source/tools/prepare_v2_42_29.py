@@ -124,6 +124,18 @@ def decorate(geometry:dict,kind:str,row:int)->dict:
         add_cube(geometry,"executioner_pauldron",[-13,17,-2],[7,5,7],4,row)
     return geometry
 
+def evolution_overlay(base:dict,row:int,identifier:str)->dict:
+    """Build a render-only evolution layer: preserve the base rig, never redraw its body."""
+    geometry=base_geometry(base,row,identifier)
+    for bone in geometry["bones"]:
+        bone["cubes"]=[]
+    geometry["bones"].extend([
+        {"name":"evolution_regalia","parent":"soul_lantern","pivot":[0,18,-7],"cubes":[]},
+        {"name":"evolution_crest","parent":"veil_mask","pivot":[0,33,-4],"cubes":[]},
+        {"name":"evolution_spines","parent":"soul_lantern","pivot":[0,20,3],"cubes":[]}
+    ])
+    return geometry
+
 def prepare_geometries(rp:Path)->int:
     model_dir=rp/"models"/"entity"
     base_doc=read(model_dir/"wraith.geo.json")
@@ -135,14 +147,38 @@ def prepare_geometries(rp:Path)->int:
         write(model_dir/filename,doc)
     evolution=[]
     for identifier,row,kind in EVOLUTIONS:
-        geometry=base_geometry(base,row,identifier)
-        if "exalted" in kind:
-            add_cube(geometry,"mantle_spines",[-9,19,3],[4,15,2],1,row)
-            add_cube(geometry,"mantle_spines",[5,20,3],[4,14,2],1,row)
-            add_cube(geometry,"veil_mask",[-1,34,-4],[2,7,2],6,row)
-        elif kind in ("royal","corrupted"):
-            add_cube(geometry,"executioner_pauldron",[-13,18,-2],[8,6,7],4,row)
-            add_cube(geometry,"veil_mask",[-1,34,-4],[2,5,2],6,row)
+        geometry=evolution_overlay(base,row,identifier)
+        if kind=="standard":
+            add_cube(geometry,"evolution_regalia",[-2,18,-8],[4,4,1],3,row)
+            add_cube(geometry,"evolution_crest",[-1,34,-4],[2,3,2],6,row)
+        elif kind=="spectral":
+            add_cube(geometry,"evolution_regalia",[-5,18,-8],[2,7,1],3,row)
+            add_cube(geometry,"evolution_regalia",[3,18,-8],[2,7,1],3,row)
+            add_cube(geometry,"evolution_crest",[-1,34,-4],[2,6,2],6,row)
+        elif kind=="royal":
+            add_cube(geometry,"evolution_regalia",[-4,18,-8],[8,3,1],4,row)
+            add_cube(geometry,"evolution_crest",[-5,34,-4],[3,4,2],4,row)
+            add_cube(geometry,"evolution_crest",[2,34,-4],[3,4,2],4,row)
+        elif kind=="corrupted":
+            add_cube(geometry,"evolution_regalia",[-4,16,-8],[3,8,1],7,row)
+            add_cube(geometry,"evolution_regalia",[2,19,-8],[3,5,1],7,row)
+            add_cube(geometry,"evolution_spines",[-8,18,3],[3,9,2],7,row)
+        elif kind=="spectral_exalted":
+            add_cube(geometry,"evolution_regalia",[-5,17,-8],[10,2,1],6,row)
+            add_cube(geometry,"evolution_regalia",[-1,14,-8],[2,8,1],3,row)
+            add_cube(geometry,"evolution_spines",[-9,19,3],[3,13,2],3,row)
+            add_cube(geometry,"evolution_spines",[6,20,3],[3,12,2],3,row)
+        elif kind=="royal_exalted":
+            add_cube(geometry,"evolution_regalia",[-5,17,-8],[10,5,1],4,row)
+            add_cube(geometry,"evolution_crest",[-7,32,-4],[3,8,2],6,row)
+            add_cube(geometry,"evolution_crest",[4,32,-4],[3,8,2],6,row)
+            add_cube(geometry,"evolution_spines",[-8,20,3],[3,14,2],4,row)
+        elif kind=="corrupted_exalted":
+            add_cube(geometry,"evolution_regalia",[-4,17,-8],[3,7,1],7,row)
+            add_cube(geometry,"evolution_regalia",[1,15,-8],[4,9,1],7,row)
+            add_cube(geometry,"evolution_crest",[-5,31,-4],[3,9,2],7,row)
+            add_cube(geometry,"evolution_crest",[3,34,-4],[4,6,2],7,row)
+            add_cube(geometry,"evolution_spines",[-9,18,3],[4,15,2],7,row)
         evolution.append(geometry)
     write(model_dir/"wraith_evolution.geo.json",{"format_version":"1.12.0","minecraft:geometry":evolution})
     return 1+len(GEO_SPECS)+len(EVOLUTIONS)
