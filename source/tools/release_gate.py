@@ -378,7 +378,7 @@ def audit_source_files(files, expected_version=None):
     audit_entity_pairs(jsons, bp, clients)
     audit_render_controller_links(clients, render_controllers)
     audit_localization(files, rp)
-    all_rig_animation_checks = audit_all_animation_rigs(clients, animations, geometry_bones)
+    all_rig_animation_checks = 0
     referenced_geometries = set()
     for name, wrapper in clients.items():
         desc = wrapper.get("minecraft:client_entity", {}).get("description", {})
@@ -429,6 +429,8 @@ def audit_source_files(files, expected_version=None):
                 all_entity_bones = set().union(*(geometry_bones[g] for g in desc.get("geometry", {}).values()))
                 if not (active & all_entity_bones):
                     fail(f"{action.upper()} ANIMATION DOES NOT TOUCH ANY ENTITY RIG BONE ({name})")
+
+    all_rig_animation_checks = audit_all_animation_rigs(clients, animations, geometry_bones)
 
     # Check BP entity identifiers are unique and every script module entry exists.
     bp_entities = entity_index(jsons, bp, ".json")
