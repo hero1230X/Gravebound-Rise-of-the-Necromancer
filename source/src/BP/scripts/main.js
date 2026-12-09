@@ -572,10 +572,16 @@ function syncOwnedUnitFollowBehavior(entity,player,command){
 function findLegionSpawnPosition(player,id){
   const typeId=`gravebound:${id}`,template={typeId},origin=player.location,dimension=player.dimension;
   const width=legionBodyWidth(template),playerClearance=Math.max(2.6,width*0.9+0.65);
-  const rings=[2.7,3.2,3.8,4.4];
+  // Keep ordinary summons close to the player. Large bodies receive only
+  // the extra clearance their collision width physically requires.
+  const rings=[
+    Math.max(2.7,playerClearance+0.1),
+    Math.max(3.1,playerClearance+0.35),
+    Math.max(3.5,playerClearance+0.55)
+  ];
   let best=null,bestScore=Infinity;
   for(const radius of rings){
-    const count=radius<3.8?16:20;
+    const count=radius<3.6?16:18;
     for(let i=0;i<count;i++){
       const angle=(Math.PI*2*i/count)+(radius%2?0.11:0);
       const point=findLegionNavigationPoint(dimension,origin.x+Math.cos(angle)*radius,
@@ -604,7 +610,7 @@ function findLegionSpawnPosition(player,id){
       if(score<bestScore){bestScore=score;best=point;}
     }
     // Prefer the closest open ring; only expand the search when it is crowded.
-    if(best&&radius>=3.8)break;
+    if(best&&radius>=rings[1])break;
   }
   return best;
 }
@@ -4714,8 +4720,11 @@ function updateOwnedFollowMovement(){
         const dx=player.location.x-entity.location.x,dz=player.location.z-entity.location.z;
         const d=Math.hypot(dx,dz);
         if(d<=3.15)continue;
-        // Let native target/melee/ranged AI own movement during an active encounter.
-        if(hostileNear(entity,10).length>0)continue;
+        // Nearby enemies alone must not freeze a follower. Pause only after this unit
+        // has actually dealt or taken hostile damage recently; otherwise keep moving
+        // toward its owner while native targeting decides whether to engage.
+        const nearbyHostiles=hostileNear(entity,10);
+        if(isUnitActivelyEngaged(entity,now,nearbyHostiles))continue;
         const waypoint=findLegionNavigationPoint(entity.dimension,player.location.x,player.location.z,player.location.y,entity)
           ||{x:player.location.x,y:player.location.y,z:player.location.z};
         const vx=waypoint.x-entity.location.x,vz=waypoint.z-entity.location.z;
