@@ -279,3 +279,4 @@ def test_approved_creature_animations_only_target_existing_rig_bones():
 # Validate the repaired Bone Archer and full creature animation batch.
 # Revalidate attack query consistency across all 24 client entities.
 # Recheck Guardian shared-root animation compatibility across all rank geometries.
+# Recheck Guardian root motion across idle, movement, attack and hurt states.
