@@ -7,7 +7,7 @@ This is a static compatibility/integrity gate, not a substitute for launching
 Minecraft Bedrock. Every check is deterministic and blocks release on failure.
 """
 from __future__ import annotations
-import argparse, io, json, re, struct, zipfile, uuid
+import argparse, io, json, re, struct, zipfile, uuid, math
 from pathlib import Path, PurePosixPath
 
 PACKS = {"BP": "Gravebound_BP", "RP": "Gravebound_RP"}
@@ -343,8 +343,10 @@ def audit_all_animation_rigs(clients, animations, geometry_bones):
                 continue
             for geometry_id in geometry_ids:
                 rig = geometry_bones.get(geometry_id, set())
-                if not animated_bones.intersection(rig):
-                    fail(f"ANIMATION HAS NO BONES IN GEOMETRY FORM {animation_id} / {geometry_id} ({name}, alias={alias})")
+                overlap = len(animated_bones.intersection(rig))
+                required = min(len(animated_bones), max(2, math.ceil(len(animated_bones) * 0.4)))
+                if overlap < required:
+                    fail(f"ANIMATION BONE COVERAGE TOO LOW {animation_id} / {geometry_id}: {overlap}/{len(animated_bones)}; requires {required} ({name}, alias={alias})")
                 checked += 1
     return checked
 
