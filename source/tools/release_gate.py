@@ -377,6 +377,15 @@ def audit_all_animation_rigs(clients, animations, geometry_bones):
 def audit_source_files(files, expected_version=None):
     jsons = json_files(files)
     manifests = manifest_check(jsons, expected_version)
+    if expected_version:
+        banner_version = ".".join(str(part) for part in expected_version)
+        main_path = f"{bp}/scripts/main.js"
+        if main_path not in files:
+            fail(f"MISSING STARTUP SCRIPT: {main_path}")
+        main_source = files[main_path].decode("utf-8", errors="replace")
+        banners = re.findall(r"Rise of the Necromancer v([0-9]+\\.[0-9]+\\.[0-9]+) initialized\\.", main_source)
+        if banners != [banner_version]:
+            fail(f"STARTUP VERSION BANNER MISMATCH: expected {banner_version}, found {banners}")
     bp, rp = "Gravebound_BP", "Gravebound_RP"
 
     # All image assets must be real, decodable PNGs.
