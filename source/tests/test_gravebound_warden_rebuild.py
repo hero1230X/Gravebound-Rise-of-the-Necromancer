@@ -38,9 +38,7 @@ def test_warden_has_four_rank_and_seven_evolution_geometries():
                     for b in g["bones"]], sort_keys=True)
         for g in geo
     }
-    # The normal standard body is reused as the standard evolution baseline;
-    # the remaining rank/evolution silhouettes are independently built.
-    assert len(signatures) == 10
+    assert len(signatures) == 11
 
 def test_warden_rig_preserves_animation_bones_and_valid_parent_links():
     geo, _, _ = _read()
@@ -91,3 +89,13 @@ def test_warden_particle_definitions_resolve_to_existing_particle_textures():
         data = json.loads((RP / "particles" / filename).read_text())["particle_effect"]
         assert data["description"]["identifier"] == identifier
         assert (RP / (texture + ".png")).is_file()
+
+def test_warden_uses_valid_material_tile_coordinates():
+    geo, _, _ = _read()
+    allowed = {(0, 0), (64, 0), (128, 0), (192, 0),
+               (0, 64), (64, 64), (128, 64), (192, 64)}
+    for model in geo:
+        for bone in model["bones"]:
+            for cube in bone.get("cubes", []):
+                assert tuple(cube["uv"]) in allowed
+                assert all(value > 0 for value in cube["size"])
