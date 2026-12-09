@@ -4,14 +4,14 @@ from __future__ import annotations
 import json, pathlib, zipfile, hashlib, sys
 from prepare_v2_42_17 import apply as apply_v217_fixes
 from prepare_v2_42_18 import apply as apply_v218_fixes
-from prepare_v2_42_19 import apply as apply_v219_fixes
+from prepare_v2_42_20 import apply as apply_v220_fixes
 from paint_thrall_texture_atlas import paint as paint_thrall_texture_atlases
 
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 BP = ROOT / "src" / "BP"
 RP = ROOT / "src" / "RP"
-OUT = ROOT / "dist" / "Gravebound_Rise_of_the_Necromancer_v2.42.19.mcaddon"
-EXPECTED = (2, 42, 19)
+OUT = ROOT / "dist" / "Gravebound_Rise_of_the_Necromancer_v2.42.20.mcaddon"
+EXPECTED = (2, 42, 20)
 
 def load(path):
     try:
@@ -39,7 +39,7 @@ def check_pack(pack, kind):
 def main():
     apply_v217_fixes(ROOT)
     apply_v218_fixes(ROOT)
-    apply_v219_fixes(ROOT)
+    apply_v220_fixes(ROOT)
     paint_thrall_texture_atlases(RP)
     if not BP.is_dir() or not RP.is_dir():
         raise SystemExit("Expected source/src/BP and source/src/RP")
@@ -97,7 +97,7 @@ def main():
         bad = z.testzip()
         if bad: raise SystemExit(f"Corrupt ZIP member: {bad}")
     digest = hashlib.sha256(OUT.read_bytes()).hexdigest()
-    print("PACKAGE VERSION: 2.42.19")
+    print("PACKAGE VERSION: 2.42.20")
     print(f"PACKAGED: {OUT}")
     print(f"SIZE: {OUT.stat().st_size} bytes")
     print(f"SHA256: {digest}")
