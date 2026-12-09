@@ -503,4 +503,4 @@ def main():
         desc["render_controllers"]=["controller.render.gravebound_full_body_base","controller.render.gravebound_full_body_evolution"]
         p.write_text(json.dumps(client,indent=2)+"\n")
 if __name__=="__main__":main()
-
+# Rebuild all rank/evolution rigs and remove duplicate legacy geometry identifiers.
