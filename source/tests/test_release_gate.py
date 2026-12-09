@@ -160,3 +160,27 @@ def test_release_gate_rejects_unsafe_zip_paths(tmp_path):
     from tools.release_gate import audit_archive
     with pytest.raises(GateError, match="UNSAFE ZIP MEMBER PATH"):
         audit_archive(archive, (2, 42, 25))
+
+
+def test_sound_definitions_live_in_bedrock_sounds_folder_and_resolve_audio():
+    files = source_files()
+    assert "Gravebound_RP/sounds/sound_definitions.json" in files
+    assert "Gravebound_RP/sound_definitions.json" not in files
+    audit_source_files(files, (2, 42, 25))
+
+
+def test_release_gate_rejects_missing_sound_asset():
+    files = source_files()
+    path = "Gravebound_RP/sounds/sound_definitions.json"
+    data = json.loads(files[path])
+    data["sound_definitions"]["gravebound.spell_cast"]["sounds"][0]["name"] = "sounds/gravebound/does_not_exist"
+    files[path] = json.dumps(data).encode()
+    with pytest.raises(GateError, match="MISSING OR AMBIGUOUS SOUND ASSET"):
+        audit_source_files(files, (2, 42, 25))
+
+
+def test_release_gate_rejects_unreferenced_audio_asset():
+    files = source_files()
+    files["Gravebound_RP/sounds/gravebound/unregistered.ogg"] = b"OggS" + b"test"
+    with pytest.raises(GateError, match="UNREFERENCED AUDIO ASSETS"):
+        audit_source_files(files, (2, 42, 25))
