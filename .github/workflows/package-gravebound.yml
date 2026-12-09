@@ -9,6 +9,7 @@ on:
       - "source/src/BP/**"
       - "source/src/RP/**"
       - "source/tools/package_mcaddon.py"
+      - "source/tools/prepare_v2_42_23.py"
       - "source/tools/prepare_v2_42_24.py"
       - "source/tests/**"
       - ".github/workflows/package-gravebound.yml"
@@ -30,8 +31,8 @@ jobs:
         run: python source/tools/prepare_v2_42_17.py --root source
       - name: Apply owner-only persistence to naturally despawning allies
         run: python source/tools/prepare_v2_42_18.py --root source
-      - name: Prepare v2.42.24 manifests and owner interaction
-        run: python source/tools/prepare_v2_42_24.py --root source
+      - name: Prepare v2.42.23 manifests and owner interaction
+        run: python source/tools/prepare_v2_42_23.py --root source
       - name: Repair unsupported Bedrock Molang attack selectors
         run: python source/tools/prepare_v2_42_24.py --root source
       - name: Paint the approved Skeletal Thrall material atlases
