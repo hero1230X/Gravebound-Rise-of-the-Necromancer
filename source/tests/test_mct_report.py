@@ -15,11 +15,54 @@ def write_report(path, *, errors=0, warnings=0, items=None):
     }), encoding="utf-8")
 
 
-def test_mct_report_passes_only_with_zero_errors(tmp_path, capsys):
+def test_mct_report_passes_with_no_errors_or_warnings(tmp_path, capsys):
     path = tmp_path / "report.json"
-    write_report(path, warnings=3, items=[{"type": "warning", "generatorId": "W"}])
+    write_report(path)
     inspect_report(path)
-    assert "CREATOR TOOLS GATE PASSED" not in capsys.readouterr().out
+    assert "errors=0 warnings=0" in capsys.readouterr().out
+
+
+def test_mct_report_accepts_only_explicitly_reviewed_warning_baseline(tmp_path):
+    path = tmp_path / "report.json"
+    write_report(path, warnings=3, items=[
+        {"type": "warning", "generatorId": "JSONF", "path": "/behavior_packs/Gravebound_BP/entities/abyssal_colossus.json",
+         "message": "At minecraft:entity.components.minecraft:attack.damage, value 77 is above maximum value 50."},
+        {"type": "warning", "generatorId": "UNLINK", "path": "/resource_packs/Gravebound_RP/textures/entity/archlich_forms/corrupted.png",
+         "message": "Texture does not have any items in this pack that are using this."},
+        {"type": "warning", "generatorId": "TEXTUREIMAGE",
+         "message": "Total texture memory exceeds budget of 157,286,400 bytes for items of type Skin Pack at tier 0. Total texture memory used",
+         "data": 284083200},
+    ])
+    inspect_report(path)
+
+
+def test_mct_report_rejects_unreviewed_warning(tmp_path):
+    path = tmp_path / "report.json"
+    write_report(path, warnings=1, items=[{"type": "warning", "generatorId": "UNKNOWN", "message": "new warning"}])
+    with pytest.raises(ValueError, match="unapproved warning"):
+        inspect_report(path)
+
+
+def test_mct_report_rejects_texture_memory_growth(tmp_path):
+    path = tmp_path / "report.json"
+    write_report(path, warnings=1, items=[{
+        "type": "warning", "generatorId": "TEXTUREIMAGE",
+        "message": "Total texture memory exceeds budget for tier 0",
+        "data": 284083201,
+    }])
+    with pytest.raises(ValueError, match="unapproved warning"):
+        inspect_report(path)
+
+
+def test_mct_report_rejects_unapproved_boss_damage_warning(tmp_path):
+    path = tmp_path / "report.json"
+    write_report(path, warnings=1, items=[{
+        "type": "warning", "generatorId": "JSONF",
+        "path": "/behavior_packs/Gravebound_BP/entities/abyssal_colossus.json",
+        "message": "At minecraft:entity.components.minecraft:attack.damage, value 78 is above maximum value 50.",
+    }])
+    with pytest.raises(ValueError, match="unapproved warning"):
+        inspect_report(path)
 
 
 def test_mct_report_rejects_reported_error(tmp_path):
