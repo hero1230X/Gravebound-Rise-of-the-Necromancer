@@ -53,19 +53,14 @@ def test_warden_rig_preserves_animation_bones_and_valid_parent_links():
 
 def test_warden_rank_textures_use_the_faction_atlas():
     _, client, _ = _read()
-    expected = {
-        "default": "textures/entity/remodel_low_tier/skeletal_thrall_standard",
-        "elite": "textures/entity/variants/skeletal_thrall_elite",
-        "champion": "textures/entity/variants/skeletal_thrall_champion",
-        "legendary": "textures/entity/variants/skeletal_thrall_legendary",
-        "evolution_standard": "textures/entity/remodel_low_tier/skeletal_thrall_standard",
-        "evolution_spectral": "textures/entity/remodel_low_tier/skeletal_thrall_spectral",
-        "evolution_royal": "textures/entity/remodel_low_tier/skeletal_thrall_royal",
-        "evolution_corrupted": "textures/entity/remodel_low_tier/skeletal_thrall_corrupted",
-    }
-    for key, texture in expected.items():
-        assert client["textures"][key] == texture
-        assert (RP / (texture + ".png")).is_file()
+    for key in ("default", "elite", "champion", "legendary",
+                "evolution_standard", "evolution_spectral",
+                "evolution_royal", "evolution_corrupted"):
+        assert client["textures"][key] == "textures/entity/warden/warden_base"
+    atlas = RP / "textures" / "entity" / "warden" / "warden_base.png"
+    with Image.open(atlas) as image:
+        assert image.size == (256, 256)
+        image.verify()
 
 def test_warden_champion_and_legendary_effects_are_rank_gated():
     geo, client, animations = _read()

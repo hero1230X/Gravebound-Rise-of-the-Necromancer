@@ -7,14 +7,14 @@
         "default": "entity_alphatest"
       },
       "textures": {
-        "default": "textures/entity/remodel_low_tier/skeletal_thrall_standard",
-        "elite": "textures/entity/variants/skeletal_thrall_elite",
-        "champion": "textures/entity/variants/skeletal_thrall_champion",
-        "legendary": "textures/entity/variants/skeletal_thrall_legendary",
-        "evolution_standard": "textures/entity/remodel_low_tier/skeletal_thrall_standard",
-        "evolution_spectral": "textures/entity/remodel_low_tier/skeletal_thrall_spectral",
-        "evolution_royal": "textures/entity/remodel_low_tier/skeletal_thrall_royal",
-        "evolution_corrupted": "textures/entity/remodel_low_tier/skeletal_thrall_corrupted",
+        "default": "textures/entity/warden/warden_base",
+        "elite": "textures/entity/warden/warden_base",
+        "champion": "textures/entity/warden/warden_base",
+        "legendary": "textures/entity/warden/warden_base",
+        "evolution_standard": "textures/entity/warden/warden_base",
+        "evolution_spectral": "textures/entity/warden/warden_base",
+        "evolution_royal": "textures/entity/warden/warden_base",
+        "evolution_corrupted": "textures/entity/warden/warden_base",
         "invisible": "textures/entity/bone_archer_forms/invisible"
       },
       "geometry": {
