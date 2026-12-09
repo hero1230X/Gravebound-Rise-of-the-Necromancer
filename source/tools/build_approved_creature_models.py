@@ -89,15 +89,15 @@ def warden(rank=0,evo="standard"):
     bones=[
       bone("root",(0,0,0)),
       bone("torso",(0,19,0),"root",[
-        cube((-3,12,-3),(6,13,5),"black"),
-        cube((-3,19,-4),(6,7,2),"iron"),
-        cube((-4,20,-5),(4,5,1),"silver",(0,0,-8)),
+        cube((-4,12,-3),(8,13,5),"black"),
+        cube((-4,19,-4),(8,7,2),"iron"),
+        cube((-5,20,-5),(5,5,1),"silver",(0,0,-8)),
         cube((0,17,-5),(3,7,1),"black",(0,0,8)),
-        cube((-3,13,-5),(6,2,1),"leather"),
+        cube((-4,13,-5),(8,2,1),"leather"),
         cube((-2,14,-6),(2,3,1),"gold"),
         cube((0,13,-6),(2,3,1),accent),
-        cube((-4,11,-3),(8,2,5),"leather"),
-        cube((-4,8,-4),(8,3,2),"black"),
+        cube((-5,11,-3),(10,2,5),"leather"),
+        cube((-5,8,-4),(10,3,2),"black"),
         cube((-3,5,-4),(6,5,2),"cloth"),
         cube((-4,4,-5),(3,7,1),"cloth",(0,0,7)),
         cube((1,3,-5),(3,8,1),"cloth",(0,0,-11)),
@@ -134,10 +134,10 @@ def warden(rank=0,evo="standard"):
       bone("cleaver",(-8,10,-1),"arm_right",[
         cube((-10,3,-2),(3,8,2),"leather"),
         cube((-11,1,-3),(5,3,3),"iron"),
-        cube((-13,0,-3),(9,3,2),"silver"),
-        cube((-14,2,-3),(2,5,2),"black"),
+        cube((-17,0,-3),(12,3,2),"silver"),
+        cube((-18,1,-3),(2,6,2),"black"),
         cube((-12,6,-4),(2,2,1),"gold"),
-        cube((-15,3,-2),(2,3,2),"iron")]),
+        cube((-20,2,-2),(3,4,2),"iron")]),
       bone("leg_left",(3,11,0),"root",[
         cube((2,4,-2),(3,8,4),"black"),
         cube((1,1,-3),(5,4,6),"leather"),
@@ -213,7 +213,7 @@ def warden(rank=0,evo="standard"):
     elif evo=="corrupted":
         bones[1]["cubes"] += [cube((-5,13,-5),(3,9,2),"red",(0,0,-14)),cube((2,14,3),(3,9,2),"red",(0,0,14))]
         bones[9]["cubes"] += [cube((-4,10,5),(2,10,2),"red")]
-    return reshape(apply_bone_archer_palette("warden",bones),0.94,1.12,0.96)
+    return reshape(apply_bone_archer_palette("warden",bones),1.12,1.12,0.96)
 def hunter(rank=0,evo="standard"):
     accent={"standard":"purple","spectral":"purple","royal":"gold","corrupted":"red"}[evo]
     bones=[bone("root",(0,0,0)),
