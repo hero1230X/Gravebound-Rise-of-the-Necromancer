@@ -9,6 +9,7 @@ on:
       - "source/src/BP/**"
       - "source/src/RP/**"
       - "source/tools/package_mcaddon.py"
+      - "source/tests/**"
       - ".github/workflows/package-gravebound.yml"
 
 permissions:
