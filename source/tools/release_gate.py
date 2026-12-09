@@ -303,6 +303,7 @@ def audit_source_files(files, expected_version=None):
     # Geometry identifiers and rigs must be unique and structurally sound.
     geometries = {}
     geometry_bones = {}
+    geometry_parents = {}
     geo_files = [n for n in jsons if n.startswith(rp + "/models/entity/")]
     for name in geo_files:
         for geo in jsons[name].get("minecraft:geometry", []):
@@ -330,6 +331,7 @@ def audit_source_files(files, expected_version=None):
                     if not isinstance(origin, list) or len(origin) != 3:
                         fail(f"INVALID CUBE ORIGIN {gid}/{bone.get('name')}")
             geometry_bones[gid] = bone_set
+            geometry_parents[gid] = {b["name"]: b.get("parent") for b in bones}
 
     # Resolve animation/controller/texture/geometry links for every client entity.
     animation_files = [n for n in jsons if n.startswith(rp + "/animations/")]
@@ -357,6 +359,12 @@ def audit_source_files(files, expected_version=None):
     clients = entity_index(jsons, rp, ".entity.json")
     if not clients:
         fail("NO CLIENT ENTITY DEFINITIONS FOUND")
+    audit_bone_graphs(geometries, geometry_parents)
+    audit_molang_contexts(jsons, rp)
+    audit_entity_pairs(jsons, bp, clients)
+    audit_render_controller_links(clients, render_controllers)
+    audit_localization(files, rp)
+    all_rig_animation_checks = audit_all_animation_rigs(clients, animations, geometry_bones)
     referenced_geometries = set()
     for name, wrapper in clients.items():
         desc = wrapper.get("minecraft:client_entity", {}).get("description", {})
@@ -444,6 +452,7 @@ def audit_source_files(files, expected_version=None):
         "geometry_ids": len(geometries), "animations": len(animations),
         "render_controllers": len(render_controllers),
         "animation_controllers": len(animation_controllers),
+        "all_form_animation_checks": all_rig_animation_checks,
     }
 
 
