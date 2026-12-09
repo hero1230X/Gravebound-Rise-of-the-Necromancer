@@ -28,7 +28,7 @@ def test_release_gate_rejects_unsupported_is_attacking_query():
     animate.append({"animation.gravebound.crypt_stalker.attack": "query.is_attacking"})
     files[path] = json.dumps(data).encode()
     with pytest.raises(GateError, match="UNSUPPORTED MOLANG QUERY"):
-        audit_source_files(files, (2, 42, 25))
+        audit_source_files(files, (2, 42, 26))
 
 
 def test_release_gate_rejects_missing_geometry():
@@ -38,7 +38,7 @@ def test_release_gate_rejects_missing_geometry():
     data["minecraft:client_entity"]["description"]["geometry"]["default"] = "geometry.gravebound:missing"
     files[path] = json.dumps(data).encode()
     with pytest.raises(GateError, match="MISSING CLIENT GEOMETRY"):
-        audit_source_files(files, (2, 42, 25))
+        audit_source_files(files, (2, 42, 26))
 
 
 def test_release_gate_rejects_missing_texture():
@@ -48,7 +48,7 @@ def test_release_gate_rejects_missing_texture():
     data["minecraft:client_entity"]["description"]["textures"]["default"] = "textures/entity/not_a_real_texture"
     files[path] = json.dumps(data).encode()
     with pytest.raises(GateError, match="MISSING CLIENT TEXTURE"):
-        audit_source_files(files, (2, 42, 25))
+        audit_source_files(files, (2, 42, 26))
 
 
 def test_release_gate_rejects_duplicate_geometry_identifiers():
@@ -59,7 +59,7 @@ def test_release_gate_rejects_duplicate_geometry_identifiers():
     data["minecraft:geometry"].append(first)
     files[path] = json.dumps(data).encode()
     with pytest.raises(GateError, match="DUPLICATE GEOMETRY IDENTIFIER"):
-        audit_source_files(files, (2, 42, 25))
+        audit_source_files(files, (2, 42, 26))
 
 def test_release_gate_accepts_supported_attack_time_variable():
     files = source_files()
@@ -68,7 +68,7 @@ def test_release_gate_accepts_supported_attack_time_variable():
     animate = data["minecraft:client_entity"]["description"]["scripts"]["animate"]
     animate.append({"attack": "variable.attack_time > 0.0"})
     files[path] = json.dumps(data).encode()
-    audit_source_files(files, (2, 42, 25))
+    audit_source_files(files, (2, 42, 26))
 
 
 def test_release_gate_rejects_unknown_molang_query_anywhere_in_resource_pack():
@@ -78,7 +78,7 @@ def test_release_gate_rejects_unknown_molang_query_anywhere_in_resource_pack():
     data["render_controllers"]["controller.render.gravebound"]["geometry"] += " + query.not_a_real_bedrock_query"
     files[path] = json.dumps(data).encode()
     with pytest.raises(GateError, match="UNSUPPORTED MOLANG QUERY"):
-        audit_source_files(files, (2, 42, 25))
+        audit_source_files(files, (2, 42, 26))
 
 
 def test_release_gate_rejects_query_in_wrong_molang_context():
@@ -88,7 +88,7 @@ def test_release_gate_rejects_query_in_wrong_molang_context():
     data["minecraft:client_entity"]["description"]["scripts"]["animate"].append({"bad_context": "query.variant"})
     files[path] = json.dumps(data).encode()
     with pytest.raises(GateError, match="MOLANG QUERY IN WRONG CONTEXT"):
-        audit_source_files(files, (2, 42, 25))
+        audit_source_files(files, (2, 42, 26))
 
 
 def test_release_gate_rejects_behavior_entity_without_matching_client_entity():
@@ -98,7 +98,7 @@ def test_release_gate_rejects_behavior_entity_without_matching_client_entity():
     data["minecraft:entity"]["description"]["identifier"] = "gravebound:missing_client"
     files[path] = json.dumps(data).encode()
     with pytest.raises(GateError, match="BP/RP ENTITY IDENTIFIER MISMATCH"):
-        audit_source_files(files, (2, 42, 25))
+        audit_source_files(files, (2, 42, 26))
 
 
 def test_release_gate_rejects_render_controller_alias_that_does_not_exist():
@@ -108,7 +108,7 @@ def test_release_gate_rejects_render_controller_alias_that_does_not_exist():
     del data["minecraft:client_entity"]["description"]["geometry"]["default"]
     files[path] = json.dumps(data).encode()
     with pytest.raises(GateError, match="UNRESOLVED GEOMETRY ALIAS"):
-        audit_source_files(files, (2, 42, 25))
+        audit_source_files(files, (2, 42, 26))
 
 
 def test_release_gate_rejects_render_controller_array_index_out_of_range():
@@ -118,7 +118,7 @@ def test_release_gate_rejects_render_controller_array_index_out_of_range():
     data["render_controllers"]["controller.render.gravebound"]["geometry"] = "Array.gravebound_models[math.clamp(query.variant, 0.0, 42.0)]"
     files[path] = json.dumps(data).encode()
     with pytest.raises(GateError, match="RENDER ARRAY INDEX OUT OF RANGE"):
-        audit_source_files(files, (2, 42, 25))
+        audit_source_files(files, (2, 42, 26))
 
 
 def test_release_gate_checks_every_animation_against_every_geometry_form():
@@ -128,7 +128,7 @@ def test_release_gate_checks_every_animation_against_every_geometry_form():
     data["minecraft:client_entity"]["description"]["geometry"]["elite"] = "geometry.gravebound.crypt_stalker_base"
     files[path] = json.dumps(data).encode()
     with pytest.raises(GateError, match="ANIMATION BONE COVERAGE TOO LOW"):
-        audit_source_files(files, (2, 42, 25))
+        audit_source_files(files, (2, 42, 26))
 
 
 def test_release_gate_rejects_bone_parent_cycles():
@@ -139,7 +139,7 @@ def test_release_gate_rejects_bone_parent_cycles():
     bone["parent"] = bone["name"]
     files[path] = json.dumps(data).encode()
     with pytest.raises(GateError, match="BONE PARENT CYCLE"):
-        audit_source_files(files, (2, 42, 25))
+        audit_source_files(files, (2, 42, 26))
 
 
 def test_release_gate_rejects_malformed_localization_in_final_pack_audit():
@@ -147,7 +147,7 @@ def test_release_gate_rejects_malformed_localization_in_final_pack_audit():
     path = "Gravebound_RP/texts/en_US.lang"
     files[path] += b"## invalid heading\n"
     with pytest.raises(GateError, match="MALFORMED LANG ENTRY"):
-        audit_source_files(files, (2, 42, 25))
+        audit_source_files(files, (2, 42, 26))
 
 
 def test_release_gate_rejects_unsafe_zip_paths(tmp_path):
@@ -159,14 +159,14 @@ def test_release_gate_rejects_unsafe_zip_paths(tmp_path):
         z.writestr("Gravebound_RP/manifest.json", "{}")
     from tools.release_gate import audit_archive
     with pytest.raises(GateError, match="UNSAFE ZIP MEMBER PATH"):
-        audit_archive(archive, (2, 42, 25))
+        audit_archive(archive, (2, 42, 26))
 
 
 def test_sound_definitions_live_in_bedrock_sounds_folder_and_resolve_audio():
     files = source_files()
     assert "Gravebound_RP/sounds/sound_definitions.json" in files
     assert "Gravebound_RP/sound_definitions.json" not in files
-    audit_source_files(files, (2, 42, 25))
+    audit_source_files(files, (2, 42, 26))
 
 
 def test_release_gate_rejects_missing_sound_asset():
@@ -176,14 +176,14 @@ def test_release_gate_rejects_missing_sound_asset():
     data["sound_definitions"]["gravebound.spell_cast"]["sounds"][0]["name"] = "sounds/gravebound/does_not_exist"
     files[path] = json.dumps(data).encode()
     with pytest.raises(GateError, match="MISSING OR AMBIGUOUS SOUND ASSET"):
-        audit_source_files(files, (2, 42, 25))
+        audit_source_files(files, (2, 42, 26))
 
 
 def test_release_gate_rejects_unreferenced_audio_asset():
     files = source_files()
     files["Gravebound_RP/sounds/gravebound/unregistered.ogg"] = b"OggS" + b"test"
     with pytest.raises(GateError, match="UNREFERENCED AUDIO ASSETS"):
-        audit_source_files(files, (2, 42, 25))
+        audit_source_files(files, (2, 42, 26))
 
 
 def test_release_gate_requires_array_shaped_item_and_terrain_texture_paths():
@@ -194,7 +194,7 @@ def test_release_gate_requires_array_shaped_item_and_terrain_texture_paths():
     data["texture_data"][first]["textures"] = data["texture_data"][first]["textures"][0]
     files[path] = json.dumps(data).encode()
     with pytest.raises(GateError, match="TEXTURE ATLAS PATHS MUST BE A NONEMPTY ARRAY"):
-        audit_source_files(files, (2, 42, 25))
+        audit_source_files(files, (2, 42, 26))
 
 
 def test_release_gate_rejects_missing_texture_atlas_image():
@@ -205,4 +205,4 @@ def test_release_gate_rejects_missing_texture_atlas_image():
     data["texture_data"][first]["textures"] = ["textures/blocks/missing_texture"]
     files[path] = json.dumps(data).encode()
     with pytest.raises(GateError, match="MISSING TEXTURE ATLAS IMAGE"):
-        audit_source_files(files, (2, 42, 25))
+        audit_source_files(files, (2, 42, 26))
