@@ -299,7 +299,7 @@ def main():
     data=json.loads(ANIM.read_text()); animations=data.setdefault("animations",{})
     specs={
     "skeletal_thrall":{
-      "idle":{"loop":True,"bones":{"torso":{"rotation":[0,"math.sin(query.anim_time * 2) * 1.2",0]},"skull":{"rotation":[0,"math.sin(query.anim_time) * 2",0]},"back_cloth":{"rotation":[2,0,0]}}},
+      "idle":{"loop":True,"bones":{"torso":{"position":[0,"math.sin(query.anim_time * 2) * 0.35",0],"rotation":[0,"math.sin(query.anim_time * 2) * 1.2",0]},"skull":{"rotation":[0,"math.sin(query.anim_time) * 2",0]},"back_cloth":{"rotation":[2,0,0]}}},
       "move":{"loop":True,"bones":{"arm_left":{"rotation":["math.sin(query.anim_time * 10) * 24",0,0]},"arm_right":{"rotation":["math.sin(query.anim_time * 10 + 3.14) * 24",0,0]},"leg_left":{"rotation":["math.sin(query.anim_time * 10) * 28",0,0]},"leg_right":{"rotation":["math.sin(query.anim_time * 10 + 3.14) * 28",0,0]}}},
       "attack":{"loop":False,"animation_length":0.55,"bones":{"torso":{"rotation":[-18,0,0]},"arm_right":{"rotation":[-80,0,0]},"cleaver":{"rotation":[0,0,-35]}}},
       "hurt":{"loop":False,"animation_length":0.3,"bones":{"torso":{"rotation":[12,0,0]},"skull":{"rotation":[0,0,12]}}},
