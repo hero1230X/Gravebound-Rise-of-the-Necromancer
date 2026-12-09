@@ -71,9 +71,11 @@ def test_warden_champion_and_legendary_effects_are_rank_gated():
         ("legendary_aura", "animation.gravebound.warden.legendary_aura"),
     ):
         assert animation_name in animations
-        assert alias in client["particle_effects"]
+        assert any(alias in item and item[alias] == animation_name for item in scripts)
         assert animations[animation_name]["loop"] is True
+        particle_ids = set(client["particle_effects"].values())
         for event in animations[animation_name]["particle_effects"].values():
+            assert f"gravebound:{event['effect']}" in particle_ids
             assert event["locator"] in {
                 locator
                 for model in geo
