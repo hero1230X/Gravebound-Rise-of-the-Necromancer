@@ -1,6 +1,8 @@
 #!/usr/bin/env python3
 """Fail-closed Gravebound release gate: source and final .mcaddon audit.
 
+The gate validates source semantics and the final packaged archive independently.
+
 This is a static compatibility/integrity gate, not a substitute for launching
 Minecraft Bedrock. Every check is deterministic and blocks release on failure.
 """
