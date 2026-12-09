@@ -46,3 +46,5 @@ for(const modelPath of ["bone_archer.geo.json","bone_archer_evolution.geo.json"]
   }
  }
 }
+
+// Re-run validation after the generated creature animation rig commit.
