@@ -1,13 +1,13 @@
 {
   "format_version": 2,
   "header": {
-    "name": "Gravebound: Rise of the Necromancer \u2014 Behavior",
+    "name": "Gravebound: Rise of the Necromancer — Behavior",
     "description": "Gravebound: Rise of the Necromancer. Twenty-four undead archetypes with cavalry, arcane, siege and plague corps, bespoke model lines, evolutions, commands and necromantic progression.",
     "uuid": "0070ae59-eb2a-4283-9b92-c8e6115b471c",
     "version": [
       2,
       42,
-      15
+      16
     ],
     "min_engine_version": [
       1,
@@ -22,7 +22,7 @@
       "version": [
         2,
         42,
-        15
+        16
       ]
     },
     {
@@ -32,7 +32,7 @@
       "version": [
         2,
         42,
-        15
+        16
       ],
       "entry": "scripts/main.js"
     }
@@ -43,7 +43,7 @@
       "version": [
         2,
         42,
-        15
+        16
       ]
     },
     {
