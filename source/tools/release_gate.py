@@ -263,6 +263,45 @@ def audit_localization(files, rp):
                 fail(f"MALFORMED LANG ENTRY {path}:{number}")
 
 
+
+def audit_sound_definitions(files, rp, bp):
+    path = f"{rp}/sounds/sound_definitions.json"
+    if path not in files:
+        fail(f"MISSING SOUND DEFINITIONS: {path}")
+    doc = parse_json(files[path], path)
+    if doc.get("format_version") not in ("1.14.0", "1.20.20"):
+        fail(f"UNSUPPORTED SOUND DEFINITIONS FORMAT VERSION: {doc.get('format_version')!r}")
+    definitions = doc.get("sound_definitions")
+    if not isinstance(definitions, dict) or not definitions:
+        fail(f"INVALID SOUND DEFINITIONS MAP: {path}")
+    valid_categories = {"ui", "music", "record", "weather", "hostile", "neutral", "player", "block", "ambient", "voice", "sound"}
+    referenced = set()
+    script = files.get(f"{bp}/scripts/main.js", b"").decode("utf-8", errors="replace")
+    for event_id, definition in definitions.items():
+        if not isinstance(definition, dict) or definition.get("category") not in valid_categories:
+            fail(f"INVALID SOUND CATEGORY/DEFINITION: {event_id}")
+        sounds = definition.get("sounds")
+        if not isinstance(sounds, list) or not sounds:
+            fail(f"SOUND EVENT HAS NO SOUND FILES: {event_id}")
+        suffix = event_id.removeprefix("gravebound.")
+        if event_id.startswith("gravebound.") and f'"{suffix}"' not in script:
+            fail(f"UNUSED SOUND EVENT IN SCRIPT CONTRACT: {event_id}")
+        for entry in sounds:
+            sound_name = entry if isinstance(entry, str) else entry.get("name") if isinstance(entry, dict) else None
+            if not isinstance(sound_name, str) or not sound_name.startswith("sounds/") or ".." in PurePosixPath(sound_name).parts:
+                fail(f"INVALID SOUND FILE PATH: {event_id} -> {entry!r}")
+            matches = [f"{rp}/{sound_name}{ext}" for ext in (".ogg", ".wav", ".fsb") if f"{rp}/{sound_name}{ext}" in files]
+            if len(matches) != 1:
+                fail(f"MISSING OR AMBIGUOUS SOUND ASSET: {event_id} -> {sound_name}")
+            audio_path = matches[0]
+            if audio_path.endswith(".ogg") and not files[audio_path].startswith(b"OggS"):
+                fail(f"INVALID OGG FILE HEADER: {audio_path}")
+            referenced.add(audio_path)
+    all_audio = {n for n in files if n.startswith(rp + "/sounds/") and n.lower().endswith((".ogg", ".wav", ".fsb"))}
+    unreferenced = sorted(all_audio - referenced)
+    if unreferenced:
+        fail(f"UNREFERENCED AUDIO ASSETS: {unreferenced}")
+
 def audit_entity_pairs(jsons, bp, clients):
     bp_ids = {}
     for name, wrapper in jsons.items():
@@ -378,6 +417,7 @@ def audit_source_files(files, expected_version=None):
     audit_entity_pairs(jsons, bp, clients)
     audit_render_controller_links(clients, render_controllers)
     audit_localization(files, rp)
+    audit_sound_definitions(files, rp, bp)
     all_rig_animation_checks = 0
     referenced_geometries = set()
     for name, wrapper in clients.items():
