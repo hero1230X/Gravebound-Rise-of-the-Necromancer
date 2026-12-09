@@ -17,7 +17,7 @@ def test_wraith_is_ranged_and_uses_synced_cast_states():
     props=entity["description"]["properties"]
     assert all(k in props and props[k]["client_sync"] for k in ("gravebound:aiming","gravebound:charging","gravebound:firing"))
     source=(BP/"scripts"/"main.js").read_text(encoding="utf-8")
-    for token in ("function updateWraithSoulRayEntity(","function updateWraithSoulRay()","getEntitiesFromRay","getBlockFromRay","lineFX(dim,origin,beamEnd,16),'if(id==="wraith")return "artillery";'):
+    for token in ("function updateWraithSoulRayEntity(", "function updateWraithSoulRay()", "getEntitiesFromRay", "getBlockFromRay", "lineFX(dim,origin,beamEnd,16)", 'if(id==="wraith")return "artillery";'):
         assert token in source
     assert 'if(rank>=2){const t=hostileNear(entity,5)[0]' not in source
 
