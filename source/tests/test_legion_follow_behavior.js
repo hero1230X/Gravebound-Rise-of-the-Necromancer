@@ -39,7 +39,30 @@ for(const id of ids){
 const animations=JSON.parse(fs.readFileSync(path.join(__dirname,"../src/RP/animations/gravebound.animation.json"),"utf8")).animations;
 assert.ok(animations["animation.gravebound.skeletal_thrall.idle"].bones.torso.position,"Thrall idle animation has visible breathing");
 assert.ok(animations["animation.gravebound.skeletal_thrall.move"].bones.leg_left,"Thrall walk cycle exists");
-console.log("Legion movement, follow, combat summoning and Thrall animation checks passed.");
+const rpRoot=path.join(__dirname,"../src/RP");
+const geometryById=new Map();
+for(const file of fs.readdirSync(path.join(rpRoot,"models/entity")).filter(x=>x.endsWith(".json"))){
+ const model=JSON.parse(fs.readFileSync(path.join(rpRoot,"models/entity",file),"utf8"));
+ for(const geo of model["minecraft:geometry"]||[]){
+  geometryById.set(geo.description.identifier,new Set((geo.bones||[]).map(b=>b.name)));
+ }
+}
+for(const id of ids){
+ const desc=JSON.parse(fs.readFileSync(path.join(rpRoot,"entity",id+".entity.json"),"utf8"))["minecraft:client_entity"].description;
+ for(const [form,geometryId] of Object.entries(desc.geometry||{})){
+  const modelBones=geometryById.get(geometryId);
+  assert.ok(modelBones,id+" "+form+" must resolve to a model rig: "+geometryId);
+  for(const action of ["idle","move","attack","hurt"]){
+   const animationId=desc.animations?.[action];
+   const animation=animations[animationId];
+   assert.ok(animation,id+" "+action+" animation must exist: "+animationId);
+   const missing=Object.keys(animation.bones||{}).filter(name=>!modelBones.has(name));
+   assert.deepEqual(missing,[],id+" "+form+" "+action+" animation targets absent model bones");
+  }
+ }
+}
+
+console.log("Legion movement, follow, combat summoning, animation and all-form rig compatibility checks passed.");
 
 for(const modelPath of ["bone_archer.geo.json","bone_archer_evolution.geo.json"]){
  const model=JSON.parse(fs.readFileSync(path.join(__dirname,"../src/RP/models/entity",modelPath),"utf8"));
