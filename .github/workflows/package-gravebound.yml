@@ -1,0 +1,41 @@
+name: Package Gravebound Android Add-on
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - "source/src/BP/**"
+      - "source/src/RP/**"
+      - "source/tools/package_mcaddon.py"
+      - ".github/workflows/package-gravebound.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  package:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Install validation dependencies
+        run: python -m pip install pytest pillow
+      - name: Validate JavaScript and full source test suite
+        working-directory: source
+        run: |
+          node --check src/BP/scripts/main.js
+          python -m pytest -q
+          node tests/test_ai_targeting.js
+          node tests/test_squad_coordination.js
+      - name: Audit and build Android-importable .mcaddon
+        run: python source/tools/package_mcaddon.py
+      - name: Upload installable add-on
+        uses: actions/upload-artifact@v4
+        with:
+          name: Gravebound-v2.42.14-Android-mcaddon
+          path: source/dist/Gravebound_Rise_of_the_Necromancer_v2.42.14.mcaddon
+          if-no-files-found: error
+          retention-days: 30
