@@ -9,7 +9,7 @@ import argparse, io, json, re, struct, zipfile
 from pathlib import Path, PurePosixPath
 
 PACKS = {"BP": "Gravebound_BP", "RP": "Gravebound_RP"}
-FORBIDDEN_MOLANG = ("query.attack_time", "variable.attack_time")
+FORBIDDEN_MOLANG = ("query.attack_time", "query.is_attacking")
 REQUIRED_CLIENT_ACTIONS = ("idle", "move", "attack", "hurt")
 PNG_SIGNATURE = b"\x89PNG\r\n\x1a\n"
 
