@@ -569,10 +569,10 @@ function syncOwnedUnitFollowBehavior(entity,player,command){
 function findLegionSpawnPosition(player,id){
   const typeId=`gravebound:${id}`,template={typeId},origin=player.location,dimension=player.dimension;
   const width=legionBodyWidth(template),playerClearance=Math.max(2.6,width*0.9+0.65);
-  const rings=[2.8,3.7,4.7,5.8,7.0,8.2];
+  const rings=[2.7,3.2,3.8,4.4];
   let best=null,bestScore=Infinity;
   for(const radius of rings){
-    const count=radius<5?20:24;
+    const count=radius<3.8?16:20;
     for(let i=0;i<count;i++){
       const angle=(Math.PI*2*i/count)+(radius%2?0.11:0);
       const point=findLegionNavigationPoint(dimension,origin.x+Math.cos(angle)*radius,
@@ -597,11 +597,11 @@ function findLegionSpawnPosition(player,id){
         }
       }catch{blocked=true;}
       if(blocked)continue;
-      const score=Math.abs(playerGap-3.8)+Math.abs(point.y-origin.y)*1.8+(Number.isFinite(nearest)?Math.max(0,10-nearest)*0.035:0);
+      const score=Math.abs(playerGap-3.2)+Math.abs(point.y-origin.y)*1.8+(Number.isFinite(nearest)?Math.max(0,10-nearest)*0.035:0);
       if(score<bestScore){bestScore=score;best=point;}
     }
     // Prefer the closest open ring; only expand the search when it is crowded.
-    if(best&&radius>=5.8)break;
+    if(best&&radius>=3.8)break;
   }
   return best;
 }
