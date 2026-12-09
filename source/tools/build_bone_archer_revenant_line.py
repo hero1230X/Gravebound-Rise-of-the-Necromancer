@@ -465,7 +465,11 @@ anims['animation.gravebound.bone_archer.idle']={
   'helm':{'rotation':keyframes([0,1.5,3],[[0,0,0],[0,-1.2,0],[0,0,0]])},
   'mantle_left_tail':{'rotation':keyframes([0,1.5,3],[[0,0,0],[0,0,-2.5],[0,0,0]])},
   'mantle_right_tail':{'rotation':keyframes([0,1.5,3],[[0,0,0],[0,0,2.5],[0,0,0]])},
-  'soul_reliquary':{'rotation':keyframes([0,1.5,3],[[0,0,0],[0,8,0],[0,0,0]])}
+  'soul_reliquary':{'rotation':keyframes([0,1.5,3],[[0,0,0],[0,8,0],[0,0,0]])},
+  'spine_lattice':{'rotation':keyframes([0,1.5,3],[[0,0,0],[0,1.5,0],[0,0,0]]),'position':keyframes([0,1.5,3],[[0,0,0],[0,0.18,0],[0,0,0]])},
+  'beak_mask':{'rotation':keyframes([0,1.5,3],[[0,0,0],[0,2,0],[0,0,0]])},
+  'bow_frame':{'rotation':keyframes([0,1.5,3],[[0,0,0],[0,0,2],[0,0,0]])},
+  'shoulder_quill':{'rotation':keyframes([0,1.5,3],[[0,0,0],[0,0,-2],[0,0,0]])}
  }}
 anims['animation.gravebound.bone_archer.move']={
  'loop':True,'animation_length':1.0,'bones':{
@@ -473,21 +477,36 @@ anims['animation.gravebound.bone_archer.move']={
   'leg_right':{'rotation':keyframes([0,0.5,1],[[-24,0,0],[24,0,0],[-24,0,0]])},
   'torso_core':{'position':keyframes([0,0.5,1],[[0,0,0],[0,0.55,0],[0,0,0]])},
   'mantle_left_tail':{'rotation':keyframes([0,0.5,1],[[0,0,-6],[0,0,5],[0,0,-6]])},
-  'mantle_right_tail':{'rotation':keyframes([0,0.5,1],[[0,0,6],[0,0,-5],[0,0,6]])}
+  'mantle_right_tail':{'rotation':keyframes([0,0.5,1],[[0,0,6],[0,0,-5],[0,0,6]])},
+  'stilt_leg_left':{'rotation':keyframes([0,0.5,1],[[32,0,15],[-32,0,15],[32,0,15]])},
+  'stilt_leg_right':{'rotation':keyframes([0,0.5,1],[[-32,0,-15],[32,0,-15],[-32,0,-15]])},
+  'spine_lattice':{'position':keyframes([0,0.5,1],[[0,0,0],[0,0.5,0],[0,0,0]])},
+  'bow_frame':{'rotation':keyframes([0,0.5,1],[[0,0,-3],[0,0,3],[0,0,-3]])},
+  'shoulder_quill':{'rotation':keyframes([0,0.5,1],[[0,0,-4],[0,0,4],[0,0,-4]])},
+  'hook_arm':{'rotation':keyframes([0,0.5,1],[[0,0,0],[12,0,0],[0,0,0]])},
+  'draw_arm':{'rotation':keyframes([0,0.5,1],[[0,0,0],[-12,0,0],[0,0,0]])}
  }}
 anims['animation.gravebound.bone_archer.attack']={
  'loop':False,'animation_length':0.85,'bones':{
   'arm_draw':{'rotation':keyframes([0,0.18,0.42,0.62,0.85],[[0,0,0],[-5,0,0],[-18,0,0],[7,0,0],[0,0,0]])},
   'bowstring':{'position':keyframes([0,0.18,0.42,0.62,0.85],[[0,0,0],[0,0,-0.15],[0,0,-1.0],[0,0,0.45],[0,0,0]])},
   'torso_core':{'rotation':keyframes([0,0.18,0.42,0.62,0.85],[[0,0,0],[0,-2,0],[0,5,0],[0,-2,0],[0,0,0]])},
-  'oathbow_stave':{'rotation':keyframes([0,0.18,0.42,0.62,0.85],[[0,0,0],[0,0,-1],[0,0,2],[0,0,-1],[0,0,0]])}
+  'oathbow_stave':{'rotation':keyframes([0,0.18,0.42,0.62,0.85],[[0,0,0],[0,0,-1],[0,0,2],[0,0,-1],[0,0,0]])},
+  'draw_arm':{'rotation':keyframes([0,0.18,0.42,0.62,0.85],[[0,0,0],[-8,0,0],[-22,0,0],[8,0,0],[0,0,0]])},
+  'hook_arm':{'rotation':keyframes([0,0.18,0.42,0.62,0.85],[[0,0,0],[0,0,-8],[0,0,-22],[0,0,6],[0,0,0]])},
+  'bow_frame':{'rotation':keyframes([0,0.18,0.42,0.62,0.85],[[0,0,0],[0,0,-2],[0,0,5],[0,0,-2],[0,0,0]])},
+  'beak_mask':{'rotation':keyframes([0,0.18,0.42,0.62,0.85],[[0,0,0],[4,0,0],[10,0,0],[-2,0,0],[0,0,0]])}
  }}
 anims['animation.gravebound.bone_archer.hurt']={
  'loop':False,'animation_length':0.5,'bones':{
   'torso_core':{'rotation':keyframes([0,0.08,0.22,0.5],[[0,0,0],[0,-7,0],[8,0,0],[0,0,0]]),'position':keyframes([0,0.12,0.28,0.5],[[0,0,0],[0,-0.2,0],[0,0.08,0],[0,0,0]])},
   'helm':{'rotation':keyframes([0,0.08,0.22,0.5],[[0,0,0],[8,0,0],[-4,0,0],[0,0,0]])},
   'arm_bow':{'rotation':keyframes([0,0.08,0.22,0.5],[[0,0,0],[-7,0,5],[4,0,-3],[0,0,0]])},
-  'arm_draw':{'rotation':keyframes([0,0.08,0.22,0.5],[[0,0,0],[7,0,-5],[-4,0,3],[0,0,0]])}
+  'arm_draw':{'rotation':keyframes([0,0.08,0.22,0.5],[[0,0,0],[7,0,-5],[-4,0,3],[0,0,0]])},
+  'spine_lattice':{'rotation':keyframes([0,0.08,0.22,0.5],[[0,0,0],[0,-8,6],[8,0,-4],[0,0,0]])},
+  'beak_mask':{'rotation':keyframes([0,0.08,0.22,0.5],[[0,0,0],[8,0,0],[-4,0,0],[0,0,0]])},
+  'shoulder_quill':{'rotation':keyframes([0,0.08,0.22,0.5],[[0,0,0],[0,0,-8],[0,0,4],[0,0,0]])},
+  'hook_arm':{'rotation':keyframes([0,0.08,0.22,0.5],[[0,0,0],[6,0,8],[-4,0,-3],[0,0,0]])}
  }}
 anim_path.write_text(json.dumps(data,indent=2)+'\n')
 
