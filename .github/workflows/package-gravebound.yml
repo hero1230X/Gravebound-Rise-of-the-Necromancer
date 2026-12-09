@@ -12,7 +12,8 @@ on:
       - "source/src/RP/**"
       - "source/tools/package_mcaddon.py"
       - "source/tools/prepare_v2_42_23.py"
-      - "source/tools/prepare_v2_42_24.py"\n      - "source/tools/release_gate.py"
+      - "source/tools/prepare_v2_42_24.py"
+      - "source/tools/release_gate.py"
       - "source/tests/**"
       - ".github/workflows/package-gravebound.yml"
 
