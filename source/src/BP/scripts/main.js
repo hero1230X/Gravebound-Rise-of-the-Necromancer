@@ -161,7 +161,7 @@ const PROFILE_EPITHETS = [
 const DIMENSIONS = ["minecraft:overworld","minecraft:nether","minecraft:the_end"];
 const HOSTILES = ["gravebound:crypt_stalker","gravebound:soul_devourer","gravebound:void_revenant","gravebound:ashen_revenant"];
 
-function freshProfile(){ return {version:7,unitChronicle:[],unitEvolutionChronicle:[],fallenCount:0,xp:0,rank:0,mana:100,maxMana:100,schoolPoints:0,schools:{bonecraft:0,wraithcraft:0,bloodcraft:0,soulweaving:0},souls:{raw:3,beast:0,warrior:0,arcane:0,ancient:0,sovereign:0,void:0,refined:0},soulRecords:[{kind:"raw",quality:"Faint",potential:1,trait:"Faint Echo",stamp:Date.now()},{kind:"raw",quality:"Faint",potential:1,trait:"Unshaped Memory",stamp:Date.now()}],units:[],squads:[[],[],[],[]],generals:[null,null,null,null],squadFormations:["wedge","wedge","wedge","wedge"],squadDoctrines:["balanced","balanced","balanced","balanced"],squadManeuvers:["adaptive","adaptive","adaptive","adaptive"],squadRecovery:[null,null,null,null],squadIntel:[null,null,null,null],ritualTier:1,lichdom:false,structureCount:0,craftedCores:0,epithet:"gravebound",profileCreatedAt:Date.now(),mutationChronicle:[],mutationLegacy:[],guide:{introSeen:false,read:[]},graveworks:[],graveworkTrialsCleared:0,cryptDiscoveries:[],cryptsSealed:0}; }
+function freshProfile(){ return {version:7,unitChronicle:[],unitEvolutionChronicle:[],fallenCount:0,xp:0,rank:0,mana:100,maxMana:100,schoolPoints:0,schools:{bonecraft:0,wraithcraft:0,bloodcraft:0,soulweaving:0},souls:{raw:3,beast:0,warrior:0,arcane:0,ancient:0,sovereign:0,void:0,refined:0},soulRecords:[{kind:"raw",quality:"Faint",potential:1,trait:"Faint Echo",stamp:Date.now()},{kind:"raw",quality:"Faint",potential:1,trait:"Unshaped Memory",stamp:Date.now()}],units:[],squads:[[],[],[],[]],generals:[null,null,null,null],squadFormations:["wedge","wedge","wedge","wedge"],squadDoctrines:["balanced","balanced","balanced","balanced"],squadManeuvers:["adaptive","adaptive","adaptive","adaptive"],squadRecovery:[null,null,null,null],squadIntel:[null,null,null,null],ritualTier:1,lichdom:false,structureCount:0,craftedCores:0,epithet:"gravebound",profileCreatedAt:Date.now(),mutationChronicle:[],mutationLegacy:[],guide:{introSeen:false,read:[]},graveworks:[],graveworkTrialsCleared:0,cryptDiscoveries:[],cryptsSealed:0,hunting:{active:false,squadIndex:0,prey:["minecraft:pig","minecraft:cow","minecraft:sheep","minecraft:chicken","minecraft:goat"],dimension:"",origin:null},huntingLoot:[]}; }
 function getProfile(player){
   let p; try { const s=player.getDynamicProperty(PROFILE_KEY); if(typeof s==="string") p=JSON.parse(s); } catch {}
   if(!p) p=freshProfile();
@@ -199,6 +199,9 @@ function getProfile(player){
     reporter:typeof x.reporter==="string"?x.reporter.slice(0,64):"",reason:typeof x.reason==="string"?x.reason.slice(0,24):"observed",
     seenAt:Math.max(0,Number(x.seenAt)||0),expiresAt:Math.max(0,Number(x.expiresAt)||0)
   }:null);
+  if(!p.hunting||typeof p.hunting!=="object")p.hunting={active:false,squadIndex:0,prey:["minecraft:pig","minecraft:cow","minecraft:sheep","minecraft:chicken","minecraft:goat"],dimension:"",origin:null};
+  p.hunting={active:p.hunting.active===true,squadIndex:Math.max(0,Math.min(3,Number(p.hunting.squadIndex)||0)),prey:Array.isArray(p.hunting.prey)?p.hunting.prey.filter(x=>typeof x==="string"&&x.startsWith("minecraft:")).slice(0,16):["minecraft:pig","minecraft:cow","minecraft:sheep","minecraft:chicken","minecraft:goat"],dimension:typeof p.hunting.dimension==="string"?p.hunting.dimension:"",origin:p.hunting.origin&&Number.isFinite(p.hunting.origin.x)&&Number.isFinite(p.hunting.origin.z)?{x:Number(p.hunting.origin.x),y:Number(p.hunting.origin.y)||0,z:Number(p.hunting.origin.z)}:null};
+  if(!Array.isArray(p.huntingLoot))p.huntingLoot=[];p.huntingLoot=p.huntingLoot.filter(x=>x&&typeof x.typeId==="string"&&x.typeId.startsWith("minecraft:")&&Number(x.count)>0).slice(0,80).map(x=>({typeId:x.typeId.slice(0,96),count:Math.max(1,Math.min(9999,Math.floor(Number(x.count)||1)))}));
   if(typeof p.epithet!=="string")p.epithet="gravebound"; if(!Number.isFinite(Number(p.profileCreatedAt)))p.profileCreatedAt=Date.now();
   p.ritualTier=Math.max(1,Math.min(4,Number(p.ritualTier)||1));
   p.rank=Math.max(0,Math.min(6,Number(p.rank)||0)); p.xp=Math.max(0,Number(p.xp)||0);
@@ -1737,17 +1740,94 @@ function openRituals(player){
     if(i===0)return upgradeRitualTier(player);if(i===labels.length-1)return openGrimoire(player);const def=list[i-1];spawnUnit(player,def.id,{ritual:true,boss:BOSSES.some(x=>x.id===def.id)});
   });
 }
+const HUNT_PREY_PRESETS=[
+{id:"livestock",name:"Livestock",types:["minecraft:pig","minecraft:cow","minecraft:sheep","minecraft:chicken","minecraft:goat"],desc:"Pigs, cows, sheep, chickens and goats."},
+{id:"pigs",name:"Pigs",types:["minecraft:pig"],desc:"Pigs only."},{id:"cows",name:"Cows",types:["minecraft:cow"],desc:"Cows only."},
+{id:"sheep",name:"Sheep",types:["minecraft:sheep"],desc:"Sheep only."},{id:"chickens",name:"Chickens",types:["minecraft:chicken"],desc:"Chickens only."},
+{id:"all",name:"All livestock",types:["minecraft:pig","minecraft:cow","minecraft:sheep","minecraft:chicken","minecraft:goat","minecraft:rabbit"],desc:"All common farm animals and rabbits."}
+];
+function openHuntingCommand(player){
+ const p=getProfile(player),loaded=ownedUnits(player),h=p.hunting;
+ const labels=SQUAD_NAMES.map((name,i)=>`${name} • ${squadMembers(player,p,i,loaded).length} loaded${h.active&&h.squadIndex===i?" • §aHUNTING§r":""}`);
+ labels.push("Stop Hunting Order","Open Army Loot Chest","Back");
+ openForm(player,"HUNTING COMMAND","Assign one squad as a hunting party. It searches loaded terrain within 56 blocks, hunts selected prey and transfers verified drops to the Army Loot Chest. It never force-loads chunks.",labels,i=>{if(i<4)return openHuntingPrey(player,i);if(i===4)return stopHunting(player);if(i===5)return openArmyLootChest(player);openCommands(player);},["textures/items/bone_blade","textures/items/warrior_soul","textures/items/grave_helm","textures/items/ancient_soul","textures/items/void_soul","textures/items/soul_core",DOSSIER_ICONS.back]);
+}
+function openHuntingPrey(player,slot){
+ const labels=HUNT_PREY_PRESETS.map(x=>`${x.name}\n§7${x.desc}§r`);labels.push("Back");
+ openForm(player,"HUNTING PARTY — SELECT PREY",`Assign ${SQUAD_NAMES[slot]} to hunt. Loot is deposited automatically in the Army Loot Chest.`,labels,i=>{if(i===HUNT_PREY_PRESETS.length)return openHuntingCommand(player);startHunting(player,slot,HUNT_PREY_PRESETS[i].types);},["textures/items/raw_soul","textures/items/beast_soul","textures/items/warrior_soul","textures/items/ancient_soul","textures/items/bone_shard","textures/items/soul_core",DOSSIER_ICONS.back]);
+}
+function startHunting(player,slot,prey){
+ const p=getProfile(player),members=squadMembers(player,p,slot);
+ if(!members.length){say(player,`${SQUAD_NAMES[slot]} has no loaded members. Assign undead to it first.`);return;}
+ for(const e of ownedUnits(player)){try{if(String(e.getDynamicProperty("gravebound:command")||"")==="hunt")applyCommand(e,player,"follow");}catch{}}
+ p.hunting={active:true,squadIndex:slot,prey:[...prey],dimension:player.dimension.id,origin:{x:player.location.x,y:player.location.y,z:player.location.z}};
+ for(const e of members){try{e.setDynamicProperty("gravebound:command","hunt");e.setDynamicProperty("gravebound:hunting_active",true);e.addTag("gb_hunting_member");syncOwnedUnitFollowBehavior(e,player,"hunt");}catch{}}
+ saveProfile(player,p);say(player,`${SQUAD_NAMES[slot]} deployed. Hunting: ${prey.map(x=>x.split(":").pop()).join(", ")}. Loot is sent to the Army Loot Chest.`);
+}
+function stopHunting(player){
+ const p=getProfile(player),slot=p.hunting.squadIndex,members=squadMembers(player,p,slot);
+ for(const e of members){try{if(e.getDynamicProperty("gravebound:hunting_active")===true)applyCommand(e,player,"follow");}catch{}}
+ p.hunting.active=false;saveProfile(player,p);say(player,"Hunting party recalled. Its members are back on Follow.");openHuntingCommand(player);
+}
+function openArmyLootChest(player){
+ const p=getProfile(player),loot=p.huntingLoot;
+ if(!loot.length){openForm(player,"ARMY LOOT CHEST","The chest is empty. Hunting parties automatically deposit animal drops here after verified kills.",["Back to Hunting Command","Back to Legion Command"],i=>i===0?openHuntingCommand(player):openCommands(player));return;}
+ const labels=loot.map(x=>`${x.typeId.split(":").pop().replace(/_/g," ")} × ${x.count}`);labels.push("Collect All","Back");
+ openForm(player,"ARMY LOOT CHEST",`Stored supplies: ${loot.reduce((n,x)=>n+x.count,0)} items. Select a stack or collect all. Overflow remains stored.`,labels,i=>{if(i===loot.length)return collectArmyLoot(player,-1);if(i===loot.length+1)return openHuntingCommand(player);collectArmyLoot(player,i);},loot.map(()=>"textures/items/raw_soul").concat(["textures/items/soul_core",DOSSIER_ICONS.back]));
+}
+function collectArmyLoot(player,index){
+ const p=getProfile(player),inventory=player.getComponent("minecraft:inventory")?.container;
+ if(!inventory){say(player,"Inventory unavailable; loot remains stored.");return openArmyLootChest(player);}
+ const indices=index<0?p.huntingLoot.map((_,i)=>i):[index];
+ for(const i of indices.sort((a,b)=>b-a)){const entry=p.huntingLoot[i];if(!entry)continue;let remaining=entry.count;
+  while(remaining>0){const stack=new ItemStack(entry.typeId,Math.min(64,remaining)),left=inventory.addItem(stack);if(left){remaining=left.amount+(remaining-stack.amount);break;}remaining-=stack.amount;}
+  if(remaining<=0)p.huntingLoot.splice(i,1);else p.huntingLoot[i].count=remaining;
+ }
+ saveProfile(player,p);say(player,"Army loot withdrawn. Any overflow remains in storage.");openArmyLootChest(player);
+}
+function updateHuntingSquads(){
+ const now=world.getAbsoluteTime();
+ for(const player of world.getAllPlayers()){
+  let p;try{p=getProfile(player);}catch{continue;}const hunt=p.hunting;if(!hunt?.active)continue;
+  const members=squadMembers(player,p,hunt.squadIndex).filter(e=>e.dimension.id===player.dimension.id);
+  for(const e of members){try{e.setDynamicProperty("gravebound:hunting_active",true);e.addTag("gb_hunting_member");}catch{}}
+  if(!members.length)continue;
+  let targets=[];try{targets=player.dimension.getEntities({location:player.location,maxDistance:56});}catch{continue;}
+  const prey=new Set(hunt.prey||[]);
+  for(const target of targets){try{if(!target.isValid||target.typeId==="minecraft:player"||target.hasTag("gb_owned")||!prey.has(target.typeId)||!target.getComponent("minecraft:health"))continue;
+   target.setDynamicProperty(focusUntilProperty(String(player.id)),now+100);target.setDynamicProperty(focusManualProperty(String(player.id)),now+100);
+   target.setDynamicProperty("gravebound:hunt_owner",String(player.id));target.setDynamicProperty("gravebound:hunt_prey_until",now+100);target.addTag("gb_hunt_prey");
+  }catch{}}
+  for(const e of members){try{const nearest=targets.filter(t=>prey.has(t.typeId)&&t.isValid&&!t.hasTag("gb_owned")).sort((a,b)=>distance(a.location,e.location)-distance(b.location,e.location))[0];
+   if(!nearest&&distance(e.location,player.location)>10){const dx=player.location.x-e.location.x,dz=player.location.z-e.location.z,len=Math.max(0.01,Math.hypot(dx,dz));e.applyImpulse({x:dx/len*0.045,y:0.01,z:dz/len*0.045});}
+  }catch{}}
+ }
+ for(const dim of allDimensions()){let marked=[];try{marked=dim.getEntities({tags:["gb_hunt_prey"]});}catch{continue;}for(const target of marked){try{if(Number(target.getDynamicProperty("gravebound:hunt_prey_until")||0)<=now){target.removeTag("gb_hunt_prey");target.setDynamicProperty("gravebound:hunt_owner",undefined);}}catch{}}}
+}
+const HUNT_DROP_SNAPSHOTS=new Map();
+function snapshotHuntDrops(target){try{const items=target.dimension.getEntities({location:target.location,maxDistance:4}).filter(e=>e.typeId==="minecraft:item");HUNT_DROP_SNAPSHOTS.set(String(target.id),new Set(items.map(e=>String(e.id))));}catch{HUNT_DROP_SNAPSHOTS.set(String(target.id),new Set());}}
+function depositHuntDrops(dimension,location,ownerId,snapshot){
+ const player=world.getAllPlayers().find(p=>String(p.id)===String(ownerId));if(!player)return;const p=getProfile(player);let added=0;
+ try{for(const item of dimension.getEntities({location,maxDistance:4})){if(item.typeId!=="minecraft:item"||snapshot.has(String(item.id)))continue;
+  const component=item.getComponent("minecraft:item"),stack=component?.itemStack;if(!stack||!String(stack.typeId).startsWith("minecraft:"))continue;
+  let entry=p.huntingLoot.find(x=>x.typeId===stack.typeId);if(!entry){if(p.huntingLoot.length>=80)continue;entry={typeId:stack.typeId,count:0};p.huntingLoot.push(entry);}
+  const amount=Math.max(1,Number(stack.amount)||1),accepted=Math.min(amount,9999-entry.count);if(accepted<=0)continue;entry.count+=accepted;added+=accepted;
+  if(accepted===amount)item.remove();else{stack.amount=amount-accepted;component.itemStack=stack;}
+ }}catch(e){console.warn(`[Gravebound] hunting loot transfer: ${e}`);}
+ if(added){saveProfile(player,p);say(player,`Hunting party delivered ${added} item(s) to the Army Loot Chest.`);}
+}
 function openCommands(player){
   const p=getProfile(player);const units=ownedUnits(player);const body=`Loaded legion nearby: ${units.length}\nRoster entries: ${p.units.length}\nPermanent cap 20 • Reinforcements 4 • Bound boss 1\nSquad commands apply to loaded units; use the Target Decree to focus signature attacks on one hostile. Soul bloodlines persist through evolution.`;
-  openForm(player,"LEGION COMMAND",body,["Follow","Guard this position","Assault","Mark a Priority Target","Command a Squad","Promote a General","Temporary Reinforcements","Evolve nearest undead","Disband nearest undead","Back"],i=>{
-    if(i===0)commandAll(player,"follow");else if(i===1)commandAll(player,"guard");else if(i===2)commandAll(player,"assault");else if(i===3)openFocusMark(player);else if(i===4)openSquadCommands(player);else if(i===5)openGeneral(player);else if(i===6)openTemporary(player);else if(i===7)openEvolution(player);else if(i===8)disbandNearest(player);else openGrimoire(player);
-  },["textures/items/warrior_soul","textures/items/grave_helm","textures/items/bone_blade","textures/items/grave_key","textures/items/warrior_soul","textures/items/lich_crown","textures/items/raw_soul","textures/items/soul_core","textures/items/void_soul",DOSSIER_ICONS.back]);
+  openForm(player,"LEGION COMMAND",body,["Follow","Guard this position","Assault","Mark a Priority Target","Command a Squad","Hunting Squad","Army Loot Chest","Promote a General","Temporary Reinforcements","Evolve nearest undead","Disband nearest undead","Back"],i=>{
+    if(i===0)commandAll(player,"follow");else if(i===1)commandAll(player,"guard");else if(i===2)commandAll(player,"assault");else if(i===3)openFocusMark(player);else if(i===4)openSquadCommands(player);else if(i===5)openHuntingCommand(player);else if(i===6)openArmyLootChest(player);else if(i===7)openGeneral(player);else if(i===8)openTemporary(player);else if(i===9)openEvolution(player);else if(i===10)disbandNearest(player);else openGrimoire(player);
+  },["textures/items/warrior_soul","textures/items/grave_helm","textures/items/bone_blade","textures/items/grave_key","textures/items/warrior_soul","textures/items/beast_soul","textures/items/soul_core","textures/items/lich_crown","textures/items/raw_soul","textures/items/soul_core","textures/items/void_soul",DOSSIER_ICONS.back]);
 }
 function applyCommand(entity,player,command){
   entity.setDynamicProperty("gravebound:command",command);
   syncOwnedUnitFollowBehavior(entity,player,command);
   if(command==="guard")entity.setDynamicProperty("gravebound:guard_pos",player.location);
   else entity.setDynamicProperty("gravebound:guard_pos",undefined);
+  if(command!=="hunt"){entity.setDynamicProperty("gravebound:hunting_active",false);try{entity.removeTag("gb_hunting_member");}catch{}}
 }
 const SQUAD_NAMES=["Squad I","Squad II","Squad III","Squad IV"];
 const SQUAD_FORMATIONS=[
@@ -2259,6 +2339,8 @@ world.afterEvents.entityDie.subscribe(event=>{
   try{
     const dead=event.deadEntity;if(!dead||dead.typeId==="minecraft:player")return;
     const killer=event.damageSource?.damagingEntity;recordUnitKill(killer,dead);
+    const huntOwner=String(dead.getDynamicProperty("gravebound:hunt_owner")||"");
+    if(huntOwner&&killer?.hasTag?.("gb_hunting_member")){const snapshot=HUNT_DROP_SNAPSHOTS.get(String(dead.id))||new Set();HUNT_DROP_SNAPSHOTS.delete(String(dead.id));const dim=dead.dimension,loc={x:dead.location.x,y:dead.location.y,z:dead.location.z};system.runTimeout(()=>depositHuntDrops(dim,loc,huntOwner,snapshot),6);}
     if(dead.hasTag("gb_crypt_keybearer"))dropCryptKey(dead,killer);
     if(dead.hasTag("gb_crypt_warden"))completeCryptSite(dead,killer);
     const owner=dead.getDynamicProperty("gravebound:owner");const key=dead.getDynamicProperty("gravebound:unit_key");
@@ -2333,7 +2415,7 @@ function hostileNear(entity,radius){
   const owner=String(entity.getDynamicProperty("gravebound:owner")||"");
   const now=world.getAbsoluteTime();
   return entity.dimension.getEntities({location:entity.location,maxDistance:radius})
-    .filter(t=>t.id!==entity.id&&t.typeId!=="minecraft:player"&&!t.hasTag("gb_owned")&&isHostileEntity(t))
+    .filter(t=>t.id!==entity.id&&t.typeId!=="minecraft:player"&&!t.hasTag("gb_owned")&&(isHostileEntity(t)||hostileFocusPriority(owner,t,now)>0&&entity.getDynamicProperty("gravebound:hunting_active")===true))
     .sort((a,b)=>hostileFocusPriority(owner,b,now)-hostileFocusPriority(owner,a,now)||((String(b.id)===String(entity.getDynamicProperty("gravebound:brain_target")||""))?1:0)-((String(a.id)===String(entity.getDynamicProperty("gravebound:brain_target")||""))?1:0)||distance(a.location,entity.location)-distance(b.location,entity.location));
 }
 function markHostileForPlayer(player,target){
@@ -3643,6 +3725,19 @@ world.afterEvents.entityHurt.subscribe(event=>{
   }catch(e){console.warn(`[Gravebound] owner attack assist: ${e}`);}
 });
 
+// Any living target deliberately damaged by the player becomes a short-lived legion focus target.
+world.afterEvents.entityHurt.subscribe(event=>{
+ try{
+  const target=event.hurtEntity,player=event.damageSource?.damagingEntity;
+  if(!player||player.typeId!=="minecraft:player"||!target?.isValid||target.typeId==="minecraft:player"||target.hasTag("gb_owned")||!target.getComponent("minecraft:health"))return;
+  const now=world.getAbsoluteTime(),owner=String(player.id),until=now+120;
+  target.setDynamicProperty(focusUntilProperty(owner),until);target.setDynamicProperty(focusManualProperty(owner),until);target.addTag("gb_player_marked_prey");
+  system.runTimeout(()=>{try{if(target.isValid&&Number(target.getDynamicProperty(focusUntilProperty(owner))||0)<=world.getAbsoluteTime()&&Number(target.getDynamicProperty("gravebound:hunt_prey_until")||0)<=world.getAbsoluteTime())target.removeTag("gb_player_marked_prey");}catch{}},125);
+ }catch(e){console.warn(`[Gravebound] player attack focus: ${e}`);}
+});
+world.afterEvents.entityHurt.subscribe(event=>{
+ try{const target=event.hurtEntity,attacker=event.damageSource?.damagingEntity;if(target?.isValid&&target.getDynamicProperty("gravebound:hunt_owner")&&attacker?.hasTag?.("gb_hunting_member")){const hp=target.getComponent("minecraft:health")?.currentValue||0;if(hp<=Math.max(1,Number(event.damage)||0)+0.1)snapshotHuntDrops(target);}}catch{}
+});
 function doctrinePulse(entity,doctrine,rank,scale=1){
   const dim=entity.dimension,pos=entity.location,legendary=rank>=3;
   const foes=hostileNear(entity,doctrine==="soul_sniper"||doctrine==="bone_ballista"?28:doctrine==="harbinger"?22:16);
@@ -4879,6 +4974,7 @@ function updateLegion(){
 system.runInterval(updateLegion,40);
 system.runInterval(updateOwnedFollowMovement,5);
 system.runInterval(updateOwnedGuardMovement,20);
+system.runInterval(updateHuntingSquads,40);
 system.runInterval(updateHuntPacks,80);
 system.runInterval(updateCryptEncounters,40);
 system.runInterval(updateCryptDiscoveries,100);
