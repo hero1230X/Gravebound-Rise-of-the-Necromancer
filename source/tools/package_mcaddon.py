@@ -5,13 +5,14 @@ import json, pathlib, zipfile, hashlib, sys
 from prepare_v2_42_17 import apply as apply_v217_fixes
 from prepare_v2_42_18 import apply as apply_v218_fixes
 from prepare_v2_42_21 import apply as apply_v221_fixes
+from prepare_v2_42_23 import apply as apply_v223_fixes
 from paint_thrall_texture_atlas import paint as paint_thrall_texture_atlases
 
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 BP = ROOT / "src" / "BP"
 RP = ROOT / "src" / "RP"
-OUT = ROOT / "dist" / "Gravebound_Rise_of_the_Necromancer_v2.42.22.mcaddon"
-EXPECTED = (2, 42, 21)
+OUT = ROOT / "dist" / "Gravebound_Rise_of_the_Necromancer_v2.42.23.mcaddon"
+EXPECTED = (2, 42, 23)
 
 def load(path):
     try:
@@ -40,6 +41,7 @@ def main():
     apply_v217_fixes(ROOT)
     apply_v218_fixes(ROOT)
     apply_v221_fixes(ROOT)
+    apply_v223_fixes(ROOT)
     paint_thrall_texture_atlases(RP)
     if not BP.is_dir() or not RP.is_dir():
         raise SystemExit("Expected source/src/BP and source/src/RP")
