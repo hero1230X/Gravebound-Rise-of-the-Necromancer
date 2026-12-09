@@ -36,8 +36,26 @@ class GraveKnightRankEffectTests(unittest.TestCase):
         self.assertIn("champion_aura", desc["animations"])
         self.assertIn("legendary_aura", desc["animations"])
         scripts = desc["scripts"]["animate"]
-        self.assertTrue(any("query.variant == 2" in str(x) and "query.variant == 11" in str(x) for x in scripts))
-        self.assertTrue(any("query.variant == 3" in str(x) and "query.variant == 31" in str(x) for x in scripts))
+        self.assertTrue(any("query.property('gravebound:champion_ward')" in str(x) for x in scripts))
+        self.assertTrue(any("query.property('gravebound:legendary_ward')" in str(x) for x in scripts))
+        behavior = json.loads((ROOT / "src" / "BP" / "entities" / "grave_knight.json").read_text())["minecraft:entity"]
+        properties = behavior["description"]["properties"]
+        self.assertEqual(properties["gravebound:champion_ward"], {"type": "bool", "default": False, "client_sync": True})
+        self.assertEqual(properties["gravebound:legendary_ward"], {"type": "bool", "default": False, "client_sync": True})
+        expected_events = {
+            "gravebound:set_elite": (False, False),
+            "gravebound:set_champion": (True, False),
+            "gravebound:set_legendary": (False, True),
+            "gravebound:appearance_champion_ravager": (True, False),
+            "gravebound:appearance_legendary_ravager": (False, True),
+            "gravebound:appearance_champion_oathbreaker": (True, False),
+            "gravebound:appearance_legendary_oathbreaker": (False, True),
+        }
+        for event, (champion, legendary) in expected_events.items():
+            self.assertEqual(behavior["events"][event]["set_property"], {
+                "gravebound:champion_ward": champion,
+                "gravebound:legendary_ward": legendary,
+            })
         animations = json.loads((RP / "animations" / "gravebound.animation.json").read_text())["animations"]
         self.assertIn("animation.gravebound.grave_knight.champion_aura", animations)
         self.assertIn("animation.gravebound.grave_knight.legendary_aura", animations)
