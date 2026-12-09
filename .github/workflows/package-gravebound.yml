@@ -57,3 +57,4 @@ jobs:
           if-no-files-found: error
           retention-days: 30
 # Recheck v2.42.23 movement, close summoning and animation compatibility.
+# Final revalidation: v2.42.23 summon spacing, follow and 24-roster animation selectors.
