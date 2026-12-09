@@ -82,148 +82,92 @@ def apply_bone_archer_palette(entity,bones):
 
 def warden(rank=0,evo="standard"):
     accent={"standard":"glow","spectral":"glow","royal":"gold","corrupted":"red"}[evo]
-    bones=[bone("root",(0,0,0)),
-      bone("torso",(0,18,0),"root",[
-        cube((-4,13,-3),(8,12,5),"black"),cube((-4,17,-4),(8,7,2),"bone"),
-        cube((-5,22,-3),(10,3,6),"iron"),cube((-5,11,-4),(10,3,7),"leather"),
-        cube((-5,5,3),(10,9,2),"cloth"),cube((-5,5,5),(4,8,1),"cloth",(0,0,5)),
-        cube((1,5,5),(4,7,1),"cloth",(0,0,-7)),cube((-2,16,-6),(4,4,1),accent),
-        cube((-6,21,-3),(5,5,6),"iron",(0,0,-10)),cube((1,21,-3),(4,4,5),"leather",(0,0,8))]),
-      bone("skull",(0,29,-1),"torso",[
-        cube((-3,28,-3),(6,7,5),"bone"),cube((-4,33,-3),(8,2,6),"iron"),
-        cube((-4,30,-5),(2,2,2),"shadow"),cube((2,30,-5),(2,2,2),"shadow"),
-        cube((-3,31,-6),(1,1,1),accent),cube((2,31,-6),(1,1,1),accent),
-        cube((-1,28,-5),(2,2,2),"bone2"),cube((-5,30,-2),(2,4,4),"bone"),
-        cube((3,30,-2),(2,4,4),"bone"),cube((-5,35,-2),(3,2,5),"iron")]),
-      bone("helmet_crest",(0,34,0),"skull",[cube((-1,35,-2),(2,5,3),"iron"),cube((-4,36,-1),(3,2,3),"bone2")]),
-      bone("arm_left",(6,23,0),"torso",[cube((4,15,-3),(4,9,5),"iron"),cube((4,12,-3),(4,4,5),"bone"),cube((4,10,-3),(4,3,5),"iron")]),
-      bone("arm_right",(-6,23,0),"torso",[cube((-8,16,-3),(4,8,5),"leather"),cube((-8,12,-3),(4,5,5),"bone"),cube((-8,9,-3),(4,4,5),"bone2")]),
-      bone("cleaver",(-7,10,-1),"arm_right",[cube((-10,2,-2),(6,10,2),"iron"),cube((-12,0,-2),(10,3,2),"silver"),cube((-8,8,-3),(2,3,4),"gold")]),
-      bone("leg_left",(3,10,0),"root",[cube((1,4,-2),(4,8,5),"black"),cube((0,1,-3),(5,4,7),"iron"),cube((1,8,-3),(4,3,6),"leather")]),
-      bone("leg_right",(-3,10,0),"root",[cube((-5,4,-2),(4,8,5),"black"),cube((-5,1,-3),(5,4,7),"iron"),cube((-5,8,-3),(4,3,6),"bone")]),
-      bone("back_cloth",(0,19,3),"torso",[cube((-5,13,3),(10,13,2),"cloth"),cube((-6,22,4),(3,5,2),"bone"),cube((3,22,4),(3,5,2),"bone")])]
-    # Gravebound Warden silhouette pass: exposed anatomy, uneven funerary armour,
-    # a broken half-helm, layered burial mantle and a readable executioner's cleaver.
-    bones[1]["cubes"] += [
-      cube((-3,18,-5),(6,2,2),"bone2"), cube((-4,15,-5),(2,5,2),"bone2"),
-      cube((2,15,-5),(2,5,2),"bone2"), cube((-3,12,-5),(6,2,2),"bone2"),
-      cube((-6,23,-4),(6,4,6),"iron",(0,0,-16)),
-      cube((2,22,-4),(5,3,6),"leather",(0,0,11)),
-      cube((-5,9,-4),(4,3,5),"silver"), cube((2,10,-4),(3,2,4),"bone2")]
-    bones[2]["cubes"] += [
-      cube((-5,34,-2),(3,4,5),"iron",(0,0,-18)),
-      cube((2,34,-2),(3,2,5),"bone2",(0,0,12)),
-      cube((-2,27,-6),(4,2,2),"bone2"), cube((-4,30,-7),(2,1,1),"glow"),
-      cube((3,30,-7),(2,1,1),"glow")]
-    bones[3]["cubes"] += [
-      cube((-6,27,-2),(5,3,6),"iron",(0,0,-24)),
-      cube((-8,24,-2),(4,3,5),"bone2",(0,0,-18)),
-      cube((-7,20,-3),(3,5,4),"leather")]
-    bones[4]["cubes"] += [
-      cube((4,22,-4),(5,3,6),"iron",(0,0,18)),
-      cube((5,18,-4),(3,5,5),"bone2",(0,0,12)),
-      cube((4,14,-4),(3,3,4),"bone")]
-    bones[5]["cubes"] += [
-      cube((-12,1,-2),(3,2,2),"silver"),cube((-13,3,-2),(2,2,2),"silver"),
-      cube((-11,12,-3),(2,2,3),"iron"),cube((-13,11,-3),(2,2,3),"iron"),
-      cube((-14,8,-3),(2,2,3),"iron")]
-    bones[6]["cubes"] += [
-      cube((0,3,-4),(2,5,2),"bone2"),cube((-1,1,-4),(4,2,2),"silver")]
-    bones[7]["cubes"] += [
-      cube((1,7,-4),(2,3,2),"bone2"),cube((3,6,-4),(2,2,2),"bone2")]
-    bones[9]["cubes"] += [
-      cube((-6,17,5),(3,9,2),"leather",(0,0,-8)),
-      cube((3,15,5),(3,11,2),"cloth",(0,0,9)),
-      cube((-5,8,6),(3,5,2),"bone2"),cube((2,6,6),(3,5,2),"bone2")]
-    # Warden concept corrections: asymmetrical soldier armour, teal burial sash,
-    # exposed rib cage, strong jaw and a single broken funerary helmet plate.
-    bones[1]["cubes"] += [
-      cube((-4,19,-6),(8,2,2),"bone2"),cube((-4,16,-6),(2,4,2),"bone2"),
-      cube((2,16,-6),(2,4,2),"bone2"),cube((-3,13,-6),(6,2,2),"bone2"),
-      cube((-2,10,-5),(4,2,2),"bone2"),cube((-2,20,-7),(4,2,1),"gold"),
-      cube((-5,7,5),(10,3,2),"teal"),cube((-7,4,5),(4,7,2),"teal",(0,0,8)),
-      cube((2,5,5),(4,6,2),"teal",(0,0,-13))]
-    # Right side is the armoured weapon arm; left side remains exposed bone.
-    bones[4]["cubes"] = [cube((5,17,-2),(3,7,3),"bone2"),cube((5,12,-2),(3,5,3),"bone"),cube((5,9,-2),(3,3,3),"bone2")]
-    bones[5]["cubes"] += [cube((-9,17,-4),(6,5,6),"iron",(0,0,-12)),cube((-10,13,-4),(5,5,6),"iron"),cube((-10,10,-4),(5,3,6),"silver"),cube((-11,8,-4),(6,3,6),"iron")]
-    bones[6]["cubes"] += [cube((-13,1,-3),(12,3,3),"iron"),cube((-14,4,-3),(2,5,3),"gold"),cube((-15,0,-3),(14,2,3),"silver")]
-    bones[2]["cubes"] += [cube((-4,27,-6),(8,3,3),"bone2"),cube((-4,26,-7),(2,2,2),"bone"),cube((2,26,-7),(2,2,2),"bone"),cube((-2,25,-6),(4,2,2),"bone2")]
-    bones[3]["cubes"] += [cube((-5,35,-2),(4,2,4),"iron",(0,0,-25)),cube((-7,37,-1),(3,2,4),"bone2",(0,0,-28))]
-    bones[7]["cubes"] += [cube((0,6,-3),(5,4,6),"leather"),cube((0,2,-4),(6,3,8),"iron")]
-    bones[8]["cubes"] += [cube((-6,6,-3),(5,4,6),"bone2"),cube((-6,2,-4),(6,3,8),"cloth")]
+    bones=[
+      bone("root",(0,0,0)),
+      bone("torso",(0,19,0),"root",[
+        cube((-3,12,-3),(6,14,5),"black"),
+        cube((-3,17,-4),(6,8,2),"iron"),
+        cube((-4,21,-3),(4,5,5),"iron",(0,0,-12)),
+        cube((2,18,-3),(3,6,4),"leather",(0,0,9)),
+        cube((-3,12,-5),(6,2,2),"bone2"),
+        cube((-2,9,-4),(4,3,2),"leather"),
+        cube((-4,7,-4),(8,2,2),"gold"),
+        cube((-3,4,-4),(6,7,1),"cloth"),
+        cube((-4,4,-5),(2,8,1),"cloth",(0,0,5)),
+        cube((2,3,-5),(2,9,1),"cloth",(0,0,-8)),
+        cube((-2,16,-6),(4,3,1),"gold"),
+        cube((-1,17,-7),(2,2,1),accent),
+        cube((-3,13,3),(6,12,2),"cloth"),
+        cube((-4,8,4),(3,12,2),"cloth",(0,0,5)),
+        cube((1,5,4),(3,15,2),"cloth",(0,0,-8))]),
+      bone("skull",(0,32,-1),"torso",[
+        cube((-2.5,29,-3),(5,7,4),"bone"),
+        cube((-2,28,-4),(4,2,4),"bone2"),
+        cube((-2,33,-5),(4,2,2),"iron"),
+        cube((-3,31,-5),(1,2,1),"shadow"),
+        cube((2,31,-5),(1,2,1),"shadow"),
+        cube((-3,32,-6),(1,1,1),accent),
+        cube((2,32,-6),(1,1,1),accent),
+        cube((-1,28,-5),(2,2,2),"bone"),
+        cube((-3,30,-2),(1,3,3),"bone"),
+        cube((2,30,-2),(1,3,3),"bone")]),
+      bone("helmet_crest",(0,35,0),"skull",[
+        cube((-3,34,-3),(3,3,4),"iron",(0,0,-18)),
+        cube((-4,36,-2),(2,3,3),"silver",(0,0,-24)),
+        cube((1,35,-2),(2,2,3),"leather")]),
+      bone("arm_left",(5,24,0),"torso",[
+        cube((4,17,-2),(2,7,3),"bone2"),
+        cube((4,12,-2),(3,5,4),"leather"),
+        cube((4,9,-2),(3,3,3),"bone"),
+        cube((3,15,1),(4,5,2),"cloth",(0,0,8))]),
+      bone("arm_right",(-5,24,0),"torso",[
+        cube((-7,17,-3),(4,7,4),"iron",(0,0,-8)),
+        cube((-8,12,-3),(4,5,5),"black"),
+        cube((-8,9,-3),(4,3,5),"iron"),
+        cube((-9,20,-3),(5,4,5),"iron",(0,0,-15)),
+        cube((-8,8,-4),(4,2,5),"silver")]),
+      bone("cleaver",(-8,10,-1),"arm_right",[
+        cube((-11,2,-2),(4,9,2),"iron",(0,0,-8)),
+        cube((-13,0,-2),(8,3,2),"silver"),
+        cube((-10,8,-3),(2,3,4),"gold"),
+        cube((-12,4,-3),(2,3,4),"black")]),
+      bone("leg_left",(3,11,0),"root",[
+        cube((2,4,-2),(3,9,4),"black"),
+        cube((1,1,-3),(5,4,6),"leather"),
+        cube((1,8,-3),(4,4,5),"iron"),
+        cube((2,0,-4),(5,2,7),"iron")]),
+      bone("leg_right",(-3,11,0),"root",[
+        cube((-5,4,-2),(3,9,4),"black"),
+        cube((-6,1,-3),(5,4,6),"iron"),
+        cube((-6,8,-3),(4,4,5),"leather"),
+        cube((-6,0,-4),(6,2,7),"leather")]),
+      bone("back_cloth",(0,19,3),"torso",[
+        cube((-3,9,3),(6,15,2),"cloth"),
+        cube((-4,4,4),(3,9,2),"cloth",(0,0,7)),
+        cube((1,3,4),(3,11,2),"cloth",(0,0,-9)),
+        cube((-4,19,4),(3,6,2),"leather"),
+        cube((2,18,4),(3,7,2),"cloth")])]
+    # The Bound Warden is a burial soldier, not a full skeleton: the skull,
+    # a few joints and one exposed forearm remain visible beneath fitted armour.
     if rank>=1:
-        bones[1]["cubes"] += [cube((-6,22,-4),(5,5,6),"silver"),cube((1,22,-4),(5,5,6),"silver")]
-        bones[2]["cubes"] += [cube((-5,35,-2),(10,2,5),"gold")]
+        bones[1]["cubes"] += [cube((-4,21,-4),(4,5,5),"silver"),cube((1,20,-4),(4,4,5),"iron")]
+        bones[2]["cubes"] += [cube((-3,35,-2),(6,2,4),"gold")]
     if rank>=2:
-        bones[1]["cubes"] += [cube((-6,14,-5),(12,5,2),"iron"),cube((-7,19,-4),(3,8,6),"bone2"),cube((4,19,-4),(3,8,6),"bone2")]
-        bones[9]["cubes"] += [cube((-7,13,4),(14,9,2),"cloth")]
+        bones[1]["cubes"] += [cube((-4,15,-5),(8,5,2),"iron"),cube((-5,18,3),(2,7,2),"silver"),cube((3,16,3),(2,8,2),"silver")]
+        bones[9]["cubes"] += [cube((-4,9,4),(2,13,2),"leather"),cube((2,7,4),(2,15,2),"cloth")]
     if rank>=3:
-        bones[2]["cubes"] += [cube((-6,35,-2),(12,3,6),"gold"),cube((-8,33,-1),(2,6,3),"bone2"),cube((6,33,-1),(2,6,3),"bone2")]
-        bones[1]["cubes"] += [cube((-7,24,-4),(14,3,7),"gold")]
+        bones[1]["cubes"] += [cube((-5,22,-4),(10,3,5),"gold")]
+        bones[2]["cubes"] += [cube((-4,35,-2),(8,3,4),"gold")]
     if evo=="spectral":
-        bones[9]["cubes"] += [cube((-7,13,5),(14,16,2),"glow"),cube((-9,15,5),(2,12,2),"bone2"),cube((7,15,5),(2,12,2),"bone2")]
-        bones[1]["cubes"] += [cube((-1,14,-6),(2,7,2),"glow")]
+        bones[9]["cubes"] += [cube((-4,8,5),(2,15,2),"glow"),cube((2,6,5),(2,17,2),"glow")]
+        bones[1]["cubes"] += [cube((-1,12,-6),(2,5,1),"glow")]
     elif evo=="royal":
-        bones[1]["cubes"] += [cube((-7,13,-5),(14,13,2),"gold"),cube((-8,23,-4),(16,3,7),"gold")]
-        bones[2]["cubes"] += [cube((-1,37,-2),(2,5,3),"glow")]
+        bones[1]["cubes"] += [cube((-4,13,-5),(8,11,2),"gold")]
+        bones[2]["cubes"] += [cube((-1,36,-2),(2,4,2),"glow")]
     elif evo=="corrupted":
-        bones[1]["cubes"] += [cube((-7,14,-6),(4,11,4),"red",(0,0,-18)),cube((3,16,3),(5,12,4),"red",(0,0,20))]
-        bones[9]["cubes"] += [cube((-7,16,4),(3,13,3),"red",(0,0,-16))]
-    # Raise the infantry silhouette while retaining the narrow shoulder line.
-    bones[1]["cubes"] += [cube((-4,20,4),(2,8,2),"bone2"),cube((2,20,4),(2,8,2),"bone2"),
-                          cube((-5,8,-5),(2,3,2),"silver"),cube((3,8,-5),(2,3,2),"silver")]
-    bones[7]["cubes"] += [cube((1,5,-3),(2,4,3),"bone2")]
-    bones[8]["cubes"] += [cube((-5,5,-3),(2,4,3),"bone2")]
-    # Warden silhouette correction: turn the exposed skeleton into a buried infantryman.
-    # A fitted cuirass, split burial coat, shoulder mantle and uneven greaves carry
-    # the silhouette; ivory remains visible at the face and a few anatomical seams.
-    bones[1]["cubes"] += [
-      cube((-5,17,-7),(10,7,2),"iron"),
-      cube((-6,21,-6),(5,4,3),"iron",(0,0,-12)),
-      cube((2,21,-5),(4,3,3),"leather",(0,0,10)),
-      cube((-5,14,-7),(3,4,2),"leather",(0,0,-8)),
-      cube((2,14,-7),(3,4,2),"leather",(0,0,8)),
-      cube((-1,17,-9),(2,3,1),"gold"),
-      cube((-5,8,-6),(10,2,2),"leather"),
-      cube((-4,5,-7),(8,8,1),"cloth"),
-      cube((-5,4,-7),(3,9,1),"cloth",(0,0,5)),
-      cube((2,3,-7),(3,10,1),"cloth",(0,0,-8))]
-    # Hooded funerary mantle and split coat tails create a recognisable soldier outline.
-    bones[9]["cubes"] += [
-      cube((-6,22,4),(4,8,2),"cloth",(0,0,-12)),
-      cube((2,21,4),(4,8,2),"cloth",(0,0,10)),
-      cube((-7,8,4),(3,13,2),"cloth",(0,0,7)),
-      cube((4,6,4),(3,15,2),"cloth",(0,0,-9)),
-      cube((-7,4,5),(3,7,2),"leather",(0,0,8)),
-      cube((4,3,5),(3,8,2),"cloth",(0,0,-10))]
-    # Unequal armour: one heavy weapon pauldron and gauntlet, one wrapped sleeve.
-    bones[5]["cubes"] += [
-      cube((-10,21,-4),(7,5,6),"iron",(0,0,-16)),
-      cube((-11,17,-4),(5,5,5),"leather"),
-      cube((-11,13,-4),(5,4,5),"iron"),
-      cube((-11,9,-4),(5,4,5),"iron")]
-    bones[4]["cubes"] += [
-      cube((4,20,-2),(4,7,4),"leather"),
-      cube((4,15,-3),(4,5,5),"cloth"),
-      cube((4,11,-3),(4,4,5),"leather")]
-    # Armour the lower legs instead of extending exposed bone down the whole body.
-    bones[7]["cubes"] += [
-      cube((0,5,-4),(6,6,6),"leather"),
-      cube((0,1,-5),(7,3,8),"iron"),
-      cube((1,8,-4),(5,3,6),"iron")]
-    bones[8]["cubes"] += [
-      cube((-6,5,-4),(6,6,6),"iron"),
-      cube((-7,1,-5),(7,3,8),"leather"),
-      cube((-6,8,-4),(5,3,6),"leather")]
-    # Slightly narrow the oversized skull/helm while keeping the broken profile.
-    for part in bones:
-        if part["name"] in ("skull","helmet_crest"):
-            centre=30 if part["name"]=="skull" else 35
-            for c in part.get("cubes",[]):
-                x,y,z=c["origin"];w,h,d=c["size"]
-                c["origin"]=[x*0.86,centre+(y-centre)*0.92,z]
-                c["size"]=[w*0.86,h*0.92,d]
-    return reshape(apply_bone_archer_palette("warden",bones),0.94,1.24,0.96)
+        bones[1]["cubes"] += [cube((-5,13,-5),(3,10,3),"red",(0,0,-15)),cube((2,14,3),(3,11,3),"red",(0,0,16))]
+        bones[9]["cubes"] += [cube((-4,10,5),(2,12,2),"red")]
+    return reshape(apply_bone_archer_palette("warden",bones),0.94,1.18,0.96)
 def hunter(rank=0,evo="standard"):
     accent={"standard":"glow","spectral":"glow","royal":"gold","corrupted":"red"}[evo]
     bones=[bone("root",(0,0,0)),
