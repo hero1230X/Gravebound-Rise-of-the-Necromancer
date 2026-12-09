@@ -291,7 +291,8 @@
       "minecraft:tameable": {},
       "minecraft:mark_variant": {
         "value": 0
-      }
+      },
+      "minecraft:movement.basic": {}
     },
     "events": {
       "gravebound:make_boss_ally": {
