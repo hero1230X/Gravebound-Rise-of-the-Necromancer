@@ -252,9 +252,9 @@ def hunter(rank=0,evo="standard"):
               cube((side*7-1,2,24),(4,4,7),"silver",(0,-side*10,-side*8))]
     # Exposed sockets visibly join each appendage to the segmented thorax.
     bones[1]["cubes"] += [
-      cube((-6,10,-10),(4,5,5),"bone2"),cube((2,10,-10),(4,5,5),"bone2"),
-      cube((-6,10,-1),(4,5,5),"iron"),cube((2,10,-1),(4,5,5),"iron"),
-      cube((-6,10,8),(4,5,5),"bone2"),cube((2,10,8),(4,5,5),"bone2")]
+      cube((-7,9,-12),(6,6,7),"bone2"),cube((1,9,-12),(6,6,7),"bone2"),
+      cube((-7,9,-3),(6,6,7),"iron"),cube((1,9,-3),(6,6,7),"iron"),
+      cube((-7,9,6),(6,6,7),"bone2"),cube((1,9,6),(6,6,7),"bone2")]
     # Thin dark-teal membranes sit behind the ribbed thorax, not over its bones.
     bones[1]["cubes"] += [
       cube((-5,12,-4),(2,1,10),"teal"),cube((3,12,-4),(2,1,10),"teal"),
