@@ -56,7 +56,13 @@ jobs:
           mkdir -p "$RUNNER_TEMP/gravebound-mct/behavior_packs" "$RUNNER_TEMP/gravebound-mct/resource_packs"
           cp -a src/BP "$RUNNER_TEMP/gravebound-mct/behavior_packs/Gravebound_BP"
           cp -a src/RP "$RUNNER_TEMP/gravebound-mct/resource_packs/Gravebound_RP"
+          set +e
           npx --yes @minecraft/creator-tools@0.23.0 validate -i "$RUNNER_TEMP/gravebound-mct" --json --force > "$RUNNER_TEMP/gravebound-mct-report.json"
+          mct_status=$?
+          python tools/check_mct_report.py "$RUNNER_TEMP/gravebound-mct-report.json"
+          report_status=$?
+          set -e
+          if [ "$mct_status" -ne 0 ] || [ "$report_status" -ne 0 ]; then exit 1; fi
       - name: Preserve Creator Tools validation report
         if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
