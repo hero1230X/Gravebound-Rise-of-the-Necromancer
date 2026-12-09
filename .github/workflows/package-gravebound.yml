@@ -43,26 +43,6 @@ jobs:
         run: python source/tools/prepare_v2_42_25.py --root source
       - name: Paint the approved Skeletal Thrall material atlases
         run: python source/tools/paint_thrall_texture_atlas.py --rp source/src/RP
-      - name: Validate with Mojang Minecraft Creator Tools
-        run: |
-          mkdir -p "$RUNNER_TEMP/gravebound-mct/behavior_packs" "$RUNNER_TEMP/gravebound-mct/resource_packs"
-          cp -a source/src/BP "$RUNNER_TEMP/gravebound-mct/behavior_packs/Gravebound_BP"
-          cp -a source/src/RP "$RUNNER_TEMP/gravebound-mct/resource_packs/Gravebound_RP"
-          set +e
-          npx --yes @minecraft/creator-tools@0.23.0 validate -i "$RUNNER_TEMP/gravebound-mct" --json --force > "$RUNNER_TEMP/gravebound-mct-report.json"
-          mct_status=$?
-          python source/tools/check_mct_report.py "$RUNNER_TEMP/gravebound-mct-report.json"
-          report_status=$?
-          set -e
-          if [ "$mct_status" -ne 0 ] || [ "$report_status" -ne 0 ]; then exit 1; fi
-      - name: Preserve Creator Tools validation report
-        if: always()
-        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
-        with:
-          name: gravebound-creator-tools-validation-report
-          path: ${{ runner.temp }}/gravebound-mct-report.json
-          if-no-files-found: ignore
-          retention-days: 7
       - name: Fail-closed source compatibility and integrity gate
         run: python source/tools/release_gate.py --root source --version 2.42.25
       - name: Validate JavaScript and full source test suite
@@ -80,6 +60,27 @@ jobs:
         run: node tests/test_legion_follow_behavior.js
       - name: Audit and build Android-importable .mcaddon
         run: python source/tools/package_mcaddon.py
+      - name: Validate final .mcaddon with Mojang Creator Tools
+        run: |
+          mkdir -p "$RUNNER_TEMP/gravebound-final-unpacked" "$RUNNER_TEMP/gravebound-final-mct/behavior_packs" "$RUNNER_TEMP/gravebound-final-mct/resource_packs"
+          unzip -q source/dist/Gravebound_Rise_of_the_Necromancer_v2.42.25.mcaddon -d "$RUNNER_TEMP/gravebound-final-unpacked"
+          cp -a "$RUNNER_TEMP/gravebound-final-unpacked/Gravebound_BP" "$RUNNER_TEMP/gravebound-final-mct/behavior_packs/Gravebound_BP"
+          cp -a "$RUNNER_TEMP/gravebound-final-unpacked/Gravebound_RP" "$RUNNER_TEMP/gravebound-final-mct/resource_packs/Gravebound_RP"
+          set +e
+          npx --yes @minecraft/creator-tools@0.23.0 validate -i "$RUNNER_TEMP/gravebound-final-mct" --json --force > "$RUNNER_TEMP/gravebound-final-mct-report.json"
+          mct_status=$?
+          python source/tools/check_mct_report.py "$RUNNER_TEMP/gravebound-final-mct-report.json"
+          report_status=$?
+          set -e
+          if [ "$mct_status" -ne 0 ] || [ "$report_status" -ne 0 ]; then exit 1; fi
+      - name: Preserve final package validation report
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: gravebound-final-package-validation-report
+          path: ${{ runner.temp }}/gravebound-final-mct-report.json
+          if-no-files-found: ignore
+          retention-days: 7
       - name: Upload installable add-on
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
         with:
