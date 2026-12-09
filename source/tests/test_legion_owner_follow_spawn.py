@@ -50,3 +50,10 @@ def test_summon_spawns_use_safe_spaced_navigation_points():
     assert 'pos=findLegionSpawnPosition(target,id);' in js
     assert 'player.location.x+2.5' not in js
     assert 'player.location.z+1.5' not in js
+
+
+def test_spawn_geometry_uses_stable_block_air_api_not_prerelease_is_solid():
+    js=(BP/'scripts'/'main.js').read_text(encoding='utf-8')
+    assert 'block.isAir===true' in js
+    assert 'block.isAir===false' in js
+    assert '.isSolid' not in js[js.index('const LEGION_BODY_HEIGHT='):js.index('function legionRayBlocked')]
