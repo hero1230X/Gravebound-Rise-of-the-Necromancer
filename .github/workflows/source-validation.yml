@@ -34,9 +34,12 @@ jobs:
       - name: Apply owner-only persistence to naturally despawning allies
         working-directory: source
         run: python tools/prepare_v2_42_18.py --root .
-      - name: Prepare v2.42.23 manifests and owner interaction
+      - name: Prepare v2.42.24 manifests and owner interaction
         working-directory: source
-        run: python tools/prepare_v2_42_23.py --root .
+        run: python tools/prepare_v2_42_24.py --root .
+      - name: Repair unsupported Bedrock Molang attack selectors
+        working-directory: source
+        run: python tools/prepare_v2_42_24.py --root .
       - name: Paint the approved Skeletal Thrall material atlases
         working-directory: source
         run: python tools/paint_thrall_texture_atlas.py --rp src/RP
@@ -58,5 +61,5 @@ jobs:
       - name: Run legion follow behavior regression test
         working-directory: source
         run: node tests/test_legion_follow_behavior.js
-# Recheck v2.42.23 movement, close summoning and animation compatibility.
-# Final revalidation: v2.42.23 summon spacing, follow and 24-roster animation selectors.
+# Recheck v2.42.24 movement, close summoning and animation compatibility.
+# Final revalidation: v2.42.24 summon spacing, follow and 24-roster animation selectors.
