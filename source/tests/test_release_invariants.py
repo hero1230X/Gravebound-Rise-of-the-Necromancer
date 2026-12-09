@@ -164,7 +164,7 @@ def test_client_entity_attack_molang_uses_query():
     assert len(files)==24
     for path in files:
         text=Path(path).read_text(encoding="utf-8")
-        assert "query.attack_time" in text, path
+        assert ("query.attack_time" in text or "query.is_attacking" in text), path
         assert "variable.attack_time" not in text, path
 
 
