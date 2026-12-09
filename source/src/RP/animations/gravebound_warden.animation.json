@@ -1,0 +1,55 @@
+{
+  "format_version": "1.8.0",
+  "animations": {
+    "animation.gravebound.warden.champion_aura": {
+      "loop": true,
+      "animation_length": 1.2,
+      "bones": {},
+      "particle_effects": {
+        "0.0": {
+          "effect": "warden_champion_mote",
+          "locator": "aura_core"
+        },
+        "0.4": {
+          "effect": "warden_champion_mote",
+          "locator": "weapon_glow"
+        },
+        "0.8": {
+          "effect": "warden_champion_mote",
+          "locator": "shoulder_soul"
+        }
+      }
+    },
+    "animation.gravebound.warden.legendary_aura": {
+      "loop": true,
+      "animation_length": 1.2,
+      "bones": {},
+      "particle_effects": {
+        "0.0": {
+          "effect": "warden_legendary_flame",
+          "locator": "aura_core"
+        },
+        "0.2": {
+          "effect": "warden_legendary_flame",
+          "locator": "shoulder_soul"
+        },
+        "0.4": {
+          "effect": "warden_legendary_flame",
+          "locator": "weapon_glow"
+        },
+        "0.6": {
+          "effect": "warden_legendary_flame",
+          "locator": "aura_core"
+        },
+        "0.8": {
+          "effect": "warden_legendary_flame",
+          "locator": "shoulder_soul"
+        },
+        "1.0": {
+          "effect": "warden_legendary_flame",
+          "locator": "weapon_glow"
+        }
+      }
+    }
+  }
+}

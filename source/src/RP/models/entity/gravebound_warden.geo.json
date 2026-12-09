@@ -177,7 +177,14 @@
               ]
             }
           ],
-          "parent": "root"
+          "parent": "root",
+          "locators": {
+            "aura_core": [
+              0,
+              20,
+              -4.6
+            ]
+          }
         },
         {
           "name": "skull",
@@ -568,7 +575,14 @@
               ]
             }
           ],
-          "parent": "arm_right"
+          "parent": "arm_right",
+          "locators": {
+            "weapon_glow": [
+              -12,
+              3,
+              -3
+            ]
+          }
         },
         {
           "name": "leg_left",
@@ -852,7 +866,14 @@
               ]
             }
           ],
-          "parent": "torso"
+          "parent": "torso",
+          "locators": {
+            "shoulder_soul": [
+              6,
+              26,
+              -3
+            ]
+          }
         },
         {
           "name": "wrapped_shoulder",
@@ -1408,7 +1429,14 @@
               ]
             }
           ],
-          "parent": "root"
+          "parent": "root",
+          "locators": {
+            "aura_core": [
+              0,
+              20,
+              -4.6
+            ]
+          }
         },
         {
           "name": "skull",
@@ -1815,7 +1843,14 @@
               ]
             }
           ],
-          "parent": "arm_right"
+          "parent": "arm_right",
+          "locators": {
+            "weapon_glow": [
+              -12,
+              3,
+              -3
+            ]
+          }
         },
         {
           "name": "leg_left",
@@ -2115,7 +2150,14 @@
               ]
             }
           ],
-          "parent": "torso"
+          "parent": "torso",
+          "locators": {
+            "shoulder_soul": [
+              6,
+              26,
+              -3
+            ]
+          }
         },
         {
           "name": "wrapped_shoulder",
@@ -2687,7 +2729,14 @@
               ]
             }
           ],
-          "parent": "root"
+          "parent": "root",
+          "locators": {
+            "aura_core": [
+              0,
+              20,
+              -4.6
+            ]
+          }
         },
         {
           "name": "skull",
@@ -3126,7 +3175,14 @@
               ]
             }
           ],
-          "parent": "arm_right"
+          "parent": "arm_right",
+          "locators": {
+            "weapon_glow": [
+              -12,
+              3,
+              -3
+            ]
+          }
         },
         {
           "name": "leg_left",
@@ -3474,7 +3530,14 @@
               ]
             }
           ],
-          "parent": "torso"
+          "parent": "torso",
+          "locators": {
+            "shoulder_soul": [
+              6,
+              26,
+              -3
+            ]
+          }
         },
         {
           "name": "wrapped_shoulder",
@@ -4062,7 +4125,14 @@
               ]
             }
           ],
-          "parent": "root"
+          "parent": "root",
+          "locators": {
+            "aura_core": [
+              0,
+              20,
+              -4.6
+            ]
+          }
         },
         {
           "name": "skull",
@@ -4581,7 +4651,14 @@
               ]
             }
           ],
-          "parent": "arm_right"
+          "parent": "arm_right",
+          "locators": {
+            "weapon_glow": [
+              -12,
+              3,
+              -3
+            ]
+          }
         },
         {
           "name": "leg_left",
@@ -4961,7 +5038,14 @@
               ]
             }
           ],
-          "parent": "torso"
+          "parent": "torso",
+          "locators": {
+            "shoulder_soul": [
+              6,
+              26,
+              -3
+            ]
+          }
         },
         {
           "name": "wrapped_shoulder",
@@ -5501,7 +5585,14 @@
               ]
             }
           ],
-          "parent": "root"
+          "parent": "root",
+          "locators": {
+            "aura_core": [
+              0,
+              20,
+              -4.6
+            ]
+          }
         },
         {
           "name": "skull",
@@ -5892,7 +5983,14 @@
               ]
             }
           ],
-          "parent": "arm_right"
+          "parent": "arm_right",
+          "locators": {
+            "weapon_glow": [
+              -12,
+              3,
+              -3
+            ]
+          }
         },
         {
           "name": "leg_left",
@@ -6176,7 +6274,14 @@
               ]
             }
           ],
-          "parent": "torso"
+          "parent": "torso",
+          "locators": {
+            "shoulder_soul": [
+              6,
+              26,
+              -3
+            ]
+          }
         },
         {
           "name": "wrapped_shoulder",
@@ -6716,7 +6821,14 @@
               ]
             }
           ],
-          "parent": "root"
+          "parent": "root",
+          "locators": {
+            "aura_core": [
+              0,
+              20,
+              -4.6
+            ]
+          }
         },
         {
           "name": "skull",
@@ -7107,7 +7219,14 @@
               ]
             }
           ],
-          "parent": "arm_right"
+          "parent": "arm_right",
+          "locators": {
+            "weapon_glow": [
+              -12,
+              3,
+              -3
+            ]
+          }
         },
         {
           "name": "leg_left",
@@ -7439,7 +7558,14 @@
               ]
             }
           ],
-          "parent": "torso"
+          "parent": "torso",
+          "locators": {
+            "shoulder_soul": [
+              6,
+              26,
+              -3
+            ]
+          }
         },
         {
           "name": "wrapped_shoulder",
@@ -7979,7 +8105,14 @@
               ]
             }
           ],
-          "parent": "root"
+          "parent": "root",
+          "locators": {
+            "aura_core": [
+              0,
+              20,
+              -4.6
+            ]
+          }
         },
         {
           "name": "skull",
@@ -8402,7 +8535,14 @@
               ]
             }
           ],
-          "parent": "arm_right"
+          "parent": "arm_right",
+          "locators": {
+            "weapon_glow": [
+              -12,
+              3,
+              -3
+            ]
+          }
         },
         {
           "name": "leg_left",
@@ -8702,7 +8842,14 @@
               ]
             }
           ],
-          "parent": "torso"
+          "parent": "torso",
+          "locators": {
+            "shoulder_soul": [
+              6,
+              26,
+              -3
+            ]
+          }
         },
         {
           "name": "wrapped_shoulder",
@@ -9274,7 +9421,14 @@
               ]
             }
           ],
-          "parent": "root"
+          "parent": "root",
+          "locators": {
+            "aura_core": [
+              0,
+              20,
+              -4.6
+            ]
+          }
         },
         {
           "name": "skull",
@@ -9691,7 +9845,14 @@
               ]
             }
           ],
-          "parent": "arm_right"
+          "parent": "arm_right",
+          "locators": {
+            "weapon_glow": [
+              -12,
+              3,
+              -3
+            ]
+          }
         },
         {
           "name": "leg_left",
@@ -10001,7 +10162,14 @@
               ]
             }
           ],
-          "parent": "torso"
+          "parent": "torso",
+          "locators": {
+            "shoulder_soul": [
+              6,
+              26,
+              -3
+            ]
+          }
         },
         {
           "name": "wrapped_shoulder",
@@ -10599,7 +10767,14 @@
               ]
             }
           ],
-          "parent": "root"
+          "parent": "root",
+          "locators": {
+            "aura_core": [
+              0,
+              20,
+              -4.6
+            ]
+          }
         },
         {
           "name": "skull",
@@ -11118,7 +11293,14 @@
               ]
             }
           ],
-          "parent": "arm_right"
+          "parent": "arm_right",
+          "locators": {
+            "weapon_glow": [
+              -12,
+              3,
+              -3
+            ]
+          }
         },
         {
           "name": "leg_left",
@@ -11562,7 +11744,14 @@
               ]
             }
           ],
-          "parent": "torso"
+          "parent": "torso",
+          "locators": {
+            "shoulder_soul": [
+              6,
+              26,
+              -3
+            ]
+          }
         },
         {
           "name": "wrapped_shoulder",
@@ -12134,7 +12323,14 @@
               ]
             }
           ],
-          "parent": "root"
+          "parent": "root",
+          "locators": {
+            "aura_core": [
+              0,
+              20,
+              -4.6
+            ]
+          }
         },
         {
           "name": "skull",
@@ -12685,7 +12881,14 @@
               ]
             }
           ],
-          "parent": "arm_right"
+          "parent": "arm_right",
+          "locators": {
+            "weapon_glow": [
+              -12,
+              3,
+              -3
+            ]
+          }
         },
         {
           "name": "leg_left",
@@ -13097,7 +13300,14 @@
               ]
             }
           ],
-          "parent": "torso"
+          "parent": "torso",
+          "locators": {
+            "shoulder_soul": [
+              6,
+              26,
+              -3
+            ]
+          }
         },
         {
           "name": "wrapped_shoulder",
@@ -13701,7 +13911,14 @@
               ]
             }
           ],
-          "parent": "root"
+          "parent": "root",
+          "locators": {
+            "aura_core": [
+              0,
+              20,
+              -4.6
+            ]
+          }
         },
         {
           "name": "skull",
@@ -14246,7 +14463,14 @@
               ]
             }
           ],
-          "parent": "arm_right"
+          "parent": "arm_right",
+          "locators": {
+            "weapon_glow": [
+              -12,
+              3,
+              -3
+            ]
+          }
         },
         {
           "name": "leg_left",
@@ -14668,7 +14892,14 @@
               ]
             }
           ],
-          "parent": "torso"
+          "parent": "torso",
+          "locators": {
+            "shoulder_soul": [
+              6,
+              26,
+              -3
+            ]
+          }
         },
         {
           "name": "wrapped_shoulder",

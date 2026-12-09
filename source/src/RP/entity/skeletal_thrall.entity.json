@@ -62,7 +62,9 @@
         "idle": "animation.gravebound.skeletal_thrall.idle",
         "move": "animation.gravebound.skeletal_thrall.move",
         "attack": "animation.gravebound.skeletal_thrall.attack",
-        "hurt": "animation.gravebound.skeletal_thrall.hurt"
+        "hurt": "animation.gravebound.skeletal_thrall.hurt",
+        "champion_aura": "animation.gravebound.warden.champion_aura",
+        "legendary_aura": "animation.gravebound.warden.legendary_aura"
       },
       "scripts": {
         "animate": [
@@ -77,8 +79,18 @@
           },
           {
             "hurt": "query.hurt_time > 0.0"
+          },
+          {
+            "champion_aura": "query.variant == 2 || query.variant == 10 || query.variant == 11"
+          },
+          {
+            "legendary_aura": "query.variant == 3 || query.variant == 30 || query.variant == 31"
           }
         ]
+      },
+      "particle_effects": {
+        "warden_champion_mote": "gravebound:warden_champion_mote",
+        "warden_legendary_flame": "gravebound:warden_legendary_flame"
       }
     }
   }
