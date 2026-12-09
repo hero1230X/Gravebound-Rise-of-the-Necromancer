@@ -1,0 +1,55 @@
+from __future__ import annotations
+import json
+from pathlib import Path
+from PIL import Image
+
+ROOT=Path(__file__).resolve().parents[1]
+BP=ROOT/"src"/"BP"
+RP=ROOT/"src"/"RP"
+
+def load(path):
+    return json.loads(path.read_text(encoding="utf-8"))
+
+def test_wraith_is_ranged_and_uses_synced_cast_states():
+    entity=load(BP/"entities"/"wraith.json")["minecraft:entity"]
+    assert "minecraft:behavior.melee_attack" not in entity["components"]
+    props=entity["description"]["properties"]
+    assert all(k in props and props[k]["client_sync"] for k in ("gravebound:aiming","gravebound:charging","gravebound:firing"))
+    source=(BP/"scripts"/"main.js").read_text(encoding="utf-8")
+    for token in ("function updateWraithSoulRayEntity(","function updateWraithSoulRay()","getEntitiesFromRay","getBlockFromRay",'if(id==="wraith")return "artillery";'):
+        assert token in source
+    assert 'if(rank>=2){const t=hostileNear(entity,5)[0]' not in source
+
+def test_wraith_atlas_and_all_geometry_uvs():
+    with Image.open(RP/"textures"/"entity"/"wraith.png") as image:
+        assert image.size==(128,128)
+        image.verify()
+    files=("wraith.geo.json","wraith_elite.geo.json","wraith_champion.geo.json","wraith_legendary.geo.json",
+      "wraith_champion_veil_stalker.geo.json","wraith_legendary_veil_stalker.geo.json",
+      "wraith_champion_riftblade.geo.json","wraith_legendary_riftblade.geo.json","wraith_evolution.geo.json")
+    identifiers=set()
+    for filename in files:
+        doc=load(RP/"models"/"entity"/filename)
+        for geometry in doc["minecraft:geometry"]:
+            identifiers.add(geometry["description"]["identifier"])
+            assert geometry["description"]["texture_width"]==128
+            assert geometry["description"]["texture_height"]==128
+            for bone in geometry["bones"]:
+                for cube in bone.get("cubes",[]):
+                    assert set(cube["uv"])=={"north","south","east","west","up","down"}
+                    for face in cube["uv"].values():
+                        u,v=face["uv"];w,h=face["uv_size"]
+                        assert 0<=u<=112 and 0<=v<=112 and w==16 and h==16
+    assert len(identifiers)==15
+
+def test_wraith_client_animations_and_material_aliases():
+    client=load(RP/"entity"/"wraith.entity.json")["minecraft:client_entity"]["description"]
+    assert all(texture=="textures/entity/wraith" for texture in client["textures"].values())
+    assert {"aim","charge","fire"}.issubset(client["animations"])
+    controls=json.dumps(client["scripts"]["animate"])
+    for state in ("gravebound:aiming","gravebound:charging","gravebound:firing"):
+        assert state in controls
+    animations=load(RP/"animations"/"gravebound.animation.json")["animations"]
+    bones={b["name"] for b in load(RP/"models"/"entity"/"wraith.geo.json")["minecraft:geometry"][0]["bones"]}
+    for state in ("aim","charge","fire"):
+        assert set(animations["animation.gravebound.wraith."+state]["bones"]).issubset(bones)
