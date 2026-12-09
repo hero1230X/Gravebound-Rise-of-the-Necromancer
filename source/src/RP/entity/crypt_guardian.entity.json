@@ -14,7 +14,8 @@
         "evolution_standard": "textures/entity/remodel_low_tier/crypt_guardian_standard",
         "evolution_spectral": "textures/entity/remodel_low_tier/crypt_guardian_spectral",
         "evolution_royal": "textures/entity/remodel_low_tier/crypt_guardian_royal",
-        "evolution_corrupted": "textures/entity/remodel_low_tier/crypt_guardian_corrupted"
+        "evolution_corrupted": "textures/entity/remodel_low_tier/crypt_guardian_corrupted",
+        "invisible": "textures/entity/bone_archer_forms/invisible"
       },
       "geometry": {
         "default": "geometry.gravebound.crypt_guardian_base",
@@ -54,8 +55,8 @@
         "evolution_corrupted_exalted": "geometry.gravebound.crypt_guardian_evolution_corrupted_exalted"
       },
       "render_controllers": [
-        "controller.render.gravebound",
-        "controller.render.gravebound_evolution"
+        "controller.render.gravebound_full_body_base",
+        "controller.render.gravebound_full_body_evolution"
       ],
       "animations": {
         "idle": "animation.gravebound.crypt_guardian.idle",

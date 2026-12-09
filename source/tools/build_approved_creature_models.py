@@ -194,6 +194,10 @@ def main():
                 desc["geometry"][key]=f"geometry.gravebound.{entity}_"+("champion" if key.startswith("champion_") else "legendary")
         for evo in EVOS:
             desc["geometry"]["evolution_"+evo]=f"geometry.gravebound.{entity}_evolution_{evo}"
+        # These three evolution meshes are complete replacement bodies, not legacy overlays.
+        # Hide the rank body while an evolution is active and hide evolution slot 0 otherwise.
+        desc["textures"]["invisible"]="textures/entity/bone_archer_forms/invisible"
+        desc["render_controllers"]=["controller.render.gravebound_full_body_base","controller.render.gravebound_full_body_evolution"]
         p.write_text(json.dumps(client,indent=2)+"\n")
 if __name__=="__main__":main()
 

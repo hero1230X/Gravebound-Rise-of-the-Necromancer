@@ -28,6 +28,11 @@ def test_evolution_geometry_and_texture_refs_are_complete():
                 "controller.render.gravebound_bone_archer_base",
                 "controller.render.gravebound_bone_archer_evolution",
             ]
+        elif p.name in {"skeletal_thrall.entity.json", "crypt_stalker.entity.json", "crypt_guardian.entity.json"}:
+            assert d["render_controllers"] == [
+                "controller.render.gravebound_full_body_base",
+                "controller.render.gravebound_full_body_evolution",
+            ]
         else:
             assert "controller.render.gravebound_evolution" in d["render_controllers"]
         for key in ("evolution_standard","evolution_spectral_ascendant","evolution_royal_ascendant","evolution_corrupted_ascendant","evolution_spectral_exalted","evolution_royal_exalted","evolution_corrupted_exalted"):
@@ -171,3 +176,22 @@ def test_physical_rank_and_doctrine_variant_indices_match_controller_arrays():
                 assert path in doctrine_order, (p.name,group_name)
                 expected=(10 if stage=="champion" else 30)+doctrine_order.index(path)
                 assert group["minecraft:variant"]["value"]==expected, (p.name,group_name,expected)
+
+
+def test_full_body_evolutions_never_render_two_complete_bodies():
+    rc=json.loads((RP/"render_controllers"/"gravebound.render_controllers.json").read_text())["render_controllers"]
+    base=rc["controller.render.gravebound_full_body_base"]
+    evo=rc["controller.render.gravebound_full_body_evolution"]
+    assert "query.variant" in base["geometry"]
+    assert "query.mark_variant" in base["textures"][0]
+    assert "Texture.invisible" in base["textures"][0]
+    assert evo["geometry"] == "Array.gravebound_evolution_models[math.clamp(query.mark_variant, 0.0, 6.0)]"
+    evo_textures=evo["arrays"]["textures"]["Array.gravebound_evolution_skins"]
+    assert evo_textures[0] == "Texture.invisible"
+    for name in ("skeletal_thrall","crypt_stalker","crypt_guardian"):
+        d=json.loads((RP/"entity"/f"{name}.entity.json").read_text())["minecraft:client_entity"]["description"]
+        assert d["render_controllers"] == [
+            "controller.render.gravebound_full_body_base",
+            "controller.render.gravebound_full_body_evolution",
+        ]
+        assert (RP/(d["textures"]["invisible"]+".png")).is_file()

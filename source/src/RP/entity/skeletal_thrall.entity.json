@@ -14,7 +14,8 @@
         "evolution_standard": "textures/entity/remodel_low_tier/skeletal_thrall_standard",
         "evolution_spectral": "textures/entity/remodel_low_tier/skeletal_thrall_spectral",
         "evolution_royal": "textures/entity/remodel_low_tier/skeletal_thrall_royal",
-        "evolution_corrupted": "textures/entity/remodel_low_tier/skeletal_thrall_corrupted"
+        "evolution_corrupted": "textures/entity/remodel_low_tier/skeletal_thrall_corrupted",
+        "invisible": "textures/entity/bone_archer_forms/invisible"
       },
       "geometry": {
         "default": "geometry.gravebound.skeletal_thrall_base",
@@ -54,8 +55,8 @@
         "evolution_corrupted_exalted": "geometry.gravebound.skeletal_thrall_evolution_corrupted_exalted"
       },
       "render_controllers": [
-        "controller.render.gravebound",
-        "controller.render.gravebound_evolution"
+        "controller.render.gravebound_full_body_base",
+        "controller.render.gravebound_full_body_evolution"
       ],
       "animations": {
         "idle": "animation.gravebound.skeletal_thrall.idle",

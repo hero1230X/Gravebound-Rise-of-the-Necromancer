@@ -23,3 +23,15 @@ The existing generator constructs material swatches programmatically and adds ra
 
 ## Build tooling
 The checked-in build instructions still describe v2.42.8. The available audit and package scripts are pinned to v2.42.13 and explicitly reject the current v2.42.14 manifests. Do not use those older packaging scripts for v2.42.14. A version-aligned audit/package pipeline is still required.
+
+
+## Approved-model integration audit — full-body evolution correction
+
+The generated Skeletal Thrall, Crypt Stalker and Crypt Guardian evolution geometries are complete replacement bodies. The shared legacy evolution controller rendered them in addition to the normal rank body, and its Standard slot also rendered a second full body. This was a source-level integration defect even though the geometry JSON itself passed structural checks.
+
+The Resource Pack now gives these three entities a dedicated full-body controller pair:
+- The rank body keeps using `query.variant`, but its texture becomes transparent whenever `query.mark_variant` is nonzero.
+- The full evolution body keeps using `query.mark_variant`, and its Standard slot is transparent so the base body is the only visible model when no evolution is active.
+- All six evolved forms continue to use their existing geometry and the matching Spectral, Royal or Corrupted texture atlas.
+
+The generator now writes the controller and transparent-texture references back into the client entity definitions, preventing a future regeneration from restoring the duplicate-body setup. A regression test checks controller wiring and the transparent asset. Android Minecraft rendering and progression behavior still require an in-game test.
