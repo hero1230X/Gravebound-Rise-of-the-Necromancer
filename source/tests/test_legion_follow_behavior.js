@@ -19,8 +19,12 @@ const script=fs.readFileSync(path.join(__dirname,"../src/BP/scripts/main.js"),"u
 assert.ok(script.includes("function updateOwnedFollowMovement()"),"script follow steering exists");
 assert.ok(script.includes("system.runInterval(updateOwnedFollowMovement,5)"),"script follow steering runs frequently");
 assert.ok(script.includes("if(isHostileEntity(other))continue"),"nearby hostiles cannot block summoning");
-assert.ok(script.includes("const rings=[2.7,3.2,3.8,4.4]"),"summons appear in a compact radius around the player");
-assert.ok(script.includes("if(hostileNear(entity,10).length>0)continue"),"follow assist must not override combat target movement");
+assert.ok(script.includes("Math.max(2.7,playerClearance+0.1)"),"ordinary summons use the smallest safe player clearance");
+assert.ok(script.includes("Math.max(3.5,playerClearance+0.55)"),"large summons expand only for physical clearance");
+assert.ok(!script.includes("const rings=[2.7,3.2,3.8,4.4]"),"summons no longer search the oversized 4.4-block ring");
+assert.ok(script.includes("const nearbyHostiles=hostileNear(entity,10);"),"follow checks nearby threats before steering");
+assert.ok(script.includes("if(isUnitActivelyEngaged(entity,now,nearbyHostiles))continue"),"only actually engaged units pause owner steering");
+assert.ok(!script.includes("if(hostileNear(entity,10).length>0)continue"),"unengaged nearby hostiles must not freeze followers");
 assert.ok(script.includes("const velocity=entity.getVelocity();"),"follow assist must account for actual entity velocity");
 assert.ok(script.includes("const desiredSpeed=d>24?0.36:d>12?0.31:d>6?0.25:0.17"),"follow assist uses distance-scaled movement targets");
 assert.ok(script.includes("const lateralCorrection="),"follow assist corrects sideways drift");
