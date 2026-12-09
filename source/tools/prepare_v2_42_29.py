@@ -292,6 +292,15 @@ function setWraithRayPose(entity,pose){
 function wraithRayCycleValid(entity,cycle,dimensionId){
  try{return !!entity&&entity.isValid&&entity.dimension.id===dimensionId&&Number(entity.getDynamicProperty("gravebound:wraith_ray_cycle")||0)===cycle;}catch{return false;}
 }
+function wraithSoulRayCanTarget(entity,target){
+ try{
+  if(!entity||!target||!target.isValid||target.typeId==="minecraft:player"||target.hasTag("gb_owned"))return false;
+  if(isHostileEntity(target))return true;
+  const owner=String(entity.getDynamicProperty("gravebound:owner")||""),now=world.getAbsoluteTime();
+  if(target.hasTag("gb_player_marked_prey")&&hostileFocusPriority(owner,target,now)>0)return true;
+  return entity.getDynamicProperty("gravebound:hunting_active")===true&&target.hasTag("gb_hunt_prey")&&hostileFocusPriority(owner,target,now)>0;
+ }catch{return false;}
+}
 function updateWraithSoulRayEntity(entity){
  try{
   if(!entity||!entity.isValid||entity.typeId!=="gravebound:wraith")return;
@@ -321,25 +330,29 @@ function updateWraithSoulRayEntity(entity){
     if(!wraithRayCycleValid(entity,cycle,dimensionId))return;
     try{
      const dim=entity.dimension,live=dim.getEntities({location:entity.location,maxDistance:32}).find(e=>String(e.id)===targetId&&e.isValid);
-     if(!live||live.typeId==="minecraft:player"||live.hasTag("gb_owned")||!isHostileEntity(live)||distance(live.location,entity.location)>30){
+     if(!live||!wraithSoulRayCanTarget(entity,live)||distance(live.location,entity.location)>30){
       setWraithRayPose(entity,"idle");entity.setDynamicProperty("gravebound:wraith_ray_busy",false);return;
      }
      const vx=live.location.x-entity.location.x,vy=live.location.y+0.65-entity.location.y-1.25,vz=live.location.z-entity.location.z;
      const length=Math.max(0.01,Math.sqrt(vx*vx+vy*vy+vz*vz)),dir={x:vx/length,y:vy/length,z:vz/length};
-     const yawRad=yaw*Math.PI/180,origin={x:entity.location.x+Math.cos(yawRad)*0.38,y:entity.location.y+1.28,z:entity.location.z+Math.sin(yawRad)*0.38};
+     const yawRad=yaw*Math.PI/180,origin={x:entity.location.x-Math.sin(yawRad)*0.38,y:entity.location.y+1.28,z:entity.location.z+Math.cos(yawRad)*0.38};
      let blockHit=null,entityHits=[];
      try{blockHit=dim.getBlockFromRay(origin,dir,{maxDistance:length,includeLiquidBlocks:false,includePassableBlocks:false});}catch{}
      try{entityHits=dim.getEntitiesFromRay(origin,dir,{maxDistance:length});}catch{}
      entityHits.sort((a,b)=>(Number(a.distance)||0)-(Number(b.distance)||0));
      const first=entityHits.find(h=>h.entity&&h.entity.id!==entity.id&&h.entity.typeId!=="minecraft:player"&&!h.entity.hasTag("gb_owned"));
-     let blockDistance=Infinity;
-     if(blockHit?.block?.location){const b=blockHit.block.location;blockDistance=distance(origin,{x:b.x+0.5,y:b.y+0.5,z:b.z+0.5});}
+     let blockDistance=Infinity,blockPoint=null;
+     if(blockHit?.block?.location){
+      const b=blockHit.block.location,f=blockHit.faceLocation;
+      blockPoint=f?{x:b.x+f.x,y:b.y+f.y,z:b.z+f.z}:{x:b.x+0.5,y:b.y+0.5,z:b.z+0.5};
+      blockDistance=distance(origin,blockPoint);
+     }
      setWraithRayPose(entity,"fire");
      const firstDistance=first?(Number(first.distance)||Infinity):Infinity;
-     const blockedByBlock=!!blockHit?.block?.location&&blockDistance<=firstDistance;
-     const canDamage=!!first&&isHostileEntity(first.entity)&&blockDistance>firstDistance+0.65;
+     const blockedByBlock=!!blockPoint&&blockDistance<=firstDistance+0.05;
+     const canDamage=!!first&&wraithSoulRayCanTarget(entity,first.entity)&&blockDistance>firstDistance+0.05;
      const beamEnd=blockedByBlock
-      ?{x:blockHit.block.location.x+0.5,y:blockHit.block.location.y+0.5,z:blockHit.block.location.z+0.5}
+      ?blockPoint
       :first?.entity?.location
        ?{x:first.entity.location.x,y:first.entity.location.y+0.8,z:first.entity.location.z}
        :{x:live.location.x,y:live.location.y+0.8,z:live.location.z};
