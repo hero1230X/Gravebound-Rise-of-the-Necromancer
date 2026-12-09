@@ -284,3 +284,4 @@ def test_approved_creature_animations_only_target_existing_rig_bones():
 # Validate shared root tracks for Warden rank and evolution geometries.
 # Validate removal of superseded duplicate low-tier geometry files.
 # Re-run geometry uniqueness checks after removing legacy duplicate files.
+# Confirm all superseded Guardian geometry identifiers are removed.
