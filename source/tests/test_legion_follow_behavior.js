@@ -44,7 +44,9 @@ const geometryById=new Map();
 for(const file of fs.readdirSync(path.join(rpRoot,"models/entity")).filter(x=>x.endsWith(".json"))){
  const model=JSON.parse(fs.readFileSync(path.join(rpRoot,"models/entity",file),"utf8"));
  for(const geo of model["minecraft:geometry"]||[]){
-  geometryById.set(geo.description.identifier,new Set((geo.bones||[]).map(b=>b.name)));
+  const geometryId=geo.description.identifier;
+  assert.ok(!geometryById.has(geometryId),"duplicate geometry identifier must not shadow a rig: "+geometryId+" ("+file+")");
+  geometryById.set(geometryId,new Set((geo.bones||[]).map(b=>b.name)));
  }
 }
 for(const id of ids){
