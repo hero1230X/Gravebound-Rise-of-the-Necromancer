@@ -127,7 +127,7 @@ def test_release_gate_checks_every_animation_against_every_geometry_form():
     data = json.loads(files[path])
     data["minecraft:client_entity"]["description"]["geometry"]["elite"] = "geometry.gravebound.crypt_stalker_base"
     files[path] = json.dumps(data).encode()
-    with pytest.raises(GateError, match="ANIMATION HAS NO BONES IN GEOMETRY FORM"):
+    with pytest.raises(GateError, match="ANIMATION BONE COVERAGE TOO LOW"):
         audit_source_files(files, (2, 42, 25))
 
 
