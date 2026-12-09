@@ -1,5 +1,5 @@
 name: Package Gravebound Android Add-on
-# v2.42.22 tall Warden, elongated Hunter and towering Colossus model rebuild, Bone Archer rig, follow steering, Thrall atlases and full regression suite
+# v2.42.23 tall Warden, elongated Hunter and towering Colossus model rebuild, Bone Archer rig, follow steering, Thrall atlases and full regression suite
 
 on:
   workflow_dispatch:
@@ -9,7 +9,7 @@ on:
       - "source/src/BP/**"
       - "source/src/RP/**"
       - "source/tools/package_mcaddon.py"
-      - "source/tools/prepare_v2_42_22.py"
+      - "source/tools/prepare_v2_42_23.py"
       - "source/tests/**"
       - ".github/workflows/package-gravebound.yml"
 
@@ -30,8 +30,8 @@ jobs:
         run: python source/tools/prepare_v2_42_17.py --root source
       - name: Apply owner-only persistence to naturally despawning allies
         run: python source/tools/prepare_v2_42_18.py --root source
-      - name: Prepare v2.42.22 manifests and owner interaction
-        run: python source/tools/prepare_v2_42_22.py --root source
+      - name: Prepare v2.42.23 manifests and owner interaction
+        run: python source/tools/prepare_v2_42_23.py --root source
       - name: Paint the approved Skeletal Thrall material atlases
         run: python source/tools/paint_thrall_texture_atlas.py --rp source/src/RP
       - name: Validate JavaScript and full source test suite
@@ -52,7 +52,7 @@ jobs:
       - name: Upload installable add-on
         uses: actions/upload-artifact@v4
         with:
-          name: Gravebound-v2.42.22-Android-mcaddon
-          path: source/dist/Gravebound_Rise_of_the_Necromancer_v2.42.22.mcaddon
+          name: Gravebound-v2.42.23-Android-mcaddon
+          path: source/dist/Gravebound_Rise_of_the_Necromancer_v2.42.23.mcaddon
           if-no-files-found: error
           retention-days: 30
