@@ -167,6 +167,27 @@ def warden(rank=0,evo="standard"):
     elif evo=="corrupted":
         bones[1]["cubes"] += [cube((-5,13,-5),(3,10,3),"red",(0,0,-15)),cube((2,14,3),(3,11,3),"red",(0,0,16))]
         bones[9]["cubes"] += [cube((-4,10,5),(2,12,2),"red")]
+    # Close the neck/shoulder silhouette and make both arms and the cleaver readable.
+    bones[1]["cubes"] += [
+      cube((-1.5,25,-2.5),(3,4,4),"leather"),
+      cube((-4,23,-3),(8,2,4),"black"),
+      cube((-5,22,-4),(4,3,4),"iron",(0,0,-12)),
+      cube((2,22,-3),(4,3,4),"leather",(0,0,10))]
+    bones[4]["cubes"] += [
+      cube((5,19,-2),(3,5,3),"bone2"),
+      cube((5,14,-3),(3,5,4),"leather"),
+      cube((5,10,-3),(3,4,4),"cloth"),
+      cube((5,8,-4),(3,2,3),"bone")]
+    bones[5]["cubes"] += [
+      cube((-8,19,-3),(4,5,4),"iron"),
+      cube((-9,14,-3),(4,5,4),"black"),
+      cube((-9,10,-4),(4,4,5),"iron"),
+      cube((-9,8,-4),(4,2,4),"silver")]
+    bones[6]["cubes"] += [
+      cube((-13,5,-7),(3,11,1),"iron",(0,0,-8)),
+      cube((-14,4,-8),(5,3,1),"silver"),
+      cube((-12,14,-7),(2,2,2),"gold"),
+      cube((-13,9,-8),(3,2,1),"black")]
     return reshape(apply_bone_archer_palette("warden",bones),0.94,1.18,0.96)
 def hunter(rank=0,evo="standard"):
     accent={"standard":"glow","spectral":"glow","royal":"gold","corrupted":"red"}[evo]
