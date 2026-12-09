@@ -3,85 +3,139 @@
   "texture_name": "atlas.items",
   "texture_data": {
     "gravebound:necromancers_grimoire": {
-      "textures": "textures/items/necromancers_grimoire"
+      "textures": [
+        "textures/items/necromancers_grimoire"
+      ]
     },
     "gravebound:soul_lantern": {
-      "textures": "textures/items/soul_lantern"
+      "textures": [
+        "textures/items/soul_lantern"
+      ]
     },
     "gravebound:soul_siphon": {
-      "textures": "textures/items/soul_siphon"
+      "textures": [
+        "textures/items/soul_siphon"
+      ]
     },
     "gravebound:raw_soul": {
-      "textures": "textures/items/raw_soul"
+      "textures": [
+        "textures/items/raw_soul"
+      ]
     },
     "gravebound:beast_soul": {
-      "textures": "textures/items/beast_soul"
+      "textures": [
+        "textures/items/beast_soul"
+      ]
     },
     "gravebound:warrior_soul": {
-      "textures": "textures/items/warrior_soul"
+      "textures": [
+        "textures/items/warrior_soul"
+      ]
     },
     "gravebound:arcane_soul": {
-      "textures": "textures/items/arcane_soul"
+      "textures": [
+        "textures/items/arcane_soul"
+      ]
     },
     "gravebound:ancient_soul": {
-      "textures": "textures/items/ancient_soul"
+      "textures": [
+        "textures/items/ancient_soul"
+      ]
     },
     "gravebound:sovereign_soul": {
-      "textures": "textures/items/sovereign_soul"
+      "textures": [
+        "textures/items/sovereign_soul"
+      ]
     },
     "gravebound:void_soul": {
-      "textures": "textures/items/void_soul"
+      "textures": [
+        "textures/items/void_soul"
+      ]
     },
     "gravebound:refined_soul": {
-      "textures": "textures/items/refined_soul"
+      "textures": [
+        "textures/items/refined_soul"
+      ]
     },
     "gravebound:soul_core": {
-      "textures": "textures/items/soul_core"
+      "textures": [
+        "textures/items/soul_core"
+      ]
     },
     "gravebound:bound_bone": {
-      "textures": "textures/items/bound_bone"
+      "textures": [
+        "textures/items/bound_bone"
+      ]
     },
     "gravebound:bone_blade": {
-      "textures": "textures/items/bone_blade"
+      "textures": [
+        "textures/items/bone_blade"
+      ]
     },
     "gravebound:soul_staff": {
-      "textures": "textures/items/soul_staff"
+      "textures": [
+        "textures/items/soul_staff"
+      ]
     },
     "gravebound:lich_crown": {
-      "textures": "textures/items/lich_crown"
+      "textures": [
+        "textures/items/lich_crown"
+      ]
     },
     "gravebound:architects_sigil": {
-      "textures": "textures/items/architects_sigil"
+      "textures": [
+        "textures/items/architects_sigil"
+      ]
     },
     "gravebound:grave_key": {
-      "textures": "textures/items/grave_key"
+      "textures": [
+        "textures/items/grave_key"
+      ]
     },
     "gravebound:eclipse_heart": {
-      "textures": "textures/items/eclipse_heart"
+      "textures": [
+        "textures/items/eclipse_heart"
+      ]
     },
     "gravebound:grave_helm": {
-      "textures": "textures/items/grave_helm"
+      "textures": [
+        "textures/items/grave_helm"
+      ]
     },
     "gravebound:grave_cuirass": {
-      "textures": "textures/items/grave_cuirass"
+      "textures": [
+        "textures/items/grave_cuirass"
+      ]
     },
     "gravebound:grave_greaves": {
-      "textures": "textures/items/grave_greaves"
+      "textures": [
+        "textures/items/grave_greaves"
+      ]
     },
     "gravebound:grave_boots": {
-      "textures": "textures/items/grave_boots"
+      "textures": [
+        "textures/items/grave_boots"
+      ]
     },
     "gravebound:soul_altar": {
-      "textures": "textures/items/soul_altar"
+      "textures": [
+        "textures/items/soul_altar"
+      ]
     },
     "gravebound:bone_forge": {
-      "textures": "textures/items/bone_forge"
+      "textures": [
+        "textures/items/bone_forge"
+      ]
     },
     "gravebound:soul_crucible": {
-      "textures": "textures/items/soul_crucible"
+      "textures": [
+        "textures/items/soul_crucible"
+      ]
     },
     "gravebound:grave_spire": {
-      "textures": "textures/items/grave_spire"
+      "textures": [
+        "textures/items/grave_spire"
+      ]
     }
   }
 }
