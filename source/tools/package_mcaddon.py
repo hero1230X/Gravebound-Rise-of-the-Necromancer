@@ -11,14 +11,15 @@ from prepare_v2_42_25 import apply as apply_v225_fixes
 from prepare_v2_42_26 import apply as apply_v226_fixes
 from prepare_v2_42_27 import apply as apply_v227_fixes
 from prepare_v2_42_28 import apply as apply_v228_fixes
+from prepare_v2_42_30 import apply as apply_v230_fixes
 from paint_thrall_texture_atlas import paint as paint_thrall_texture_atlases
 from release_gate import audit_archive
 
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 BP = ROOT / "src" / "BP"
 RP = ROOT / "src" / "RP"
-OUT = ROOT / "dist" / "Gravebound_Rise_of_the_Necromancer_v2.42.28.mcaddon"
-EXPECTED = (2, 42, 28)
+OUT = ROOT / "dist" / "Gravebound_Rise_of_the_Necromancer_v2.42.30.mcaddon"
+EXPECTED = (2, 42, 30)
 
 def load(path):
     try:
@@ -43,7 +44,20 @@ def check_pack(pack, kind):
         raise SystemExit(f"Duplicate UUID within {kind} manifest")
     return m
 
-def main():
+def prepare_source():
+    """Prepare an older checkout, or recognize the workflow's already-prepared v2.42.30 tree."""
+    if not BP.is_dir() or not RP.is_dir():
+        raise SystemExit("Expected source/src/BP and source/src/RP")
+    bp_version = tuple(load(BP / "manifest.json")["header"]["version"])
+    rp_version = tuple(load(RP / "manifest.json")["header"]["version"])
+    banner = (BP / "scripts" / "main.js").read_text(encoding="utf-8")
+    if bp_version == EXPECTED and rp_version == EXPECTED:
+        if "Rise of the Necromancer v2.42.30 initialized." not in banner:
+            raise SystemExit("v2.42.30 manifests exist but the startup banner is stale")
+        print("SOURCE PREPARATION: already at v2.42.30; skipping duplicate legacy migrations")
+        return
+    if bp_version != rp_version:
+        raise SystemExit(f"BP/RP source versions do not match: {bp_version} vs {rp_version}")
     apply_v217_fixes(ROOT)
     apply_v218_fixes(ROOT)
     apply_v221_fixes(ROOT)
@@ -54,8 +68,11 @@ def main():
     apply_v227_fixes(ROOT)
     apply_v228_fixes(ROOT)
     paint_thrall_texture_atlases(RP)
-    if not BP.is_dir() or not RP.is_dir():
-        raise SystemExit("Expected source/src/BP and source/src/RP")
+    apply_v230_fixes(ROOT)
+
+
+def main():
+    prepare_source()
     bm, rm = check_pack(BP, "BP"), check_pack(RP, "RP")
     if bm["dependencies"][0]["uuid"] != rm["header"]["uuid"]:
         raise SystemExit("Behavior Pack does not depend on this Resource Pack UUID")
@@ -112,12 +129,12 @@ def main():
     gate = audit_archive(OUT, EXPECTED)
     print("FINAL ARTIFACT RELEASE GATE: PASSED", gate)
     digest = hashlib.sha256(OUT.read_bytes()).hexdigest()
-    print("PACKAGE VERSION: 2.42.28")
+    print("PACKAGE VERSION: 2.42.30")
     print(f"PACKAGED: {OUT}")
     print(f"SIZE: {OUT.stat().st_size} bytes")
     print(f"SHA256: {digest}")
     print(f"FILES: {len(files)} | JSON: {json_count} | CLIENT ENTITIES: {client_count}")
-    print("MANIFESTS: BP/RP 2.42.28; UUID dependency matched")
+    print("MANIFESTS: BP/RP 2.42.30; UUID dependency matched")
     print("ZIP: readable; both pack roots and unique paths verified")
 
 if __name__ == "__main__":
