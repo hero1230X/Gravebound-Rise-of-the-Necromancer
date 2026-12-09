@@ -1,5 +1,5 @@
 name: Package Gravebound Android Add-on
-# v2.42.24 tall Warden, elongated Hunter and towering Colossus model rebuild, Bone Archer rig, follow steering, Thrall atlases and full regression suite
+# v2.42.25 tall Warden, elongated Hunter and towering Colossus model rebuild, Bone Archer rig, follow steering, Thrall atlases and full regression suite
 
 on:
   pull_request:
@@ -13,6 +13,7 @@ on:
       - "source/tools/package_mcaddon.py"
       - "source/tools/prepare_v2_42_23.py"
       - "source/tools/prepare_v2_42_24.py"
+      - "source/tools/prepare_v2_42_25.py"
       - "source/tools/release_gate.py"
       - "source/tests/**"
       - ".github/workflows/package-gravebound.yml"
@@ -36,12 +37,14 @@ jobs:
         run: python source/tools/prepare_v2_42_18.py --root source
       - name: Prepare v2.42.23 manifests and owner interaction
         run: python source/tools/prepare_v2_42_23.py --root source
-      - name: Repair unsupported Bedrock Molang attack selectors
+      - name: Repair Bedrock attack selectors with supported Molang variable
         run: python source/tools/prepare_v2_42_24.py --root source
+      - name: Replace unsupported attack query with variable.attack_time
+        run: python source/tools/prepare_v2_42_25.py --root source
       - name: Paint the approved Skeletal Thrall material atlases
         run: python source/tools/paint_thrall_texture_atlas.py --rp source/src/RP
       - name: Fail-closed source compatibility and integrity gate
-        run: python source/tools/release_gate.py --root source --version 2.42.24
+        run: python source/tools/release_gate.py --root source --version 2.42.25
       - name: Validate JavaScript and full source test suite
         working-directory: source
         run: |
