@@ -119,9 +119,9 @@ class Model:
         self.bone('leg_right',(3,12,0),'root')
         self.bone('arm_bow',(-6,26,0),'torso_core')
         self.bone('arm_draw',(6,26,0),'torso_core')
-        self.bone('oathbow_stave',(-12,27,-8),'root')
-        self.bone('bowstring',(-12,27,-7),'root')
-        self.bone('drawn_arrow',(-7,31,-12),'root')
+        self.bone('oathbow_stave',(-12,27,-8),'arm_bow')
+        self.bone('bowstring',(-12,27,-7),'arm_bow')
+        self.bone('drawn_arrow',(-7,31,-12),'arm_bow')
         self.bone('soul_reliquary',(0,24,-5),'torso_core')
         self.bone('back_sigil',(0,24,4),'mantle')
         self.bone('quiver_case',(5.0,27.0,5.0),'mantle')
@@ -519,3 +519,155 @@ print('Created fresh Bone Archer model line:')
 for g in [base]+evo:
     cubes=sum(len(b.get('cubes',[])) for b in g['bones'])
     print(g['description']['identifier'], 'bones=',len(g['bones']),'cubes=',cubes,'names=',','.join(b['name'] for b in g['bones']))
+
+# Rank meshes are built as structured upgrades of the armoured Standard rig.
+def build_rank_geometry(rank, doctrine=None, identifier=None):
+    suffix = ('_' + doctrine) if doctrine else ''
+    ident = identifier or f'geometry.gravebound.bone_archer_{rank}{suffix}'
+    model = Model('standard', 'standard', ident)
+    geometry = model.build()
+    def b(name, pivot, parent='root'): model.bone(name, pivot, parent)
+    def c(bone, origin, size, mat, rot=None, pivot=None): model.cube(bone, origin, size, mat, rot=rot, pivot=pivot)
+    def r(bone, a, z, width, depth, mat): model.rod(bone, a, z, width, depth, mat)
+    if rank == 'elite':
+        b('elite_crest',(0,41,0),'helm_crest')
+        c('elite_crest',[-1.2,39.5,-0.8],[2.4,4.2,1.8],2)
+        c('elite_crest',[-4.2,40.2,-0.4],[1.2,2.4,1.3],8)
+        c('elite_crest',[3,40.2,-0.4],[1.2,2.4,1.3],8)
+        b('elite_pauldron',(-7.2,27,0),'shoulder_left')
+        c('elite_pauldron',[-12,24.5,-3.8],[8,5.5,7.3],1)
+        c('elite_pauldron',[-12.5,27.2,-4.4],[7,1,7.8],2)
+        c('elite_pauldron',[-10.1,23.2,-4.9],[4.2,1.1,0.8],8)
+        b('elite_bracer',(6,26,0),'arm_draw')
+        c('elite_bracer',[5.5,20.5,-5.6],[3.4,6.2,2.5],1)
+        c('elite_bracer',[5.3,22.6,-6],[3.8,1,0.8],8)
+        b('elite_quiver_cap',(5,34,5),'quiver_case')
+        c('elite_quiver_cap',[4.2,32.7,4.5],[2.4,1.4,1.1],3)
+        geometry['description']['visible_bounds_width'] = 5.4
+    elif rank == 'champion':
+        b('champion_crown',(0,41,0),'helm_crest')
+        c('champion_crown',[-1.5,39,-1],[3,6,2],2)
+        c('champion_crown',[-5,40,-0.5],[1.4,4,1.3],8)
+        c('champion_crown',[3.6,40,-0.5],[1.4,4,1.3],8)
+        r('champion_crown',(-4.5,42,0),(-8,45,0),0.75,0.8,3)
+        r('champion_crown',(4.5,42,0),(8,45,0),0.75,0.8,3)
+        b('champion_left_pauldron',(-7.2,27,0),'shoulder_left')
+        c('champion_left_pauldron',[-13.5,24,-3.5],[8.5,6.5,7.4],1)
+        c('champion_left_pauldron',[-14.5,27.5,-4.1],[7.4,1.1,8],2)
+        c('champion_left_pauldron',[-12.2,23,-4.8],[4.8,1,0.8],8)
+        b('champion_right_pauldron',(7.2,27,0),'shoulder_right')
+        c('champion_right_pauldron',[5.1,25,-3.4],[5.8,4.6,6.2],1)
+        c('champion_right_pauldron',[5.4,28.3,-4],[5.2,0.9,6.8],2)
+        b('champion_chest_crest',(0,24,-6),'torso_core')
+        c('champion_chest_crest',[-2.4,22,-7.4],[4.8,5,0.9],2)
+        c('champion_chest_crest',[-1.2,23,-8],[2.4,3,0.7],6)
+        b('champion_mantle_spurs',(0,20,4),'mantle')
+        c('champion_mantle_spurs',[-8,17,4],[2,12,1],2)
+        c('champion_mantle_spurs',[6,17,4],[2,12,1],2)
+        b('champion_bow_reinforcement',(-12,27,-8),'oathbow_stave')
+        c('champion_bow_reinforcement',[-20,34,-9],[2.8,5,2.4],1)
+        c('champion_bow_reinforcement',[-20,17,-9],[2.8,5,2.4],1)
+        geometry['description']['visible_bounds_width'] = 5.8
+    elif rank == 'legendary':
+        b('legendary_war_crown',(0,42,0),'helm_crest')
+        c('legendary_war_crown',[-1.8,39,-1.2],[3.6,8,2.4],2)
+        c('legendary_war_crown',[-5.2,40,-0.5],[1.5,5,1.4],8)
+        c('legendary_war_crown',[3.7,40,-0.5],[1.5,5,1.4],8)
+        r('legendary_war_crown',(-4.5,43,0),(-10,49,0),0.9,0.9,3)
+        r('legendary_war_crown',(4.5,43,0),(10,49,0),0.9,0.9,3)
+        b('legendary_left_pauldron',(-7.2,27,0),'shoulder_left')
+        c('legendary_left_pauldron',[-14.2,23.5,-3.8],[9.2,7.2,7.8],1)
+        c('legendary_left_pauldron',[-15.2,27.5,-4.3],[8,1.2,8.4],2)
+        c('legendary_left_pauldron',[-12.5,22.4,-5],[5.2,1,0.8],3)
+        b('legendary_right_pauldron',(7.2,27,0),'shoulder_right')
+        c('legendary_right_pauldron',[5,24.5,-3.5],[6.8,5.3,6.8],1)
+        c('legendary_right_pauldron',[5.5,28.5,-4.1],[5.8,1.1,7.4],2)
+        b('legendary_cuirass',(0,24,-6),'torso_core')
+        c('legendary_cuirass',[-4.6,20.5,-7.2],[9.2,7.8,1],1)
+        c('legendary_cuirass',[-3.2,22,-8],[6.4,4.4,0.7],2)
+        c('legendary_cuirass',[-1.4,23,-8.6],[2.8,2.8,0.5],6)
+        b('legendary_mantle_guards',(0,17,4),'mantle')
+        c('legendary_mantle_guards',[-8.5,5,4.2],[2.5,15,1],1)
+        c('legendary_mantle_guards',[6,5,4.2],[2.5,15,1],1)
+        c('legendary_mantle_guards',[-8.7,5,5],[0.8,14,0.5],2)
+        c('legendary_mantle_guards',[7,5,5],[0.8,14,0.5],2)
+        b('legendary_bow_runes',(-12,27,-8),'oathbow_stave')
+        for y in (18,22,32,36): c('legendary_bow_runes',[-15.3,y,-9.5],[2.8,1,0.5],6)
+        b('legendary_quiver_guard',(5,34,5),'quiver_case')
+        c('legendary_quiver_guard',[3.8,31.2,4.2],[3.6,2,1.3],3)
+        geometry['description']['visible_bounds_width'] = 6.0
+        geometry['description']['visible_bounds_height'] = 6.1
+    if doctrine == 'soul_sniper':
+        b('soul_sniper_scope',(-18,33,-10),'oathbow_stave')
+        c('soul_sniper_scope',[-21.2,32.5,-10.6],[5.2,1.8,2.4],1)
+        c('soul_sniper_scope',[-22.2,31.8,-11.2],[1.4,3.2,3.2],2)
+        c('soul_sniper_scope',[-22.5,32.2,-12],[0.7,2.4,2.4],6)
+        b('soul_sniper_stock',(6,25,-5),'arm_draw')
+        c('soul_sniper_stock',[6.2,23,-5.4],[5,2.5,2],1)
+        c('soul_sniper_stock',[8,23.4,-5.9],[1,1.7,0.5],8)
+    elif doctrine == 'bone_ballista':
+        b('bone_ballista_yoke',(-12,27,-8),'oathbow_stave')
+        c('bone_ballista_yoke',[-23,26,-9],[13,2,2.3],1)
+        c('bone_ballista_yoke',[-21,23.5,-8.8],[2,7,2],2)
+        c('bone_ballista_yoke',[-11,23.5,-8.8],[2,7,2],2)
+        c('bone_ballista_yoke',[-21,29,-9.2],[12,1.2,1],3)
+        c('bone_ballista_yoke',[-18,26.2,-10.4],[6,1,0.6],6)
+    return geometry
+
+RANK_GEOMETRIES = (
+ ('bone_archer_elite.geo.json','elite',None,'geometry.gravebound.bone_archer_elite'),
+ ('bone_archer_champion.geo.json','champion',None,'geometry.gravebound.bone_archer_champion'),
+ ('bone_archer_legendary.geo.json','legendary',None,'geometry.gravebound.bone_archer_legendary'),
+ ('bone_archer_champion_soul_sniper.geo.json','champion','soul_sniper','geometry.gravebound.bone_archer_champion_soul_sniper'),
+ ('bone_archer_legendary_soul_sniper.geo.json','legendary','soul_sniper','geometry.gravebound.bone_archer_legendary_soul_sniper'),
+ ('bone_archer_champion_bone_ballista.geo.json','champion','bone_ballista','geometry.gravebound.bone_archer_champion_bone_ballista'),
+ ('bone_archer_legendary_bone_ballista.geo.json','legendary','bone_ballista','geometry.gravebound.bone_archer_legendary_bone_ballista'),
+)
+for filename, rank, doctrine, ident in RANK_GEOMETRIES:
+    built = build_rank_geometry(rank, doctrine, ident)
+    (GEO_DIR / filename).write_text(json.dumps({'format_version':'1.12.0','minecraft:geometry':[built]},indent=2)+'\n')
+
+entity_path = RP / 'entity' / 'bone_archer.entity.json'
+entity_data = json.loads(entity_path.read_text(encoding='utf-8'))
+entity_desc = entity_data['minecraft:client_entity']['description']
+for key in ('default','elite','champion','legendary','standard_model','evolution_standard'):
+    entity_desc['textures'][key] = 'textures/entity/bone_archer_forms/standard'
+entity_path.write_text(json.dumps(entity_data,indent=2)+'\n')
+
+animation_path = RP / 'animations' / 'gravebound.animation.json'
+animation_data = json.loads(animation_path.read_text(encoding='utf-8'))
+anims = animation_data['animations']
+kf = keyframes
+anims['animation.gravebound.bone_archer.idle'] = {
+ 'loop':True,'animation_length':3.0,'bones':{
+  'torso_core':{'rotation':kf([0,1.5,3],[[0,0,0],[0,1.2,0],[0,0,0]]),'position':kf([0,1.5,3],[[0,0,0],[0,0.18,0],[0,0,0]])},
+  'helm':{'rotation':kf([0,1.5,3],[[0,0,0],[0,-1.2,0],[0,0,0]])},
+  'mantle_left_tail':{'rotation':kf([0,1.5,3],[[0,0,0],[0,0,-2.5],[0,0,0]])},
+  'mantle_right_tail':{'rotation':kf([0,1.5,3],[[0,0,0],[0,0,2.5],[0,0,0]])},
+  'soul_reliquary':{'rotation':kf([0,1.5,3],[[0,0,0],[0,8,0],[0,0,0]])},
+  'quiver_fletching':{'rotation':kf([0,1.5,3],[[0,0,0],[0,0,1.5],[0,0,0]])}
+ }}
+anims['animation.gravebound.bone_archer.move'] = {
+ 'loop':True,'animation_length':1.0,'bones':{
+  'leg_left':{'rotation':kf([0,0.5,1],[[24,0,0],[-24,0,0],[24,0,0]])},
+  'leg_right':{'rotation':kf([0,0.5,1],[[-24,0,0],[24,0,0],[-24,0,0]])},
+  'torso_core':{'position':kf([0,0.5,1],[[0,0,0],[0,0.55,0],[0,0,0]])},
+  'mantle_left_tail':{'rotation':kf([0,0.5,1],[[0,0,-6],[0,0,5],[0,0,-6]])},
+  'mantle_right_tail':{'rotation':kf([0,0.5,1],[[0,0,6],[0,0,-5],[0,0,6]])},
+  'arm_bow':{'rotation':kf([0,0.5,1],[[0,0,0],[-3,0,2],[0,0,0]])}
+ }}
+anims['animation.gravebound.bone_archer.attack'] = {
+ 'loop':False,'animation_length':0.85,'bones':{
+  'arm_draw':{'rotation':kf([0,0.18,0.42,0.62,0.85],[[0,0,0],[-5,0,0],[-18,0,0],[7,0,0],[0,0,0]])},
+  'bowstring':{'position':kf([0,0.18,0.42,0.62,0.85],[[0,0,0],[0,0,-0.15],[0,0,-1.0],[0,0,0.45],[0,0,0]])},
+  'torso_core':{'rotation':kf([0,0.18,0.42,0.62,0.85],[[0,0,0],[0,-2,0],[0,5,0],[0,-2,0],[0,0,0]])},
+  'oathbow_stave':{'rotation':kf([0,0.18,0.42,0.62,0.85],[[0,0,0],[0,0,-1],[0,0,2],[0,0,-1],[0,0,0]])}
+ }}
+anims['animation.gravebound.bone_archer.hurt'] = {
+ 'loop':False,'animation_length':0.5,'bones':{
+  'torso_core':{'rotation':kf([0,0.08,0.22,0.5],[[0,0,0],[0,-7,0],[8,0,0],[0,0,0]]),'position':kf([0,0.12,0.28,0.5],[[0,0,0],[0,-0.2,0],[0,0.08,0],[0,0,0]])},
+  'helm':{'rotation':kf([0,0.08,0.22,0.5],[[0,0,0],[8,0,0],[-4,0,0],[0,0,0]])},
+  'arm_bow':{'rotation':kf([0,0.08,0.22,0.5],[[0,0,0],[-7,0,5],[4,0,-3],[0,0,0]])},
+  'arm_draw':{'rotation':kf([0,0.08,0.22,0.5],[[0,0,0],[7,0,-5],[-4,0,3],[0,0,0]])}
+ }}
+animation_path.write_text(json.dumps(animation_data,indent=2)+'\n')

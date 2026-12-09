@@ -7,11 +7,11 @@
         "default": "entity_alphatest"
       },
       "textures": {
-        "default": "textures/entity/bone_archer",
-        "elite": "textures/entity/variants/bone_archer_elite",
-        "champion": "textures/entity/variants/bone_archer_champion",
-        "legendary": "textures/entity/variants/bone_archer_legendary",
-        "evolution_standard": "textures/entity/evolution/standard_armour",
+        "default": "textures/entity/bone_archer_forms/standard",
+        "elite": "textures/entity/bone_archer_forms/standard",
+        "champion": "textures/entity/bone_archer_forms/standard",
+        "legendary": "textures/entity/bone_archer_forms/standard",
+        "evolution_standard": "textures/entity/bone_archer_forms/standard",
         "evolution_spectral": "textures/entity/bone_archer_forms/spectral",
         "evolution_royal": "textures/entity/bone_archer_forms/royal",
         "evolution_corrupted": "textures/entity/bone_archer_forms/corrupted",
