@@ -33,6 +33,9 @@ jobs:
       - name: Run legion spawn geometry regression test
         working-directory: source
         run: node tests/test_legion_spawn_geometry.js
+      - name: Run legion follow behavior regression test
+        working-directory: source
+        run: node tests/test_legion_follow_behavior.js
       - name: Audit and build Android-importable .mcaddon
         run: python source/tools/package_mcaddon.py
       - name: Upload installable add-on
