@@ -8,15 +8,10 @@ on:
   push:
     branches: [main]
     paths:
-      - "source/src/BP/**"
-      - "source/src/RP/**"
-      - "source/tools/package_mcaddon.py"
-      - "source/tools/prepare_v2_42_23.py"
-      - "source/tools/prepare_v2_42_24.py"
-      - "source/tools/prepare_v2_42_25.py"
-      - "source/tools/release_gate.py"
+      - "source/src/**"
+      - "source/tools/**"
       - "source/tests/**"
-      - ".github/workflows/package-gravebound.yml"
+      - ".github/workflows/**"
 
 permissions:
   contents: read
