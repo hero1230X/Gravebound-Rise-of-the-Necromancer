@@ -11,7 +11,6 @@ from prepare_v2_42_25 import apply as apply_v225_fixes
 from prepare_v2_42_26 import apply as apply_v226_fixes
 from prepare_v2_42_27 import apply as apply_v227_fixes
 from prepare_v2_42_28 import apply as apply_v228_fixes
-from prepare_v2_42_29 import apply as apply_v229_fixes
 from prepare_v2_42_30 import apply as apply_v230_fixes
 from prepare_v2_42_31 import apply as apply_v231_fixes
 from paint_thrall_texture_atlas import paint as paint_thrall_texture_atlases
@@ -56,7 +55,6 @@ PREPARERS = (
     apply_v226_fixes,
     apply_v227_fixes,
     apply_v228_fixes,
-    apply_v229_fixes,
     apply_v230_fixes,
     apply_v231_fixes,
 )
