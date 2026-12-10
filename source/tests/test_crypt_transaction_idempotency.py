@@ -61,3 +61,39 @@ def test_partially_configured_crypt_entity_is_removed_when_setup_fails():
     assert "let entity=null;" in body
     assert "entity=dimension.spawnEntity(" in body
     assert "try{entity?.remove();}catch{}" in body
+
+def test_corrupt_world_crypt_ledger_is_quarantined_not_replaced_with_empty_state():
+    source = (ROOT / "src/BP/scripts/main.js").read_text(encoding="utf-8")
+    body = _body(source, "function getCryptLedger(", "function cryptNear(")
+    assert "if(CRYPT_LEDGER_QUARANTINED)return null;" in body
+    assert "if(raw===undefined)return {version:1,sites:[]};" in body
+    assert "data.sites.filter" not in body
+    assert "CRYPT_LEDGER_QUARANTINED=true;" in body
+    assert "return null;" in body
+
+
+def test_quarantined_crypt_ledger_blocks_writes_and_verifies_readback():
+    source = (ROOT / "src/BP/scripts/main.js").read_text(encoding="utf-8")
+    body = _body(source, "function saveCryptLedger(", "function ensureCryptLedgerCapacity(")
+    assert "if(CRYPT_LEDGER_QUARANTINED||!ledger||!Array.isArray(ledger.sites))return false;" in body
+    assert "world.getDynamicProperty(CRYPT_LEDGER_KEY)!==encoded" in body
+    assert "CRYPT_LEDGER_QUARANTINED=true;" in body
+
+
+def test_crypt_reward_and_world_mutation_paths_fail_closed_on_quarantined_ledger():
+    source = (ROOT / "src/BP/scripts/main.js").read_text(encoding="utf-8")
+    checks = [
+        ("function recordExoticEncounterDiscovery(", "function ", "const ledger=getCryptLedger();if(!ledger)return false;"),
+        ("function handleSoulfallAltarInteraction(", "world.afterEvents.playerInteractWithBlock.subscribe", "if(!ledger){say(player,"),
+        ("function spawnCryptWarden(", "function generateNaturalCryptAt(", "if(!ledger)return false;"),
+        ("function generateNaturalCryptAt(", "function tryGenerateCryptNearPlayer(", "if(!ledger)return null;"),
+        ("function handleCryptGateInteraction(", "function dropCryptKey(", "if(!ledger){say(player,"),
+        ("function dropCryptKey(", "function fillCryptLootChest(", "if(!ledger)return;"),
+        ("function completeCryptSite(", "function nearestPlayerInDimensionSafe(", "if(!ledger)return false;"),
+        ("function updateCryptEncounters(", "function updateCryptDiscoveries(", "if(!ledger)return;"),
+        ("function updateCryptDiscoveries(", "function ", "if(!ledger||!ledger.sites.length)return;"),
+    ]
+    for start, end, expected in checks:
+        left = source.index(start)
+        right = source.index(end, left + len(start))
+        assert expected in source[left:right], (start, expected)
