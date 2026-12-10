@@ -97,3 +97,21 @@ def test_crypt_reward_and_world_mutation_paths_fail_closed_on_quarantined_ledger
         left = source.index(start)
         right = source.index(end, left + len(start))
         assert expected in source[left:right], (start, expected)
+
+def test_crypt_gate_restores_blocks_when_ledger_commit_fails():
+    source = (ROOT / "src/BP/scripts/main.js").read_text(encoding="utf-8")
+    body = _body(source, "function handleCryptGateInteraction(", "function dropCryptKey(")
+    assert body.index("takeItem(player,\"gravebound:grave_key\",1)") < body.index("block.setType(\"minecraft:air\")")
+    assert body.index("site.vaultUnlocked=true;") < body.index("if(!saveCryptLedger(ledger))")
+    failure = body[body.index("if(!saveCryptLedger(ledger))"):]
+    assert "site.vaultUnlocked=false;" in failure
+    assert "entry.block.setType(entry.typeId)" in failure
+    assert "the key was consumed to avoid a possible duplicate" in failure
+
+
+def test_crypt_key_claim_is_saved_before_physical_key_delivery():
+    source = (ROOT / "src/BP/scripts/main.js").read_text(encoding="utf-8")
+    body = _body(source, "function dropCryptKey(", "function fillCryptLootChest(")
+    assert body.index("site.keyDropped=true;") < body.index("if(!saveCryptLedger(ledger))")
+    assert body.index("if(!saveCryptLedger(ledger))") < body.index('give(recipient,"gravebound:grave_key",1)')
+    assert "if(!give(recipient,\"gravebound:grave_key\",1))" in body
