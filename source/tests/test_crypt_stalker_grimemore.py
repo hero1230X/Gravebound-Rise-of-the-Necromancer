@@ -8,7 +8,7 @@ RP_ENTITY = json.loads((ROOT / "src/RP/entity/crypt_stalker.entity.json").read_t
 
 
 def test_crypt_stalker_is_a_grimemore_rank_and_resource_summon():
-    assert 'id:"crypt_stalker",name:"Crypt Stalker",mana:96,rank:2,ritual:2' in MAIN
+    assert 'id:"crypt_stalker",name:"Ossuary Hunter",mana:96,rank:2,ritual:2' in MAIN
     assert 'souls:{beast:5,warrior:3,void:2}' in MAIN
     assert "crypt_stalker" not in MAIN.split('const EXOTIC_SUMMONS = new Set([', 1)[1].split("]);", 1)[0]
     assert "EXOTIC_SUMMONS.has(id)&&!(p.exoticDiscoveries||[]).includes(id)" in MAIN
