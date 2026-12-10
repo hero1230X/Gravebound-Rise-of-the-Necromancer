@@ -124,3 +124,12 @@ def test_crypt_ledger_pruning_uses_candidate_copy_until_commit_succeeds():
     assert "ledger.sites=candidate;" in body
     assert body.index("world.getDynamicProperty(CRYPT_LEDGER_KEY)!==encoded") < body.index("ledger.sites=candidate;")
     assert "ledger.sites.splice(" not in body
+
+def test_unlocked_crypt_record_can_reopen_gate_after_interrupted_physical_restore():
+    source = (ROOT / "src/BP/scripts/main.js").read_text(encoding="utf-8")
+    body = _body(source, "function handleCryptGateInteraction(", "function dropCryptKey(")
+    assert "const site=ledger.sites.find(x=>!x.cleared&&x.dimension===player.dimension.id" in body
+    assert "if(site.vaultUnlocked)" in body
+    recovery = body[body.index("if(site.vaultUnlocked)"):body.index("if(countItem(player,\"gravebound:grave_key\")<1)")]
+    assert 'setType("minecraft:air")' in recovery
+    assert "spawnCryptWarden(site)" in recovery
