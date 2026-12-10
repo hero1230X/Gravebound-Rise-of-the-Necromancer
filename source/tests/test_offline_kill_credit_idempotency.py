@@ -25,3 +25,17 @@ def test_failed_world_queue_cleanup_cannot_repay_an_already_acknowledged_credit(
     assert 'addSoul(player,kind,amount,"owned_undead:offline",null,null,{kind,total})' in body
     assert "world.setDynamicProperty(id,JSON.stringify(profile.offlineKillCreditAck))" in body
     assert body.index("if(!addSoul(") < body.index("world.setDynamicProperty(id,JSON.stringify(profile.offlineKillCreditAck))")
+
+
+def test_offline_credit_preserves_kill_time_siphon_multiplier():
+    source = (ROOT / "src/BP/scripts/main.js").read_text(encoding="utf-8")
+    grant = _body(source, "function grantNecromancerKillProgress(", "function recordUnitKill(")
+    add_soul = _body(source, "function addSoul(", "function classifySoul(")
+    offline = _body(source, "function applyOfflineNecromancerKillCredits(", "function applyOfflineRosterRemovals(")
+    assert 'const siphonActive=Number(player.getDynamicProperty("gravebound:siphon_until")||0)>Date.now();' in grant
+    assert "const rewardAmount=credit.amount*(siphonActive?2:1);" in grant
+    assert "credit.amount=rewardAmount" in grant
+    assert "null,true" in grant
+    assert "offlineReceipt=null,skipSiphon=false" in add_soul
+    assert "if(active&&!skipSiphon)amount*=2" in add_soul
+    assert 'addSoul(player,kind,amount,"owned_undead:offline",null,null,{kind,total},true)' in offline
