@@ -1845,7 +1845,7 @@ function openResonanceBearer(player,path){
   if(!crucible){say(player,"Soul Resonance must be forged beside a Soul Crucible.");return;}
   const units=ownedUnits(player).filter(e=>!e.hasTag("gb_temporary")&&!e.hasTag("gb_boss")&&!String(e.getDynamicProperty("gravebound:resonance")||""));
   units.sort((a,b)=>distance(a.location,crucible)-distance(b.location,crucible));
-  const eligible=units.filter(e=>distance(e.location,crucible)<=12).slice(0,20);
+  const eligible=units.filter(e=>e.dimension.id===crucible.dimension.id&&distance(e.location,crucible)<=12).slice(0,20);
   if(!eligible.length){say(player,"No unawakened permanent legion unit is within 12 blocks. Your souls and mana have not been touched.");return;}
   const labels=eligible.map(e=>`${e.typeId.split(":").pop()} • ${["Base","Elite","Champion","Legendary"][Math.max(0,Math.min(3,Number(e.getDynamicProperty("gravebound:rank")||0)))]} • ${Math.floor(distance(e.location,player.location))} blocks`);
   labels.push("Back to Resonance Paths");
@@ -1863,7 +1863,7 @@ function confirmResonanceBearer(player,path,e){
   if(p.ritualTier<path.ritual)missing.push(`Ritual Tier: ${path.ritual}`);
   if(Math.floor(p.mana)<path.mana)missing.push(`Mana: ${path.mana}`);
   for(const [key,n] of Object.entries(path.souls||{}))if((p.souls[key]||0)<n)missing.push(`${lineageName(key)} Souls: ${n}`);
-  const ready=!missing.length&&!!crucible&&distance(e.location,crucible)<=12;
+  const ready=!missing.length&&!!crucible&&e.dimension.id===crucible.dimension.id&&distance(e.location,crucible)<=12;
   openForm(player,"FINAL REVIEW — SOUL RESONANCE",`§cIRREVERSIBLE LEGION AWAKENING§r
 Path: ${path.name}
 Bearer: ${name}
@@ -1886,7 +1886,7 @@ function forgeResonance(player,path,e){
   if(!e){say(player,"Choose a permanent legion bearer before fusion.");return;}
   try{if(!e.isValid)throw new Error("The selected bearer is no longer loaded.");}catch(err){say(player,String(err).slice(0,100));return;}
   if(e.getDynamicProperty("gravebound:owner")!==player.id||e.hasTag("gb_temporary")||e.hasTag("gb_boss")){say(player,"The selected bearer is not an eligible permanent member of your legion.");return;}
-  if(distance(e.location,crucible)>12){say(player,"The selected bearer moved too far away. Bring it within 12 blocks of the Soul Crucible.");return;}
+  if(e.dimension.id!==crucible.dimension.id||distance(e.location,crucible)>12){say(player,"The selected bearer must be in the same dimension and within 12 blocks of the Soul Crucible.");return;}
   const existing=String(e.getDynamicProperty("gravebound:resonance")||"");
   if(existing){say(player,`${e.typeId.split(":").pop()} already carries ${existing} resonance. Soul fusion is irreversible.`);return;}
   const tx=transaction(p,path.mana,path.souls);if(tx.error){say(player,tx.error);return;}
