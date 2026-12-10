@@ -38,7 +38,10 @@ def test_native_rank_stats_and_hexer_doctrine_stats_match():
         assert block["minecraft:health"]["value"] == hp
         assert block["minecraft:attack"]["damage"] == damage
         assert math.isclose(block["minecraft:movement"]["value"], speed, rel_tol=1e-8)
-        assert block["minecraft:variant"]["value"] == variant
+        if key == "base":
+            assert block["minecraft:mark_variant"]["value"] == variant
+        else:
+            assert block["minecraft:variant"]["value"] == variant
 
 
 def test_only_valid_hexer_doctrines_can_be_applied():
@@ -98,7 +101,7 @@ def test_plague_hierophant_species_pulses_and_shared_owner_progression():
     assert 't.addEffect("weakness",80,{amplifier:0,showParticles:false})' in standard
     assert 't.addEffect("slowness",55,{amplifier:0,showParticles:false})' in standard
     ascended_start = main.index("function ascendedMissingSpeciesPulse")
-    ascended_end = main.index("\\nfunction ", ascended_start + 1)
+    ascended_end = main.index("\nfunction ", ascended_start + 1)
     ascended = main[ascended_start:] if ascended_end < 0 else main[ascended_start:ascended_end]
     assert 'id==="plague_hierophant"' in ascended
     assert 'hostileNear(entity,legendary?17:14).slice(0,legendary?8:6)' in ascended
