@@ -329,6 +329,9 @@
               }
             }
           ],
+          "locators": {
+            "grave_lancer_mount_wake": { "offset": [0, 2, 14] }
+          },
           "parent": "root"
         },
         {
@@ -6690,6 +6693,9 @@
               ]
             }
           ],
+          "locators": {
+            "grave_lancer_lance_tip": { "offset": [0, 9, -20] }
+          },
           "parent": "rider_arm_r"
         },
         {
@@ -7329,6 +7335,9 @@
               }
             }
           ],
+          "locators": {
+            "grave_lancer_mount_wake": { "offset": [0, 2, 14] }
+          },
           "parent": "root"
         },
         {
@@ -14026,6 +14035,9 @@
               ]
             }
           ],
+          "locators": {
+            "grave_lancer_lance_tip": { "offset": [0, 9, -20] }
+          },
           "parent": "rider_arm_r"
         },
         {
@@ -14665,6 +14677,9 @@
               }
             }
           ],
+          "locators": {
+            "grave_lancer_mount_wake": { "offset": [0, 2, 14] }
+          },
           "parent": "root"
         },
         {
@@ -21268,6 +21283,9 @@
               ]
             }
           ],
+          "locators": {
+            "grave_lancer_lance_tip": { "offset": [0, 9, -20] }
+          },
           "parent": "rider_arm_r"
         },
         {
@@ -21981,6 +21999,9 @@
               }
             }
           ],
+          "locators": {
+            "grave_lancer_mount_wake": { "offset": [0, 2, 14] }
+          },
           "parent": "root"
         },
         {
@@ -28510,6 +28531,9 @@
               ]
             }
           ],
+          "locators": {
+            "grave_lancer_lance_tip": { "offset": [0, 9, -20] }
+          },
           "parent": "rider_arm_r"
         },
         {
@@ -29149,6 +29173,9 @@
               }
             }
           ],
+          "locators": {
+            "grave_lancer_mount_wake": { "offset": [0, 2, 14] }
+          },
           "parent": "root"
         },
         {
@@ -36088,6 +36115,9 @@
               ]
             }
           ],
+          "locators": {
+            "grave_lancer_lance_tip": { "offset": [0, 9, -20] }
+          },
           "parent": "rider_arm_r"
         },
         {
@@ -36812,6 +36842,9 @@
               }
             }
           ],
+          "locators": {
+            "grave_lancer_mount_wake": { "offset": [0, 2, 14] }
+          },
           "parent": "root"
         },
         {
@@ -43657,6 +43690,9 @@
               ]
             }
           ],
+          "locators": {
+            "grave_lancer_lance_tip": { "offset": [0, 9, -20] }
+          },
           "parent": "rider_arm_r"
         },
         {
@@ -44455,6 +44491,9 @@
               }
             }
           ],
+          "locators": {
+            "grave_lancer_mount_wake": { "offset": [0, 2, 14] }
+          },
           "parent": "root"
         },
         {
@@ -51226,6 +51265,9 @@
               ]
             }
           ],
+          "locators": {
+            "grave_lancer_lance_tip": { "offset": [0, 9, -20] }
+          },
           "parent": "rider_arm_r"
         },
         {
