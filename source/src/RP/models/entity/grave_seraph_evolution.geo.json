@@ -31,6 +31,7 @@
             21,
             0
           ],
+          "locators": {"seraph_core":[0,8,-4]},
           "cubes": []
         },
         {
@@ -70,6 +71,7 @@
             26,
             2
           ],
+          "locators": {"seraph_wing_left":[0,2,0]},
           "parent": "reliquary_spine",
           "cubes": []
         },
@@ -80,6 +82,7 @@
             26,
             2
           ],
+          "locators": {"seraph_wing_right":[0,2,0]},
           "parent": "reliquary_spine",
           "cubes": []
         },
@@ -130,6 +133,7 @@
             36,
             3
           ],
+          "locators": {"seraph_halo":[0,0,-2]},
           "parent": "seraph_mask",
           "cubes": []
         },
@@ -937,6 +941,7 @@
             21,
             0
           ],
+          "locators": {"seraph_core":[0,8,-4]},
           "cubes": []
         },
         {
@@ -976,6 +981,7 @@
             26,
             2
           ],
+          "locators": {"seraph_wing_left":[0,2,0]},
           "parent": "reliquary_spine",
           "cubes": []
         },
@@ -986,6 +992,7 @@
             26,
             2
           ],
+          "locators": {"seraph_wing_right":[0,2,0]},
           "parent": "reliquary_spine",
           "cubes": []
         },
@@ -1036,6 +1043,7 @@
             36,
             3
           ],
+          "locators": {"seraph_halo":[0,0,-2]},
           "parent": "seraph_mask",
           "cubes": []
         },
@@ -2033,6 +2041,7 @@
             21,
             0
           ],
+          "locators": {"seraph_core":[0,8,-4]},
           "cubes": []
         },
         {
@@ -2072,6 +2081,7 @@
             26,
             2
           ],
+          "locators": {"seraph_wing_left":[0,2,0]},
           "parent": "reliquary_spine",
           "cubes": []
         },
@@ -2082,6 +2092,7 @@
             26,
             2
           ],
+          "locators": {"seraph_wing_right":[0,2,0]},
           "parent": "reliquary_spine",
           "cubes": []
         },
@@ -2132,6 +2143,7 @@
             36,
             3
           ],
+          "locators": {"seraph_halo":[0,0,-2]},
           "parent": "seraph_mask",
           "cubes": []
         },
@@ -3288,6 +3300,7 @@
             21,
             0
           ],
+          "locators": {"seraph_core":[0,8,-4]},
           "cubes": []
         },
         {
@@ -3327,6 +3340,7 @@
             26,
             2
           ],
+          "locators": {"seraph_wing_left":[0,2,0]},
           "parent": "reliquary_spine",
           "cubes": []
         },
@@ -3337,6 +3351,7 @@
             26,
             2
           ],
+          "locators": {"seraph_wing_right":[0,2,0]},
           "parent": "reliquary_spine",
           "cubes": []
         },
@@ -3387,6 +3402,7 @@
             36,
             3
           ],
+          "locators": {"seraph_halo":[0,0,-2]},
           "parent": "seraph_mask",
           "cubes": []
         },
@@ -4154,6 +4170,7 @@
             21,
             0
           ],
+          "locators": {"seraph_core":[0,8,-4]},
           "cubes": []
         },
         {
@@ -4193,6 +4210,7 @@
             26,
             2
           ],
+          "locators": {"seraph_wing_left":[0,2,0]},
           "parent": "reliquary_spine",
           "cubes": []
         },
@@ -4203,6 +4221,7 @@
             26,
             2
           ],
+          "locators": {"seraph_wing_right":[0,2,0]},
           "parent": "reliquary_spine",
           "cubes": []
         },
@@ -4253,6 +4272,7 @@
             36,
             3
           ],
+          "locators": {"seraph_halo":[0,0,-2]},
           "parent": "seraph_mask",
           "cubes": []
         },
@@ -5179,6 +5199,7 @@
             21,
             0
           ],
+          "locators": {"seraph_core":[0,8,-4]},
           "cubes": []
         },
         {
@@ -5218,6 +5239,7 @@
             26,
             2
           ],
+          "locators": {"seraph_wing_left":[0,2,0]},
           "parent": "reliquary_spine",
           "cubes": []
         },
@@ -5228,6 +5250,7 @@
             26,
             2
           ],
+          "locators": {"seraph_wing_right":[0,2,0]},
           "parent": "reliquary_spine",
           "cubes": []
         },
@@ -5278,6 +5301,7 @@
             36,
             3
           ],
+          "locators": {"seraph_halo":[0,0,-2]},
           "parent": "seraph_mask",
           "cubes": []
         },
@@ -6085,6 +6109,7 @@
             21,
             0
           ],
+          "locators": {"seraph_core":[0,8,-4]},
           "cubes": []
         },
         {
@@ -6124,6 +6149,7 @@
             26,
             2
           ],
+          "locators": {"seraph_wing_left":[0,2,0]},
           "parent": "reliquary_spine",
           "cubes": []
         },
@@ -6134,6 +6160,7 @@
             26,
             2
           ],
+          "locators": {"seraph_wing_right":[0,2,0]},
           "parent": "reliquary_spine",
           "cubes": []
         },
@@ -6184,6 +6211,7 @@
             36,
             3
           ],
+          "locators": {"seraph_halo":[0,0,-2]},
           "parent": "seraph_mask",
           "cubes": []
         },
