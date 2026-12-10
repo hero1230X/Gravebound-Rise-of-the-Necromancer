@@ -2664,10 +2664,23 @@ function handleSoulfallAltarInteraction(player,block){
       x.dimension===player.dimension.id&&block.location.x===x.x&&block.location.y===x.floorY+1&&block.location.z===x.z-1);
     if(!site)return false;
     const dimension=player.dimension;
+    // The spawn can succeed even if the world-ledger write fails. Detect that
+    // existing site-bound keybearer before creating another one on a later tap.
+    let existing=null;
+    try{
+      existing=dimension.getEntities({tags:["gb_crypt_keybearer"],location:{x:site.x+0.5,y:site.floorY+1,z:site.z+2.5},maxDistance:16})
+        .find(entity=>entity.typeId==="gravebound:soul_devourer"&&String(entity.getDynamicProperty("gravebound:crypt_site_id")||"")===site.id);
+    }catch{}
+    if(existing){
+      site.soulkeeperSummoned=true;
+      if(!saveCryptLedger(ledger))say(player,"The Soulkeeper is already awake, but its site record could not be saved. It will not be summoned twice.");
+      return true;
+    }
     const soulkeeper=spawnCryptEntity(dimension,site,"gravebound:soul_devourer",
       {x:site.x+0.5,y:site.floorY+1,z:site.z+2.5},"keybearer",2,"bruiser");
     if(!soulkeeper){say(player,"The corrupted altar shudders, but the soulkeeper does not answer. Try again.");return true;}
-    site.soulkeeperSummoned=true;saveCryptLedger(ledger);
+    site.soulkeeperSummoned=true;
+    if(!saveCryptLedger(ledger))say(player,"The Soulkeeper has awakened, but the site record could not be saved. The existing guardian is protected against duplicate summoning.");
     ringFX(dimension,soulkeeper.location,5,24);burstFX(dimension,soulkeeper.location,3);
     particle(dimension,"soul_burst",{x:soulkeeper.location.x,y:soulkeeper.location.y+1,z:soulkeeper.location.z});
     soundFX(dimension,"ritual_bind",soulkeeper.location,0.9,0.48);
@@ -4991,9 +5004,21 @@ function spawnCryptWarden(site){
   if(stored.cleared||!stored.vaultUnlocked||stored.wardenSpawned)return false;
   let dimension;try{dimension=world.getDimension(stored.dimension);}catch{return false;}
   const style=CRYPT_STYLES[stored.style]||CRYPT_STYLES[0];const tier=stored.style===2?3:2;
+  // A warden may exist even when the previous attempt to persist
+  // wardenSpawned failed. Reconcile by site ID instead of spawning duplicates.
+  try{
+    const existing=dimension.getEntities({tags:["gb_crypt_warden"],location:stored.warden,maxDistance:18})
+      .find(entity=>String(entity.getDynamicProperty("gravebound:crypt_site_id")||"")===stored.id);
+    if(existing){
+      stored.wardenSpawned=true;
+      if(!saveCryptLedger(ledger))console.warn("[Gravebound] existing crypt warden found but its ledger flag could not be saved.");
+      return false;
+    }
+  }catch{}
   const entity=spawnCryptEntity(dimension,stored,style.warden,stored.warden,"warden",tier,style.wardenPattern);
   if(!entity)return false;
-  stored.wardenSpawned=true;saveCryptLedger(ledger);
+  stored.wardenSpawned=true;
+  if(!saveCryptLedger(ledger))console.warn("[Gravebound] crypt warden spawned but its ledger flag could not be saved; site-bound entity detection prevents duplicate spawns.");
   // The warden's awakening is visible and audible from inside the reliquary.
   try{ringFX(dimension,stored.warden,5,24);burstFX(dimension,stored.warden,4);particle(dimension,"void_rift",{x:stored.x,y:stored.floorY+2,z:stored.z+6});soundFX(dimension,"ritual_bind",stored.warden,1,0.58);}catch{}
   return true;
@@ -5087,9 +5112,20 @@ function fillCryptLootChest(dimension,site){
 }
 function completeCryptSite(dead,killer){
   const siteId=String(dead.getDynamicProperty("gravebound:crypt_site_id")||"");const ledger=getCryptLedger();const site=ledger.sites.find(x=>x.id===siteId);
-  if(!site||site.cleared)return;
-  site.cleared=true;site.wardenSpawned=true;site.clearedAt=world.getAbsoluteTime();site.lootFilled=fillCryptLootChest(dead.dimension,site);
-  saveCryptLedger(ledger);
+  if(!site||site.cleared)return false;
+  // Persist the one-way completion flag before touching chests or granting player
+  // rewards. If persistence fails, stop here so a retry cannot duplicate loot.
+  let prior;
+  try{prior=JSON.parse(JSON.stringify(site));}catch{return false;}
+  site.cleared=true;site.wardenSpawned=true;site.clearedAt=world.getAbsoluteTime();
+  if(!saveCryptLedger(ledger)){
+    for(const key of Object.keys(site))delete site[key];
+    Object.assign(site,prior);
+    console.warn("[Gravebound] crypt completion cancelled because the site ledger could not be saved.");
+    return false;
+  }
+  site.lootFilled=fillCryptLootChest(dead.dimension,site);
+  if(!saveCryptLedger(ledger))console.warn("[Gravebound] crypt completion was saved, but chest-fill status could not be persisted.");
   // Once the seal is broken, surviving defenders are consumed by the binding and cannot idle forever.
   try{for(const entity of dead.dimension.getEntities({tags:["gb_crypt_entity"]}))if(entity.id!==dead.id&&String(entity.getDynamicProperty("gravebound:crypt_site_id")||"")===siteId)entity.kill();}catch{}
   CRYPT_RUNTIME.delete(siteId);
