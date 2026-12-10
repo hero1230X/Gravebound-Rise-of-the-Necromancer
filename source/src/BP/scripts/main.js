@@ -793,9 +793,19 @@ function applyImprint(e,imprint,p){
   try{e.setDynamicProperty("gravebound:imprint_quality",String(imprint?.quality||"Faint"));e.setDynamicProperty("gravebound:imprint_refresh_at",world.getAbsoluteTime()+1200);}catch{}
 }
 function refineSouls(player){
-  const p=getProfile(player);const tx=transaction(p,20,{raw:3,arcane:1});if(tx.error){say(player,tx.error);return;}
-  p.souls.refined=(p.souls.refined||0)+1;p.soulRecords.push({kind:"refined",quality:"Refined",potential:4,trait:"Transmuted",stamp:Date.now()});
-  saveProfile(player,p);say(player,"Refined 3 Raw + 1 Arcane into 1 Refined Soul. Its quality is recorded in your ledger.");
+  const p=getProfile(player),tx=transaction(p,20,{raw:3,arcane:1});
+  if(tx.error){say(player,tx.error);return false;}
+  const previous=(Number(p.souls.refined)||0),record={kind:"refined",quality:"Refined",potential:4,trait:"Transmuted",stamp:Date.now()};
+  p.souls.refined=previous+1;p.soulRecords.push(record);
+  if(!saveProfile(player,p)){
+    p.souls.refined=previous;
+    const at=p.soulRecords.lastIndexOf(record);if(at>=0)p.soulRecords.splice(at,1);
+    refund(p,tx);saveProfile(player,p);
+    say(player,"The Soul Ledger could not save the refinement. All ingredients were refunded; try again.");
+    return false;
+  }
+  say(player,"Refined 3 Raw + 1 Arcane into 1 Refined Soul. Its quality is recorded in your ledger.");
+  return true;
 }
 function forgeSoulCore(player){
   const p=getProfile(player);const tx=transaction(p,60,{beast:4,warrior:4,arcane:2});if(tx.error){say(player,tx.error);return;}
@@ -1706,31 +1716,108 @@ Read The First Awakening, then follow the First Summoning guide. Do not spend ra
 
 §8The dead will answer. Learn first how to command them.§r`,["Open the Handbook","Enter the Grimoire","Later"],i=>{if(i===0)openHandbook(player);else if(i===1)openGrimoire(player);},["textures/items/necromancers_grimoire","textures/items/lich_crown","textures/items/ancient_soul"]);}
 function openGrimoire(player){
-  const p=getProfile(player);
-  const options=["✦ Necromancer Profile","✦ The Necromancer's Handbook","Summon Legion","Legion Command","Soul Vault & Ledger","School Mastery","Ritual Codex","Spell Codex","Lichdom Ascension"];
-  const icons=[DOSSIER_ICONS.profile,"textures/items/necromancers_grimoire","textures/items/warrior_soul",DOSSIER_ICONS.legion,DOSSIER_ICONS.vault,DOSSIER_ICONS.mastery,DOSSIER_ICONS.rituals,DOSSIER_ICONS.spells,DOSSIER_ICONS.lichdom];
-  if(isGraveboundOperator(player)){options.push("§c✦ Gravebound Administration§r");icons.push(DOSSIER_ICONS.admin);}
+  const p=getProfile(player),loaded=ownedUnits(player);
+  const permanent=loaded.filter(x=>!x.hasTag("gb_temporary")&&!x.hasTag("gb_boss")).length;
+  const temporary=loaded.filter(x=>x.hasTag("gb_temporary")).length;
+  const options=["Getting Started — guided path","Legion — summon, command & evolve","Soulcraft — souls, refining & fusion","Rituals — altar, unique undead & bosses","Character — profile, schools & spells","Handbook — learn the systems"];
+  const icons=["textures/items/necromancers_grimoire",DOSSIER_ICONS.legion,DOSSIER_ICONS.vault,DOSSIER_ICONS.rituals,DOSSIER_ICONS.profile,"textures/items/necromancers_grimoire"];
+  if(isGraveboundOperator(player)){options.push("§cAdministration§r");icons.push(DOSSIER_ICONS.admin);}
   options.push("Close the Grimoire");icons.push("textures/items/necromancers_grimoire");
-  const loaded=ownedUnits(player);
-  const body=`§d${player.name}§r  •  ${unlockedEpithets(p).find(x=>x.id===p.epithet)?.name||"Gravebound Initiate"}
-${RANKS[p.rank].name}  •  ${p.xp.toLocaleString()} XP
-Mana ${Math.floor(p.mana)}/${p.maxMana}  •  Rite ${p.ritualTier}/4
-Legion ${loaded.filter(x=>!x.hasTag("gb_temporary")&&!x.hasTag("gb_boss")).length}/20  •  Reinforcements ${loaded.filter(x=>x.hasTag("gb_temporary")).length}/4
+  const body=`§d${player.name}§r • ${unlockedEpithets(p).find(x=>x.id===p.epithet)?.name||"Gravebound Initiate"}
+${RANKS[p.rank].name} • ${p.xp.toLocaleString()} XP
+Mana ${Math.floor(p.mana)}/${p.maxMana} • Ritual Tier ${p.ritualTier}/4
+Legion ${permanent}/20 • Reinforcements ${temporary}/4
 
-§8The Veil records every oath. Your seals of office are gathered on the facing page.§r`;
+§fWHERE TO GO§r
+New player? Start with Getting Started.
+Need undead? Open Legion.
+Working with souls? Open Soulcraft.
+Special summons? Visit the Ritual Chamber.
+
+§8Each section groups related actions. Costly or permanent rites show a review screen before resources are spent.§r`;
+  const open=i=>{
+    if(i===0)openGettingStarted(player);
+    else if(i===1)openLegionHub(player);
+    else if(i===2)openVault(player);
+    else if(i===3)openRitualHub(player);
+    else if(i===4)openCharacterHub(player);
+    else if(i===5)openHandbook(player);
+    else if(i===6&&isGraveboundOperator(player))openAdminConsole(player);
+  };
   const form=new ActionFormData().title("✦ GRIMOIRE OF THE GRAVE ✦").body(body);
   for(let i=0;i<options.length;i++)form.button(options[i],icons[i]);
   form.show(player).then(response=>{
-    if(response.canceled||response.selection===undefined)return;
-    const i=response.selection;
-    if(i===options.length-1)return;
-    if(i===0)openProfile(player);else if(i===1)openHandbook(player);else if(i===2)openSummons(player);else if(i===3)openCommands(player);else if(i===4)openVault(player);else if(i===5)openSchools(player);else if(i===6)openRituals(player);else if(i===7)openSpellCodex(player);else if(i===8)openLichdom(player);else if(i===9&&isGraveboundOperator(player))openAdminConsole(player);
+    if(response.canceled||response.selection===undefined||response.selection===options.length-1)return;
+    open(response.selection);
   }).catch(error=>{
     try{console.warn(`[Gravebound] custom Grimoire form unavailable; using native fallback: ${error}`);}catch{}
-    openForm(player,"✦ GRIMOIRE OF THE GRAVE ✦",body,options,i=>{
-      if(i===0)openProfile(player);else if(i===1)openHandbook(player);else if(i===2)openSummons(player);else if(i===3)openCommands(player);else if(i===4)openVault(player);else if(i===5)openSchools(player);else if(i===6)openRituals(player);else if(i===7)openSpellCodex(player);else if(i===8)openLichdom(player);else if(i===9&&isGraveboundOperator(player))openAdminConsole(player);
-    },icons);
+    openForm(player,"✦ GRIMOIRE OF THE GRAVE ✦",body,options,i=>{if(i===options.length-1)return;open(i);},icons);
   });
+}
+function openGettingStarted(player){
+  const p=getProfile(player);
+  const body=`A simple route through the first hours. You can return here at any time.
+
+§f1 • LEARN§r
+Read the Handbook for controls, souls, ranks and survival.
+
+§f2 • GATHER§r
+Defeat hostile creatures. Your kills and your owned undead's kills both feed your Soul Ledger.
+
+§f3 • BIND§r
+Open Legion → Summon. Check the mana, soul costs and rank requirement before binding.
+
+§f4 • COMMAND§r
+Open Legion → Commands to order your undead to Follow, Guard or Assault.
+
+§f5 • GROW§r
+Earn XP to raise your rank. Use Soulcraft to refine souls and the Ritual Chamber to improve altar rites.
+
+§fYOUR CURRENT POSITION§r
+${RANKS[p.rank].name} • ${p.xp} XP • ${Math.floor(p.mana)}/${p.maxMana} mana • Ritual Tier ${p.ritualTier}/4
+
+§8Tip: do not spend rare souls just because a recipe is available. Read the review screen first.§r`;
+  openForm(player,"GETTING STARTED — FIELD GUIDE",body,["Open Handbook","Summon your first legion","Learn Legion Commands","Return to Grimoire"],i=>{if(i===0)openHandbook(player);else if(i===1)openSummons(player);else if(i===2)openCommands(player);else openGrimoire(player);},["textures/items/necromancers_grimoire","textures/items/warrior_soul",DOSSIER_ICONS.legion,DOSSIER_ICONS.back]);
+}
+function openLegionHub(player){
+  const p=getProfile(player),loaded=ownedUnits(player);
+  const permanent=loaded.filter(e=>!e.hasTag("gb_temporary")&&!e.hasTag("gb_boss")).length;
+  const body=`Your army, its orders and its growth live here.
+
+Permanent legion: ${permanent}/20
+Temporary reinforcements: ${loaded.filter(e=>e.hasTag("gb_temporary")).length}/4
+Bound bosses: ${loaded.filter(e=>e.hasTag("gb_boss")).length}/1
+Saved roster entries: ${p.units.length}
+
+§8Choose Summon to bind a permanent unit. Use Commands to direct the army. Use Unit Forge to evolve a nearby permanent undead.§r`;
+  openForm(player,"LEGION — COMMAND & GROWTH",body,["Summon permanent undead","Command the legion","Unit Forge — ascension & evolution","Legion registry & unit records","Temporary reinforcements","Back to Grimoire"],i=>{if(i===0)openSummons(player);else if(i===1)openCommands(player);else if(i===2)openEvolution(player);else if(i===3)openDossierLegion(player);else if(i===4)openTemporary(player);else openGrimoire(player);},["textures/items/warrior_soul",DOSSIER_ICONS.legion,"textures/items/soul_core",DOSSIER_ICONS.registry,"textures/items/raw_soul",DOSSIER_ICONS.back]);
+}
+function openRitualHub(player){
+  const p=getProfile(player);
+  const body=`Ritual Tier ${p.ritualTier}/4 • Rank ${RANKS[p.rank].name}
+
+§fSUMMONING§r
+Ordinary undead are bound from the Legion menu.
+
+§fALTAR RITES§r
+Unique undead and ritual bosses require a nearby Soul Altar. Some also require physical catalysts.
+
+§fSOUL CRUCIBLE§r
+Resonance fusion and personal soulcraft use a Soul Crucible. Read each cost before confirming.
+
+§8The review screen explains required station, rank, ritual tier, mana, souls and catalysts before a rite is attempted.§r`;
+  openForm(player,"RITUAL CHAMBER — CHOOSE A RITE",body,["Unique undead & ritual bosses","Upgrade Ritual Tier","Soul Resonance fusion","Back to Grimoire"],i=>{if(i===0)openRituals(player);else if(i===1)upgradeRitualTier(player);else if(i===2)openSoulFusion(player);else openGrimoire(player);},[DOSSIER_ICONS.rituals,"textures/items/soul_altar","textures/items/sovereign_soul",DOSSIER_ICONS.back]);
+}
+function openCharacterHub(player){
+  const p=getProfile(player);
+  const body=`Necromancer rank: ${RANKS[p.rank].name}
+Mana: ${Math.floor(p.mana)}/${p.maxMana}
+School Points: ${p.schoolPoints}
+Ritual Tier: ${p.ritualTier}/4
+Lichdom: ${p.lichdom?"Attained":"Not yet attained"}
+
+§8Profile and records are read-only. School Mastery spends School Points. Spells and Lichdom have their own requirements and costs.§r`;
+  openForm(player,"CHARACTER — PROFILE & ARCANA",body,["Necromancer profile & records","School Mastery","Spell Codex","Lichdom Ascension","Back to Grimoire"],i=>{if(i===0)openProfile(player);else if(i===1)openSchools(player);else if(i===2)openSpellCodex(player);else if(i===3)openLichdom(player);else openGrimoire(player);},[DOSSIER_ICONS.profile,DOSSIER_ICONS.mastery,DOSSIER_ICONS.spells,DOSSIER_ICONS.lichdom,DOSSIER_ICONS.back]);
 }
 function soulCostText(costs){return Object.entries(costs||{}).map(([k,v])=>`${k} ${v}`).join(", ")||"none";}
 function openSummons(player){
@@ -1739,10 +1826,22 @@ function openSummons(player){
   openForm(player,"LEGION SUMMONING",`Rank ${RANKS[p.rank].name} • Mana ${Math.floor(p.mana)}/${p.maxMana}\nSouls are consumed from your persistent Soul Ledger.`,labels,i=>{if(i===list.length)return openGrimoire(player);spawnUnit(player,list[i].id);});
 }
 function openVault(player){
-  const p=getProfile(player);const body=SOUL_KEYS.map(k=>`${k.padEnd(10)} ${p.souls[k]||0}`).join("\n");
-  const recent=p.soulRecords.slice(-8).reverse().map(x=>`${x.quality} ${x.kind} • ${x.trait} • potential ${x.potential}/5`).join("\n")||"No recorded soul imprints yet.";
-  const chronicle=(p.mutationChronicle||[]).length;
-  openForm(player,"SOUL VAULT & LEDGER",`Persistent soul reserves\n${body}\n\nRecent imprints\n${recent}\n\nSoul mutations awaken when two bloodlines each contribute at least two imprint weights. A bearer can sustain up to two distinct mutations.\n\nRefinement: 3 Raw + 1 Arcane + 20 mana → 1 Refined Soul. Fused imprints permanently awaken one legion unit.\nRecorded mutations: ${chronicle}`, ["Refine Soul","Forge Soul Core","Soul Resonance","Mutation Chronicle","Back"],i=>{if(i===0)refineSouls(player);else if(i===1)forgeSoulCore(player);else if(i===2)openSoulFusion(player);else if(i===3)openMutationChronicle(player);else openGrimoire(player);},["textures/items/refined_soul",DOSSIER_ICONS.forge,"textures/items/sovereign_soul","textures/items/ancient_soul",DOSSIER_ICONS.back]);
+  const p=getProfile(player),total=SOUL_KEYS.reduce((n,k)=>n+(Number(p.souls[k])||0),0);
+  const lines=SOUL_KEYS.map(k=>`${lineageName(k)}: ${Number(p.souls[k])||0}`).join("\n");
+  const recent=(p.soulRecords||[]).slice(-4).reverse().map(x=>`${x.quality||"Unknown"} ${lineageName(x.kind)} • ${x.trait||"Unshaped"} • ${Number(x.potential||0).toFixed(1)}/5`).join("\n")||"No recorded imprints yet.";
+  const body=`Soul reserves: ${total}\n\n${lines}\n\n§fRECENT IMPRINTS§r\n${recent}\n\n§fWHAT THESE ACTIONS DO§r\nRefining: converts 3 Raw + 1 Arcane + 20 mana into 1 Refined Soul.\nSoul Core: forges a physical catalyst.\nResonance: permanently fuses one archetype into one eligible undead.\nMutation Chronicle: reviews unlocked mutation strains.\n\n§8No resources are spent by opening this ledger.§r`;
+  openForm(player,"SOUL VAULT — RESERVES & SOULCRAFT",body,["Refine Raw Souls","Forge a Soul Core","Soul Resonance — permanent fusion","Mutation Chronicle","Back to Grimoire"],i=>{if(i===0)openSoulRefining(player);else if(i===1)openSoulCoreReview(player);else if(i===2)openSoulFusion(player);else if(i===3)openMutationChronicle(player);else openGrimoire(player);},["textures/items/refined_soul",DOSSIER_ICONS.forge,"textures/items/sovereign_soul","textures/items/ancient_soul",DOSSIER_ICONS.back]);
+}
+function openSoulRefining(player){
+  const p=getProfile(player),raw=Number(p.souls.raw)||0,arcane=Number(p.souls.arcane)||0,mana=Math.floor(p.mana);
+  const ready=raw>=3&&arcane>=1&&mana>=20;
+  const body=`§fRECIPE§r\n3 Raw Souls + 1 Arcane Soul + 20 Mana\n\n§fOUTPUT§r\n1 Refined Soul (Transmuted imprint, potential 4/5)\n\n§fYOUR RESERVES§r\nRaw Souls: ${raw}/3\nArcane Souls: ${arcane}/1\nMana: ${mana}/20\n\n§fAFTER CRAFTING§r\nRaw: ${Math.max(0,raw-3)} • Arcane: ${Math.max(0,arcane-1)} • Mana: ${Math.max(0,mana-20)}\nRefined Souls: ${Number(p.souls.refined)||0} → ${(Number(p.souls.refined)||0)+1}\n\n${ready?"§aYou have the required resources.§r":"§cYou do not yet have all required resources. Nothing will be spent.§r"}\n§8Review carefully. Refining is not reversible.§r`;
+  openForm(player,"SOUL REFINERY — REVIEW RECIPE",body,[ready?"Confirm: refine 1 Soul":"Requirements not met","Back to Soul Vault"],i=>{if(i===1)return openVault(player);if(!ready)return openSoulRefining(player);refineSouls(player);openVault(player);},["textures/items/refined_soul",DOSSIER_ICONS.back]);
+}
+function openSoulCoreReview(player){
+  const p=getProfile(player),cost={beast:4,warrior:4,arcane:2},ready=p.mana>=60&&Object.entries(cost).every(([k,v])=>(Number(p.souls[k])||0)>=v);
+  const body=`§fRECIPE§r\n60 Mana + 4 Beast + 4 Warrior + 2 Arcane Souls\n\n§fOUTPUT§r\n1 physical Soul Core catalyst\n\n§fYOUR RESERVES§r\nMana: ${Math.floor(p.mana)}/60\nBeast: ${p.souls.beast||0}/4 • Warrior: ${p.souls.warrior||0}/4 • Arcane: ${p.souls.arcane||0}/2\n\n${ready?"§aAll requirements met.§r":"§cRequirements not met. No resources will be spent.§r"}\n§8A Soul Core is an inventory item used by certain advanced rites.§r`;
+  openForm(player,"SOUL FORGE — REVIEW RECIPE",body,[ready?"Confirm: forge Soul Core":"Requirements not met","Back to Soul Vault"],i=>{if(i===1)return openVault(player);if(ready)forgeSoulCore(player);openVault(player);},["textures/items/soul_core",DOSSIER_ICONS.back]);
 }
 function openMutationChronicle(player){
   const p=getProfile(player);const known=new Set(p.mutationLegacy||[]);const recent=(p.mutationChronicle||[]).slice(-5).reverse();
@@ -1763,14 +1862,32 @@ function openSoulFusion(player){
 }
 function openResonanceBearer(player,path){
   const crucible=findNearbyBlock(player,"gravebound:soul_crucible",6);
-  if(!crucible){say(player,"Soul Resonance must be forged beside a Soul Crucible.");return;}
+  if(!crucible){say(player,"Soul Resonance must be forged beside a Soul Crucible within six blocks.");return;}
   const units=ownedUnits(player).filter(e=>!e.hasTag("gb_temporary")&&!e.hasTag("gb_boss")&&!String(e.getDynamicProperty("gravebound:resonance")||""));
   units.sort((a,b)=>distance(a.location,crucible)-distance(b.location,crucible));
   const eligible=units.filter(e=>distance(e.location,crucible)<=12).slice(0,20);
-  if(!eligible.length){say(player,"No unawakened permanent legion unit is within 12 blocks. Your souls and mana have not been touched.");return;}
-  const labels=eligible.map(e=>`${e.typeId.split(":").pop()} • ${["Base","Elite","Champion","Legendary"][Math.max(0,Math.min(3,Number(e.getDynamicProperty("gravebound:rank")||0)))]} • ${Math.floor(distance(e.location,player.location))} blocks`);
+  if(!eligible.length){say(player,"No unawakened permanent legion unit is within 12 blocks of the Soul Crucible. No resources were spent.");return openSoulFusion(player);}
+  const labels=eligible.map(e=>`${e.typeId.split(":").pop()} • ${["Base","Elite","Champion","Legendary"][Math.max(0,Math.min(3,Number(e.getDynamicProperty("gravebound:rank")||0)))]} • ${Math.floor(distance(e.location,crucible))} blocks from Crucible`);
   labels.push("Back to Resonance Paths");
-  openForm(player,"SELECT RESONANCE BEARER",`${path.name}\n${path.desc}\nCost: ${path.mana} mana • ${soulCostText(path.souls)}\n\nChoose the exact permanent undead to awaken. Nothing is consumed until a bearer is selected and all requirements are rechecked.`,labels,i=>{if(i===labels.length-1)return openSoulFusion(player);forgeResonance(player,path,eligible[i]);});
+  openForm(player,"SOUL RESONANCE — SELECT BEARER",`${path.name}\n${path.desc}\nCost: ${path.mana} mana • ${soulCostText(path.souls)}\n\nChoose the exact permanent legion undead to receive this resonance. The next screen reviews the permanent choice before anything is spent.`,labels,i=>{if(i===labels.length-1)return openSoulFusion(player);openResonanceReview(player,path,eligible[i]);});
+}
+function openResonanceReview(player,path,e){
+  if(!path||!e){say(player,"The selected resonance or bearer is no longer available.");return openSoulFusion(player);}
+  const p=getProfile(player);
+  let name="Unknown undead",rank="Unknown",valid=false;
+  try{valid=!!e.isValid&&e.getDynamicProperty("gravebound:owner")===player.id&&!e.hasTag("gb_temporary")&&!e.hasTag("gb_boss")&&!String(e.getDynamicProperty("gravebound:resonance")||"");name=String(e.getDynamicProperty("gravebound:unit_name")||e.typeId.split(":").pop());rank=["Base","Elite","Champion","Legendary"][Math.max(0,Math.min(3,Number(e.getDynamicProperty("gravebound:rank")||0)))];}catch{}
+  const crucible=findNearbyBlock(player,"gravebound:soul_crucible",6);
+  const ready=valid&&!!crucible&&distance(e.location,crucible)<=12&&p.rank>=path.rank&&p.ritualTier>=path.ritual&&p.mana>=path.mana&&Object.entries(path.souls||{}).every(([k,v])=>(Number(p.souls[k])||0)>=v);
+  const missing=[];
+  if(!crucible)missing.push("Soul Crucible within 6 blocks");
+  if(p.rank<path.rank)missing.push(`Necromancer rank ${RANKS[path.rank].name}`);
+  if(p.ritualTier<path.ritual)missing.push(`Ritual Tier ${path.ritual}`);
+  if(p.mana<path.mana)missing.push(`${path.mana} mana`);
+  for(const [k,v] of Object.entries(path.souls||{}))if((Number(p.souls[k])||0)<v)missing.push(`${v} ${lineageName(k)} Souls`);
+  if(!valid)missing.push("Eligible permanent bearer (not already fused)");
+  if(crucible&&valid&&distance(e.location,crucible)>12)missing.push("Bearer within 12 blocks of Crucible");
+  const body=`§fPERMANENT RESONANCE REVIEW§r\nBearer: ${name} • ${rank}\nArchetype: ${path.name}\n${path.desc}\n\n§fREQUIREMENTS§r\nRank: ${RANKS[path.rank].name}\nRitual Tier: ${path.ritual}\nStation: Soul Crucible\n\n§fCOST — ONLY ON CONFIRMATION§r\n${path.mana} Mana\n${soulCostText(path.souls)}\n\n${ready?"§aAll requirements are met.§r":`§cStill required: ${missing.join(", ")}§r`}\n\n§cWARNING: Resonance is permanent and cannot be moved to another undead or undone.§r`;
+  openForm(player,"SOUL RESONANCE — FINAL CONFIRMATION",body,[ready?"Confirm permanent fusion":"Cannot fuse yet","Cancel — return to Soulcraft"],i=>{if(i===1)return openSoulFusion(player);if(!ready)return openResonanceReview(player,path,e);forgeResonance(player,path,e);openVault(player);},["textures/items/sovereign_soul",DOSSIER_ICONS.back]);
 }
 function forgeResonance(player,path,e){
   if(!path)return;
