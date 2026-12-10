@@ -131,7 +131,7 @@ def test_owned_soulweaver_kills_share_necromancer_arcane_soul_credit():
     assert "component?.owner?.isValid" in resolver
     assert 'id.includes("soulweaver")' in extract_function("classifySoul")
     assert 'return "arcane";' in extract_function("classifySoul")
-    assert 'addSoul(player,credit.kind,credit.amount,credit.source,credit.origin,credit.dimension)' in grant
+    assert 'addSoul(player,credit.kind,rewardAmount,credit.source,credit.origin,credit.dimension,null,true)' in grant
     assert 'killer.getDynamicProperty("gravebound:owner")' in record
     assert "grantNecromancerKillProgress(ownerPlayer,credit)" in record
     assert "queueOfflineNecromancerKillCredit(ownerId,credit)" in record
