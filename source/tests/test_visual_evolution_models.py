@@ -30,4 +30,5 @@ def test_all_client_entities_are_unmapped_for_new_geometry_and_animations():
         assert "geometry" not in desc, path.name
         assert "animations" not in desc, path.name
         assert "animation_controllers" not in desc, path.name
+        assert "render_controllers" not in desc, path.name
         assert not desc.get("scripts",{}).get("animate"), path.name
