@@ -128,7 +128,7 @@ def test_owned_soulweaver_kills_share_necromancer_arcane_soul_credit():
     resolver = extract_function("resolveDamageSourceEntity")
     grant = extract_function("grantNecromancerKillProgress")
     record = extract_function("recordUnitKill")
-    assert "projectile?.owner" in resolver
+    assert "component?.owner?.isValid" in resolver
     assert 'id.includes("soulweaver")' in extract_function("classifySoul")
     assert 'return "arcane";' in extract_function("classifySoul")
     assert 'addSoul(player,credit.kind,credit.amount,credit.source,credit.origin,credit.dimension)' in grant
