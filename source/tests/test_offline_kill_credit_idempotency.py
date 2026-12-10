@@ -37,7 +37,7 @@ def test_offline_credit_preserves_kill_time_siphon_multiplier():
     assert "credit.amount=rewardAmount" in grant
     assert "null,true" in grant
     assert "offlineReceipt=null,skipSiphon=false" in add_soul
-    assert "if(active&&!skipSiphon)amount*=2" in add_soul
+    assert "const rewardCount=requestedAmount*(active&&!skipSiphon?2:1);" in add_soul
     assert 'addSoul(player,kind,amount,"owned_undead:offline",null,null,{kind,total},true)' in offline
 
 
