@@ -104,7 +104,7 @@ def test_legacy_geometry_generators_and_source_archive_are_absent():
         "build_approved_creature_models.py","build_bone_archer_pilot.py",
         "build_bone_archer_revenant_line.py","build_gravebound_second_wave.py",
         "build_gravebound_warbound_court.py","rebuild_bone_archer_standard.py",
-        "remodel_low_tier_batch.py","prepare_v2_42_29.py",
+        "remodel_low_tier_batch.py","prepare_v2_42_29.py","paint_thrall_texture_atlas.py",
     ]
     for name in forbidden:
         assert not (TOOLS/name).exists(),name
