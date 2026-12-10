@@ -327,62 +327,6 @@
           ]
         }
       },
-      "gravebound:appearance_champion_ravager": {
-        "remove": {
-          "component_groups": [
-            "gravebound:elite",
-            "gravebound:champion",
-            "gravebound:legendary"
-          ]
-        },
-        "add": {
-          "component_groups": [
-            "gravebound:champion_ravager"
-          ]
-        }
-      },
-      "gravebound:appearance_legendary_ravager": {
-        "remove": {
-          "component_groups": [
-            "gravebound:elite",
-            "gravebound:champion",
-            "gravebound:legendary"
-          ]
-        },
-        "add": {
-          "component_groups": [
-            "gravebound:legendary_ravager"
-          ]
-        }
-      },
-      "gravebound:appearance_champion_oathbreaker": {
-        "remove": {
-          "component_groups": [
-            "gravebound:elite",
-            "gravebound:champion",
-            "gravebound:legendary"
-          ]
-        },
-        "add": {
-          "component_groups": [
-            "gravebound:champion_oathbreaker"
-          ]
-        }
-      },
-      "gravebound:appearance_legendary_oathbreaker": {
-        "remove": {
-          "component_groups": [
-            "gravebound:elite",
-            "gravebound:champion",
-            "gravebound:legendary"
-          ]
-        },
-        "add": {
-          "component_groups": [
-            "gravebound:legendary_oathbreaker"
-          ]
-        }
-      },
       "gravebound:enable_follow_owner": {
         "add": {
           "component_groups": [
