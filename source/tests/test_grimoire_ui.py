@@ -99,6 +99,8 @@ def test_irreversible_resonance_requires_exact_bearer_confirmation():
     assert "Confirm Permanent Awakening" in confirm
     assert "gravebound:owner" in confirm
     assert "gravebound:soul_crucible" in confirm
+    assert "e.dimension.id===crucible.dimension.id" in JS
+    assert "e.dimension.id!==crucible.dimension.id" in JS
 
 
 if __name__ == "__main__":
