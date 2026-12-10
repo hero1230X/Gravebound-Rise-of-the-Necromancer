@@ -113,3 +113,10 @@ def test_hunting_drop_cleanup_failure_rolls_back_the_unremoved_loot_credit():
     assert "const cleanupFailed=[];" in body
     assert "stored.count=Math.max(0,Number(stored.count)||0)-failed.accepted;" in body
     assert "if(!saveProfile(player,p))console.warn" in body
+
+
+def test_hunting_kill_credit_must_match_the_attacking_legions_owner():
+    source = (ROOT / "src/BP/scripts/main.js").read_text(encoding="utf-8")
+    death = _function_body(source, "world.afterEvents.entityDie.subscribe(event=>{", "function focusUntilProperty(")
+    assert 'const killerOwner=String(killer?.getDynamicProperty?.("gravebound:owner")||"");' in death
+    assert "killerOwner===huntOwner" in death
