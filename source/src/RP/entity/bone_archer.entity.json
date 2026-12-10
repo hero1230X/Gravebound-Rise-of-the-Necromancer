@@ -18,69 +18,10 @@
         "standard_model": "textures/entity/bone_archer_forms/standard",
         "invisible": "textures/entity/bone_archer_forms/invisible"
       },
-      "geometry": {
-        "default": "geometry.gravebound.bone_archer",
-        "elite": "geometry.gravebound.bone_archer",
-        "champion": "geometry.gravebound.bone_archer",
-        "legendary": "geometry.gravebound.bone_archer",
-        "champion_soul_sniper": "geometry.gravebound.bone_archer",
-        "legendary_soul_sniper": "geometry.gravebound.bone_archer",
-        "champion_bone_ballista": "geometry.gravebound.bone_archer",
-        "legendary_bone_ballista": "geometry.gravebound.bone_archer",
-        "champion_ravager": "geometry.gravebound.bone_archer",
-        "legendary_ravager": "geometry.gravebound.bone_archer",
-        "champion_oathbreaker": "geometry.gravebound.bone_archer",
-        "legendary_oathbreaker": "geometry.gravebound.bone_archer",
-        "champion_bastion": "geometry.gravebound.bone_archer",
-        "legendary_bastion": "geometry.gravebound.bone_archer",
-        "champion_grave_sentinel": "geometry.gravebound.bone_archer",
-        "legendary_grave_sentinel": "geometry.gravebound.bone_archer",
-        "champion_veil_stalker": "geometry.gravebound.bone_archer",
-        "legendary_veil_stalker": "geometry.gravebound.bone_archer",
-        "champion_riftblade": "geometry.gravebound.bone_archer",
-        "legendary_riftblade": "geometry.gravebound.bone_archer",
-        "champion_grave_cantor": "geometry.gravebound.bone_archer",
-        "legendary_grave_cantor": "geometry.gravebound.bone_archer",
-        "champion_soul_shepherd": "geometry.gravebound.bone_archer",
-        "legendary_soul_shepherd": "geometry.gravebound.bone_archer",
-        "champion_harbinger": "geometry.gravebound.bone_archer",
-        "legendary_harbinger": "geometry.gravebound.bone_archer",
-        "champion_plague_oracle": "geometry.gravebound.bone_archer",
-        "legendary_plague_oracle": "geometry.gravebound.bone_archer",
-        "evolution_standard": "geometry.gravebound.bone_archer_evolution_standard",
-        "evolution_spectral_ascendant": "geometry.gravebound.bone_archer_evolution_spectral_ascendant",
-        "evolution_royal_ascendant": "geometry.gravebound.bone_archer_evolution_royal_ascendant",
-        "evolution_corrupted_ascendant": "geometry.gravebound.bone_archer_evolution_corrupted_ascendant",
-        "evolution_spectral_exalted": "geometry.gravebound.bone_archer_evolution_spectral_exalted",
-        "evolution_royal_exalted": "geometry.gravebound.bone_archer_evolution_royal_exalted",
-        "evolution_corrupted_exalted": "geometry.gravebound.bone_archer_evolution_corrupted_exalted"
-      },
       "render_controllers": [
         "controller.render.gravebound_bone_archer_base",
         "controller.render.gravebound_bone_archer_evolution"
-      ],
-      "animations": {
-        "idle": "animation.gravebound.bone_archer.idle",
-        "move": "animation.gravebound.bone_archer.move",
-        "attack": "animation.gravebound.bone_archer.attack",
-        "hurt": "animation.gravebound.bone_archer.hurt"
-      },
-      "scripts": {
-        "animate": [
-          {
-            "idle": "query.modified_move_speed <= 0.02 && query.attack_time <= 0.0"
-          },
-          {
-            "move": "query.modified_move_speed > 0.02 && query.attack_time <= 0.0"
-          },
-          {
-            "attack": "query.attack_time > 0.0"
-          },
-          {
-            "hurt": "query.hurt_time > 0.0"
-          }
-        ]
-      }
+      ]
     }
   }
 }
