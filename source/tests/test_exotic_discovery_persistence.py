@@ -14,8 +14,9 @@ def test_online_exotic_discovery_rolls_back_before_queueing_failed_save():
     source = (ROOT / "src/BP/scripts/main.js").read_text(encoding="utf-8")
     body = _body(source, "function recordExoticEncounterDiscovery(", "function resolveDamageSourceEntity(")
     assert "snapshotProfileState(profile)" in body
-    assert body.index("if(!saveProfile(player,profile))") < body.index("restoreProfileState(profile,profileBefore)")
-    assert body.index("restoreProfileState(profile,profileBefore)") < body.index("queueOfflineExoticDiscovery(ownerId,id)")
+    failed = body.index("if(!saveProfile(player,profile)){")
+    rollback = body.index("restoreProfileState(profile,profileBefore)", failed)
+    assert failed < rollback < body.index("queueOfflineExoticDiscovery(ownerId,id)", rollback)
     assert "return false;" in body
 
 
@@ -23,6 +24,7 @@ def test_offline_exotic_discovery_rolls_back_failed_save_and_retains_queue():
     source = (ROOT / "src/BP/scripts/main.js").read_text(encoding="utf-8")
     body = _body(source, "function applyOfflineExoticDiscoveries(", "function applyOfflineNecromancerKillCredits(")
     assert "snapshotProfileState(profile)" in body
-    assert body.index("if(added.length&&!saveProfile(player,profile))") < body.index("restoreProfileState(profile,profileBefore)")
-    assert body.index("restoreProfileState(profile,profileBefore)") < body.index("return 0;")
+    failed = body.index("if(added.length&&!saveProfile(player,profile)){")
+    rollback = body.index("restoreProfileState(profile,profileBefore)", failed)
+    assert failed < rollback < body.index("return 0;", rollback)
     assert body.index("world.setDynamicProperty(property,undefined)") > body.index("if(added.length&&!saveProfile(player,profile))")
