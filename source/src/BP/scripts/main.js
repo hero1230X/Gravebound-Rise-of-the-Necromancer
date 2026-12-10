@@ -2197,15 +2197,44 @@ function updateHuntingSquads(){
 const HUNT_DROP_SNAPSHOTS=new Map();
 function snapshotHuntDrops(target){try{const items=target.dimension.getEntities({location:target.location,maxDistance:4}).filter(e=>e.typeId==="minecraft:item"),amounts=new Map();for(const item of items){const stack=item.getComponent("minecraft:item")?.itemStack;if(stack)amounts.set(String(item.id),Number(stack.amount)||0);}HUNT_DROP_SNAPSHOTS.set(String(target.id),amounts);}catch{HUNT_DROP_SNAPSHOTS.set(String(target.id),new Map());}}
 function depositHuntDrops(dimension,location,ownerId,snapshot){
- const player=world.getAllPlayers().find(p=>String(p.id)===String(ownerId));if(!player)return;const p=getProfile(player);let added=0;
- try{for(const item of dimension.getEntities({location,maxDistance:4})){if(item.typeId!=="minecraft:item")continue;
-  const component=item.getComponent("minecraft:item"),stack=component?.itemStack;if(!stack||!String(stack.typeId).startsWith("minecraft:"))continue;
-  const amount=Math.max(1,Number(stack.amount)||1),delta=Math.max(0,amount-(snapshot.get(String(item.id))||0));if(delta<=0)continue;
-  let entry=p.huntingLoot.find(x=>x.typeId===stack.typeId);if(!entry){if(p.huntingLoot.length>=80)continue;entry={typeId:stack.typeId,count:0};p.huntingLoot.push(entry);}
-  const accepted=Math.min(delta,9999-entry.count);if(accepted<=0)continue;entry.count+=accepted;added+=accepted;
-  if(accepted===amount)item.remove();else{stack.amount=amount-accepted;component.itemStack=stack;}
- }}catch(e){console.warn(`[Gravebound] hunting loot transfer: ${e}`);}
- if(added){saveProfile(player,p);say(player,`Hunting party delivered ${added} item(s) to the Army Loot Chest.`);}
+ const player=world.getAllPlayers().find(p=>String(p.id)===String(ownerId));if(!player)return;
+ const p=getProfile(player);let added=0;const consumed=[];
+ let profileBefore;
+ try{profileBefore=snapshotProfileState(p);}catch(e){console.warn("[Gravebound] hunting loot profile snapshot failed: "+e);return;}
+ try{
+  for(const item of dimension.getEntities({location,maxDistance:4})){
+   if(item.typeId!=="minecraft:item")continue;
+   const component=item.getComponent("minecraft:item"),stack=component?.itemStack;
+   if(!stack||!String(stack.typeId).startsWith("minecraft:"))continue;
+   const amount=Math.max(1,Number(stack.amount)||1);
+   const delta=Math.max(0,amount-(snapshot.get(String(item.id))||0));if(delta<=0)continue;
+   let entry=p.huntingLoot.find(x=>x.typeId===stack.typeId);
+   if(!entry){if(p.huntingLoot.length>=80)continue;entry={typeId:stack.typeId,count:0};p.huntingLoot.push(entry);}
+   const accepted=Math.min(delta,Math.max(0,9999-Number(entry.count||0)));if(accepted<=0)continue;
+   entry.count+=accepted;added+=accepted;
+   consumed.push({item,component,stack,accepted,originalAmount:amount});
+  }
+ }catch(e){console.warn("[Gravebound] hunting loot transfer preflight: "+e);}
+ if(!added)return;
+ // Persist the Army Loot Chest credit before removing any physical drop. If the
+ // profile write fails, restore the old balance and leave every drop in-world.
+ if(!saveProfile(player,p)){
+  restoreProfileState(p,profileBefore);
+  say(player,"The Army Loot Chest could not save. The hunting drops were left on the ground.");
+  return;
+ }
+ let removed=0;
+ for(const entry of consumed){
+  try{
+   if(entry.accepted===entry.originalAmount)entry.item.remove();
+   else{
+    entry.stack.amount=entry.originalAmount-entry.accepted;
+    entry.component.itemStack=entry.stack;
+   }
+   removed+=entry.accepted;
+  }catch(e){console.warn("[Gravebound] committed hunting drop cleanup failed for "+entry.stack.typeId+": "+e);}
+ }
+ say(player,"Hunting party delivered "+removed+" item(s) to the Army Loot Chest.");
 }
 function openCommands(player){
   const p=getProfile(player);const units=ownedUnits(player);const body=`Loaded legion nearby: ${units.length}\nRoster entries: ${p.units.length}\nPermanent cap 20 • Reinforcements 4 • Bound boss 1\nSquad commands apply to loaded units; use the Target Decree to focus signature attacks on one hostile. Soul bloodlines persist through evolution.`;
