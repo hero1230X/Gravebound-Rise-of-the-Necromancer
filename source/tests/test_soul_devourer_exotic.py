@@ -18,7 +18,7 @@ def test_soulfall_site_awakens_ashen_soulkeeper_from_corrupted_altar():
     assert 'soul_devourer:{siteStyle:3,roleTag:"gb_crypt_keybearer"' in MAIN
     assert 'if(site.style!==3)spawnCryptEntity' in MAIN
     assert 'function handleSoulfallAltarInteraction(player,block)' in MAIN
-    assert 'block.location.x===x.x' not in MAIN
+    assert 'block.location.x===x.x&&block.location.y===x.floorY+1&&block.location.z===x.z-1' in MAIN
     assert 'site.soulkeeperSummoned=true' in MAIN
     assert 'site.style===3&&!x.cleared&&!x.soulkeeperSummoned' in MAIN
 
