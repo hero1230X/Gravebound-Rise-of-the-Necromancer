@@ -61,7 +61,9 @@
         "idle": "animation.gravebound.grave_lancer.idle",
         "move": "animation.gravebound.grave_lancer.move",
         "attack": "animation.gravebound.grave_lancer.attack",
-        "hurt": "animation.gravebound.grave_lancer.hurt"
+        "hurt": "animation.gravebound.grave_lancer.hurt",
+        "champion_spark": "animation.gravebound.grave_lancer.champion_spark",
+        "legendary_wake": "animation.gravebound.grave_lancer.legendary_wake"
       },
       "scripts": {
         "animate": [
@@ -76,8 +78,18 @@
           },
           {
             "hurt": "query.hurt_time > 0.0"
+          },
+          {
+            "champion_spark": "query.is_variant(2) || query.is_variant(10) || query.is_variant(11)"
+          },
+          {
+            "legendary_wake": "(query.is_variant(3) || query.is_variant(30) || query.is_variant(31)) && query.modified_move_speed > 0.02"
           }
         ]
+      },
+      "particle_effects": {
+        "grave_lancer_champion_spark": "gravebound:grave_lancer_champion_spark",
+        "grave_lancer_legendary_wake": "gravebound:grave_lancer_legendary_wake"
       }
     }
   }

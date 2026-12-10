@@ -12999,6 +12999,25 @@
         "0.8": { "effect": "dread_cavalier_legendary_wake", "locator": "dread_cavalier_mount_wake" }
       }
     },
+    "animation.gravebound.grave_lancer.champion_spark": {
+      "loop": true,
+      "animation_length": 0.96,
+      "bones": {},
+      "particle_effects": {
+        "0.0": { "effect": "grave_lancer_champion_spark", "locator": "grave_lancer_lance_tip" },
+        "0.32": { "effect": "grave_lancer_champion_spark", "locator": "grave_lancer_lance_tip" },
+        "0.64": { "effect": "grave_lancer_champion_spark", "locator": "grave_lancer_lance_tip" }
+      }
+    },
+    "animation.gravebound.grave_lancer.legendary_wake": {
+      "loop": true,
+      "animation_length": 0.8,
+      "bones": {},
+      "particle_effects": {
+        "0.0": { "effect": "grave_lancer_legendary_wake", "locator": "grave_lancer_mount_wake" },
+        "0.4": { "effect": "grave_lancer_legendary_wake", "locator": "grave_lancer_mount_wake" }
+      }
+    },
     "animation.gravebound.grave_lancer.idle": {
       "loop": true,
       "animation_length": 2.4,
