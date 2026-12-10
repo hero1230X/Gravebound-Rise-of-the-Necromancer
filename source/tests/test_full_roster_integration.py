@@ -80,3 +80,69 @@ def test_capacity_and_boss_slot_rules_are_separate_and_enforced():
     assert "if(boss&&bosses>=1)" in spawn
     assert "if(!temp&&!boss&&regular>=20)" in spawn
     assert "altarRite&&!nearbyBlock(player,\"gravebound:soul_altar\",6)" in spawn
+
+
+def test_every_entity_has_doctrine_groups_matching_its_runtime_combat_role():
+    roles = {
+        "skeletal_thrall": "vanguard", "bone_archer": "artillery",
+        "grave_knight": "vanguard", "wraith": "skirmisher",
+        "crypt_guardian": "bulwark", "crypt_stalker": "skirmisher",
+        "death_knight": "vanguard", "soul_colossus": "bulwark",
+        "dread_cavalier": "vanguard", "grave_lancer": "skirmisher",
+        "grave_arcanist": "hexer", "soulweaver": "support",
+        "soul_reaver": "skirmisher", "crypt_chariot": "artillery",
+        "plague_hierophant": "hexer", "archlich": "hexer",
+        "eclipse_abomination": "hexer", "grave_seraph": "support",
+        "crypt_king": "bulwark", "hollow_king": "hexer",
+        "abyssal_colossus": "hexer", "ashen_revenant": "bulwark",
+        "void_revenant": "skirmisher", "soul_devourer": "vanguard",
+    }
+    doctrine_pairs = {
+        "vanguard": (("ravager", 10, 30), ("oathbreaker", 11, 31)),
+        "bulwark": (("bastion", 12, 32), ("grave_sentinel", 13, 33)),
+        "skirmisher": (("veil_stalker", 14, 34), ("riftblade", 15, 35)),
+        "artillery": (("soul_sniper", 16, 36), ("bone_ballista", 17, 37)),
+        "support": (("grave_cantor", 18, 38), ("soul_shepherd", 19, 39)),
+        "hexer": (("harbinger", 20, 40), ("plague_oracle", 21, 41)),
+    }
+    role_function = section("function legionCombatRole(", "function legionHealthRatio(")
+    for token in (
+        'if(["crypt_guardian","soul_colossus","crypt_king","ashen_revenant"].includes(id))return "bulwark";',
+        'if(id==="soul_devourer")return "vanguard";',
+        'if(id==="bone_archer")return "artillery";',
+        'if(id==="grave_arcanist")return "hexer";',
+        'if(id==="soulweaver")return "support";',
+        'if(id==="grave_lancer"||id==="soul_reaver")return "skirmisher";',
+        'if(id==="crypt_chariot")return "artillery";',
+        'if(id==="plague_hierophant"||id==="archlich")return "hexer";',
+        'if(id==="grave_seraph")return "support";',
+        'if(["wraith","crypt_stalker","void_revenant"].includes(id))return "skirmisher";',
+        'if(["eclipse_abomination","hollow_king","abyssal_colossus"].includes(id))return "hexer";',
+        'return "vanguard";',
+    ):
+        assert token in role_function
+
+    assert set(roles) == {p.stem for p in (BP / "entities").glob("*.json")}
+    for unit, role in roles.items():
+        entity = json.loads((BP / "entities" / f"{unit}.json").read_text(encoding="utf-8"))["minecraft:entity"]
+        client = json.loads((RP / "entity" / f"{unit}.entity.json").read_text(encoding="utf-8"))["minecraft:client_entity"]["description"]
+        groups = entity["component_groups"]
+        events = entity["events"]
+        expected = set()
+        for doctrine, champion_variant, legendary_variant in doctrine_pairs[role]:
+            expected.update((f"gravebound:champion_{doctrine}", f"gravebound:legendary_{doctrine}"))
+            assert groups[f"gravebound:champion_{doctrine}"]["minecraft:variant"]["value"] == champion_variant, unit
+            assert groups[f"gravebound:legendary_{doctrine}"]["minecraft:variant"]["value"] == legendary_variant, unit
+            assert f"gravebound:appearance_champion_{doctrine}" in events, unit
+            assert f"gravebound:appearance_legendary_{doctrine}" in events, unit
+            assert f"champion_{doctrine}" in client["geometry"], unit
+            assert f"legendary_{doctrine}" in client["geometry"], unit
+
+        actual = {name for name in groups if re.match(r"gravebound:(champion|legendary)_", name)}
+        # Soul Devourer retains old Hexer component aliases for compatibility with
+        # already-bound entities; the active role and selectable doctrines are Vanguard.
+        legacy = {
+            "gravebound:champion_harbinger", "gravebound:legendary_harbinger",
+            "gravebound:champion_plague_oracle", "gravebound:legendary_plague_oracle",
+        } if unit == "soul_devourer" else set()
+        assert actual == expected | legacy, (unit, sorted(actual - expected))
