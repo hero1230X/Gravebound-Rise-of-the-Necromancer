@@ -61,7 +61,9 @@
         "idle": "animation.gravebound.abyssal_colossus.idle",
         "move": "animation.gravebound.abyssal_colossus.move",
         "attack": "animation.gravebound.abyssal_colossus.attack",
-        "hurt": "animation.gravebound.abyssal_colossus.hurt"
+        "hurt": "animation.gravebound.abyssal_colossus.hurt",
+        "abyssal_colossus_champion_depth": "animation.gravebound.abyssal_colossus.champion_depth",
+        "abyssal_colossus_legendary_tide": "animation.gravebound.abyssal_colossus.legendary_tide"
       },
       "scripts": {
         "animate": [
@@ -76,6 +78,12 @@
           },
           {
             "hurt": "query.hurt_time > 0.0"
+          },
+          {
+            "abyssal_colossus_champion_depth": "query.is_variant(2) || query.is_variant(20) || query.is_variant(21)"
+          },
+          {
+            "abyssal_colossus_legendary_tide": "query.is_variant(3) || query.is_variant(40) || query.is_variant(41)"
           }
         ]
       }

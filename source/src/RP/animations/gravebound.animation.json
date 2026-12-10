@@ -15666,6 +15666,48 @@
           "locator": "crypt_king_pillar_right"
         }
       }
+    },
+    "animation.gravebound.abyssal_colossus.champion_depth": {
+      "loop": true,
+      "animation_length": 1.05,
+      "bones": {},
+      "particle_effects": {
+        "0.0": {
+          "effect": "abyssal_colossus_champion_mote",
+          "locator": "abyssal_core"
+        },
+        "0.35": {
+          "effect": "abyssal_colossus_champion_mote",
+          "locator": "abyssal_maw"
+        },
+        "0.7": {
+          "effect": "abyssal_colossus_champion_mote",
+          "locator": "abyssal_core"
+        }
+      }
+    },
+    "animation.gravebound.abyssal_colossus.legendary_tide": {
+      "loop": true,
+      "animation_length": 1.2,
+      "bones": {},
+      "particle_effects": {
+        "0.0": {
+          "effect": "abyssal_colossus_legendary_abyss",
+          "locator": "abyssal_crown"
+        },
+        "0.3": {
+          "effect": "abyssal_colossus_legendary_abyss",
+          "locator": "abyssal_spines"
+        },
+        "0.6": {
+          "effect": "abyssal_colossus_legendary_abyss",
+          "locator": "abyssal_maw"
+        },
+        "0.9": {
+          "effect": "abyssal_colossus_legendary_abyss",
+          "locator": "abyssal_core"
+        }
+      }
     }
   }
 }
