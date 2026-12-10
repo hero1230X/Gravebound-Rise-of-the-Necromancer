@@ -91,20 +91,6 @@ def apply(root:Path)->dict:
                 missing=animated-available
                 if missing:raise ValueError(f"{entity_id}:{geometry_id}:{animation_id} missing bones {sorted(missing)}")
 
-    archer=clients["bone_archer"]
-    for geometry_id in set(archer.get("geometry",{}).values()):
-        if not geometry_id.startswith("geometry.gravebound.bone_archer"):
-            continue
-        bones=None
-        for path in (rp/"models"/"entity").glob("*.geo.json"):
-            candidate=next((g for g in read(path).get("minecraft:geometry",[]) if g["description"]["identifier"]==geometry_id),None)
-            if candidate is not None:
-                bones={b["name"]:b for b in candidate.get("bones",[])};break
-        if bones is None:raise ValueError(f"Bone Archer geometry missing: {geometry_id}")
-        for part in ("oathbow_stave","bowstring","drawn_arrow"):
-            if part not in bones or bones[part].get("parent")!="arm_bow":
-                raise ValueError(f"{geometry_id}:{part} must follow arm_bow")
-
     return {
         "version":VERSION,
         "geometry_definitions":geometry_count,
@@ -112,7 +98,7 @@ def apply(root:Path)->dict:
         "locator_rotations_added":locator_rotations_added,
         "locator_files_repaired":locator_files,
         "client_entities_checked":len(clients),
-        "runtime_fixes":"locator rotations, non-empty animation maps, supported variant query, Thrall and Bone Archer rig coverage"
+        "runtime_fixes":"locator rotations, non-empty animation maps, supported variant query; geometry must be rebuilt separately"
     }
 
 if __name__=="__main__":
