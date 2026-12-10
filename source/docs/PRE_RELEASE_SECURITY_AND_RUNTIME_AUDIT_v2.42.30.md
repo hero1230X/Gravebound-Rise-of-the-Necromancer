@@ -38,3 +38,5 @@ Automated validation covers source tests, JavaScript syntax, resource-pack invar
 ## Spell transaction boundary
 
 - Spell mana is durably debited before effects, and cooldown persistence is verified before the first effect. If cooldown commit fails, the cast is cancelled and the mana refund is saved before returning. Once world effects begin, later failures do not refund mana or clear the cooldown, because Bedrock damage/effects/teleports cannot be rolled back atomically; this prevents partial-effect free casts.
+
+- Spell cooldown reads are also fail-closed: unreadable, malformed, non-string, or non-object timer data cancels the cast without overwriting the saved timer value.
