@@ -150,8 +150,8 @@ def test_player_and_owned_arcanist_kills_share_necromancer_soul_credit():
 def test_grave_arcanist_rank_visuals_are_gated_to_hexer_doctrine_variants():
     client = read(RP / "entity" / "grave_arcanist.entity.json")["minecraft:client_entity"]["description"]
     selectors = client["scripts"]["animate"]
-    assert {"champion_mote": "query.is_variant(2) || query.is_variant(20) || query.is_variant(21)"} in selectors
-    assert {"legendary_sigil": "query.is_variant(3) || query.is_variant(40) || query.is_variant(41)"} in selectors
+    assert {"champion_mote": "query.variant == 2 || query.variant == 20 || query.variant == 21"} in selectors
+    assert {"legendary_sigil": "query.variant == 3 || query.variant == 40 || query.variant == 41"} in selectors
     assert client["geometry"]["champion_harbinger"] == "geometry.gravebound.grave_arcanist_champion"
     assert client["geometry"]["champion_plague_oracle"] == "geometry.gravebound.grave_arcanist_champion"
     assert client["geometry"]["legendary_harbinger"] == "geometry.gravebound.grave_arcanist_legendary"
