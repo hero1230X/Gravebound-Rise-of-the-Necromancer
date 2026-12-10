@@ -16,77 +16,10 @@
         "evolution_royal": "textures/entity/evolution/royal_armour",
         "evolution_corrupted": "textures/entity/evolution/corrupted_armour"
       },
-      "geometry": {
-        "default": "geometry.gravebound.soul_reaver",
-        "elite": "geometry.gravebound.soul_reaver_elite",
-        "champion": "geometry.gravebound.soul_reaver_champion",
-        "legendary": "geometry.gravebound.soul_reaver_legendary",
-        "champion_ravager": "geometry.gravebound.soul_reaver_champion",
-        "champion_oathbreaker": "geometry.gravebound.soul_reaver_champion",
-        "champion_bastion": "geometry.gravebound.soul_reaver_champion",
-        "champion_grave_sentinel": "geometry.gravebound.soul_reaver_champion",
-        "champion_veil_stalker": "geometry.gravebound.soul_reaver_champion",
-        "champion_riftblade": "geometry.gravebound.soul_reaver_champion",
-        "champion_soul_sniper": "geometry.gravebound.soul_reaver_champion",
-        "champion_bone_ballista": "geometry.gravebound.soul_reaver_champion",
-        "champion_grave_cantor": "geometry.gravebound.soul_reaver_champion",
-        "champion_soul_shepherd": "geometry.gravebound.soul_reaver_champion",
-        "champion_harbinger": "geometry.gravebound.soul_reaver_champion",
-        "champion_plague_oracle": "geometry.gravebound.soul_reaver_champion",
-        "legendary_ravager": "geometry.gravebound.soul_reaver_legendary",
-        "legendary_oathbreaker": "geometry.gravebound.soul_reaver_legendary",
-        "legendary_bastion": "geometry.gravebound.soul_reaver_legendary",
-        "legendary_grave_sentinel": "geometry.gravebound.soul_reaver_legendary",
-        "legendary_veil_stalker": "geometry.gravebound.soul_reaver_legendary",
-        "legendary_riftblade": "geometry.gravebound.soul_reaver_legendary",
-        "legendary_soul_sniper": "geometry.gravebound.soul_reaver_legendary",
-        "legendary_bone_ballista": "geometry.gravebound.soul_reaver_legendary",
-        "legendary_grave_cantor": "geometry.gravebound.soul_reaver_legendary",
-        "legendary_soul_shepherd": "geometry.gravebound.soul_reaver_legendary",
-        "legendary_harbinger": "geometry.gravebound.soul_reaver_legendary",
-        "legendary_plague_oracle": "geometry.gravebound.soul_reaver_legendary",
-        "evolution_standard": "geometry.gravebound.soul_reaver_evolution_standard",
-        "evolution_spectral_ascendant": "geometry.gravebound.soul_reaver_evolution_spectral_ascendant",
-        "evolution_royal_ascendant": "geometry.gravebound.soul_reaver_evolution_royal_ascendant",
-        "evolution_corrupted_ascendant": "geometry.gravebound.soul_reaver_evolution_corrupted_ascendant",
-        "evolution_spectral_exalted": "geometry.gravebound.soul_reaver_evolution_spectral_exalted",
-        "evolution_royal_exalted": "geometry.gravebound.soul_reaver_evolution_royal_exalted",
-        "evolution_corrupted_exalted": "geometry.gravebound.soul_reaver_evolution_corrupted_exalted"
-      },
       "render_controllers": [
         "controller.render.gravebound",
         "controller.render.gravebound_evolution"
       ],
-      "animations": {
-        "idle": "animation.gravebound.soul_reaver.idle",
-        "move": "animation.gravebound.soul_reaver.move",
-        "attack": "animation.gravebound.soul_reaver.attack",
-        "hurt": "animation.gravebound.soul_reaver.hurt",
-        "champion_reaping": "animation.gravebound.soul_reaver.champion_reaping",
-        "legendary_harvest": "animation.gravebound.soul_reaver.legendary_harvest"
-      },
-      "scripts": {
-        "animate": [
-          {
-            "idle": "query.modified_move_speed <= 0.02 && query.attack_time <= 0.0"
-          },
-          {
-            "move": "query.modified_move_speed > 0.02 && query.attack_time <= 0.0"
-          },
-          {
-            "attack": "query.attack_time > 0.0"
-          },
-          {
-            "hurt": "query.hurt_time > 0.0"
-          },
-          {
-            "champion_reaping": "query.variant == 2 || query.variant == 14 || query.variant == 15"
-          },
-          {
-            "legendary_harvest": "query.variant == 3 || query.variant == 34 || query.variant == 35"
-          }
-        ]
-      },
       "particle_effects": {
         "soul_reaver_champion_mote": "gravebound:soul_reaver_champion_mote",
         "soul_reaver_legendary_flame": "gravebound:soul_reaver_legendary_flame"
