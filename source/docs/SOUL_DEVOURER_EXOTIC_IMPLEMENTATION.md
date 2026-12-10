@@ -16,7 +16,7 @@ Defeating the Ashen Soulkeeper records permanent discovery knowledge. Credit is 
 - Souls: **10 Beast, 8 Warrior, 8 Ancient, 5 Void**
 - Exotic encounter undead cannot be summoned as temporary reinforcements.
 
-The Soul Devourer retains its existing Elite, Champion, Legendary and ascension-appearance entity events. Its classification is Beast / Heavy Infantry, and its death contributes a Beast Soul.
+The Soul Devourer retains its Elite, Champion and Legendary tiers. Heavy-infantry ascension appearances now support both Ravager and Oathbreaker doctrines. Its classification is Beast / Heavy Infantry, and its death contributes a Beast Soul.
 
 ## Signature ability — Soul Feast
 
