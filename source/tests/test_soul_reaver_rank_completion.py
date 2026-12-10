@@ -127,8 +127,8 @@ def test_soul_reaver_kills_award_owner_warrior_souls_and_offline_credit():
 def test_soul_reaver_rank_effects_cover_native_and_skirmisher_doctrine_variants():
     client = read(RP / "entity" / "soul_reaver.entity.json")["minecraft:client_entity"]["description"]
     selectors = client["scripts"]["animate"]
-    assert {"champion_reaping": "query.is_variant(2) || query.is_variant(14) || query.is_variant(15)"} in selectors
-    assert {"legendary_harvest": "query.is_variant(3) || query.is_variant(34) || query.is_variant(35)"} in selectors
+    assert {"champion_reaping": "query.variant == 2 || query.variant == 14 || query.variant == 15"} in selectors
+    assert {"legendary_harvest": "query.variant == 3 || query.variant == 34 || query.variant == 35"} in selectors
     for key in ("champion_veil_stalker", "champion_riftblade", "legendary_veil_stalker", "legendary_riftblade"):
         assert key in client["geometry"]
     controller = read(RP / "render_controllers" / "gravebound.render_controllers.json")["render_controllers"]["controller.render.gravebound"]
