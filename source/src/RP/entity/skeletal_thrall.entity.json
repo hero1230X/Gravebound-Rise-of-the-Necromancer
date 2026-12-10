@@ -16,11 +16,7 @@
         "evolution_royal": "textures/entity/remodel_low_tier/skeletal_thrall_royal",
         "evolution_corrupted": "textures/entity/remodel_low_tier/skeletal_thrall_corrupted",
         "invisible": "textures/entity/bone_archer_forms/invisible"
-      },
-      "render_controllers": [
-        "controller.render.gravebound_full_body_base",
-        "controller.render.gravebound_full_body_evolution"
-      ]
+      }
     }
   }
 }
