@@ -223,7 +223,25 @@ function getProfile(player){
   const craftedCores=Number(p.craftedCores);p.craftedCores=Number.isFinite(craftedCores)?Math.max(0,Math.min(Number.MAX_SAFE_INTEGER,Math.floor(craftedCores))):0;
   return p;
 }
-function saveProfile(player,p){ try { while(p.soulRecords.length>120)p.soulRecords.shift();if(!Array.isArray(p.unitChronicle))p.unitChronicle=[];p.unitChronicle=p.unitChronicle.slice(-30);if(!Array.isArray(p.unitEvolutionChronicle))p.unitEvolutionChronicle=[];p.unitEvolutionChronicle=p.unitEvolutionChronicle.slice(-40);player.setDynamicProperty(PROFILE_KEY,JSON.stringify(p));return true; } catch(e){console.warn(`[Gravebound] profile save error: ${e}`);return false;} }
+function saveProfile(player,p){
+  try{
+    while(p.soulRecords.length>120)p.soulRecords.shift();
+    if(!Array.isArray(p.unitChronicle))p.unitChronicle=[];
+    p.unitChronicle=p.unitChronicle.slice(-30);
+    if(!Array.isArray(p.unitEvolutionChronicle))p.unitEvolutionChronicle=[];
+    p.unitEvolutionChronicle=p.unitEvolutionChronicle.slice(-40);
+    const encoded=JSON.stringify(p);
+    player.setDynamicProperty(PROFILE_KEY,encoded);
+    if(player.getDynamicProperty(PROFILE_KEY)!==encoded)throw new Error("profile read-back did not match the committed value");
+    return true;
+  }catch(e){
+    // A setter may report an error after the underlying write. Read back before
+    // declaring failure so callers never refund a reward that actually committed.
+    try{if(player.getDynamicProperty(PROFILE_KEY)===JSON.stringify(p))return true;}catch{}
+    console.warn(`[Gravebound] profile save error: ${e}`);
+    return false;
+  }
+}
 function snapshotProfileState(profile){return JSON.parse(JSON.stringify(profile));}
 function restoreProfileState(profile,snapshot){
   for(const key of Object.keys(profile))delete profile[key];
@@ -2237,9 +2255,9 @@ function snapshotHuntDrops(target){
 
 function depositHuntDrops(dimension,location,ownerId,snapshot){
  const player=world.getAllPlayers().find(p=>String(p.id)===String(ownerId));if(!player)return;
- const p=getProfile(player);let added=0;const consumed=[];
- let profileBefore;
+ const p=getProfile(player),consumed=[];let added=0,profileBefore;
  try{profileBefore=snapshotProfileState(p);}catch(e){console.warn("[Gravebound] hunting loot profile snapshot failed: "+e);return;}
+ // Build the transfer plan without crediting the ledger or mutating item entities.
  try{
   for(const item of dimension.getEntities({location,maxDistance:4})){
    if(item.typeId!=="minecraft:item")continue;
@@ -2247,46 +2265,69 @@ function depositHuntDrops(dimension,location,ownerId,snapshot){
    if(!stack||!String(stack.typeId).startsWith("minecraft:"))continue;
    const amount=Math.max(1,Number(stack.amount)||1);
    const delta=Math.max(0,amount-(snapshot.get(String(item.id))||0));if(delta<=0)continue;
-   let entry=p.huntingLoot.find(x=>x.typeId===stack.typeId);
-   if(!entry){if(p.huntingLoot.length>=80)continue;entry={typeId:stack.typeId,count:0};p.huntingLoot.push(entry);}
-   const accepted=Math.min(delta,Math.max(0,9999-Number(entry.count||0)));if(accepted<=0)continue;
-   entry.count+=accepted;added+=accepted;
-   consumed.push({item,component,stack,accepted,originalAmount:amount});
+   const entry=p.huntingLoot.find(x=>x.typeId===stack.typeId);
+   const stored=Number(entry?.count)||0;
+   const room=entry?Math.max(0,9999-stored):(p.huntingLoot.length<80?9999:0);
+   const accepted=Math.min(delta,room);if(accepted<=0)continue;
+   consumed.push({item,component,stack,typeId:stack.typeId,accepted,originalAmount:amount});
   }
  }catch(e){console.warn("[Gravebound] hunting loot transfer preflight: "+e);}
- if(!added)return;
- // Persist the Army Loot Chest credit before removing any physical drop. If the
- // profile write fails, restore the old balance and leave every drop in-world.
- if(!saveProfile(player,p)){
-  restoreProfileState(p,profileBefore);
-  say(player,"The Army Loot Chest could not save. The hunting drops were left on the ground.");
-  return;
- }
- let removed=0;const cleanupFailed=[];
+ if(!consumed.length)return;
+ // Remove or reduce the physical drops first. The Army Loot Chest is credited
+ // only after every corresponding world-item change has been verified. This
+ // deliberately fails closed: a cleanup failure can never leave both copies.
+ const restorePhysical=entry=>{
+  try{
+   if(entry.item.isValid){
+    const component=entry.item.getComponent("minecraft:item"),stack=component?.itemStack;
+    if(!stack)throw new Error("item stack unavailable during rollback");
+    if(Number(stack.amount)!==entry.originalAmount){stack.amount=entry.originalAmount;component.itemStack=stack;}
+    const check=component.itemStack;
+    if(!check||Number(check.amount)!==entry.originalAmount)throw new Error("item stack rollback did not persist");
+    return true;
+   }
+  }catch(e){console.warn("[Gravebound] hunting item stack restore failed: "+e);}
+  try{
+   const restored=dimension.spawnItem(new ItemStack(entry.typeId,entry.originalAmount),location);
+   if(!restored)throw new Error("spawnItem returned no restored entity");
+   return true;
+  }catch(e){console.warn("[Gravebound] removed hunting drop could not be restored: "+e);return false;}
+ };
  for(const entry of consumed){
   try{
    if(entry.accepted===entry.originalAmount){
     entry.item.remove();
     if(entry.item.isValid)throw new Error("item entity remained valid after removal");
    }else{
-    const remainingAmount=entry.originalAmount-entry.accepted;
-    entry.stack.amount=remainingAmount;
-    entry.component.itemStack=entry.stack;
+    const remaining=entry.originalAmount-entry.accepted;
+    entry.stack.amount=remaining;entry.component.itemStack=entry.stack;
     const after=entry.component.itemStack;
-    if(!after||Number(after.amount)!==remainingAmount)throw new Error("item stack amount did not persist");
+    if(!after||Number(after.amount)!==remaining)throw new Error("item stack reduction did not persist");
    }
-   removed+=entry.accepted;
-  }catch(e){cleanupFailed.push(entry);console.warn("[Gravebound] committed hunting drop cleanup failed for "+entry.stack.typeId+": "+e);}
- }
- if(cleanupFailed.length){
-  for(const failed of cleanupFailed){
-   const stored=p.huntingLoot.find(x=>x.typeId===failed.stack.typeId);
-   if(stored)stored.count=Math.max(0,Number(stored.count)||0)-failed.accepted;
+   added+=entry.accepted;
+  }catch(e){
+   console.warn("[Gravebound] hunting drop cleanup failed for "+entry.typeId+": "+e);
+   for(const restore of consumed)restorePhysical(restore);
+   say(player,"The hunting drops could not be secured safely. No Army Loot Chest credit was created.");
+   return;
   }
-  p.huntingLoot=p.huntingLoot.filter(x=>Number(x.count)>0);
-  if(!saveProfile(player,p))console.warn("[Gravebound] could not roll back loot credit for an unremoved hunting drop; manual reconciliation may be required.");
  }
- say(player,"Hunting party delivered "+removed+" item(s) to the Army Loot Chest.");
+ // Commit the chest balance only after all physical item changes succeeded.
+ for(const entry of consumed){
+  let stored=p.huntingLoot.find(x=>x.typeId===entry.typeId);
+  if(!stored){stored={typeId:entry.typeId,count:0};p.huntingLoot.push(stored);}
+  stored.count=Math.min(9999,Number(stored.count||0)+entry.accepted);
+ }
+ if(!saveProfile(player,p)){
+  restoreProfileState(p,profileBefore);
+  let restored=true;
+  for(const entry of consumed)if(!restorePhysical(entry))restored=false;
+  say(player,restored
+   ?"The Army Loot Chest could not save. The physical hunting drops were restored."
+   :"The Army Loot Chest could not save and some physical drops could not be restored. No chest credit was retained.");
+  return;
+ }
+ say(player,"Hunting party delivered "+added+" item(s) to the Army Loot Chest.");
 }
 function openCommands(player){
   const p=getProfile(player);const units=ownedUnits(player);const body=`Loaded legion nearby: ${units.length}\nRoster entries: ${p.units.length}\nPermanent cap 20 • Reinforcements 4 • Bound boss 1\nSquad commands apply to loaded units; use the Target Decree to focus signature attacks on one hostile. Soul bloodlines persist through evolution.`;
