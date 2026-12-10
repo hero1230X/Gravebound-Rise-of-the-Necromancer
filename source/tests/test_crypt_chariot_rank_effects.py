@@ -9,8 +9,8 @@ BP = ROOT / "src" / "BP"
 
 def test_rank_selectors_and_particle_bindings_cover_doctrines():
     desc = json.loads((RP / "entity/crypt_chariot.entity.json").read_text())["minecraft:client_entity"]["description"]
-    assert {"champion_siege_charge": "query.is_variant(2) || query.is_variant(16) || query.is_variant(17)"} in desc["scripts"]["animate"]
-    assert {"legendary_gravewake": "query.is_variant(3) || query.is_variant(36) || query.is_variant(37)"} in desc["scripts"]["animate"]
+    assert {"champion_siege_charge": "query.variant == 2 || query.variant == 16 || query.variant == 17"} in desc["scripts"]["animate"]
+    assert {"legendary_gravewake": "query.variant == 3 || query.variant == 36 || query.variant == 37"} in desc["scripts"]["animate"]
     assert desc["particle_effects"]["crypt_chariot_champion_sigil"] == "gravebound:crypt_chariot_champion_sigil"
     assert desc["particle_effects"]["crypt_chariot_legendary_wake"] == "gravebound:crypt_chariot_legendary_wake"
 
