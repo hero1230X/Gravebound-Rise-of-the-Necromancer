@@ -108,7 +108,7 @@ def test_owned_grave_lancer_kills_feed_the_same_necromancer_progression_path():
     credit = extract_function("buildNecromancerKillCredit")
     grant = extract_function("grantNecromancerKillProgress")
     record = extract_function("recordUnitKill")
-    assert 'projectile?.owner' in resolver
+    assert "component?.owner?.isValid" in resolver
     assert 'const kind=classifySoul(dead)' in credit
     assert 'addSoul(player,credit.kind,credit.amount,credit.source,credit.origin,credit.dimension)' in grant
     assert 'killer.getDynamicProperty("gravebound:owner")' in record
