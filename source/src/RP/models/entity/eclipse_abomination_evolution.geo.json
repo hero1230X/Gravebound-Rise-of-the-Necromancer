@@ -38,7 +38,12 @@
               0
             ]
           },
-          "cubes": []
+          "cubes": [],
+          "rotation": [
+            0,
+            0,
+            0
+          ]
         },
         {
           "name": "maw_head",
@@ -55,7 +60,12 @@
             ]
           },
           "cubes": [],
-          "parent": "eclipse_carapace"
+          "parent": "eclipse_carapace",
+          "rotation": [
+            0,
+            0,
+            0
+          ]
         },
         {
           "name": "side_skull_l",
@@ -152,7 +162,12 @@
             ]
           },
           "cubes": [],
-          "parent": "eclipse_carapace"
+          "parent": "eclipse_carapace",
+          "rotation": [
+            0,
+            0,
+            0
+          ]
         },
         {
           "name": "beast_central_carapace",
@@ -943,7 +958,12 @@
               0
             ]
           },
-          "cubes": []
+          "cubes": [],
+          "rotation": [
+            0,
+            0,
+            0
+          ]
         },
         {
           "name": "maw_head",
@@ -960,7 +980,12 @@
             ]
           },
           "cubes": [],
-          "parent": "eclipse_carapace"
+          "parent": "eclipse_carapace",
+          "rotation": [
+            0,
+            0,
+            0
+          ]
         },
         {
           "name": "side_skull_l",
@@ -1057,7 +1082,12 @@
             ]
           },
           "cubes": [],
-          "parent": "eclipse_carapace"
+          "parent": "eclipse_carapace",
+          "rotation": [
+            0,
+            0,
+            0
+          ]
         },
         {
           "name": "beast_central_carapace",
@@ -1774,7 +1804,12 @@
               0
             ]
           },
-          "cubes": []
+          "cubes": [],
+          "rotation": [
+            0,
+            0,
+            0
+          ]
         },
         {
           "name": "maw_head",
@@ -1791,7 +1826,12 @@
             ]
           },
           "cubes": [],
-          "parent": "eclipse_carapace"
+          "parent": "eclipse_carapace",
+          "rotation": [
+            0,
+            0,
+            0
+          ]
         },
         {
           "name": "side_skull_l",
@@ -1888,7 +1928,12 @@
             ]
           },
           "cubes": [],
-          "parent": "eclipse_carapace"
+          "parent": "eclipse_carapace",
+          "rotation": [
+            0,
+            0,
+            0
+          ]
         },
         {
           "name": "beast_central_carapace",
@@ -2690,7 +2735,12 @@
               0
             ]
           },
-          "cubes": []
+          "cubes": [],
+          "rotation": [
+            0,
+            0,
+            0
+          ]
         },
         {
           "name": "maw_head",
@@ -2707,7 +2757,12 @@
             ]
           },
           "cubes": [],
-          "parent": "eclipse_carapace"
+          "parent": "eclipse_carapace",
+          "rotation": [
+            0,
+            0,
+            0
+          ]
         },
         {
           "name": "side_skull_l",
@@ -2804,7 +2859,12 @@
             ]
           },
           "cubes": [],
-          "parent": "eclipse_carapace"
+          "parent": "eclipse_carapace",
+          "rotation": [
+            0,
+            0,
+            0
+          ]
         },
         {
           "name": "beast_central_carapace",
@@ -3407,7 +3467,12 @@
               0
             ]
           },
-          "cubes": []
+          "cubes": [],
+          "rotation": [
+            0,
+            0,
+            0
+          ]
         },
         {
           "name": "maw_head",
@@ -3424,7 +3489,12 @@
             ]
           },
           "cubes": [],
-          "parent": "eclipse_carapace"
+          "parent": "eclipse_carapace",
+          "rotation": [
+            0,
+            0,
+            0
+          ]
         },
         {
           "name": "side_skull_l",
@@ -3521,7 +3591,12 @@
             ]
           },
           "cubes": [],
-          "parent": "eclipse_carapace"
+          "parent": "eclipse_carapace",
+          "rotation": [
+            0,
+            0,
+            0
+          ]
         },
         {
           "name": "beast_central_carapace",
@@ -4209,7 +4284,12 @@
               0
             ]
           },
-          "cubes": []
+          "cubes": [],
+          "rotation": [
+            0,
+            0,
+            0
+          ]
         },
         {
           "name": "maw_head",
@@ -4226,7 +4306,12 @@
             ]
           },
           "cubes": [],
-          "parent": "eclipse_carapace"
+          "parent": "eclipse_carapace",
+          "rotation": [
+            0,
+            0,
+            0
+          ]
         },
         {
           "name": "side_skull_l",
@@ -4323,7 +4408,12 @@
             ]
           },
           "cubes": [],
-          "parent": "eclipse_carapace"
+          "parent": "eclipse_carapace",
+          "rotation": [
+            0,
+            0,
+            0
+          ]
         },
         {
           "name": "beast_central_carapace",
@@ -5114,7 +5204,12 @@
               0
             ]
           },
-          "cubes": []
+          "cubes": [],
+          "rotation": [
+            0,
+            0,
+            0
+          ]
         },
         {
           "name": "maw_head",
@@ -5131,7 +5226,12 @@
             ]
           },
           "cubes": [],
-          "parent": "eclipse_carapace"
+          "parent": "eclipse_carapace",
+          "rotation": [
+            0,
+            0,
+            0
+          ]
         },
         {
           "name": "side_skull_l",
@@ -5228,7 +5328,12 @@
             ]
           },
           "cubes": [],
-          "parent": "eclipse_carapace"
+          "parent": "eclipse_carapace",
+          "rotation": [
+            0,
+            0,
+            0
+          ]
         },
         {
           "name": "beast_central_carapace",
