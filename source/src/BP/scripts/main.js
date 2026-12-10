@@ -5420,19 +5420,47 @@ function handleCryptGateInteraction(player,block){
   if(!site)return false;
   if(countItem(player,"gravebound:grave_key")<1){say(player,"The reliquary gate is sealed. Find and defeat the keybearer in the outer nave.");return true;}
   if(!takeItem(player,"gravebound:grave_key",1)){say(player,"The crypt key could not be used.");return true;}
+  const opened=[];
   try{
-    for(let x=-2;x<=2;x++)for(let y=1;y<=3;y++)player.dimension.getBlock({x:site.x+x,y:site.floorY+y,z:site.z+3})?.setType("minecraft:air");
-    site.vaultUnlocked=true;saveCryptLedger(ledger);
-    say(player,`${site.name}: the reliquary seal breaks. Something ancient stirs beyond the bars.`);
-    if(!spawnCryptWarden(site))say(player,"The vault opened, but its warden could not awaken yet. Step away and return; the seal remains broken.");
-  }catch(e){say(player,`The seal resisted the key: ${String(e).slice(0,100)}`);}
+    for(let x=-2;x<=2;x++)for(let y=1;y<=3;y++){
+      const block=player.dimension.getBlock({x:site.x+x,y:site.floorY+y,z:site.z+3});
+      if(!block)throw new Error("gate block is unavailable");
+      opened.push({block,typeId:block.typeId});
+      block.setType("minecraft:air");
+    }
+  }catch(e){
+    for(const entry of opened.reverse())try{entry.block.setType(entry.typeId);}catch{}
+    give(player,"gravebound:grave_key",1);
+    say(player,"The gate could not be opened safely; its blocks were restored and the key was returned.");
+    console.warn("[Gravebound] crypt gate block transaction failed: "+e);
+    return true;
+  }
+  site.vaultUnlocked=true;
+  if(!saveCryptLedger(ledger)){
+    site.vaultUnlocked=false;
+    for(const entry of opened.reverse())try{entry.block.setType(entry.typeId);}catch{}
+    say(player,"The world ledger could not confirm the gate unlock. The gate was restored; the key was consumed to avoid a possible duplicate if the save actually committed.");
+    return true;
+  }
+  say(player,site.name+": the reliquary seal breaks. Something ancient stirs beyond the bars.");
+  if(!spawnCryptWarden(site))say(player,"The vault opened, but its warden could not awaken yet. Step away and return; the seal remains broken.");
   return true;
 }
 function dropCryptKey(dead,killer){
   const siteId=String(dead.getDynamicProperty("gravebound:crypt_site_id")||"");const ledger=getCryptLedger();if(!ledger)return;const site=ledger.sites.find(x=>x.id===siteId);
   if(!site||site.cleared||site.keyDropped)return;
-  let recipient=killer&&killer.typeId==="minecraft:player"?killer:nearestPlayerInDimension(dead.dimension,dead.location,28);
-  if(recipient){give(recipient,"gravebound:grave_key",1);say(recipient,`The crypt keybearer falls. A Grave Key has been recovered for ${site.name}'s sealed vault.`);site.keyDropped=true;saveCryptLedger(ledger);}
+  const recipient=killer&&killer.typeId==="minecraft:player"?killer:nearestPlayerInDimension(dead.dimension,dead.location,28);
+  if(!recipient)return;
+  // Persist the one-way key claim before physical delivery. A failed write
+  // must never leave a free key in the recipient's inventory.
+  site.keyDropped=true;
+  if(!saveCryptLedger(ledger)){site.keyDropped=false;console.warn("[Gravebound] crypt key delivery cancelled because the site claim could not be committed.");return;}
+  if(!give(recipient,"gravebound:grave_key",1)){
+    site.keyDropped=false;
+    if(!saveCryptLedger(ledger))console.warn("[Gravebound] Grave Key delivery failed and its retry flag could not be restored.");
+    return;
+  }
+  say(recipient,`The crypt keybearer falls. A Grave Key has been recovered for ${site.name}'s sealed vault.`);
 }
 function fillCryptLootChest(dimension,site){
   let mainFilled=false;
