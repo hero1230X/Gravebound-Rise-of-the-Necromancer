@@ -6,7 +6,7 @@ ENTITY=json.loads((ROOT/"src/BP/entities/ashen_revenant.json").read_text(encodin
 def test_ashen_revenant_is_a_discovery_gated_permanent_summon():
     assert 'id:"ashen_revenant",name:"Ashen Revenant"' in MAIN
     assert 'const EXOTIC_SUMMONS = new Set(["ashen_revenant","void_revenant","soul_devourer"]);' in MAIN
-    assert 'profile.exoticDiscoveries.push(id)' in MAIN
+    assert 'profile.exoticDiscoveries.push("ashen_revenant")' in MAIN
     assert 'EXOTIC_SUMMONS.has(id)&&!(p.exoticDiscoveries||[]).includes(id)' in MAIN
     assert 'EXOTIC_SUMMONS.has(x.id)||(p.exoticDiscoveries||[]).includes(x.id)' in MAIN
 def test_warden_kill_unlock_accepts_player_or_owned_undead_owner():

@@ -27,6 +27,7 @@ const SUMMONS = [
  {id:"grave_knight",name:"Grave Knight",mana:78,rank:2,ritual:2,souls:{warrior:5,ancient:1},desc:"Armoured shock unit with a heavy cleaver."},
  {id:"wraith",name:"Wraith",mana:74,rank:2,ritual:2,souls:{arcane:4,void:2},desc:"Aerial spectral skirmisher."},
  {id:"crypt_guardian",name:"Crypt Guardian",mana:118,rank:3,ritual:3,souls:{warrior:7,ancient:4},desc:"Armoured quadruped guardian; excels at holding ground."},
+ {id:"crypt_stalker",name:"Crypt Stalker",mana:96,rank:2,ritual:2,souls:{beast:5,warrior:3,void:2},desc:"Grimemore pursuit predator. Uses Grave Pounce to surge into prey, rend the target with venom and keep pressure on fleeing enemies."},
  {id:"death_knight",name:"Death Knight",mana:145,rank:3,ritual:3,souls:{warrior:10,ancient:5,void:2},desc:"Executioner with a signature reaping strike."},
  {id:"soul_colossus",name:"Soul Colossus",mana:225,rank:4,ritual:4,souls:{ancient:10,void:7,sovereign:3},desc:"Four-armed siege monolith with a ground-shattering pulse."},
  {id:"dread_cavalier",name:"Dread Cavalier",mana:110,rank:2,ritual:2,souls:{warrior:5,beast:4,ancient:2},desc:"Armoured shock cavalry. A barded warhorse and revenant rider break the enemy line with a crushing lance charge."},
