@@ -1,14 +1,16 @@
-# Gravebound v2.42.15 build and validation
+# Gravebound v2.42.31 build and validation
 
-Run commands from this `source/` directory. Requirements: Python 3, Node.js 20+, pytest and Pillow.
+Run commands from this `source/` directory. Requirements: Python 3.11+, Node.js 22+, pytest 8.3.5 and Pillow 11.1.0.
 
-Install Python test dependencies:
+Install the test dependencies:
 
 ```sh
-python -m pip install pytest pillow
+python -m pip install pytest==8.3.5 pillow==11.1.0
 ```
 
-Run the static validation suite:
+## Static validation
+
+Run the source checks before attempting any Minecraft import:
 
 ```sh
 node --check src/BP/scripts/main.js
@@ -16,12 +18,20 @@ python -m pytest -q
 node tests/test_ai_targeting.js
 node tests/test_squad_coordination.js
 node tests/test_legion_spawn_geometry.js
+node tests/test_legion_follow_behavior.js
+python tools/release_gate.py --root . --version 2.42.31
 ```
 
-The source-validation GitHub Actions workflow runs these checks automatically when source files are pushed to `main`.
+The release gate checks pack manifests and dependencies, entity pairing, Molang usage, geometry and animation links, texture assets, localization, audio references and safe paths. CI additionally runs Mojang Creator Tools against staged packs and audits the final archive.
 
-**Packaging:** build the Android add-on with `python tools/package_mcaddon.py`. This version-aligned packager checks both manifests, their UUID dependency, all pack JSON, client entity texture and geometry references, the script entry point, and the final ZIP.
+## Packaging and Android acceptance
 
-**Visual warning:** `remodel_low_tier_batch.py` produces the superseded/rejected first-pass Thrall, Stalker and Guardian models. Do not run it as a release build. See `docs/LOW_TIER_REMODEL_BATCH_1_v2.42.14.md` for the approved redesign targets and current gaps.
+Build the Android-importable add-on only after every roster entry has its new geometry, texture, animation and client render mapping:
 
-Static checks do not launch Minecraft or certify Android runtime behaviour. Use `Gravebound_Android_Acceptance_v2.42.14.md` in a copied world to verify entity visibility, ownership, follow, targeting, animations, particles and Content Log output.
+```sh
+python tools/package_mcaddon.py
+```
+
+The packager deliberately fails closed when any client entity lacks rebuilt geometry or a render controller. **The current `rebuild/all-models-reset` branch is not package-ready:** Bone Guard is the only creature whose new model line is currently mapped. Do not attempt Minecraft or Android testing yet.
+
+After the complete roster passes the static suite, release gate, Creator Tools validation and package archive checks, import that exact artifact into Minecraft on Android. Inspect the Content Log and record the tested Bedrock version and device. Static validation alone does not certify runtime rendering, animation, combat or Android compatibility.
