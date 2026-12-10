@@ -50,20 +50,55 @@ def test_native_baseline_has_no_unverified_global_override():
 
 def test_grimoire_uses_readable_title_and_no_hidden_marker():
     section = grimoire_section()
-    assert '.title("✦ GRIMOIRE OF THE GRAVE ✦")' in section
+    assert 'openForm(player,"✦ GRIMOIRE OF THE GRAVE ✦"' in section
     assert "§c§g§r" not in section
 
 
-def test_existing_handlers_and_close_action_are_preserved():
+def test_grimoire_groups_features_into_beginner_friendly_categories():
     section = grimoire_section()
-    for name in (
-        "openProfile", "openHandbook", "openSummons", "openCommands",
-        "openVault", "openSchools", "openRituals", "openSpellCodex",
-        "openLichdom", "openAdminConsole",
+    for label in (
+        "Getting Started & Handbook", "Raise and Evolve Legion",
+        "Legion Orders & Squads", "Soulcraft, Refining & Fusion",
+        "Rituals, Schools & Spells", "Profile & Records",
     ):
-        assert name + "(player)" in section
-    assert "response.selection" in section
-    assert "Close the Grimoire" in section
+        assert label in section
+    for handler in (
+        "openStartGuide", "openArmyHall", "openWarTable",
+        "openVault", "openKnowledgeHall", "openProfile",
+    ):
+        assert handler + "(player)" in section
+
+
+def test_existing_features_remain_reachable_from_category_pages():
+    for name in (
+        "openHandbook", "openSummons", "openCommands", "openSquadCommands",
+        "openVault", "openSchools", "openRituals", "openSpellCodex",
+        "openLichdom", "openAdminConsole", "openDossierLegion",
+        "openEvolution", "openTemporary",
+    ):
+        assert f"{name}(player)" in JS
+
+
+def test_soul_refining_and_core_forging_show_recipe_then_confirmation():
+    assert "function openRefinementGuide(player)" in JS
+    assert "3 Raw Souls + 1 Arcane Soul + 20 Mana" in JS
+    assert "function confirmSoulRefinement(player)" in JS
+    assert "Confirm Refinement" in JS
+    assert "function openCoreForgeGuide(player)" in JS
+    assert "4 Beast + 4 Warrior + 2 Arcane Souls + 60 Mana" in JS
+    assert "function confirmCoreForge(player)" in JS
+
+
+def test_irreversible_resonance_requires_exact_bearer_confirmation():
+    section = JS[JS.index("function openResonanceBearer(player,path)"):
+                 JS.index("function forgeResonance(player,path,e)")]
+    assert "confirmResonanceBearer(player,path,eligible[i])" in section
+    confirm = JS[JS.index("function confirmResonanceBearer(player,path,e)"):
+                 JS.index("function forgeResonance(player,path,e)")]
+    assert "IRREVERSIBLE LEGION AWAKENING" in confirm
+    assert "Confirm Permanent Awakening" in confirm
+    assert "gravebound:owner" in confirm
+    assert "gravebound:soul_crucible" in confirm
 
 
 if __name__ == "__main__":
