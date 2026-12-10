@@ -24,7 +24,7 @@ The summon path is expected to enforce rank and ritual tier, ritual-only UNIQUE 
 
 ## Roles, rank forms and assets
 
-The roster's role mapping feeds doctrine eligibility and tactical behavior. Champion and Legendary appearance events must only select doctrines compatible with the entity's combat role. Rank stats, component groups, behavior variants, Resource Pack geometry selectors, evolution forms, locators and particle references must remain consistent across all 24 entities.
+The roster's role mapping feeds doctrine eligibility and tactical behavior. Champion and Legendary appearance events must only select doctrines compatible with the entity's combat role. The v2.42.29 Wraith Soul Executioner redesign makes Wraith a ranged Artillery unit, so its prepared forms now use Soul Sniper and Bone Ballista doctrines (variants 16/17 and 36/37), with dedicated generated meshes and preserved aliases for older saved variants. Rank stats, component groups, behavior variants, Resource Pack geometry selectors, evolution forms, locators and particle references must remain consistent across all 24 entities.
 
 The CI release gate independently inspects source packs and the final archive for pack manifests, identifiers, JSON validity, path collisions, geometry/animation/render-controller references, texture/audio references, locator and animation-rig integrity, and archive safety. Mojang Minecraft Creator Tools validation is run separately from the project regression suite.
 
