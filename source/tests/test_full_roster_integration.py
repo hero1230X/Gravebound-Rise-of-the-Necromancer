@@ -85,7 +85,7 @@ def test_capacity_and_boss_slot_rules_are_separate_and_enforced():
 def test_every_entity_has_doctrine_groups_matching_its_runtime_combat_role():
     roles = {
         "skeletal_thrall": "vanguard", "bone_archer": "artillery",
-        "grave_knight": "vanguard", "wraith": "skirmisher",
+        "grave_knight": "vanguard", "wraith": "artillery",
         "crypt_guardian": "bulwark", "crypt_stalker": "skirmisher",
         "death_knight": "vanguard", "soul_colossus": "bulwark",
         "dread_cavalier": "vanguard", "grave_lancer": "skirmisher",
@@ -116,7 +116,8 @@ def test_every_entity_has_doctrine_groups_matching_its_runtime_combat_role():
         'if(id==="crypt_chariot")return "artillery";',
         'if(id==="plague_hierophant"||id==="archlich")return "hexer";',
         'if(id==="grave_seraph")return "support";',
-        'if(["wraith","crypt_stalker","void_revenant"].includes(id))return "skirmisher";',
+        'if(id==="wraith")return "artillery";',
+        'if(["crypt_stalker","void_revenant"].includes(id))return "skirmisher";',
         'if(["eclipse_abomination","hollow_king","abyssal_colossus"].includes(id))return "hexer";',
         'return "vanguard";',
     ):
