@@ -1,0 +1,4763 @@
+{
+  "format_version": "1.12.0",
+  "minecraft:geometry": [
+    {
+      "description": {
+        "identifier": "geometry.gravebound.ashen_revenant_evolution_standard",
+        "texture_width": 128,
+        "texture_height": 128,
+        "visible_bounds_width": 6.1,
+        "visible_bounds_height": 6.25,
+        "visible_bounds_offset": [
+          0,
+          1.46,
+          0
+        ]
+      },
+      "bones": [
+        {
+          "name": "root",
+          "pivot": [
+            0,
+            0,
+            0
+          ],
+          "cubes": []
+        },
+        {
+          "name": "charred_trunk",
+          "pivot": [
+            0,
+            16,
+            0
+          ],
+          "cubes": []
+        },
+        {
+          "name": "stag_skull",
+          "pivot": [
+            0,
+            28,
+            -2
+          ],
+          "parent": "charred_trunk",
+          "cubes": []
+        },
+        {
+          "name": "branch_left",
+          "pivot": [
+            -4,
+            30,
+            1
+          ],
+          "parent": "stag_skull",
+          "cubes": []
+        },
+        {
+          "name": "branch_right",
+          "pivot": [
+            4,
+            30,
+            1
+          ],
+          "parent": "stag_skull",
+          "cubes": []
+        },
+        {
+          "name": "root_arm_l",
+          "pivot": [
+            7,
+            22,
+            0
+          ],
+          "parent": "charred_trunk",
+          "cubes": []
+        },
+        {
+          "name": "root_arm_r",
+          "pivot": [
+            -7,
+            22,
+            0
+          ],
+          "parent": "charred_trunk",
+          "cubes": []
+        },
+        {
+          "name": "root_leg_l",
+          "pivot": [
+            4,
+            10,
+            0
+          ],
+          "cubes": []
+        },
+        {
+          "name": "root_leg_r",
+          "pivot": [
+            -4,
+            10,
+            0
+          ],
+          "cubes": []
+        },
+        {
+          "name": "ember_rib_cage",
+          "pivot": [
+            0,
+            17,
+            3
+          ],
+          "parent": "charred_trunk",
+          "cubes": []
+        },
+        {
+          "name": "ashen_bark_cuirass",
+          "parent": "charred_trunk",
+          "pivot": [
+            0,
+            0,
+            0
+          ],
+          "cubes": [
+            {
+              "origin": [
+                -6.5,
+                13.0,
+                -9.0
+              ],
+              "size": [
+                13.0,
+                12.0,
+                2.4
+              ],
+              "uv": {
+                "north": {
+                  "uv": [
+                    0,
+                    64
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "south": {
+                  "uv": [
+                    0,
+                    64
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "east": {
+                  "uv": [
+                    0,
+                    64
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "west": {
+                  "uv": [
+                    0,
+                    64
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "up": {
+                  "uv": [
+                    0,
+                    64
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "down": {
+                  "uv": [
+                    0,
+                    64
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                }
+              }
+            },
+            {
+              "origin": [
+                -5.0,
+                15.0,
+                -11.0
+              ],
+              "size": [
+                10.0,
+                1.6,
+                1.2
+              ],
+              "uv": {
+                "north": {
+                  "uv": [
+                    0,
+                    32
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "south": {
+                  "uv": [
+                    0,
+                    32
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "east": {
+                  "uv": [
+                    0,
+                    32
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "west": {
+                  "uv": [
+                    0,
+                    32
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "up": {
+                  "uv": [
+                    0,
+                    32
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "down": {
+                  "uv": [
+                    0,
+                    32
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                }
+              }
+            },
+            {
+              "origin": [
+                -1.5,
+                18.5,
+                -11.4
+              ],
+              "size": [
+                3.0,
+                3.0,
+                0.84
+              ],
+              "uv": {
+                "north": {
+                  "uv": [
+                    96,
+                    32
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "south": {
+                  "uv": [
+                    96,
+                    32
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "east": {
+                  "uv": [
+                    96,
+                    32
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "west": {
+                  "uv": [
+                    96,
+                    32
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "up": {
+                  "uv": [
+                    96,
+                    32
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "down": {
+                  "uv": [
+                    96,
+                    32
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "ashen_standard_bark_spurs_-1",
+          "parent": "charred_trunk",
+          "pivot": [
+            0,
+            0,
+            0
+          ],
+          "cubes": [
+            {
+              "origin": [
+                -6.0,
+                12.0,
+                -5.0
+              ],
+              "size": [
+                2.0,
+                10.0,
+                2.0
+              ],
+              "uv": {
+                "north": {
+                  "uv": [
+                    0,
+                    32
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "south": {
+                  "uv": [
+                    0,
+                    32
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "east": {
+                  "uv": [
+                    0,
+                    32
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "west": {
+                  "uv": [
+                    0,
+                    32
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "up": {
+                  "uv": [
+                    0,
+                    32
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "down": {
+                  "uv": [
+                    0,
+                    32
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                }
+              },
+              "rotation": [
+                0.0,
+                0.0,
+                -18.0
+              ],
+              "pivot": [
+                -5.0,
+                17.0,
+                -4.0
+              ]
+            }
+          ]
+        },
+        {
+          "name": "ashen_standard_bark_spurs_1",
+          "parent": "charred_trunk",
+          "pivot": [
+            0,
+            0,
+            0
+          ],
+          "cubes": [
+            {
+              "origin": [
+                6.0,
+                12.0,
+                -5.0
+              ],
+              "size": [
+                2.0,
+                10.0,
+                2.0
+              ],
+              "uv": {
+                "north": {
+                  "uv": [
+                    0,
+                    32
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "south": {
+                  "uv": [
+                    0,
+                    32
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "east": {
+                  "uv": [
+                    0,
+                    32
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "west": {
+                  "uv": [
+                    0,
+                    32
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "up": {
+                  "uv": [
+                    0,
+                    32
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "down": {
+                  "uv": [
+                    0,
+                    32
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                }
+              },
+              "rotation": [
+                0.0,
+                0.0,
+                18.0
+              ],
+              "pivot": [
+                7.0,
+                17.0,
+                -4.0
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "description": {
+        "identifier": "geometry.gravebound.ashen_revenant_evolution_spectral_ascendant",
+        "texture_width": 128,
+        "texture_height": 128,
+        "visible_bounds_width": 6.1,
+        "visible_bounds_height": 6.25,
+        "visible_bounds_offset": [
+          0,
+          1.46,
+          0
+        ]
+      },
+      "bones": [
+        {
+          "name": "root",
+          "pivot": [
+            0,
+            0,
+            0
+          ],
+          "cubes": []
+        },
+        {
+          "name": "charred_trunk",
+          "pivot": [
+            0,
+            16,
+            0
+          ],
+          "cubes": []
+        },
+        {
+          "name": "stag_skull",
+          "pivot": [
+            0,
+            28,
+            -2
+          ],
+          "parent": "charred_trunk",
+          "cubes": []
+        },
+        {
+          "name": "branch_left",
+          "pivot": [
+            -4,
+            30,
+            1
+          ],
+          "parent": "stag_skull",
+          "cubes": []
+        },
+        {
+          "name": "branch_right",
+          "pivot": [
+            4,
+            30,
+            1
+          ],
+          "parent": "stag_skull",
+          "cubes": []
+        },
+        {
+          "name": "root_arm_l",
+          "pivot": [
+            7,
+            22,
+            0
+          ],
+          "parent": "charred_trunk",
+          "cubes": []
+        },
+        {
+          "name": "root_arm_r",
+          "pivot": [
+            -7,
+            22,
+            0
+          ],
+          "parent": "charred_trunk",
+          "cubes": []
+        },
+        {
+          "name": "root_leg_l",
+          "pivot": [
+            4,
+            10,
+            0
+          ],
+          "cubes": []
+        },
+        {
+          "name": "root_leg_r",
+          "pivot": [
+            -4,
+            10,
+            0
+          ],
+          "cubes": []
+        },
+        {
+          "name": "ember_rib_cage",
+          "pivot": [
+            0,
+            17,
+            3
+          ],
+          "parent": "charred_trunk",
+          "cubes": []
+        },
+        {
+          "name": "ashen_bark_cuirass",
+          "parent": "charred_trunk",
+          "pivot": [
+            0,
+            0,
+            0
+          ],
+          "cubes": [
+            {
+              "origin": [
+                -7.28,
+                12.28,
+                -9.0
+              ],
+              "size": [
+                14.56,
+                13.44,
+                2.4
+              ],
+              "uv": {
+                "north": {
+                  "uv": [
+                    0,
+                    64
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "south": {
+                  "uv": [
+                    0,
+                    64
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "east": {
+                  "uv": [
+                    0,
+                    64
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "west": {
+                  "uv": [
+                    0,
+                    64
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "up": {
+                  "uv": [
+                    0,
+                    64
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "down": {
+                  "uv": [
+                    0,
+                    64
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                }
+              }
+            },
+            {
+              "origin": [
+                -5.6,
+                15.0,
+                -11.0
+              ],
+              "size": [
+                11.2,
+                1.6,
+                1.2
+              ],
+              "uv": {
+                "north": {
+                  "uv": [
+                    0,
+                    32
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "south": {
+                  "uv": [
+                    0,
+                    32
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "east": {
+                  "uv": [
+                    0,
+                    32
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "west": {
+                  "uv": [
+                    0,
+                    32
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "up": {
+                  "uv": [
+                    0,
+                    32
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "down": {
+                  "uv": [
+                    0,
+                    32
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                }
+              }
+            },
+            {
+              "origin": [
+                -1.68,
+                18.32,
+                -11.4
+              ],
+              "size": [
+                3.36,
+                3.36,
+                0.94
+              ],
+              "uv": {
+                "north": {
+                  "uv": [
+                    96,
+                    32
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "south": {
+                  "uv": [
+                    96,
+                    32
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "east": {
+                  "uv": [
+                    96,
+                    32
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "west": {
+                  "uv": [
+                    96,
+                    32
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "up": {
+                  "uv": [
+                    96,
+                    32
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "down": {
+                  "uv": [
+                    96,
+                    32
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "ashen_spectral_branch_-1",
+          "parent": "charred_trunk",
+          "pivot": [
+            0,
+            0,
+            0
+          ],
+          "cubes": [
+            {
+              "origin": [
+                -11.0,
+                33.0,
+                1.0
+              ],
+              "size": [
+                2.0,
+                14.0,
+                2.0
+              ],
+              "uv": {
+                "north": {
+                  "uv": [
+                    96,
+                    32
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "south": {
+                  "uv": [
+                    96,
+                    32
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "east": {
+                  "uv": [
+                    96,
+                    32
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "west": {
+                  "uv": [
+                    96,
+                    32
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "up": {
+                  "uv": [
+                    96,
+                    32
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "down": {
+                  "uv": [
+                    96,
+                    32
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                }
+              },
+              "rotation": [
+                0.0,
+                0.0,
+                -26.0
+              ],
+              "pivot": [
+                -10.0,
+                40.0,
+                2.0
+              ]
+            },
+            {
+              "origin": [
+                -15.0,
+                38.0,
+                2.0
+              ],
+              "size": [
+                2.0,
+                10.0,
+                2.0
+              ],
+              "uv": {
+                "north": {
+                  "uv": [
+                    32,
+                    96
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "south": {
+                  "uv": [
+                    32,
+                    96
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "east": {
+                  "uv": [
+                    32,
+                    96
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "west": {
+                  "uv": [
+                    32,
+                    96
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "up": {
+                  "uv": [
+                    32,
+                    96
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "down": {
+                  "uv": [
+                    32,
+                    96
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                }
+              },
+              "rotation": [
+                0.0,
+                0.0,
+                24.0
+              ],
+              "pivot": [
+                -14.0,
+                43.0,
+                3.0
+              ]
+            }
+          ]
+        },
+        {
+          "name": "ashen_spectral_branch_1",
+          "parent": "charred_trunk",
+          "pivot": [
+            0,
+            0,
+            0
+          ],
+          "cubes": [
+            {
+              "origin": [
+                11.0,
+                33.0,
+                1.0
+              ],
+              "size": [
+                2.0,
+                14.0,
+                2.0
+              ],
+              "uv": {
+                "north": {
+                  "uv": [
+                    96,
+                    32
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "south": {
+                  "uv": [
+                    96,
+                    32
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "east": {
+                  "uv": [
+                    96,
+                    32
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "west": {
+                  "uv": [
+                    96,
+                    32
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "up": {
+                  "uv": [
+                    96,
+                    32
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "down": {
+                  "uv": [
+                    96,
+                    32
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                }
+              },
+              "rotation": [
+                0.0,
+                0.0,
+                26.0
+              ],
+              "pivot": [
+                12.0,
+                40.0,
+                2.0
+              ]
+            },
+            {
+              "origin": [
+                15.0,
+                38.0,
+                2.0
+              ],
+              "size": [
+                2.0,
+                10.0,
+                2.0
+              ],
+              "uv": {
+                "north": {
+                  "uv": [
+                    32,
+                    96
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "south": {
+                  "uv": [
+                    32,
+                    96
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "east": {
+                  "uv": [
+                    32,
+                    96
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "west": {
+                  "uv": [
+                    32,
+                    96
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "up": {
+                  "uv": [
+                    32,
+                    96
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "down": {
+                  "uv": [
+                    32,
+                    96
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                }
+              },
+              "rotation": [
+                0.0,
+                0.0,
+                -24.0
+              ],
+              "pivot": [
+                16.0,
+                43.0,
+                3.0
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "description": {
+        "identifier": "geometry.gravebound.ashen_revenant_evolution_spectral_exalted",
+        "texture_width": 128,
+        "texture_height": 128,
+        "visible_bounds_width": 6.1,
+        "visible_bounds_height": 6.25,
+        "visible_bounds_offset": [
+          0,
+          1.46,
+          0
+        ]
+      },
+      "bones": [
+        {
+          "name": "root",
+          "pivot": [
+            0,
+            0,
+            0
+          ],
+          "cubes": []
+        },
+        {
+          "name": "charred_trunk",
+          "pivot": [
+            0,
+            16,
+            0
+          ],
+          "cubes": []
+        },
+        {
+          "name": "stag_skull",
+          "pivot": [
+            0,
+            28,
+            -2
+          ],
+          "parent": "charred_trunk",
+          "cubes": []
+        },
+        {
+          "name": "branch_left",
+          "pivot": [
+            -4,
+            30,
+            1
+          ],
+          "parent": "stag_skull",
+          "cubes": []
+        },
+        {
+          "name": "branch_right",
+          "pivot": [
+            4,
+            30,
+            1
+          ],
+          "parent": "stag_skull",
+          "cubes": []
+        },
+        {
+          "name": "root_arm_l",
+          "pivot": [
+            7,
+            22,
+            0
+          ],
+          "parent": "charred_trunk",
+          "cubes": []
+        },
+        {
+          "name": "root_arm_r",
+          "pivot": [
+            -7,
+            22,
+            0
+          ],
+          "parent": "charred_trunk",
+          "cubes": []
+        },
+        {
+          "name": "root_leg_l",
+          "pivot": [
+            4,
+            10,
+            0
+          ],
+          "cubes": []
+        },
+        {
+          "name": "root_leg_r",
+          "pivot": [
+            -4,
+            10,
+            0
+          ],
+          "cubes": []
+        },
+        {
+          "name": "ember_rib_cage",
+          "pivot": [
+            0,
+            17,
+            3
+          ],
+          "parent": "charred_trunk",
+          "cubes": []
+        },
+        {
+          "name": "ashen_bark_cuirass",
+          "parent": "charred_trunk",
+          "pivot": [
+            0,
+            0,
+            0
+          ],
+          "cubes": [
+            {
+              "origin": [
+                -8.32,
+                11.32,
+                -9.0
+              ],
+              "size": [
+                16.64,
+                15.36,
+                2.4
+              ],
+              "uv": {
+                "north": {
+                  "uv": [
+                    0,
+                    64
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "south": {
+                  "uv": [
+                    0,
+                    64
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "east": {
+                  "uv": [
+                    0,
+                    64
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "west": {
+                  "uv": [
+                    0,
+                    64
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "up": {
+                  "uv": [
+                    0,
+                    64
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "down": {
+                  "uv": [
+                    0,
+                    64
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                }
+              }
+            },
+            {
+              "origin": [
+                -6.4,
+                15.0,
+                -11.0
+              ],
+              "size": [
+                12.8,
+                1.6,
+                1.2
+              ],
+              "uv": {
+                "north": {
+                  "uv": [
+                    0,
+                    32
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "south": {
+                  "uv": [
+                    0,
+                    32
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "east": {
+                  "uv": [
+                    0,
+                    32
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "west": {
+                  "uv": [
+                    0,
+                    32
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "up": {
+                  "uv": [
+                    0,
+                    32
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "down": {
+                  "uv": [
+                    0,
+                    32
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                }
+              }
+            },
+            {
+              "origin": [
+                -1.92,
+                18.08,
+                -11.4
+              ],
+              "size": [
+                3.84,
+                3.84,
+                1.08
+              ],
+              "uv": {
+                "north": {
+                  "uv": [
+                    96,
+                    32
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "south": {
+                  "uv": [
+                    96,
+                    32
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "east": {
+                  "uv": [
+                    96,
+                    32
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "west": {
+                  "uv": [
+                    96,
+                    32
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "up": {
+                  "uv": [
+                    96,
+                    32
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "down": {
+                  "uv": [
+                    96,
+                    32
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "ashen_spectral_branch_-1",
+          "parent": "charred_trunk",
+          "pivot": [
+            0,
+            0,
+            0
+          ],
+          "cubes": [
+            {
+              "origin": [
+                -11.0,
+                33.0,
+                1.0
+              ],
+              "size": [
+                2.0,
+                14.0,
+                2.0
+              ],
+              "uv": {
+                "north": {
+                  "uv": [
+                    96,
+                    32
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "south": {
+                  "uv": [
+                    96,
+                    32
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "east": {
+                  "uv": [
+                    96,
+                    32
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "west": {
+                  "uv": [
+                    96,
+                    32
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "up": {
+                  "uv": [
+                    96,
+                    32
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "down": {
+                  "uv": [
+                    96,
+                    32
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                }
+              },
+              "rotation": [
+                0.0,
+                0.0,
+                -26.0
+              ],
+              "pivot": [
+                -10.0,
+                40.0,
+                2.0
+              ]
+            },
+            {
+              "origin": [
+                -15.0,
+                38.0,
+                2.0
+              ],
+              "size": [
+                2.0,
+                10.0,
+                2.0
+              ],
+              "uv": {
+                "north": {
+                  "uv": [
+                    32,
+                    96
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "south": {
+                  "uv": [
+                    32,
+                    96
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "east": {
+                  "uv": [
+                    32,
+                    96
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "west": {
+                  "uv": [
+                    32,
+                    96
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "up": {
+                  "uv": [
+                    32,
+                    96
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "down": {
+                  "uv": [
+                    32,
+                    96
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                }
+              },
+              "rotation": [
+                0.0,
+                0.0,
+                24.0
+              ],
+              "pivot": [
+                -14.0,
+                43.0,
+                3.0
+              ]
+            }
+          ]
+        },
+        {
+          "name": "ashen_spectral_branch_1",
+          "parent": "charred_trunk",
+          "pivot": [
+            0,
+            0,
+            0
+          ],
+          "cubes": [
+            {
+              "origin": [
+                11.0,
+                33.0,
+                1.0
+              ],
+              "size": [
+                2.0,
+                14.0,
+                2.0
+              ],
+              "uv": {
+                "north": {
+                  "uv": [
+                    96,
+                    32
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "south": {
+                  "uv": [
+                    96,
+                    32
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "east": {
+                  "uv": [
+                    96,
+                    32
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "west": {
+                  "uv": [
+                    96,
+                    32
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "up": {
+                  "uv": [
+                    96,
+                    32
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "down": {
+                  "uv": [
+                    96,
+                    32
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                }
+              },
+              "rotation": [
+                0.0,
+                0.0,
+                26.0
+              ],
+              "pivot": [
+                12.0,
+                40.0,
+                2.0
+              ]
+            },
+            {
+              "origin": [
+                15.0,
+                38.0,
+                2.0
+              ],
+              "size": [
+                2.0,
+                10.0,
+                2.0
+              ],
+              "uv": {
+                "north": {
+                  "uv": [
+                    32,
+                    96
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "south": {
+                  "uv": [
+                    32,
+                    96
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "east": {
+                  "uv": [
+                    32,
+                    96
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "west": {
+                  "uv": [
+                    32,
+                    96
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "up": {
+                  "uv": [
+                    32,
+                    96
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "down": {
+                  "uv": [
+                    32,
+                    96
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                }
+              },
+              "rotation": [
+                0.0,
+                0.0,
+                -24.0
+              ],
+              "pivot": [
+                16.0,
+                43.0,
+                3.0
+              ]
+            }
+          ]
+        },
+        {
+          "name": "ashen_exalted_antler_seal",
+          "parent": "charred_trunk",
+          "pivot": [
+            0,
+            0,
+            0
+          ],
+          "cubes": [
+            {
+              "origin": [
+                -19.0,
+                46.0,
+                1.0
+              ],
+              "size": [
+                38.0,
+                1.5,
+                2.0
+              ],
+              "uv": {
+                "north": {
+                  "uv": [
+                    32,
+                    96
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "south": {
+                  "uv": [
+                    32,
+                    96
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "east": {
+                  "uv": [
+                    32,
+                    96
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "west": {
+                  "uv": [
+                    32,
+                    96
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "up": {
+                  "uv": [
+                    32,
+                    96
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "down": {
+                  "uv": [
+                    32,
+                    96
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                }
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "description": {
+        "identifier": "geometry.gravebound.ashen_revenant_evolution_royal_ascendant",
+        "texture_width": 128,
+        "texture_height": 128,
+        "visible_bounds_width": 6.1,
+        "visible_bounds_height": 6.25,
+        "visible_bounds_offset": [
+          0,
+          1.46,
+          0
+        ]
+      },
+      "bones": [
+        {
+          "name": "root",
+          "pivot": [
+            0,
+            0,
+            0
+          ],
+          "cubes": []
+        },
+        {
+          "name": "charred_trunk",
+          "pivot": [
+            0,
+            16,
+            0
+          ],
+          "cubes": []
+        },
+        {
+          "name": "stag_skull",
+          "pivot": [
+            0,
+            28,
+            -2
+          ],
+          "parent": "charred_trunk",
+          "cubes": []
+        },
+        {
+          "name": "branch_left",
+          "pivot": [
+            -4,
+            30,
+            1
+          ],
+          "parent": "stag_skull",
+          "cubes": []
+        },
+        {
+          "name": "branch_right",
+          "pivot": [
+            4,
+            30,
+            1
+          ],
+          "parent": "stag_skull",
+          "cubes": []
+        },
+        {
+          "name": "root_arm_l",
+          "pivot": [
+            7,
+            22,
+            0
+          ],
+          "parent": "charred_trunk",
+          "cubes": []
+        },
+        {
+          "name": "root_arm_r",
+          "pivot": [
+            -7,
+            22,
+            0
+          ],
+          "parent": "charred_trunk",
+          "cubes": []
+        },
+        {
+          "name": "root_leg_l",
+          "pivot": [
+            4,
+            10,
+            0
+          ],
+          "cubes": []
+        },
+        {
+          "name": "root_leg_r",
+          "pivot": [
+            -4,
+            10,
+            0
+          ],
+          "cubes": []
+        },
+        {
+          "name": "ember_rib_cage",
+          "pivot": [
+            0,
+            17,
+            3
+          ],
+          "parent": "charred_trunk",
+          "cubes": []
+        },
+        {
+          "name": "ashen_bark_cuirass",
+          "parent": "charred_trunk",
+          "pivot": [
+            0,
+            0,
+            0
+          ],
+          "cubes": [
+            {
+              "origin": [
+                -7.28,
+                12.28,
+                -9.0
+              ],
+              "size": [
+                14.56,
+                13.44,
+                2.4
+              ],
+              "uv": {
+                "north": {
+                  "uv": [
+                    0,
+                    64
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "south": {
+                  "uv": [
+                    0,
+                    64
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "east": {
+                  "uv": [
+                    0,
+                    64
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "west": {
+                  "uv": [
+                    0,
+                    64
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "up": {
+                  "uv": [
+                    0,
+                    64
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "down": {
+                  "uv": [
+                    0,
+                    64
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                }
+              }
+            },
+            {
+              "origin": [
+                -5.6,
+                15.0,
+                -11.0
+              ],
+              "size": [
+                11.2,
+                1.6,
+                1.2
+              ],
+              "uv": {
+                "north": {
+                  "uv": [
+                    32,
+                    32
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "south": {
+                  "uv": [
+                    32,
+                    32
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "east": {
+                  "uv": [
+                    32,
+                    32
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "west": {
+                  "uv": [
+                    32,
+                    32
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "up": {
+                  "uv": [
+                    32,
+                    32
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "down": {
+                  "uv": [
+                    32,
+                    32
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                }
+              }
+            },
+            {
+              "origin": [
+                -1.68,
+                18.32,
+                -11.4
+              ],
+              "size": [
+                3.36,
+                3.36,
+                0.94
+              ],
+              "uv": {
+                "north": {
+                  "uv": [
+                    64,
+                    32
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "south": {
+                  "uv": [
+                    64,
+                    32
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "east": {
+                  "uv": [
+                    64,
+                    32
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "west": {
+                  "uv": [
+                    64,
+                    32
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "up": {
+                  "uv": [
+                    64,
+                    32
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "down": {
+                  "uv": [
+                    64,
+                    32
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "ashen_royal_antler_caps",
+          "parent": "charred_trunk",
+          "pivot": [
+            0,
+            0,
+            0
+          ],
+          "cubes": [
+            {
+              "origin": [
+                -16.0,
+                43.0,
+                2.0
+              ],
+              "size": [
+                5.0,
+                2.0,
+                2.0
+              ],
+              "uv": {
+                "north": {
+                  "uv": [
+                    32,
+                    32
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "south": {
+                  "uv": [
+                    32,
+                    32
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "east": {
+                  "uv": [
+                    32,
+                    32
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "west": {
+                  "uv": [
+                    32,
+                    32
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "up": {
+                  "uv": [
+                    32,
+                    32
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "down": {
+                  "uv": [
+                    32,
+                    32
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                }
+              }
+            },
+            {
+              "origin": [
+                11.0,
+                43.0,
+                2.0
+              ],
+              "size": [
+                5.0,
+                2.0,
+                2.0
+              ],
+              "uv": {
+                "north": {
+                  "uv": [
+                    96,
+                    96
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "south": {
+                  "uv": [
+                    96,
+                    96
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "east": {
+                  "uv": [
+                    96,
+                    96
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "west": {
+                  "uv": [
+                    96,
+                    96
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "up": {
+                  "uv": [
+                    96,
+                    96
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "down": {
+                  "uv": [
+                    96,
+                    96
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                }
+              }
+            },
+            {
+              "origin": [
+                -1.2,
+                42.0,
+                0.0
+              ],
+              "size": [
+                2.4,
+                5.0,
+                2.0
+              ],
+              "uv": {
+                "north": {
+                  "uv": [
+                    32,
+                    32
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "south": {
+                  "uv": [
+                    32,
+                    32
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "east": {
+                  "uv": [
+                    32,
+                    32
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "west": {
+                  "uv": [
+                    32,
+                    32
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "up": {
+                  "uv": [
+                    32,
+                    32
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "down": {
+                  "uv": [
+                    32,
+                    32
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                }
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "description": {
+        "identifier": "geometry.gravebound.ashen_revenant_evolution_royal_exalted",
+        "texture_width": 128,
+        "texture_height": 128,
+        "visible_bounds_width": 6.1,
+        "visible_bounds_height": 6.25,
+        "visible_bounds_offset": [
+          0,
+          1.46,
+          0
+        ]
+      },
+      "bones": [
+        {
+          "name": "root",
+          "pivot": [
+            0,
+            0,
+            0
+          ],
+          "cubes": []
+        },
+        {
+          "name": "charred_trunk",
+          "pivot": [
+            0,
+            16,
+            0
+          ],
+          "cubes": []
+        },
+        {
+          "name": "stag_skull",
+          "pivot": [
+            0,
+            28,
+            -2
+          ],
+          "parent": "charred_trunk",
+          "cubes": []
+        },
+        {
+          "name": "branch_left",
+          "pivot": [
+            -4,
+            30,
+            1
+          ],
+          "parent": "stag_skull",
+          "cubes": []
+        },
+        {
+          "name": "branch_right",
+          "pivot": [
+            4,
+            30,
+            1
+          ],
+          "parent": "stag_skull",
+          "cubes": []
+        },
+        {
+          "name": "root_arm_l",
+          "pivot": [
+            7,
+            22,
+            0
+          ],
+          "parent": "charred_trunk",
+          "cubes": []
+        },
+        {
+          "name": "root_arm_r",
+          "pivot": [
+            -7,
+            22,
+            0
+          ],
+          "parent": "charred_trunk",
+          "cubes": []
+        },
+        {
+          "name": "root_leg_l",
+          "pivot": [
+            4,
+            10,
+            0
+          ],
+          "cubes": []
+        },
+        {
+          "name": "root_leg_r",
+          "pivot": [
+            -4,
+            10,
+            0
+          ],
+          "cubes": []
+        },
+        {
+          "name": "ember_rib_cage",
+          "pivot": [
+            0,
+            17,
+            3
+          ],
+          "parent": "charred_trunk",
+          "cubes": []
+        },
+        {
+          "name": "ashen_bark_cuirass",
+          "parent": "charred_trunk",
+          "pivot": [
+            0,
+            0,
+            0
+          ],
+          "cubes": [
+            {
+              "origin": [
+                -8.32,
+                11.32,
+                -9.0
+              ],
+              "size": [
+                16.64,
+                15.36,
+                2.4
+              ],
+              "uv": {
+                "north": {
+                  "uv": [
+                    0,
+                    64
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "south": {
+                  "uv": [
+                    0,
+                    64
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "east": {
+                  "uv": [
+                    0,
+                    64
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "west": {
+                  "uv": [
+                    0,
+                    64
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "up": {
+                  "uv": [
+                    0,
+                    64
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "down": {
+                  "uv": [
+                    0,
+                    64
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                }
+              }
+            },
+            {
+              "origin": [
+                -6.4,
+                15.0,
+                -11.0
+              ],
+              "size": [
+                12.8,
+                1.6,
+                1.2
+              ],
+              "uv": {
+                "north": {
+                  "uv": [
+                    32,
+                    32
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "south": {
+                  "uv": [
+                    32,
+                    32
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "east": {
+                  "uv": [
+                    32,
+                    32
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "west": {
+                  "uv": [
+                    32,
+                    32
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "up": {
+                  "uv": [
+                    32,
+                    32
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "down": {
+                  "uv": [
+                    32,
+                    32
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                }
+              }
+            },
+            {
+              "origin": [
+                -1.92,
+                18.08,
+                -11.4
+              ],
+              "size": [
+                3.84,
+                3.84,
+                1.08
+              ],
+              "uv": {
+                "north": {
+                  "uv": [
+                    64,
+                    32
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "south": {
+                  "uv": [
+                    64,
+                    32
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "east": {
+                  "uv": [
+                    64,
+                    32
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "west": {
+                  "uv": [
+                    64,
+                    32
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "up": {
+                  "uv": [
+                    64,
+                    32
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "down": {
+                  "uv": [
+                    64,
+                    32
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "ashen_royal_antler_caps",
+          "parent": "charred_trunk",
+          "pivot": [
+            0,
+            0,
+            0
+          ],
+          "cubes": [
+            {
+              "origin": [
+                -16.0,
+                43.0,
+                2.0
+              ],
+              "size": [
+                5.0,
+                2.0,
+                2.0
+              ],
+              "uv": {
+                "north": {
+                  "uv": [
+                    32,
+                    32
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "south": {
+                  "uv": [
+                    32,
+                    32
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "east": {
+                  "uv": [
+                    32,
+                    32
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "west": {
+                  "uv": [
+                    32,
+                    32
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "up": {
+                  "uv": [
+                    32,
+                    32
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "down": {
+                  "uv": [
+                    32,
+                    32
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                }
+              }
+            },
+            {
+              "origin": [
+                11.0,
+                43.0,
+                2.0
+              ],
+              "size": [
+                5.0,
+                2.0,
+                2.0
+              ],
+              "uv": {
+                "north": {
+                  "uv": [
+                    96,
+                    96
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "south": {
+                  "uv": [
+                    96,
+                    96
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "east": {
+                  "uv": [
+                    96,
+                    96
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "west": {
+                  "uv": [
+                    96,
+                    96
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "up": {
+                  "uv": [
+                    96,
+                    96
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "down": {
+                  "uv": [
+                    96,
+                    96
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                }
+              }
+            },
+            {
+              "origin": [
+                -1.2,
+                42.0,
+                0.0
+              ],
+              "size": [
+                2.4,
+                5.0,
+                2.0
+              ],
+              "uv": {
+                "north": {
+                  "uv": [
+                    32,
+                    32
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "south": {
+                  "uv": [
+                    32,
+                    32
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "east": {
+                  "uv": [
+                    32,
+                    32
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "west": {
+                  "uv": [
+                    32,
+                    32
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "up": {
+                  "uv": [
+                    32,
+                    32
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "down": {
+                  "uv": [
+                    32,
+                    32
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "ashen_exalted_antler_seal",
+          "parent": "charred_trunk",
+          "pivot": [
+            0,
+            0,
+            0
+          ],
+          "cubes": [
+            {
+              "origin": [
+                -19.0,
+                46.0,
+                1.0
+              ],
+              "size": [
+                38.0,
+                1.5,
+                2.0
+              ],
+              "uv": {
+                "north": {
+                  "uv": [
+                    96,
+                    96
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "south": {
+                  "uv": [
+                    96,
+                    96
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "east": {
+                  "uv": [
+                    96,
+                    96
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "west": {
+                  "uv": [
+                    96,
+                    96
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "up": {
+                  "uv": [
+                    96,
+                    96
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "down": {
+                  "uv": [
+                    96,
+                    96
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                }
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "description": {
+        "identifier": "geometry.gravebound.ashen_revenant_evolution_corrupted_ascendant",
+        "texture_width": 128,
+        "texture_height": 128,
+        "visible_bounds_width": 6.1,
+        "visible_bounds_height": 6.25,
+        "visible_bounds_offset": [
+          0,
+          1.46,
+          0
+        ]
+      },
+      "bones": [
+        {
+          "name": "root",
+          "pivot": [
+            0,
+            0,
+            0
+          ],
+          "cubes": []
+        },
+        {
+          "name": "charred_trunk",
+          "pivot": [
+            0,
+            16,
+            0
+          ],
+          "cubes": []
+        },
+        {
+          "name": "stag_skull",
+          "pivot": [
+            0,
+            28,
+            -2
+          ],
+          "parent": "charred_trunk",
+          "cubes": []
+        },
+        {
+          "name": "branch_left",
+          "pivot": [
+            -4,
+            30,
+            1
+          ],
+          "parent": "stag_skull",
+          "cubes": []
+        },
+        {
+          "name": "branch_right",
+          "pivot": [
+            4,
+            30,
+            1
+          ],
+          "parent": "stag_skull",
+          "cubes": []
+        },
+        {
+          "name": "root_arm_l",
+          "pivot": [
+            7,
+            22,
+            0
+          ],
+          "parent": "charred_trunk",
+          "cubes": []
+        },
+        {
+          "name": "root_arm_r",
+          "pivot": [
+            -7,
+            22,
+            0
+          ],
+          "parent": "charred_trunk",
+          "cubes": []
+        },
+        {
+          "name": "root_leg_l",
+          "pivot": [
+            4,
+            10,
+            0
+          ],
+          "cubes": []
+        },
+        {
+          "name": "root_leg_r",
+          "pivot": [
+            -4,
+            10,
+            0
+          ],
+          "cubes": []
+        },
+        {
+          "name": "ember_rib_cage",
+          "pivot": [
+            0,
+            17,
+            3
+          ],
+          "parent": "charred_trunk",
+          "cubes": []
+        },
+        {
+          "name": "ashen_bark_cuirass",
+          "parent": "charred_trunk",
+          "pivot": [
+            0,
+            0,
+            0
+          ],
+          "cubes": [
+            {
+              "origin": [
+                -7.28,
+                12.28,
+                -9.0
+              ],
+              "size": [
+                14.56,
+                13.44,
+                2.4
+              ],
+              "uv": {
+                "north": {
+                  "uv": [
+                    0,
+                    64
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "south": {
+                  "uv": [
+                    0,
+                    64
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "east": {
+                  "uv": [
+                    0,
+                    64
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "west": {
+                  "uv": [
+                    0,
+                    64
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "up": {
+                  "uv": [
+                    0,
+                    64
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "down": {
+                  "uv": [
+                    0,
+                    64
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                }
+              }
+            },
+            {
+              "origin": [
+                -5.6,
+                15.0,
+                -11.0
+              ],
+              "size": [
+                11.2,
+                1.6,
+                1.2
+              ],
+              "uv": {
+                "north": {
+                  "uv": [
+                    0,
+                    32
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "south": {
+                  "uv": [
+                    0,
+                    32
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "east": {
+                  "uv": [
+                    0,
+                    32
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "west": {
+                  "uv": [
+                    0,
+                    32
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "up": {
+                  "uv": [
+                    0,
+                    32
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "down": {
+                  "uv": [
+                    0,
+                    32
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                }
+              }
+            },
+            {
+              "origin": [
+                -1.68,
+                18.32,
+                -11.4
+              ],
+              "size": [
+                3.36,
+                3.36,
+                0.94
+              ],
+              "uv": {
+                "north": {
+                  "uv": [
+                    64,
+                    96
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "south": {
+                  "uv": [
+                    64,
+                    96
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "east": {
+                  "uv": [
+                    64,
+                    96
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "west": {
+                  "uv": [
+                    64,
+                    96
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "up": {
+                  "uv": [
+                    64,
+                    96
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "down": {
+                  "uv": [
+                    64,
+                    96
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "ashen_corrupt_antler_-1",
+          "parent": "charred_trunk",
+          "pivot": [
+            0,
+            0,
+            0
+          ],
+          "cubes": [
+            {
+              "origin": [
+                -11.0,
+                32.0,
+                1.0
+              ],
+              "size": [
+                2.5,
+                17.0,
+                2.2
+              ],
+              "uv": {
+                "north": {
+                  "uv": [
+                    64,
+                    96
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "south": {
+                  "uv": [
+                    64,
+                    96
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "east": {
+                  "uv": [
+                    64,
+                    96
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "west": {
+                  "uv": [
+                    64,
+                    96
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "up": {
+                  "uv": [
+                    64,
+                    96
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "down": {
+                  "uv": [
+                    64,
+                    96
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                }
+              },
+              "rotation": [
+                0.0,
+                0.0,
+                -30.0
+              ],
+              "pivot": [
+                -9.75,
+                40.5,
+                2.1
+              ]
+            },
+            {
+              "origin": [
+                -16.0,
+                40.0,
+                2.0
+              ],
+              "size": [
+                2.0,
+                10.0,
+                2.0
+              ],
+              "uv": {
+                "north": {
+                  "uv": [
+                    0,
+                    32
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "south": {
+                  "uv": [
+                    0,
+                    32
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "east": {
+                  "uv": [
+                    0,
+                    32
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "west": {
+                  "uv": [
+                    0,
+                    32
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "up": {
+                  "uv": [
+                    0,
+                    32
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "down": {
+                  "uv": [
+                    0,
+                    32
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                }
+              },
+              "rotation": [
+                0.0,
+                0.0,
+                25.0
+              ],
+              "pivot": [
+                -15.0,
+                45.0,
+                3.0
+              ]
+            }
+          ]
+        },
+        {
+          "name": "ashen_corrupt_antler_1",
+          "parent": "charred_trunk",
+          "pivot": [
+            0,
+            0,
+            0
+          ],
+          "cubes": [
+            {
+              "origin": [
+                11.0,
+                32.0,
+                1.0
+              ],
+              "size": [
+                2.5,
+                17.0,
+                2.2
+              ],
+              "uv": {
+                "north": {
+                  "uv": [
+                    64,
+                    96
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "south": {
+                  "uv": [
+                    64,
+                    96
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "east": {
+                  "uv": [
+                    64,
+                    96
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "west": {
+                  "uv": [
+                    64,
+                    96
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "up": {
+                  "uv": [
+                    64,
+                    96
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "down": {
+                  "uv": [
+                    64,
+                    96
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                }
+              },
+              "rotation": [
+                0.0,
+                0.0,
+                30.0
+              ],
+              "pivot": [
+                12.25,
+                40.5,
+                2.1
+              ]
+            },
+            {
+              "origin": [
+                16.0,
+                40.0,
+                2.0
+              ],
+              "size": [
+                2.0,
+                10.0,
+                2.0
+              ],
+              "uv": {
+                "north": {
+                  "uv": [
+                    0,
+                    32
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "south": {
+                  "uv": [
+                    0,
+                    32
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "east": {
+                  "uv": [
+                    0,
+                    32
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "west": {
+                  "uv": [
+                    0,
+                    32
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "up": {
+                  "uv": [
+                    0,
+                    32
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "down": {
+                  "uv": [
+                    0,
+                    32
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                }
+              },
+              "rotation": [
+                0.0,
+                0.0,
+                -25.0
+              ],
+              "pivot": [
+                17.0,
+                45.0,
+                3.0
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "description": {
+        "identifier": "geometry.gravebound.ashen_revenant_evolution_corrupted_exalted",
+        "texture_width": 128,
+        "texture_height": 128,
+        "visible_bounds_width": 6.1,
+        "visible_bounds_height": 6.25,
+        "visible_bounds_offset": [
+          0,
+          1.46,
+          0
+        ]
+      },
+      "bones": [
+        {
+          "name": "root",
+          "pivot": [
+            0,
+            0,
+            0
+          ],
+          "cubes": []
+        },
+        {
+          "name": "charred_trunk",
+          "pivot": [
+            0,
+            16,
+            0
+          ],
+          "cubes": []
+        },
+        {
+          "name": "stag_skull",
+          "pivot": [
+            0,
+            28,
+            -2
+          ],
+          "parent": "charred_trunk",
+          "cubes": []
+        },
+        {
+          "name": "branch_left",
+          "pivot": [
+            -4,
+            30,
+            1
+          ],
+          "parent": "stag_skull",
+          "cubes": []
+        },
+        {
+          "name": "branch_right",
+          "pivot": [
+            4,
+            30,
+            1
+          ],
+          "parent": "stag_skull",
+          "cubes": []
+        },
+        {
+          "name": "root_arm_l",
+          "pivot": [
+            7,
+            22,
+            0
+          ],
+          "parent": "charred_trunk",
+          "cubes": []
+        },
+        {
+          "name": "root_arm_r",
+          "pivot": [
+            -7,
+            22,
+            0
+          ],
+          "parent": "charred_trunk",
+          "cubes": []
+        },
+        {
+          "name": "root_leg_l",
+          "pivot": [
+            4,
+            10,
+            0
+          ],
+          "cubes": []
+        },
+        {
+          "name": "root_leg_r",
+          "pivot": [
+            -4,
+            10,
+            0
+          ],
+          "cubes": []
+        },
+        {
+          "name": "ember_rib_cage",
+          "pivot": [
+            0,
+            17,
+            3
+          ],
+          "parent": "charred_trunk",
+          "cubes": []
+        },
+        {
+          "name": "ashen_bark_cuirass",
+          "parent": "charred_trunk",
+          "pivot": [
+            0,
+            0,
+            0
+          ],
+          "cubes": [
+            {
+              "origin": [
+                -8.32,
+                11.32,
+                -9.0
+              ],
+              "size": [
+                16.64,
+                15.36,
+                2.4
+              ],
+              "uv": {
+                "north": {
+                  "uv": [
+                    0,
+                    64
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "south": {
+                  "uv": [
+                    0,
+                    64
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "east": {
+                  "uv": [
+                    0,
+                    64
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "west": {
+                  "uv": [
+                    0,
+                    64
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "up": {
+                  "uv": [
+                    0,
+                    64
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "down": {
+                  "uv": [
+                    0,
+                    64
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                }
+              }
+            },
+            {
+              "origin": [
+                -6.4,
+                15.0,
+                -11.0
+              ],
+              "size": [
+                12.8,
+                1.6,
+                1.2
+              ],
+              "uv": {
+                "north": {
+                  "uv": [
+                    0,
+                    32
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "south": {
+                  "uv": [
+                    0,
+                    32
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "east": {
+                  "uv": [
+                    0,
+                    32
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "west": {
+                  "uv": [
+                    0,
+                    32
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "up": {
+                  "uv": [
+                    0,
+                    32
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "down": {
+                  "uv": [
+                    0,
+                    32
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                }
+              }
+            },
+            {
+              "origin": [
+                -1.92,
+                18.08,
+                -11.4
+              ],
+              "size": [
+                3.84,
+                3.84,
+                1.08
+              ],
+              "uv": {
+                "north": {
+                  "uv": [
+                    64,
+                    96
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "south": {
+                  "uv": [
+                    64,
+                    96
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "east": {
+                  "uv": [
+                    64,
+                    96
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "west": {
+                  "uv": [
+                    64,
+                    96
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "up": {
+                  "uv": [
+                    64,
+                    96
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "down": {
+                  "uv": [
+                    64,
+                    96
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "ashen_corrupt_antler_-1",
+          "parent": "charred_trunk",
+          "pivot": [
+            0,
+            0,
+            0
+          ],
+          "cubes": [
+            {
+              "origin": [
+                -11.0,
+                32.0,
+                1.0
+              ],
+              "size": [
+                2.5,
+                17.0,
+                2.2
+              ],
+              "uv": {
+                "north": {
+                  "uv": [
+                    64,
+                    96
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "south": {
+                  "uv": [
+                    64,
+                    96
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "east": {
+                  "uv": [
+                    64,
+                    96
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "west": {
+                  "uv": [
+                    64,
+                    96
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "up": {
+                  "uv": [
+                    64,
+                    96
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "down": {
+                  "uv": [
+                    64,
+                    96
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                }
+              },
+              "rotation": [
+                0.0,
+                0.0,
+                -30.0
+              ],
+              "pivot": [
+                -9.75,
+                40.5,
+                2.1
+              ]
+            },
+            {
+              "origin": [
+                -16.0,
+                40.0,
+                2.0
+              ],
+              "size": [
+                2.0,
+                10.0,
+                2.0
+              ],
+              "uv": {
+                "north": {
+                  "uv": [
+                    0,
+                    32
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "south": {
+                  "uv": [
+                    0,
+                    32
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "east": {
+                  "uv": [
+                    0,
+                    32
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "west": {
+                  "uv": [
+                    0,
+                    32
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "up": {
+                  "uv": [
+                    0,
+                    32
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "down": {
+                  "uv": [
+                    0,
+                    32
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                }
+              },
+              "rotation": [
+                0.0,
+                0.0,
+                25.0
+              ],
+              "pivot": [
+                -15.0,
+                45.0,
+                3.0
+              ]
+            }
+          ]
+        },
+        {
+          "name": "ashen_corrupt_antler_1",
+          "parent": "charred_trunk",
+          "pivot": [
+            0,
+            0,
+            0
+          ],
+          "cubes": [
+            {
+              "origin": [
+                11.0,
+                32.0,
+                1.0
+              ],
+              "size": [
+                2.5,
+                17.0,
+                2.2
+              ],
+              "uv": {
+                "north": {
+                  "uv": [
+                    64,
+                    96
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "south": {
+                  "uv": [
+                    64,
+                    96
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "east": {
+                  "uv": [
+                    64,
+                    96
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "west": {
+                  "uv": [
+                    64,
+                    96
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "up": {
+                  "uv": [
+                    64,
+                    96
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "down": {
+                  "uv": [
+                    64,
+                    96
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                }
+              },
+              "rotation": [
+                0.0,
+                0.0,
+                30.0
+              ],
+              "pivot": [
+                12.25,
+                40.5,
+                2.1
+              ]
+            },
+            {
+              "origin": [
+                16.0,
+                40.0,
+                2.0
+              ],
+              "size": [
+                2.0,
+                10.0,
+                2.0
+              ],
+              "uv": {
+                "north": {
+                  "uv": [
+                    0,
+                    32
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "south": {
+                  "uv": [
+                    0,
+                    32
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "east": {
+                  "uv": [
+                    0,
+                    32
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "west": {
+                  "uv": [
+                    0,
+                    32
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "up": {
+                  "uv": [
+                    0,
+                    32
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "down": {
+                  "uv": [
+                    0,
+                    32
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                }
+              },
+              "rotation": [
+                0.0,
+                0.0,
+                -25.0
+              ],
+              "pivot": [
+                17.0,
+                45.0,
+                3.0
+              ]
+            }
+          ]
+        },
+        {
+          "name": "ashen_exalted_antler_seal",
+          "parent": "charred_trunk",
+          "pivot": [
+            0,
+            0,
+            0
+          ],
+          "cubes": [
+            {
+              "origin": [
+                -19.0,
+                46.0,
+                1.0
+              ],
+              "size": [
+                38.0,
+                1.5,
+                2.0
+              ],
+              "uv": {
+                "north": {
+                  "uv": [
+                    96,
+                    96
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "south": {
+                  "uv": [
+                    96,
+                    96
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "east": {
+                  "uv": [
+                    96,
+                    96
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "west": {
+                  "uv": [
+                    96,
+                    96
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "up": {
+                  "uv": [
+                    96,
+                    96
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "down": {
+                  "uv": [
+                    96,
+                    96
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                }
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

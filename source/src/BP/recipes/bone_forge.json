@@ -1,0 +1,36 @@
+{
+  "format_version": "1.21.100",
+  "minecraft:recipe_shaped": {
+    "description": {
+      "identifier": "gravebound:bone_forge"
+    },
+    "tags": [
+      "crafting_table"
+    ],
+    "pattern": [
+      "BIB",
+      "IOI",
+      "BIB"
+    ],
+    "key": {
+      "B": {
+        "item": "gravebound:bound_bone"
+      },
+      "I": {
+        "item": "minecraft:iron_ingot"
+      },
+      "O": {
+        "item": "minecraft:obsidian"
+      }
+    },
+    "result": {
+      "item": "gravebound:bone_forge",
+      "count": 1
+    },
+    "unlock": [
+      {
+        "item": "gravebound:bound_bone"
+      }
+    ]
+  }
+}

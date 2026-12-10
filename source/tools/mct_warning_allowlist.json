@@ -1,0 +1,62 @@
+{
+  "unlinked_textures": [
+    "/resource_packs/Gravebound_RP/textures/entity/archlich_forms/corrupted.png",
+    "/resource_packs/Gravebound_RP/textures/entity/archlich_forms/spectral.png",
+    "/resource_packs/Gravebound_RP/textures/entity/crypt_chariot_forms/corrupted.png",
+    "/resource_packs/Gravebound_RP/textures/entity/crypt_chariot_forms/spectral.png",
+    "/resource_packs/Gravebound_RP/textures/entity/crypt_guardian.png",
+    "/resource_packs/Gravebound_RP/textures/entity/crypt_stalker.png",
+    "/resource_packs/Gravebound_RP/textures/entity/dread_cavalier_forms/corrupted.png",
+    "/resource_packs/Gravebound_RP/textures/entity/dread_cavalier_forms/spectral.png",
+    "/resource_packs/Gravebound_RP/textures/entity/grave_arcanist_forms/corrupted.png",
+    "/resource_packs/Gravebound_RP/textures/entity/grave_arcanist_forms/spectral.png",
+    "/resource_packs/Gravebound_RP/textures/entity/grave_lancer_forms/corrupted.png",
+    "/resource_packs/Gravebound_RP/textures/entity/grave_lancer_forms/spectral.png",
+    "/resource_packs/Gravebound_RP/textures/entity/plague_hierophant_forms/corrupted.png",
+    "/resource_packs/Gravebound_RP/textures/entity/plague_hierophant_forms/spectral.png",
+    "/resource_packs/Gravebound_RP/textures/entity/skeletal_thrall.png",
+    "/resource_packs/Gravebound_RP/textures/entity/soul_reaver_forms/corrupted.png",
+    "/resource_packs/Gravebound_RP/textures/entity/soul_reaver_forms/spectral.png",
+    "/resource_packs/Gravebound_RP/textures/entity/soulweaver_forms/corrupted.png",
+    "/resource_packs/Gravebound_RP/textures/entity/soulweaver_forms/spectral.png",
+    "/resource_packs/Gravebound_RP/textures/entity/variants/crypt_guardian_champion.png",
+    "/resource_packs/Gravebound_RP/textures/entity/variants/crypt_guardian_elite.png",
+    "/resource_packs/Gravebound_RP/textures/entity/variants/crypt_guardian_legendary.png",
+    "/resource_packs/Gravebound_RP/textures/entity/variants/crypt_stalker_champion.png",
+    "/resource_packs/Gravebound_RP/textures/entity/variants/crypt_stalker_elite.png",
+    "/resource_packs/Gravebound_RP/textures/entity/variants/crypt_stalker_legendary.png",
+    "/resource_packs/Gravebound_RP/textures/entity/variants/skeletal_thrall_champion.png",
+    "/resource_packs/Gravebound_RP/textures/entity/variants/skeletal_thrall_elite.png",
+    "/resource_packs/Gravebound_RP/textures/entity/variants/skeletal_thrall_legendary.png"
+  ],
+  "intentional_boss_damage_over_50": {
+    "abyssal_colossus.json": [
+      52,
+      63,
+      77,
+      95
+    ],
+    "crypt_king.json": [
+      53,
+      66
+    ],
+    "eclipse_abomination.json": [
+      58
+    ],
+    "hollow_king.json": [
+      54,
+      65,
+      80
+    ],
+    "soul_colossus.json": [
+      53
+    ]
+  },
+  "texture_memory_max_bytes": 284083200,
+  "texture_memory_tiers": [
+    0,
+    1,
+    2
+  ],
+  "recommendations_max": 109
+}

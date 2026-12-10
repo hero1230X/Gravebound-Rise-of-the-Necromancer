@@ -1,0 +1,31 @@
+{
+  "format_version": "1.26.20",
+  "minecraft:block": {
+    "description": {
+      "identifier": "gravebound:grave_spire",
+      "menu_category": {
+        "category": "construction"
+      }
+    },
+    "components": {
+      "minecraft:display_name": "tile.gravebound:grave_spire.name",
+      "minecraft:geometry": {
+        "identifier": "minecraft:geometry.full_block"
+      },
+      "minecraft:material_instances": {
+        "*": {
+          "texture": "gravebound_grave_spire",
+          "render_method": "opaque"
+        }
+      },
+      "minecraft:light_emission": 13,
+      "minecraft:map_color": "#2a2438",
+      "minecraft:destructible_by_mining": {
+        "seconds_to_destroy": 3.5
+      },
+      "minecraft:destructible_by_explosion": true,
+      "minecraft:collision_box": true,
+      "minecraft:selection_box": true
+    }
+  }
+}

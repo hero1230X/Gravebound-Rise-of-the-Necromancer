@@ -1,0 +1,84 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "gravebound:wraith",
+      "materials": {
+        "default": "entity_alphatest"
+      },
+      "textures": {
+        "default": "textures/entity/wraith",
+        "elite": "textures/entity/variants/wraith_elite",
+        "champion": "textures/entity/variants/wraith_champion",
+        "legendary": "textures/entity/variants/wraith_legendary",
+        "evolution_standard": "textures/entity/evolution/standard_armour",
+        "evolution_spectral": "textures/entity/evolution/spectral_armour",
+        "evolution_royal": "textures/entity/evolution/royal_armour",
+        "evolution_corrupted": "textures/entity/evolution/corrupted_armour"
+      },
+      "geometry": {
+        "default": "geometry.gravebound.wraith",
+        "elite": "geometry.gravebound.wraith_elite",
+        "champion": "geometry.gravebound.wraith_champion",
+        "legendary": "geometry.gravebound.wraith_legendary",
+        "champion_veil_stalker": "geometry.gravebound.wraith_champion_veil_stalker",
+        "legendary_veil_stalker": "geometry.gravebound.wraith_legendary_veil_stalker",
+        "champion_riftblade": "geometry.gravebound.wraith_champion_riftblade",
+        "legendary_riftblade": "geometry.gravebound.wraith_legendary_riftblade",
+        "champion_ravager": "geometry.gravebound.wraith_champion",
+        "legendary_ravager": "geometry.gravebound.wraith_legendary",
+        "champion_oathbreaker": "geometry.gravebound.wraith_champion",
+        "legendary_oathbreaker": "geometry.gravebound.wraith_legendary",
+        "champion_bastion": "geometry.gravebound.wraith_champion",
+        "legendary_bastion": "geometry.gravebound.wraith_legendary",
+        "champion_grave_sentinel": "geometry.gravebound.wraith_champion",
+        "legendary_grave_sentinel": "geometry.gravebound.wraith_legendary",
+        "champion_soul_sniper": "geometry.gravebound.wraith_champion",
+        "legendary_soul_sniper": "geometry.gravebound.wraith_legendary",
+        "champion_bone_ballista": "geometry.gravebound.wraith_champion",
+        "legendary_bone_ballista": "geometry.gravebound.wraith_legendary",
+        "champion_grave_cantor": "geometry.gravebound.wraith_champion",
+        "legendary_grave_cantor": "geometry.gravebound.wraith_legendary",
+        "champion_soul_shepherd": "geometry.gravebound.wraith_champion",
+        "legendary_soul_shepherd": "geometry.gravebound.wraith_legendary",
+        "champion_harbinger": "geometry.gravebound.wraith_champion",
+        "legendary_harbinger": "geometry.gravebound.wraith_legendary",
+        "champion_plague_oracle": "geometry.gravebound.wraith_champion",
+        "legendary_plague_oracle": "geometry.gravebound.wraith_legendary",
+        "evolution_standard": "geometry.gravebound.wraith_evolution_standard",
+        "evolution_spectral_ascendant": "geometry.gravebound.wraith_evolution_spectral_ascendant",
+        "evolution_royal_ascendant": "geometry.gravebound.wraith_evolution_royal_ascendant",
+        "evolution_corrupted_ascendant": "geometry.gravebound.wraith_evolution_corrupted_ascendant",
+        "evolution_spectral_exalted": "geometry.gravebound.wraith_evolution_spectral_exalted",
+        "evolution_royal_exalted": "geometry.gravebound.wraith_evolution_royal_exalted",
+        "evolution_corrupted_exalted": "geometry.gravebound.wraith_evolution_corrupted_exalted"
+      },
+      "render_controllers": [
+        "controller.render.gravebound",
+        "controller.render.gravebound_evolution"
+      ],
+      "animations": {
+        "idle": "animation.gravebound.wraith.idle",
+        "move": "animation.gravebound.wraith.move",
+        "attack": "animation.gravebound.wraith.attack",
+        "hurt": "animation.gravebound.wraith.hurt"
+      },
+      "scripts": {
+        "animate": [
+          {
+            "idle": "query.modified_move_speed <= 0.02 && query.attack_time <= 0.0"
+          },
+          {
+            "move": "query.modified_move_speed > 0.02 && query.attack_time <= 0.0"
+          },
+          {
+            "attack": "query.attack_time > 0.0"
+          },
+          {
+            "hurt": "query.hurt_time > 0.0"
+          }
+        ]
+      }
+    }
+  }
+}
