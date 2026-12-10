@@ -1330,8 +1330,7 @@
                 }
               }
             }
-          ]
-        ,
+          ],
           "locators": {
             "cinder_core": [0, 0, 0]
           }
@@ -2579,8 +2578,7 @@
               ]
             }
           ],
-          "parent": "charred_trunk"
-        ,
+          "parent": "charred_trunk",
           "locators": {
             "cinder_crown": [0, 0, 0]
           }
@@ -3221,8 +3219,7 @@
               ]
             }
           ],
-          "parent": "stag_skull"
-        ,
+          "parent": "stag_skull",
           "locators": {
             "ash_ward_left": [0, 0, 0]
           }
@@ -3789,8 +3786,7 @@
               ]
             }
           ],
-          "parent": "stag_skull"
-        ,
+          "parent": "stag_skull",
           "locators": {
             "ash_ward_right": [0, 0, 0]
           }
