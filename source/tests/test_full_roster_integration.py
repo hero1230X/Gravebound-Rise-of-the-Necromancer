@@ -49,8 +49,8 @@ def test_owned_and_projectile_kills_credit_owner_and_check_profile_save_result()
     resolver = section("function resolveDamageSourceEntity(", "function buildNecromancerKillCredit(")
     grant = section("function grantNecromancerKillProgress(", "function recordUnitKill(")
     record = section("function recordUnitKill(", "function createUnitChronicleEntry(")
-    assert 'source?.getComponent("minecraft:projectile")' in resolver
-    assert "projectile?.owner" in resolver
+    assert "for(const candidate of [source,projectile])" in resolver
+    assert "component?.owner?.isValid" in resolver
     assert "const saved=addSoul(" in grant
     assert "if(!saved)return false;" in grant
     assert "killer?.hasTag?.(\"gb_owned\")" in record
