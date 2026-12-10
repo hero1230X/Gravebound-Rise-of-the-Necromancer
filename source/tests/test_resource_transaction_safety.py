@@ -182,3 +182,13 @@ def test_army_loot_recredits_only_verified_undelivered_inventory_remainder():
     assert "if(remaining>0)undeliveredByType.set(item.typeId" in body
     assert "restoredToChest+=moved;" in body
     assert body.index("if(restoredToChest>0&&!saveProfile(player,p))") < body.index("say(player,\"Army loot withdrawn.")
+
+def test_take_item_validates_positive_amount_and_rolls_back_partial_inventory_mutation():
+    source = (ROOT / "src/BP/scripts/main.js").read_text(encoding="utf-8")
+    body = _function_body(source, "function takeItem(", "function give(")
+    assert "if(!Number.isFinite(requested)||requested<=0" in body
+    assert "const before=[];let available=0;" in body
+    assert "container.setItem(slot,take<stack.amount?new ItemStack(id,stack.amount-take):undefined);" in body
+    assert "for(let slot=0;slot<before.length;slot++)try{container.setItem(slot,before[slot]);}" in body
+    assert "inventory removal read-back mismatch" in body
+    assert "rollback "+(restored?\"verified\":\"could not be verified\")" in body
