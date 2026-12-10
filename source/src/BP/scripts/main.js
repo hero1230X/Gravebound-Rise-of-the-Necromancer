@@ -178,8 +178,9 @@ function getProfile(player){
   const base=freshProfile();
   p={...base,...p,souls:{...base.souls,...(p.souls||{})},schools:{...base.schools,...(p.schools||{})}};
   for(const kind of SOUL_KEYS){const count=Number(p.souls[kind]);p.souls[kind]=Number.isFinite(count)?Math.max(0,Math.min(Number.MAX_SAFE_INTEGER,Math.floor(count))):0;}
-  for(const school of Object.keys(base.schools)){const level=Number(p.schools[school]);p.schools[school]=Number.isFinite(level)?Math.max(0,Math.min(Number.MAX_SAFE_INTEGER,Math.floor(level))):0;}
-  if(!Array.isArray(p.soulRecords))p.soulRecords=[]; if(!Array.isArray(p.units))p.units=[]; if(!Array.isArray(p.unitChronicle))p.unitChronicle=[]; if(!Array.isArray(p.unitEvolutionChronicle))p.unitEvolutionChronicle=[]; if(!Array.isArray(p.mutationChronicle))p.mutationChronicle=[]; if(!Array.isArray(p.mutationLegacy))p.mutationLegacy=Array.from(new Set(p.mutationChronicle.map(x=>x.id).filter(Boolean)));
+  for(const school of Object.keys(base.schools)){const level=Number(p.schools[school]);p.schools[school]=Number.isFinite(level)?Math.max(0,Math.min(5,Math.floor(level))):0;}
+  const schoolPoints=Number(p.schoolPoints);p.schoolPoints=Number.isFinite(schoolPoints)?Math.max(0,Math.min(6,Math.floor(schoolPoints))):0;
+  if(!Array.isArray(p.soulRecords))p.soulRecords=[];p.soulRecords=p.soulRecords.filter(x=>x&&typeof x==="object"&&SOUL_KEYS.includes(String(x.kind))).slice(-120); if(!Array.isArray(p.units))p.units=[]; if(!Array.isArray(p.unitChronicle))p.unitChronicle=[]; if(!Array.isArray(p.unitEvolutionChronicle))p.unitEvolutionChronicle=[]; if(!Array.isArray(p.mutationChronicle))p.mutationChronicle=[]; if(!Array.isArray(p.mutationLegacy))p.mutationLegacy=Array.from(new Set(p.mutationChronicle.map(x=>x.id).filter(Boolean)));
   p.unitChronicle=p.unitChronicle.filter(x=>x&&typeof x==="object"&&typeof x.key==="string").slice(-30);p.unitEvolutionChronicle=p.unitEvolutionChronicle.filter(x=>x&&typeof x==="object"&&typeof x.key==="string").slice(-40);p.fallenCount=Math.max(p.unitChronicle.length,Math.max(0,Number(p.fallenCount)||0));
   p.version=7;if(!Array.isArray(p.graveworks))p.graveworks=[];p.graveworks=p.graveworks.slice(-12);p.graveworkTrialsCleared=Math.max(0,Number(p.graveworkTrialsCleared)||0);
   if(!Array.isArray(p.cryptDiscoveries))p.cryptDiscoveries=[];p.cryptDiscoveries=p.cryptDiscoveries.slice(-80);if(!Array.isArray(p.exoticDiscoveries))p.exoticDiscoveries=[];p.exoticDiscoveries=Array.from(new Set(p.exoticDiscoveries.filter(x=>EXOTIC_SUMMONS.has(String(x)))));
@@ -216,7 +217,10 @@ function getProfile(player){
   if(!Array.isArray(p.huntingLoot))p.huntingLoot=[];p.huntingLoot=p.huntingLoot.filter(x=>x&&typeof x.typeId==="string"&&x.typeId.startsWith("minecraft:")&&Number(x.count)>0).slice(0,80).map(x=>({typeId:x.typeId.slice(0,96),count:Math.max(1,Math.min(9999,Math.floor(Number(x.count)||1)))}));
   if(typeof p.epithet!=="string")p.epithet="gravebound"; if(!Number.isFinite(Number(p.profileCreatedAt)))p.profileCreatedAt=Date.now();
   p.ritualTier=Math.max(1,Math.min(4,Number(p.ritualTier)||1));
-  p.rank=Math.max(0,Math.min(6,Number(p.rank)||0)); const xp=Number(p.xp);p.xp=Number.isFinite(xp)?Math.max(0,Math.min(Number.MAX_SAFE_INTEGER,xp)):0;
+  p.rank=Math.max(0,Math.min(6,Math.floor(Number(p.rank)||0))); const xp=Number(p.xp);p.xp=Number.isFinite(xp)?Math.max(0,Math.min(Number.MAX_SAFE_INTEGER,Math.floor(xp))):0;
+  p.maxMana=RANKS[p.rank].mana+p.schools.soulweaving*22;const mana=Number(p.mana);p.mana=Number.isFinite(mana)?Math.max(0,Math.min(p.maxMana,Math.floor(mana))):0;
+  const structureCount=Number(p.structureCount);p.structureCount=Number.isFinite(structureCount)?Math.max(0,Math.min(Number.MAX_SAFE_INTEGER,Math.floor(structureCount))):0;
+  const craftedCores=Number(p.craftedCores);p.craftedCores=Number.isFinite(craftedCores)?Math.max(0,Math.min(Number.MAX_SAFE_INTEGER,Math.floor(craftedCores))):0;
   return p;
 }
 function saveProfile(player,p){ try { while(p.soulRecords.length>120)p.soulRecords.shift();if(!Array.isArray(p.unitChronicle))p.unitChronicle=[];p.unitChronicle=p.unitChronicle.slice(-30);if(!Array.isArray(p.unitEvolutionChronicle))p.unitEvolutionChronicle=[];p.unitEvolutionChronicle=p.unitEvolutionChronicle.slice(-40);player.setDynamicProperty(PROFILE_KEY,JSON.stringify(p));return true; } catch(e){console.warn(`[Gravebound] profile save error: ${e}`);return false;} }
@@ -540,7 +544,7 @@ function updateRank(player,p){
   const old=Math.max(0,Math.min(6,Number(p.rank)||0));
   const next=currentRank(p);const gained=Math.max(0,next-old);p.rank=next;
   p.maxMana=RANKS[p.rank].mana+(p.schools.soulweaving||0)*22;p.mana=Math.min(p.maxMana,p.mana);
-  if(gained>0)p.schoolPoints+=gained;
+  if(gained>0)p.schoolPoints=Math.min(6,Math.max(0,Number(p.schoolPoints)||0)+gained);
   const saved=saveProfile(player,p);
   if(saved&&gained>0){try{say(player,`Rank advanced to §d${RANKS[p.rank].name}§r. You gained ${gained} School Point${gained===1?"":"s"}.`);}catch(e){console.warn(`[Gravebound] rank-up notification failed after commit: ${e}`);}}
   return saved;
@@ -646,12 +650,13 @@ function addSoul(player,kind,amount=1,source="unknown",origin=null,originDimensi
   // the final journal contains only this batch, so do not allocate discarded history.
   const recordCount=Math.min(120,rewardCount);
   if(rewardCount>=120)p.soulRecords=[];
-  p.souls[kind]=(p.souls[kind]||0)+rewardCount;
-  p.xp+=rewardCount*(kind==="sovereign"?30:kind==="ancient"?16:kind==="void"?14:9);
+  p.souls[kind]=Math.min(Number.MAX_SAFE_INTEGER,(Number(p.souls[kind])||0)+rewardCount);
+  p.xp=Math.min(Number.MAX_SAFE_INTEGER,(Number(p.xp)||0)+rewardCount*(kind==="sovereign"?30:kind==="ancient"?16:kind==="void"?14:9));
   for(let i=0;i<recordCount;i++){
     const potential=Math.min(5,Math.max(1,q[1]+(Math.random()<0.2?1:0)));
     p.soulRecords.push({kind,quality:q[0],potential,trait:traits[Math.floor(Math.random()*traits.length)],source:String(source).slice(0,64),stamp:Date.now()});
   }
+  while(p.soulRecords.length>120)p.soulRecords.shift();
   if(offlineReceipt&&offlineReceipt.kind===kind&&Number.isSafeInteger(offlineReceipt.total)&&offlineReceipt.total>=0){
     if(!p.offlineKillCreditAck||typeof p.offlineKillCreditAck!=="object"||Array.isArray(p.offlineKillCreditAck))p.offlineKillCreditAck={};
     p.offlineKillCreditAck[kind]=Math.max(0,offlineReceipt.total);
@@ -2206,6 +2211,8 @@ function updateHuntingSquads(){
   let targets=[];try{targets=player.dimension.getEntities({location:player.location,maxDistance:56});}catch{continue;}
   const prey=new Set(hunt.prey||[]);
   for(const target of targets){try{if(!target.isValid||target.typeId==="minecraft:player"||target.hasTag("gb_owned")||!prey.has(target.typeId)||!target.getComponent("minecraft:health"))continue;
+   const claimOwner=String(target.getDynamicProperty("gravebound:hunt_owner")||""),claimUntil=Number(target.getDynamicProperty("gravebound:hunt_prey_until")||0);
+   if(target.hasTag("gb_hunt_prey")&&claimOwner&&claimOwner!==String(player.id)&&claimUntil>now)continue;
    if(!snapshotHuntDrops(target)){try{target.removeTag("gb_hunt_prey");target.setDynamicProperty("gravebound:hunt_owner",undefined);}catch{}continue;}
    target.setDynamicProperty(focusUntilProperty(String(player.id)),now+100);target.setDynamicProperty(focusManualProperty(String(player.id)),now+100);
    target.setDynamicProperty("gravebound:hunt_owner",String(player.id));target.setDynamicProperty("gravebound:hunt_prey_until",now+100);target.addTag("gb_hunt_prey");
