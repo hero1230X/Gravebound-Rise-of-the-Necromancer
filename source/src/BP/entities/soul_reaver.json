@@ -596,6 +596,66 @@
             "gravebound:legendary_riftblade"
           ]
         }
+      },
+      "gravebound:appearance_champion_stalker": {
+        "remove": {
+          "component_groups": [
+            "gravebound:champion_veil_stalker",
+            "gravebound:champion_riftblade",
+            "gravebound:legendary_veil_stalker",
+            "gravebound:legendary_riftblade"
+          ]
+        },
+        "add": {
+          "component_groups": [
+            "gravebound:champion_veil_stalker"
+          ]
+        }
+      },
+      "gravebound:appearance_champion_": {
+        "remove": {
+          "component_groups": [
+            "gravebound:champion_veil_stalker",
+            "gravebound:champion_riftblade",
+            "gravebound:legendary_veil_stalker",
+            "gravebound:legendary_riftblade"
+          ]
+        },
+        "add": {
+          "component_groups": [
+            "gravebound:champion_riftblade"
+          ]
+        }
+      },
+      "gravebound:appearance_legendary_stalker": {
+        "remove": {
+          "component_groups": [
+            "gravebound:champion_veil_stalker",
+            "gravebound:champion_riftblade",
+            "gravebound:legendary_veil_stalker",
+            "gravebound:legendary_riftblade"
+          ]
+        },
+        "add": {
+          "component_groups": [
+            "gravebound:legendary_veil_stalker"
+          ]
+        }
+      },
+      "gravebound:appearance_legendary_": {
+        "remove": {
+          "component_groups": [
+            "gravebound:champion_veil_stalker",
+            "gravebound:champion_riftblade",
+            "gravebound:legendary_veil_stalker",
+            "gravebound:legendary_riftblade"
+          ]
+        },
+        "add": {
+          "component_groups": [
+            "gravebound:legendary_riftblade"
+          ]
+        }
       }
     }
   }
