@@ -27,6 +27,6 @@ Automated validation covers source tests, JavaScript syntax, resource-pack invar
 - Loaded soul balances, school levels, and XP are normalized to finite, non-negative numeric values before profile use.
 - School mastery decrements its School Point only as part of a profile snapshot/commit/rollback flow; it reports success only after the save succeeds.
 - Hunting loot capture takes a pre-kill item snapshot before marking prey. The snapshot cache is bounded to 256 entities, hunt claims expire, and a claim is accepted only when the attacking owned hunting unit belongs to the recorded owner.
-- Hunting-drop credits are saved before physical item cleanup. Failed cleanup is detected and the corresponding stored credit is rolled back when the subsequent profile write succeeds; a failure of that rollback is logged and remains a reconciliation edge case rather than being described as atomic across world entities and player data.
+- Hunting-drop transfer is fail-closed: physical item removal/reduction is verified before the chest balance is committed. Cleanup failures create no chest credit and attempt to restore every affected world item. If the profile commit fails, the previous profile is restored and physical drops are recreated or reset; failed restoration is logged rather than risking a duplicate chest credit.
 - Regression tests cover bounded batches, numeric normalization, School Point rollback, pre-kill snapshots, cache limits, owner matching, stale claims, and item-cleanup rollback.
 
