@@ -47,7 +47,11 @@
         "evolution_corrupted_ascendant": "geometry.gravebound.ashen_revenant_evolution_corrupted_ascendant",
         "evolution_spectral_exalted": "geometry.gravebound.ashen_revenant_evolution_spectral_exalted",
         "evolution_royal_exalted": "geometry.gravebound.ashen_revenant_evolution_royal_exalted",
-        "evolution_corrupted_exalted": "geometry.gravebound.ashen_revenant_evolution_corrupted_exalted"
+        "evolution_corrupted_exalted": "geometry.gravebound.ashen_revenant_evolution_corrupted_exalted",
+        "champion_harbinger": "geometry.gravebound.ashen_revenant_champion_bastion",
+        "legendary_harbinger": "geometry.gravebound.ashen_revenant_legendary_bastion",
+        "champion_plague_oracle": "geometry.gravebound.ashen_revenant_champion_grave_sentinel",
+        "legendary_plague_oracle": "geometry.gravebound.ashen_revenant_legendary_grave_sentinel"
       },
       "render_controllers": [
         "controller.render.gravebound",
