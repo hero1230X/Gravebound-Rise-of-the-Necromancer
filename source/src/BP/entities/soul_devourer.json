@@ -166,6 +166,30 @@
           "value": 41
         }
       },
+      "gravebound:champion_ravager": {
+        "minecraft:health": {"value": 157, "max": 157},
+        "minecraft:attack": {"damage": 19},
+        "minecraft:movement": {"value": 0.292},
+        "minecraft:variant": {"value": 10}
+      },
+      "gravebound:champion_oathbreaker": {
+        "minecraft:health": {"value": 157, "max": 157},
+        "minecraft:attack": {"damage": 19},
+        "minecraft:movement": {"value": 0.292},
+        "minecraft:variant": {"value": 11}
+      },
+      "gravebound:legendary_ravager": {
+        "minecraft:health": {"value": 211, "max": 211},
+        "minecraft:attack": {"damage": 24},
+        "minecraft:movement": {"value": 0.308},
+        "minecraft:variant": {"value": 30}
+      },
+      "gravebound:legendary_oathbreaker": {
+        "minecraft:health": {"value": 211, "max": 211},
+        "minecraft:attack": {"damage": 24},
+        "minecraft:movement": {"value": 0.308},
+        "minecraft:variant": {"value": 31}
+      },
       "gravebound:follow_owner": {
         "minecraft:behavior.follow_owner": {
           "priority": 4,
@@ -492,6 +516,22 @@
             "gravebound:legendary_plague_oracle"
           ]
         }
+      },
+      "gravebound:appearance_champion_ravager": {
+        "remove": {"component_groups": ["gravebound:elite", "gravebound:champion", "gravebound:legendary", "gravebound:champion_harbinger", "gravebound:legendary_harbinger", "gravebound:champion_plague_oracle", "gravebound:legendary_plague_oracle", "gravebound:champion_ravager", "gravebound:champion_oathbreaker", "gravebound:legendary_ravager", "gravebound:legendary_oathbreaker"]},
+        "add": {"component_groups": ["gravebound:champion_ravager"]}
+      },
+      "gravebound:appearance_champion_oathbreaker": {
+        "remove": {"component_groups": ["gravebound:elite", "gravebound:champion", "gravebound:legendary", "gravebound:champion_harbinger", "gravebound:legendary_harbinger", "gravebound:champion_plague_oracle", "gravebound:legendary_plague_oracle", "gravebound:champion_ravager", "gravebound:champion_oathbreaker", "gravebound:legendary_ravager", "gravebound:legendary_oathbreaker"]},
+        "add": {"component_groups": ["gravebound:champion_oathbreaker"]}
+      },
+      "gravebound:appearance_legendary_ravager": {
+        "remove": {"component_groups": ["gravebound:elite", "gravebound:champion", "gravebound:legendary", "gravebound:champion_harbinger", "gravebound:legendary_harbinger", "gravebound:champion_plague_oracle", "gravebound:legendary_plague_oracle", "gravebound:champion_ravager", "gravebound:champion_oathbreaker", "gravebound:legendary_ravager", "gravebound:legendary_oathbreaker"]},
+        "add": {"component_groups": ["gravebound:legendary_ravager"]}
+      },
+      "gravebound:appearance_legendary_oathbreaker": {
+        "remove": {"component_groups": ["gravebound:elite", "gravebound:champion", "gravebound:legendary", "gravebound:champion_harbinger", "gravebound:legendary_harbinger", "gravebound:champion_plague_oracle", "gravebound:legendary_plague_oracle", "gravebound:champion_ravager", "gravebound:champion_oathbreaker", "gravebound:legendary_ravager", "gravebound:legendary_oathbreaker"]},
+        "add": {"component_groups": ["gravebound:legendary_oathbreaker"]}
       },
       "gravebound:enable_follow_owner": {
         "add": {
