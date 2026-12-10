@@ -2816,8 +2816,14 @@ function findSpellTarget(player,range=24){
 }
 function spellCooldownReady(player,spell,commit=true){
   let timers={};try{timers=JSON.parse(player.getDynamicProperty("gravebound:spell_timers")||"{}");}catch{}
-  const now=Date.now();if(Number(timers[spell.id]||0)>now){say(player,`${spell.name} is recharging.`);return false;}
-  if(commit){timers[spell.id]=now+spell.cooldown;try{player.setDynamicProperty("gravebound:spell_timers",JSON.stringify(timers));}catch{}}
+  const now=Date.now();if(Number(timers[spell.id]||0)>now){say(player,spell.name+" is recharging.");return false;}
+  if(commit){
+    timers[spell.id]=now+spell.cooldown;
+    try{
+      const encoded=JSON.stringify(timers);player.setDynamicProperty("gravebound:spell_timers",encoded);
+      if(player.getDynamicProperty("gravebound:spell_timers")!==encoded)throw new Error("spell cooldown read-back mismatch");
+    }catch(e){console.warn("[Gravebound] spell cooldown commit failed: "+e);say(player,"The spell cooldown could not be secured. The cast was cancelled.");return false;}
+  }
   return true;
 }
 function castSpell(player,id){
@@ -2850,6 +2856,13 @@ function castSpell(player,id){
   if(!saveProfile(player,p)){
     p.mana=manaBefore;
     say(player,"The Soul Ledger could not save the mana cost. The spell was cancelled.");
+    return;
+  }
+  // Secure the cooldown before any irreversible spell effect. If this commit
+  // fails, restore the already-debited mana and abort the cast.
+  if(!spellCooldownReady(player,spell,true)){
+    p.mana=manaBefore;
+    if(!saveProfile(player,p))say(player,"The cast was cancelled, but the mana refund could not be saved. No spell effects were applied.");
     return;
   }
   const dim=player.dimension,origin={x:player.location.x,y:player.location.y+1,z:player.location.z};
@@ -2887,14 +2900,11 @@ function castSpell(player,id){
       for(const victim of victims.slice(0,15)){try{victim.applyDamage(30,{cause:"magic",damagingEntity:player});victim.addEffect("slowness",90,{amplifier:1,showParticles:false});}catch{}}
       soundFX(dim,"spell_impact",center,1,0.48);say(player,`Soulstorm struck ${Math.min(victims.length+1,16)} hostiles.`);
     }
-    // Commit the cooldown only after the complete spell path resolves successfully.
-    spellCooldownReady(player,spell,true);saveProfile(player,p);
+    // Mana and cooldown are already durable. Bedrock world effects cannot be
+    // atomically rolled back if a later step throws, so the cost remains committed.
   }catch(e){
-    // A target can despawn or a dimension operation can fail between selection and impact.
-    // Do not charge the player for an effect that did not complete.
-    p.mana=Math.min(p.maxMana,manaBefore);saveProfile(player,p);
-    say(player,`The spell faltered and its mana was restored: ${String(e).slice(0,100)}.`);
-    console.warn(`[Gravebound] spell ${id}: ${e}`);
+    say(player,"The spell was interrupted after its cost and cooldown were committed. No refund was issued because partial effects may already have occurred: "+String(e).slice(0,100)+".");
+    console.warn("[Gravebound] spell "+id+": "+e);
   }
 }
 function openSpellCodex(player){
