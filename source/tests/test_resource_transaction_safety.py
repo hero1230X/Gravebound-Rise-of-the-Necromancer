@@ -150,3 +150,14 @@ def test_hunting_kill_credit_must_match_the_attacking_legions_owner():
     death = _function_body(source, "world.afterEvents.entityDie.subscribe(event=>{", "function focusUntilProperty(")
     assert 'const killerOwner=String(killer?.getDynamicProperty?.("gravebound:owner")||"");' in death
     assert "killerOwner===huntOwner" in death
+def test_partial_item_delivery_never_reports_failure_after_inventory_mutation():
+    source = (ROOT / "src/BP/scripts/main.js").read_text(encoding="utf-8")
+    body = _function_body(source, "function give(", "function countItem(")
+    assert "const requested=Math.max(1,Math.floor(Number(count)||1))" in body
+    assert "before=countItem(player,id)" in body
+    assert "delivered=Math.max(0,countItem(player,id)-before)" in body
+    assert "if(delivered>0)" in body
+    assert "return true;" in body[body.index("if(delivered>0)"): ]
+    assert "return false;" in body
+    assert "No resource refund was issued for an item already placed in your inventory." in body
+
