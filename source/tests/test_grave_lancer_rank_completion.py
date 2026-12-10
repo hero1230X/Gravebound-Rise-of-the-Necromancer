@@ -16,7 +16,7 @@ def read(path):
 
 def extract_function(name):
     start = MAIN.index(f"function {name}(")
-    end = MAIN.find("\\nfunction ", start + 1)
+    end = MAIN.find("\nfunction ", start + 1)
     return MAIN[start:] if end < 0 else MAIN[start:end]
 
 
