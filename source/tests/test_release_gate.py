@@ -120,7 +120,7 @@ def test_release_gate_rejects_empty_animation_bone_map():
     animation = next(v for v in data["animations"].values() if v.get("bones"))
     animation["bones"] = {}
     files[path] = json.dumps(data).encode()
-    with pytest.raises(GateError, match="ANIMATION DOES NOT TOUCH ANY ENTITY RIG BONE"):
+    with pytest.raises(GateError, match="ANIMATION HAS NO BONES"):
         audit_source_files(files, (2, 42, 29))
 
 
