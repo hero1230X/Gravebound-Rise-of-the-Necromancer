@@ -188,10 +188,10 @@ def test_take_item_validates_positive_amount_and_rolls_back_partial_inventory_mu
     body = _function_body(source, "function takeItem(", "function give(")
     assert "if(!Number.isFinite(requested)||requested<=0" in body
     assert "const before=[];let available=0;" in body
-    assert "container.setItem(slot,take<stack.amount?new ItemStack(id,stack.amount-take):undefined);" in body
+    assert "const remainder=stack.clone();remainder.amount=stack.amount-take;" in body
     assert "for(let slot=0;slot<before.length;slot++)try{container.setItem(slot,before[slot]);}" in body
     assert "inventory removal read-back mismatch" in body
-    assert "rollback "+(restored?\"verified\":\"could not be verified\")" in body
+    assert 'rollback "+(restored?"verified":"could not be verified")' in body
 
 def test_spell_timer_entries_must_be_finite_nonnegative_numbers():
     source = (ROOT / "src/BP/scripts/main.js").read_text(encoding="utf-8")
