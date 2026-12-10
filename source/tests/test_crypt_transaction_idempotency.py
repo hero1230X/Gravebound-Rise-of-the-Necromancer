@@ -29,13 +29,29 @@ def test_crypt_warden_spawn_reconciles_existing_warden_by_site_id():
     assert "prevents duplicate spawns" in body
 
 
-def test_crypt_completion_must_persist_before_chest_or_player_rewards():
+def test_crypt_completion_persists_reward_recipients_before_chest_or_player_rewards():
     source = (ROOT / "src/BP/scripts/main.js").read_text(encoding="utf-8")
     body = _body(source, "function completeCryptSite(", "function nearestPlayerInDimensionSafe(")
+    assert "site.rewardPending=Array.from(new Set(" in body
+    assert body.index("site.rewardPending=Array.from") < body.index("if(!saveCryptLedger(ledger))")
     assert body.index("if(!saveCryptLedger(ledger))") < body.index("fillCryptLootChest(dead.dimension,site)")
-    assert "crypt completion cancelled because the site ledger could not be saved" in body
-    assert "return false;" in body
-    assert body.index("site.lootFilled=fillCryptLootChest") < body.index("const party=world.getAllPlayers()")
+    assert "crypt completion cancelled because its reward queue could not be saved" in body
+    assert "processPendingCryptCompletionRewards(player)" in body
+
+
+def test_crypt_rewards_are_profile_receipted_and_retryable_after_rejoin():
+    source = (ROOT / "src/BP/scripts/main.js").read_text(encoding="utf-8")
+    grant = _body(source, "function grantCryptCompletionReward(", "function processPendingCryptCompletionRewards(")
+    pending = _body(source, "function processPendingCryptCompletionRewards(", "function completeCryptSite(")
+    spawn = _body(source, "world.afterEvents.playerSpawn.subscribe(event=>{", "function focusUntilProperty(")
+    assert "profile.cryptRewardClaims.includes(site.id)" in grant
+    assert "profile.cryptRewardClaims.push(site.id)" in grant
+    assert "if(!updateRank(player,profile))" in grant
+    assert "restoreProfileState(profile,profileBefore)" in grant
+    assert pending.index("if(!grantCryptCompletionReward(player,site))continue;") < pending.index("site.rewardPending=site.rewardPending.filter")
+    assert "processPendingCryptCompletionRewards(player)" in spawn
+    prune = _body(source, "function saveCryptLedger(", "function generateCryptSite(")
+    assert "x.cleared&&!(Array.isArray(x.rewardPending)&&x.rewardPending.length)" in prune
 
 
 def test_partially_configured_crypt_entity_is_removed_when_setup_fails():
