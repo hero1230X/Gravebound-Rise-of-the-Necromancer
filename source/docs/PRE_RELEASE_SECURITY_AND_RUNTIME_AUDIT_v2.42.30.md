@@ -30,3 +30,7 @@ Automated validation covers source tests, JavaScript syntax, resource-pack invar
 - Hunting-drop transfer is fail-closed: physical item removal/reduction is verified before the chest balance is committed. Cleanup failures create no chest credit and attempt to restore every affected world item. If the profile commit fails, the previous profile is restored and physical drops are recreated or reset; failed restoration is logged rather than risking a duplicate chest credit.
 - Regression tests cover bounded batches, numeric normalization, School Point rollback, pre-kill snapshots, cache limits, owner matching, stale claims, and item-cleanup rollback.
 
+
+## Additional profile integrity control
+
+- A malformed, non-object, or unreadable player profile is quarantined instead of silently replaced with a fresh profile. Profile writes are blocked while quarantined, preserving the original dynamic-property value. An explicit operator reset is the only path that clears quarantine, and the reset is reported as successful only after the new profile is saved.
