@@ -102,6 +102,8 @@ def manifest_summary(bp_manifest, rp_manifest):
 
 
 def main():
+    if not list((RP / "models" / "entity").glob("*.geo.json")):
+        raise SystemExit("No creature geometry installed: clean model rebuild is in progress; packaging is blocked.")
     prepare_source(ROOT)
     from release_gate import audit_archive
     paint_thrall_texture_atlases(RP)
@@ -129,6 +131,9 @@ def main():
         for key, rel in d.get("textures", {}).items():
             if not (RP / (rel + ".png")).is_file():
                 raise SystemExit(f"Missing texture {key}: {rel} ({p.name})")
+        geometry_map = d.get("geometry", {})
+        if not geometry_map:
+            raise SystemExit(f"Missing rebuilt geometry mapping: {p.name}")
         geo_ids = set()
         for gp in (RP / "models" / "entity").glob("*.json"):
             for g in load(gp).get("minecraft:geometry", []):
