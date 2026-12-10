@@ -108,7 +108,7 @@ def test_plague_hierophant_species_pulses_and_shared_owner_progression():
     assert 't.addEffect("poison",legendary?190:145,{amplifier:legendary?1:0,showParticles:false})' in ascended
     assert 't.addEffect("weakness",150,{amplifier:1,showParticles:false})' in ascended
     assert 't.addEffect("slowness",110,{amplifier:1,showParticles:false})' in ascended
-    assert "function resolveDamageSourceEntity(source)" in main
+    assert "function resolveDamageSourceEntity(source,projectile)" in main
     assert "buildNecromancerKillCredit(dead)" in main
     assert "grantNecromancerKillProgress(ownerPlayer,credit)" in main
     assert "queueOfflineNecromancerKillCredit(ownerId,credit)" in main
