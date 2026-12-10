@@ -70,12 +70,15 @@ Avoid redundant units that differ only in damage, health, weapon size, or colour
 
 ## Progression and evolution
 Progression has two independent axes:
-1. Rank: Standard → Elite → Champion → Legendary. Rank expresses power and craftsmanship.
-2. Aspect: unbound/base → one chosen magical aspect where the creature supports it. Aspects are not assumed to be available to every creature.
+1. **Base unlock rank:** Initiate → Adept → Ascendant → Exalted → Sovereign. This determines when a creature becomes unlockable and its starting complexity/power budget. It does not change through battle.
+2. **Battle evolution rank:** Common → Advanced → Elite → Champion → Legendary. This is the strength progression gained through battle. Mythic is not a rank and must not appear in the evolution ladder.
+3. **Magical aspect:** a separate optional visual expression where the creature supports it. Aspects are not assumed to be available to every creature and must not be confused with battle-evolution rank.
 
-Evolution must preserve the creature's core silhouette and recognisability while introducing a meaningful structural change: new mantle, altered limb profile, expanded crest, changed wing/fin structure, floating relics, armour architecture, or a transformed magic organ. Never make a higher rank a different unrelated creature.
+Creature-specific stage titles may differ from the global battle ranks. For Bone Guard, the visual sequence is Bone Guard → Bone Captain → Bone Knight → Bone Champion → Bone General, corresponding respectively to Common → Advanced → Elite → Champion → Legendary. These titles describe visual evolution of one underlying entity, not five separate summonable entities.
 
-Base units remain readable and comparatively restrained. Elite introduces refinement; Champion introduces a strong signature upgrade; Legendary adds a memorable but controlled transformation. Keep effects economical on mobile.
+Evolution must preserve the creature's core anatomy, role and recognisability while introducing a meaningful structural change: a new mantle, altered armour architecture, expanded crest, changed limb profile, floating relics, or a transformed magic organ. Never make a higher rank a different unrelated creature.
+
+Common is restrained and recruitable; Advanced improves field equipment and discipline; Elite introduces a complete specialist silhouette; Champion introduces a major physical and magical signature upgrade; Legendary adds a memorable command-level transformation. Keep effects economical on mobile.
 
 ## Minecraft Bedrock production rules
 - Build for Bedrock geometry and animation constraints, not desktop-only assumptions.
