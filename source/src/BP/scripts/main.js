@@ -2379,8 +2379,10 @@ function openLichdom(player){
 }
 function buildStructure(player,index){
   if(!Number.isInteger(index)||index<0||index>=STRUCTURES.length){say(player,"Unknown gravework design.");return;}
-  const p=getProfile(player);if((p.graveworks||[]).length>=12){const archive=p.graveworks.findIndex(x=>x.cleared);if(archive>=0)p.graveworks.splice(archive,1);else{say(player,"Your Grave Ledger already holds twelve active trials. Complete a site before founding another.");return;}}
-  const d=player.dimension;const cx=Math.floor(player.location.x)+5,cy=Math.floor(player.location.y)-1,cz=Math.floor(player.location.z)+5;const placed=[];
+  const p=getProfile(player);let profileBefore;
+  try{profileBefore=snapshotProfileState(p);}catch{say(player,"The Soul Ledger could not be read safely. Construction was cancelled.");return false;}
+  if((p.graveworks||[]).length>=12){const archive=p.graveworks.findIndex(x=>x.cleared);if(archive>=0)p.graveworks.splice(archive,1);else{say(player,"Your Grave Ledger already holds twelve active trials. Complete a site before founding another.");return;}}
+  const d=player.dimension;const cx=Math.floor(player.location.x)+5,cy=Math.floor(player.location.y)-1,cz=Math.floor(player.location.z)+5;const placed=[],spawned=[];
   const set=(x,y,z,t)=>{const b=d.getBlock({x,y,z});if(!b)throw new Error("A required block position is not loaded.");placed.push({x,y,z,typeId:b.typeId});b.setType(t);};
   const ring=(r,y,t)=>{for(let x=-r;x<=r;x++)for(let z=-r;z<=r;z++)if(Math.max(Math.abs(x),Math.abs(z))===r)set(cx+x,cy+y,cz+z,t);};
   const radius=index===4?6:index===1?6:index===2?4:index===3?5:4;
@@ -2486,6 +2488,7 @@ function buildStructure(player,index){
       try{
         const angle=(Math.PI*2*i)/guardianCount;const rSpawn=index===4?8:radius+1;
         const e=d.spawnEntity(guardian,{x:cx+Math.cos(angle)*rSpawn,y:cy+1,z:cz+Math.sin(angle)*rSpawn});
+        spawned.push(e);
         e.addTag("gb_structure_guardian");e.addTag("gb_site_encounter");e.addTag(siteMark);e.addTag("gb_hunt_member");
         e.setDynamicProperty("gravebound:site_id",siteId);e.setDynamicProperty("gravebound:site_owner",player.id);
         e.setDynamicProperty("gravebound:hunt_pack",`site_${siteId}`);e.setDynamicProperty("gravebound:hunt_role",huntRoleForType(e.typeId));
@@ -2494,11 +2497,14 @@ function buildStructure(player,index){
       }catch{}
     }
     p.graveworks.push({id:siteId,structure:index,dimension:d.id,x:cx+0.5,y:cy+1,z:cz+0.5,wave:1,pendingAt:0,cleared:false,createdAt:world.getAbsoluteTime()});
-    p.structureCount++;saveProfile(player,p);
+    p.structureCount++;
+    if(!saveProfile(player,p))throw new Error("The Soul Ledger could not save this gravework.");
     say(player,`${STRUCTURES[index]} raised. Its first wardens have awakened. Three escalating trials now guard the site.`);
   }catch(e){
+    for(const entity of spawned){try{entity.remove();}catch{}}
     for(let i=placed.length-1;i>=0;i--){const old=placed[i];try{d.getBlock({x:old.x,y:old.y,z:old.z})?.setType(old.typeId);}catch{}}
-    refund(p,tx);saveProfile(player,p);say(player,`Construction failed; restoration was attempted and mana/souls were refunded. ${String(e).slice(0,100)}`);
+    restoreProfileState(p,profileBefore);saveProfile(player,p);
+    say(player,`Construction failed; placed blocks and guardians were removed and mana/souls were refunded. ${String(e).slice(0,100)}`);
   }
 }
 function openStructures(player){
