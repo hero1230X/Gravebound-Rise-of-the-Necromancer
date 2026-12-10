@@ -192,3 +192,12 @@ def test_take_item_validates_positive_amount_and_rolls_back_partial_inventory_mu
     assert "for(let slot=0;slot<before.length;slot++)try{container.setItem(slot,before[slot]);}" in body
     assert "inventory removal read-back mismatch" in body
     assert "rollback "+(restored?\"verified\":\"could not be verified\")" in body
+
+def test_spell_timer_entries_must_be_finite_nonnegative_numbers():
+    source = (ROOT / "src/BP/scripts/main.js").read_text(encoding="utf-8")
+    cooldown = _function_body(source, "function spellCooldownReady(", "function castSpell(")
+    assert "for(const [key,value] of Object.entries(timers))" in cooldown
+    assert 'typeof value!=="number"' in cooldown
+    assert "!Number.isFinite(value)" in cooldown
+    assert "value<0" in cooldown
+    assert "spell timer entry is invalid" in cooldown
