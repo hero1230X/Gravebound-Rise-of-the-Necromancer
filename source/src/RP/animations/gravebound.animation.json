@@ -15273,6 +15273,25 @@
           }
         }
       }
+    },
+    "animation.gravebound.grave_arcanist.champion_mote": {
+      "loop": true,
+      "animation_length": 1.2,
+      "particle_effects": {
+        "0.1": { "effect": "grave_arcanist_champion_mote", "locator": "grave_arcanist_core" },
+        "0.55": { "effect": "grave_arcanist_champion_mote", "locator": "grave_arcanist_core" },
+        "1.0": { "effect": "grave_arcanist_champion_mote", "locator": "grave_arcanist_core" }
+      }
+    },
+    "animation.gravebound.grave_arcanist.legendary_sigil": {
+      "loop": true,
+      "animation_length": 1.6,
+      "particle_effects": {
+        "0.1": { "effect": "grave_arcanist_legendary_sigil", "locator": "grave_arcanist_sigil" },
+        "0.5": { "effect": "grave_arcanist_legendary_sigil", "locator": "grave_arcanist_sigil" },
+        "0.9": { "effect": "grave_arcanist_legendary_sigil", "locator": "grave_arcanist_sigil" },
+        "1.3": { "effect": "grave_arcanist_legendary_sigil", "locator": "grave_arcanist_sigil" }
+      }
     }
   }
 }

@@ -2394,6 +2394,11 @@
             27.0,
             -6.0
           ],
+          "locators": {
+            "grave_arcanist_core": {
+              "offset": [0, 0, 0]
+            }
+          },
           "cubes": [
             {
               "origin": [
@@ -2797,6 +2802,11 @@
             44.0,
             3.0
           ],
+          "locators": {
+            "grave_arcanist_sigil": {
+              "offset": [0, 0, 0]
+            }
+          },
           "cubes": [
             {
               "origin": [
@@ -5774,6 +5784,11 @@
             27.0,
             -6.0
           ],
+          "locators": {
+            "grave_arcanist_core": {
+              "offset": [0, 0, 0]
+            }
+          },
           "cubes": [
             {
               "origin": [
@@ -6177,6 +6192,11 @@
             44.0,
             3.0
           ],
+          "locators": {
+            "grave_arcanist_sigil": {
+              "offset": [0, 0, 0]
+            }
+          },
           "cubes": [
             {
               "origin": [
@@ -9070,6 +9090,11 @@
             27.0,
             -6.0
           ],
+          "locators": {
+            "grave_arcanist_core": {
+              "offset": [0, 0, 0]
+            }
+          },
           "cubes": [
             {
               "origin": [
@@ -9473,6 +9498,11 @@
             44.0,
             3.0
           ],
+          "locators": {
+            "grave_arcanist_sigil": {
+              "offset": [0, 0, 0]
+            }
+          },
           "cubes": [
             {
               "origin": [
@@ -12198,6 +12228,11 @@
             27.0,
             -6.0
           ],
+          "locators": {
+            "grave_arcanist_core": {
+              "offset": [0, 0, 0]
+            }
+          },
           "cubes": [
             {
               "origin": [
@@ -12601,6 +12636,11 @@
             44.0,
             3.0
           ],
+          "locators": {
+            "grave_arcanist_sigil": {
+              "offset": [0, 0, 0]
+            }
+          },
           "cubes": [
             {
               "origin": [
@@ -15662,6 +15702,11 @@
             27.0,
             -6.0
           ],
+          "locators": {
+            "grave_arcanist_core": {
+              "offset": [0, 0, 0]
+            }
+          },
           "cubes": [
             {
               "origin": [
@@ -16065,6 +16110,11 @@
             44.0,
             3.0
           ],
+          "locators": {
+            "grave_arcanist_sigil": {
+              "offset": [0, 0, 0]
+            }
+          },
           "cubes": [
             {
               "origin": [
@@ -19285,6 +19335,11 @@
             27.0,
             -6.0
           ],
+          "locators": {
+            "grave_arcanist_core": {
+              "offset": [0, 0, 0]
+            }
+          },
           "cubes": [
             {
               "origin": [
@@ -19688,6 +19743,11 @@
             44.0,
             3.0
           ],
+          "locators": {
+            "grave_arcanist_sigil": {
+              "offset": [0, 0, 0]
+            }
+          },
           "cubes": [
             {
               "origin": [
@@ -22740,6 +22800,11 @@
             27.0,
             -6.0
           ],
+          "locators": {
+            "grave_arcanist_core": {
+              "offset": [0, 0, 0]
+            }
+          },
           "cubes": [
             {
               "origin": [
@@ -23143,6 +23208,11 @@
             44.0,
             3.0
           ],
+          "locators": {
+            "grave_arcanist_sigil": {
+              "offset": [0, 0, 0]
+            }
+          },
           "cubes": [
             {
               "origin": [
