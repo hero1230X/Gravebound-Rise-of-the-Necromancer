@@ -1,5 +1,6 @@
 """Dread Cavalier rank completion and shared owned-kill progression regressions."""
 import json
+import math
 import re
 from pathlib import Path
 
@@ -46,7 +47,7 @@ def test_dread_cavalier_rank_and_doctrine_stats():
         group = entity["components"] if name == "base" else groups[name]
         assert group["minecraft:health"]["value"] == health
         assert group["minecraft:attack"]["damage"] == attack
-        assert group["minecraft:movement"]["value"] == speed
+        assert math.isclose(group["minecraft:movement"]["value"], speed, rel_tol=1e-9, abs_tol=1e-9)
         assert group.get("minecraft:variant", group.get("minecraft:mark_variant"))["value"] == variant
 
 
