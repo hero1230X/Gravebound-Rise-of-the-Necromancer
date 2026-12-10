@@ -42,8 +42,6 @@ jobs:
         run: python source/tools/prepare_v2_42_24.py --root source
       - name: Replace unsupported attack query with variable.attack_time
         run: python source/tools/prepare_v2_42_25.py --root source
-      - name: Paint the approved Skeletal Thrall material atlases
-        run: python source/tools/paint_thrall_texture_atlas.py --rp source/src/RP
       - name: Bump repaired security release to v2.42.26
         run: python source/tools/prepare_v2_42_26.py --root source
       - name: Enforce disciplined owned AI and prepare v2.42.27
