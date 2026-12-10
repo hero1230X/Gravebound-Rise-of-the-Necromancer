@@ -2905,6 +2905,9 @@ function spellCooldownReady(player,spell,commit=true){
       if(typeof raw!=="string")throw new Error("spell timer property is not a string");
       timers=JSON.parse(raw);
       if(!timers||typeof timers!=="object"||Array.isArray(timers))throw new Error("spell timer data must be an object");
+      for(const [key,value] of Object.entries(timers)){
+        if(!key||typeof value!=="number"||!Number.isFinite(value)||value<0)throw new Error("spell timer entry is invalid: "+key);
+      }
     }catch(e){console.warn("[Gravebound] spell timer data is invalid: "+e);say(player,"The spell ledger is damaged. No spell was cast, and the saved timer data was not overwritten.");return false;}
   }
   const now=Date.now();if(Number(timers[spell.id]||0)>now){say(player,spell.name+" is recharging.");return false;}
