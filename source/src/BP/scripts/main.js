@@ -2596,7 +2596,14 @@ function castSpell(player,id){
   }
   if(!spellCooldownReady(player,spell,false))return;
   const manaBefore=p.mana;
-  p.mana-=spell.mana;saveProfile(player,p);
+  p.mana-=spell.mana;
+  // Do not apply spell effects unless the mana debit is durable. Otherwise a
+  // failed player-profile write would allow a free cast.
+  if(!saveProfile(player,p)){
+    p.mana=manaBefore;
+    say(player,"The Soul Ledger could not save the mana cost. The spell was cancelled.");
+    return;
+  }
   const dim=player.dimension,origin={x:player.location.x,y:player.location.y+1,z:player.location.z};
   try{
     soundFX(dim,"spell_cast",origin,0.75,1.0);
