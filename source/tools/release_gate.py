@@ -131,7 +131,6 @@ SUPPORTED_QUERY_CONTEXTS = {
     "modified_move_speed": "entity",
     "variant": ("entity", "render_controllers"),
     "mark_variant": "render_controllers",
-    "mark_variant": "render_controllers",
 }
 QUERY_TOKEN = re.compile(r"\b(?:query|q)\.([A-Za-z_][A-Za-z0-9_]*)")
 ALIAS_TOKEN = re.compile(r"\b(Geometry|Texture|Material)\.([A-Za-z_][A-Za-z0-9_]*)")
