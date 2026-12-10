@@ -465,7 +465,7 @@ function recordExoticEncounterDiscovery(dead,killer){
     if(!dead)return false;
     const id=String(dead.typeId||"").split(":").pop();const rule=EXOTIC_ENCOUNTER_RULES[id];if(!rule||!dead.hasTag(rule.roleTag))return false;
     const siteId=String(dead.getDynamicProperty("gravebound:crypt_site_id")||"");if(!siteId)return false;
-    const site=getCryptLedger().sites.find(x=>x.id===siteId);if(!site||site.style!==rule.siteStyle)return false;
+    const ledger=getCryptLedger();if(!ledger)return false;const site=ledger.sites.find(x=>x.id===siteId);if(!site||site.style!==rule.siteStyle)return false;
     const source=resolveDamageSourceEntity(killer);let ownerId="";
     if(source?.typeId==="minecraft:player")ownerId=String(source.id);
     else if(source?.hasTag?.("gb_owned"))ownerId=String(source.getDynamicProperty("gravebound:owner")||"");
@@ -1462,6 +1462,7 @@ function openDossierDeeds(player){
 }
 function openCryptRecords(player){
   const p=getProfile(player),known=new Set(p.cryptDiscoveries||[]),ledger=getCryptLedger();
+  if(!ledger){say(player,"Crypt records are unavailable because the world ledger is quarantined. No crypt progress was changed.");return;}
   const sites=ledger.sites.filter(site=>known.has(site.id)).sort((a,b)=>(Number(b.createdAt)||0)-(Number(a.createdAt)||0));
   if(!sites.length){say(player,"No natural crypt has been entered into your personal discovery record yet. Explore the Overworld and approach a crypt entrance to record it.");return openDossierDeeds(player);}
   const labels=sites.slice(0,30).map((site,i)=>`${i+1}. ${site.name||CRYPT_STYLES[site.style]?.name||"Unknown Crypt"}\n§7${site.cleared?"§aWarden defeated / vault sealed":"§eUnsealed / threat remains"}§7 • ${site.dimension.replace("minecraft:","")}§r`);
@@ -1768,7 +1769,7 @@ function openAdminDiagnostics(admin){
     total+=entities.length;owned+=nOwned;bosses+=nBoss;wild+=nWild;trial+=nTrial;
     lines.push(`${d.id}: ${entities.length} Gravebound entities • ${nOwned} owned • ${nWild} wild • ${nTrial} trial guards`);
   }
-  const s=getAdminSettings();const cryptSites=getCryptLedger().sites;const cryptActive=cryptSites.filter(x=>!x.cleared).length;const cryptCleared=cryptSites.length-cryptActive;
+  const s=getAdminSettings();const cryptLedger=getCryptLedger();if(!cryptLedger){say(admin,"Crypt records are quarantined. World diagnostics cannot safely read them.");return openAdminConsole(admin);}const cryptSites=cryptLedger.sites;const cryptActive=cryptSites.filter(x=>!x.cleared).length;const cryptCleared=cryptSites.length-cryptActive;
   adminForm(admin,"ADMINISTRATION — WORLD DIAGNOSTICS",`§fLOADED ENTITY TOTALS§r\n${total} Gravebound entities\n${owned} owned legion entities • ${bosses} bound bosses\n${wild} wild hunting-party members • ${trial} gravework trial guards\n\n§fPERSISTENT WORLD SITES§r\n${cryptSites.length} natural crypt records • ${cryptActive} active • ${cryptCleared} sealed\n\n§fDIMENSION BREAKDOWN§r\n${lines.join("\n")}\n\n§fWORLD SETTINGS§r\nNatural parties ${s.naturalHunts?"ON":"OFF"} • Density ${s.naturalDensity}x\nNatural crypts ${s.naturalCrypts?"ON":"OFF"} • Density ${s.cryptDensity}x\nGravework trials ${s.graveworkTrials?"ON":"PAUSED"}\nBoss signatures ${s.bossSignatures?"ON":"OFF"}\n\n§8Entity counts include loaded entities only. Site records persist even when their chunks are unloaded.§r`,["Clear Wild Hunting Parties","Back to Administration"],i=>{
     if(i===0)confirmAdminClearWild(admin);else openAdminConsole(admin);
   });
@@ -2957,7 +2958,7 @@ system.beforeEvents.startup.subscribe(({itemComponentRegistry})=>{itemComponentR
 function handleSoulfallAltarInteraction(player,block){
   try{
     if(!player||!block||block.typeId!=="gravebound:soul_altar")return false;
-    const ledger=getCryptLedger();
+    const ledger=getCryptLedger();if(!ledger){say(player,"The Soulfall site ledger is unavailable. The altar was not activated.");return true;}
     const site=ledger.sites.find(x=>x.style===3&&!x.cleared&&!x.soulkeeperSummoned&&
       x.dimension===player.dimension.id&&block.location.x===x.x&&block.location.y===x.floorY+1&&block.location.z===x.z-1);
     if(!site)return false;
@@ -5058,6 +5059,7 @@ function updateGraveworkTrials(player,profile){
 // They are not claimed to be engine-level chunk-feature generation.
 // ─────────────────────────────────────────────────────────────────────────────
 const CRYPT_LEDGER_KEY = "gravebound:crypt_registry_v1";
+let CRYPT_LEDGER_QUARANTINED=false;
 const CRYPT_MAX_SITES = 36;
 const CRYPT_MAX_LEDGER_CHARS = 30000;
 const CRYPT_STYLES = [
@@ -5079,16 +5081,28 @@ const CRYPT_SURFACE_BLOCKS = new Set([
   "minecraft:clay","minecraft:moss_block"
 ]);
 function getCryptLedger(){
+  if(CRYPT_LEDGER_QUARANTINED)return null;
   try{
     const raw=world.getDynamicProperty(CRYPT_LEDGER_KEY);
-    if(typeof raw==="string"){
-      const data=JSON.parse(raw);
-      if(data&&Array.isArray(data.sites))return {version:1,sites:data.sites.filter(x=>x&&typeof x.id==="string")};
+    if(raw===undefined)return {version:1,sites:[]};
+    if(typeof raw!=="string"||raw.length>CRYPT_MAX_LEDGER_CHARS)throw new Error("crypt ledger property has an invalid type or exceeds the safe size");
+    const data=JSON.parse(raw);
+    if(!data||typeof data!=="object"||Array.isArray(data)||data.version!==1||!Array.isArray(data.sites))throw new Error("crypt ledger root/schema is invalid");
+    if(data.sites.length>CRYPT_MAX_SITES)throw new Error("crypt ledger contains more sites than the supported cap");
+    const ids=new Set();
+    for(const site of data.sites){
+      if(!site||typeof site!=="object"||Array.isArray(site)||typeof site.id!=="string"||!site.id.trim()||ids.has(site.id))throw new Error("crypt ledger contains an invalid or duplicate site record");
+      ids.add(site.id);
     }
-  }catch(e){console.warn(`[Gravebound] crypt ledger read: ${e}`);}
-  return {version:1,sites:[]};
+    return {version:1,sites:data.sites};
+  }catch(e){
+    CRYPT_LEDGER_QUARANTINED=true;
+    console.warn(`[Gravebound] crypt ledger quarantined; existing world data will not be replaced: ${e}`);
+    return null;
+  }
 }
 function saveCryptLedger(ledger){
+  if(CRYPT_LEDGER_QUARANTINED||!ledger||!Array.isArray(ledger.sites))return false;
   try{
     // World dynamic-property strings are capped at 32,767 bytes. Keep headroom for
     // schema growth and preserve every active dungeon; only sealed records may be pruned.
@@ -5100,8 +5114,14 @@ function saveCryptLedger(ledger){
       encoded=JSON.stringify({version:1,sites:ledger.sites});
     }
     if(encoded.length>CRYPT_MAX_LEDGER_CHARS)return false;
-    world.setDynamicProperty(CRYPT_LEDGER_KEY,encoded);return true;
-  }catch(e){console.warn(`[Gravebound] crypt ledger save: ${e}`);return false;}
+    world.setDynamicProperty(CRYPT_LEDGER_KEY,encoded);
+    if(world.getDynamicProperty(CRYPT_LEDGER_KEY)!==encoded)throw new Error("crypt ledger read-back did not match the committed value");
+    return true;
+  }catch(e){
+    CRYPT_LEDGER_QUARANTINED=true;
+    console.warn(`[Gravebound] crypt ledger save quarantined further world-ledger writes: ${e}`);
+    return false;
+  }
 }
 function ensureCryptLedgerCapacity(ledger){
   while(ledger.sites.length>=CRYPT_MAX_SITES){
@@ -5318,7 +5338,7 @@ function spawnCryptDefenders(dimension,site){
   spawnCryptEntity(dimension,site,style.guards[1],positions[2],style.guardRoles[1],0);
 }
 function spawnCryptWarden(site){
-  const ledger=getCryptLedger();const stored=ledger.sites.find(x=>x.id===site.id)||site;
+  const ledger=getCryptLedger();if(!ledger)return false;const stored=ledger.sites.find(x=>x.id===site.id)||site;
   if(stored.cleared||!stored.vaultUnlocked||stored.wardenSpawned)return false;
   let dimension;try{dimension=world.getDimension(stored.dimension);}catch{return false;}
   const style=CRYPT_STYLES[stored.style]||CRYPT_STYLES[0];const tier=stored.style===2?3:2;
@@ -5342,7 +5362,7 @@ function spawnCryptWarden(site){
   return true;
 }
 function generateNaturalCryptAt(dimension,cx,cz,surfaceY,styleIndex){
-  const ledger=getCryptLedger();const settings=getAdminSettings();
+  const ledger=getCryptLedger();if(!ledger)return null;const settings=getAdminSettings();
   if(dimension.id!=="minecraft:overworld")return null;
   const spacing= Math.round(270/Math.max(0.5,settings.cryptDensity));
   if(cryptNear(ledger,dimension.id,cx,cz,spacing)||!ensureCryptLedgerCapacity(ledger))return null;
@@ -5395,7 +5415,7 @@ function naturalCryptSpawn(){
 }
 function handleCryptGateInteraction(player,block){
   if(!block||block.typeId!=="minecraft:iron_bars")return false;
-  const loc=block.location;const ledger=getCryptLedger();
+  const loc=block.location;const ledger=getCryptLedger();if(!ledger){say(player,"Crypt records are unavailable. The gate remains sealed.");return true;}
   const site=ledger.sites.find(x=>!x.cleared&&!x.vaultUnlocked&&x.dimension===player.dimension.id&&x.lock&&x.lock.x===loc.x&&x.lock.y===loc.y&&x.lock.z===loc.z);
   if(!site)return false;
   if(countItem(player,"gravebound:grave_key")<1){say(player,"The reliquary gate is sealed. Find and defeat the keybearer in the outer nave.");return true;}
@@ -5409,7 +5429,7 @@ function handleCryptGateInteraction(player,block){
   return true;
 }
 function dropCryptKey(dead,killer){
-  const siteId=String(dead.getDynamicProperty("gravebound:crypt_site_id")||"");const ledger=getCryptLedger();const site=ledger.sites.find(x=>x.id===siteId);
+  const siteId=String(dead.getDynamicProperty("gravebound:crypt_site_id")||"");const ledger=getCryptLedger();if(!ledger)return;const site=ledger.sites.find(x=>x.id===siteId);
   if(!site||site.cleared||site.keyDropped)return;
   let recipient=killer&&killer.typeId==="minecraft:player"?killer:nearestPlayerInDimension(dead.dimension,dead.location,28);
   if(recipient){give(recipient,"gravebound:grave_key",1);say(recipient,`The crypt keybearer falls. A Grave Key has been recovered for ${site.name}'s sealed vault.`);site.keyDropped=true;saveCryptLedger(ledger);}
@@ -5464,7 +5484,7 @@ function grantCryptCompletionReward(player,site){
 }
 function processPendingCryptCompletionRewards(player){
   try{
-    const ledger=getCryptLedger();let changed=false,processed=0;
+    const ledger=getCryptLedger();if(!ledger)return 0;let changed=false,processed=0;
     for(const site of ledger.sites){
       if(!Array.isArray(site.rewardPending)||!site.rewardPending.includes(String(player.id)))continue;
       if(!grantCryptCompletionReward(player,site))continue;
@@ -5476,7 +5496,7 @@ function processPendingCryptCompletionRewards(player){
   }catch(e){console.warn(`[Gravebound] pending crypt rewards failed: ${e}`);return 0;}
 }
 function completeCryptSite(dead,killer){
-  const siteId=String(dead.getDynamicProperty("gravebound:crypt_site_id")||"");const ledger=getCryptLedger();const site=ledger.sites.find(x=>x.id===siteId);
+  const siteId=String(dead.getDynamicProperty("gravebound:crypt_site_id")||"");const ledger=getCryptLedger();if(!ledger)return false;const site=ledger.sites.find(x=>x.id===siteId);
   if(!site||site.cleared)return false;
   let prior;
   try{prior=JSON.parse(JSON.stringify(site));}catch{return false;}
@@ -5613,7 +5633,7 @@ function updateCryptHazards(ledger,now){
 }
 function updateCryptEncounters(){
   const now=world.getAbsoluteTime();
-  const ledger=getCryptLedger();
+  const ledger=getCryptLedger();if(!ledger)return;
   const sitesById=new Map(ledger.sites.map(site=>[site.id,site]));
   for(const site of ledger.sites){
     if(site.cleared||!site.vaultUnlocked||site.wardenSpawned)continue;
@@ -5686,7 +5706,7 @@ function updateCryptEncounters(){
 }
 
 function updateCryptDiscoveries(){
-  const ledger=getCryptLedger();if(!ledger.sites.length)return;
+  const ledger=getCryptLedger();if(!ledger||!ledger.sites.length)return;
   for(const player of world.getAllPlayers()){
     if(player.dimension.id!=="minecraft:overworld")continue;
     const profile=getProfile(player);let dirty=false;
