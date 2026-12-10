@@ -17,7 +17,7 @@ def _key(item: dict) -> tuple:
 
 
 def warning_is_approved(item: dict, allowlist: dict) -> bool:
-    return item.get("message", "") in allowlist.get("approved_warnings", {}).get(item.get("path", ""), [])
+    return item.get("generatorId") == "JSONF" and item.get("message", "") in allowlist.get("approved_warnings", {}).get(item.get("path", ""), [])
 
 
 def approved_recommendation_keys(allowlist: dict) -> collections.Counter:
