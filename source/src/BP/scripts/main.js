@@ -2058,10 +2058,16 @@ function forgeResonance(player,path,e){
 }
 function openSchools(player){
   const p=getProfile(player);const names=Object.keys(SCHOOLS);const labels=names.map(k=>`${SCHOOLS[k]} ${p.schools[k]}/5`);labels.push("Back");
-  openForm(player,"SCHOOL MASTERY",`School Points: ${p.schoolPoints}\nBonecraft: lower summon costs\nWraithcraft: spectral speed and mobility\nBloodcraft: recover vitality from captured souls\nSoulweaving: greater mana reserves and regeneration.`,labels,i=>{
-    if(i===4)return openGrimoire(player);const key=names[i];const q=getProfile(player);if(q.schoolPoints<1){say(player,"You need a School Point from rank advancement.");return;}if(q.schools[key]>=5){say(player,"That school is already at level 5.");return;}q.schoolPoints--;q.schools[key]++;q.maxMana=RANKS[q.rank].mana+q.schools.soulweaving*22;q.mana=Math.min(q.maxMana,q.mana+10);saveProfile(player,q);say(player,`${SCHOOLS[key]} mastery is now ${q.schools[key]}.`);
+  openForm(player,"SCHOOL MASTERY",`School Points: ${p.schoolPoints}\\nBonecraft: lower summon costs\\nWraithcraft: spectral speed and mobility\\nBloodcraft: recover vitality from captured souls\\nSoulweaving: greater mana reserves and regeneration.`,labels,i=>{
+    if(i===4)return openGrimoire(player);const key=names[i];const q=getProfile(player);let profileBefore;
+    try{profileBefore=snapshotProfileState(q);}catch{say(player,"The Soul Ledger could not be read safely. No School Point was spent.");return;}
+    if(q.schoolPoints<1){say(player,"You need a School Point from rank advancement.");return;}if(q.schools[key]>=5){say(player,"That school is already at level 5.");return;}
+    q.schoolPoints--;q.schools[key]++;q.maxMana=RANKS[q.rank].mana+q.schools.soulweaving*22;q.mana=Math.min(q.maxMana,q.mana+10);
+    if(!saveProfile(player,q)){restoreProfileState(q,profileBefore);say(player,"The Soul Ledger could not save this mastery. Your School Point was restored.");return;}
+    say(player,`${SCHOOLS[key]} mastery is now ${q.schools[key]}.`);
   },["textures/items/bone_blade","textures/items/void_soul","textures/items/beast_soul","textures/items/arcane_soul",DOSSIER_ICONS.back]);
 }
+
 function openRitualUpgradeReview(player){
   const p=getProfile(player);
   if(p.ritualTier>=4){say(player,"Your rites are already at the fourth and final tier.");return openRitualHub(player);}
@@ -2200,6 +2206,7 @@ function updateHuntingSquads(){
   let targets=[];try{targets=player.dimension.getEntities({location:player.location,maxDistance:56});}catch{continue;}
   const prey=new Set(hunt.prey||[]);
   for(const target of targets){try{if(!target.isValid||target.typeId==="minecraft:player"||target.hasTag("gb_owned")||!prey.has(target.typeId)||!target.getComponent("minecraft:health"))continue;
+   if(!snapshotHuntDrops(target)){try{target.removeTag("gb_hunt_prey");target.setDynamicProperty("gravebound:hunt_owner",undefined);}catch{}continue;}
    target.setDynamicProperty(focusUntilProperty(String(player.id)),now+100);target.setDynamicProperty(focusManualProperty(String(player.id)),now+100);
    target.setDynamicProperty("gravebound:hunt_owner",String(player.id));target.setDynamicProperty("gravebound:hunt_prey_until",now+100);target.addTag("gb_hunt_prey");
   }catch{}}
@@ -2210,7 +2217,17 @@ function updateHuntingSquads(){
  for(const dim of allDimensions()){let marked=[];try{marked=dim.getEntities({tags:["gb_hunt_prey"]});}catch{continue;}for(const target of marked){try{if(Number(target.getDynamicProperty("gravebound:hunt_prey_until")||0)<=now){target.removeTag("gb_hunt_prey");target.setDynamicProperty("gravebound:hunt_owner",undefined);}}catch{}}}
 }
 const HUNT_DROP_SNAPSHOTS=new Map();
-function snapshotHuntDrops(target){try{const items=target.dimension.getEntities({location:target.location,maxDistance:4}).filter(e=>e.typeId==="minecraft:item"),amounts=new Map();for(const item of items){const stack=item.getComponent("minecraft:item")?.itemStack;if(stack)amounts.set(String(item.id),Number(stack.amount)||0);}HUNT_DROP_SNAPSHOTS.set(String(target.id),amounts);}catch{HUNT_DROP_SNAPSHOTS.set(String(target.id),new Map());}}
+function snapshotHuntDrops(target){
+ const id=String(target.id);
+ try{
+  const items=target.dimension.getEntities({location:target.location,maxDistance:4}).filter(e=>e.typeId==="minecraft:item"),amounts=new Map();
+  for(const item of items){const stack=item.getComponent("minecraft:item")?.itemStack;if(stack)amounts.set(String(item.id),Number(stack.amount)||0);}
+  HUNT_DROP_SNAPSHOTS.delete(id);HUNT_DROP_SNAPSHOTS.set(id,amounts);
+  while(HUNT_DROP_SNAPSHOTS.size>256){const oldest=HUNT_DROP_SNAPSHOTS.keys().next().value;if(oldest===undefined)break;HUNT_DROP_SNAPSHOTS.delete(oldest);}
+  return true;
+ }catch{HUNT_DROP_SNAPSHOTS.delete(id);return false;}
+}
+
 function depositHuntDrops(dimension,location,ownerId,snapshot){
  const player=world.getAllPlayers().find(p=>String(p.id)===String(ownerId));if(!player)return;
  const p=getProfile(player);let added=0;const consumed=[];
@@ -2238,16 +2255,29 @@ function depositHuntDrops(dimension,location,ownerId,snapshot){
   say(player,"The Army Loot Chest could not save. The hunting drops were left on the ground.");
   return;
  }
- let removed=0;
+ let removed=0;const cleanupFailed=[];
  for(const entry of consumed){
   try{
-   if(entry.accepted===entry.originalAmount)entry.item.remove();
-   else{
-    entry.stack.amount=entry.originalAmount-entry.accepted;
+   if(entry.accepted===entry.originalAmount){
+    entry.item.remove();
+    if(entry.item.isValid)throw new Error("item entity remained valid after removal");
+   }else{
+    const remainingAmount=entry.originalAmount-entry.accepted;
+    entry.stack.amount=remainingAmount;
     entry.component.itemStack=entry.stack;
+    const after=entry.component.itemStack;
+    if(!after||Number(after.amount)!==remainingAmount)throw new Error("item stack amount did not persist");
    }
    removed+=entry.accepted;
-  }catch(e){console.warn("[Gravebound] committed hunting drop cleanup failed for "+entry.stack.typeId+": "+e);}
+  }catch(e){cleanupFailed.push(entry);console.warn("[Gravebound] committed hunting drop cleanup failed for "+entry.stack.typeId+": "+e);}
+ }
+ if(cleanupFailed.length){
+  for(const failed of cleanupFailed){
+   const stored=p.huntingLoot.find(x=>x.typeId===failed.stack.typeId);
+   if(stored)stored.count=Math.max(0,Number(stored.count)||0)-failed.accepted;
+  }
+  p.huntingLoot=p.huntingLoot.filter(x=>Number(x.count)>0);
+  if(!saveProfile(player,p))console.warn("[Gravebound] could not roll back loot credit for an unremoved hunting drop; manual reconciliation may be required.");
  }
  say(player,"Hunting party delivered "+removed+" item(s) to the Army Loot Chest.");
 }
@@ -2865,7 +2895,12 @@ world.afterEvents.entityDie.subscribe(event=>{
     const dead=event.deadEntity;if(!dead||dead.typeId==="minecraft:player")return;
     const killer=resolveDamageSourceEntity(event.damageSource?.damagingEntity,event.damageSource?.damagingProjectile);recordUnitKill(killer,dead);recordExoticEncounterDiscovery(dead,killer);
     const huntOwner=String(dead.getDynamicProperty("gravebound:hunt_owner")||"");
-    if(huntOwner&&killer?.hasTag?.("gb_hunting_member")){const snapshot=HUNT_DROP_SNAPSHOTS.get(String(dead.id))||new Map();HUNT_DROP_SNAPSHOTS.delete(String(dead.id));const dim=dead.dimension,loc={x:dead.location.x,y:dead.location.y,z:dead.location.z};system.runTimeout(()=>depositHuntDrops(dim,loc,huntOwner,snapshot),6);}
+    const huntUntil=Number(dead.getDynamicProperty("gravebound:hunt_prey_until")||0),huntSnapshot=HUNT_DROP_SNAPSHOTS.get(String(dead.id));
+    HUNT_DROP_SNAPSHOTS.delete(String(dead.id));
+    if(huntOwner&&huntUntil>world.getAbsoluteTime()&&dead.hasTag("gb_hunt_prey")&&killer?.hasTag?.("gb_hunting_member")&&huntSnapshot){
+      const dim=dead.dimension,loc={x:dead.location.x,y:dead.location.y,z:dead.location.z};
+      system.runTimeout(()=>depositHuntDrops(dim,loc,huntOwner,huntSnapshot),6);
+    }
     if(dead.hasTag("gb_crypt_keybearer"))dropCryptKey(dead,killer);
     if(dead.hasTag("gb_crypt_warden"))completeCryptSite(dead,killer);
     const owner=dead.getDynamicProperty("gravebound:owner");const key=dead.getDynamicProperty("gravebound:unit_key");
