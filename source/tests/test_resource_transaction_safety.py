@@ -185,7 +185,7 @@ def test_army_loot_recredits_only_verified_undelivered_inventory_remainder():
 
 def test_take_item_validates_positive_amount_and_rolls_back_partial_inventory_mutation():
     source = (ROOT / "src/BP/scripts/main.js").read_text(encoding="utf-8")
-    body = _function_body(source, "function takeItem(", "function ")
+    body = _function_body(source, "function takeItem(", "\nfunction ")
     assert "if(!Number.isFinite(requested)||requested<=0" in body
     assert "const before=[];let available=0;" in body
     assert "const remainder=stack.clone();remainder.amount=stack.amount-take;" in body
