@@ -3064,6 +3064,11 @@
                 0,
                 0,
                 0
+              ],
+              "rotation": [
+                0,
+                0,
+                0
               ]
             }
           },
@@ -3655,6 +3660,11 @@
           "locators": {
             "plague_hierophant_censer": {
               "offset": [
+                0,
+                0,
+                0
+              ],
+              "rotation": [
                 0,
                 0,
                 0
@@ -4621,6 +4631,11 @@
           "locators": {
             "plague_hierophant_halo": {
               "offset": [
+                0,
+                0,
+                0
+              ],
+              "rotation": [
                 0,
                 0,
                 0
@@ -8374,6 +8389,11 @@
                 0,
                 0,
                 0
+              ],
+              "rotation": [
+                0,
+                0,
+                0
               ]
             }
           },
@@ -8965,6 +8985,11 @@
           "locators": {
             "plague_hierophant_censer": {
               "offset": [
+                0,
+                0,
+                0
+              ],
+              "rotation": [
                 0,
                 0,
                 0
@@ -9931,6 +9956,11 @@
           "locators": {
             "plague_hierophant_halo": {
               "offset": [
+                0,
+                0,
+                0
+              ],
+              "rotation": [
                 0,
                 0,
                 0
@@ -13852,6 +13882,11 @@
                 0,
                 0,
                 0
+              ],
+              "rotation": [
+                0,
+                0,
+                0
               ]
             }
           },
@@ -14443,6 +14478,11 @@
           "locators": {
             "plague_hierophant_censer": {
               "offset": [
+                0,
+                0,
+                0
+              ],
+              "rotation": [
                 0,
                 0,
                 0
@@ -15483,6 +15523,11 @@
           "locators": {
             "plague_hierophant_halo": {
               "offset": [
+                0,
+                0,
+                0
+              ],
+              "rotation": [
                 0,
                 0,
                 0
@@ -19404,6 +19449,11 @@
                 0,
                 0,
                 0
+              ],
+              "rotation": [
+                0,
+                0,
+                0
               ]
             }
           },
@@ -19995,6 +20045,11 @@
           "locators": {
             "plague_hierophant_censer": {
               "offset": [
+                0,
+                0,
+                0
+              ],
+              "rotation": [
                 0,
                 0,
                 0
@@ -21035,6 +21090,11 @@
           "locators": {
             "plague_hierophant_halo": {
               "offset": [
+                0,
+                0,
+                0
+              ],
+              "rotation": [
                 0,
                 0,
                 0
