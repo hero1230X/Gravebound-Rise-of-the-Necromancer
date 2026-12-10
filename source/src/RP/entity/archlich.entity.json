@@ -80,10 +80,10 @@
             "hurt": "query.hurt_time > 0.0"
           },
           {
-            "archlich_champion_mote": "query.is_variant(2) || query.is_variant(16) || query.is_variant(17)"
+            "archlich_champion_mote": "query.is_variant(2) || query.is_variant(20) || query.is_variant(21)"
           },
           {
-            "archlich_legendary_crown": "query.is_variant(3) || query.is_variant(36) || query.is_variant(37)"
+            "archlich_legendary_crown": "query.is_variant(3) || query.is_variant(40) || query.is_variant(41)"
           }
         ]
       },
