@@ -2,7 +2,7 @@ name: Source Validation
 
 on:
   pull_request:
-    branches: [main, feature/soul-devourer-exotic-implementation]
+    branches: [main, feature/soul-devourer-exotic-implementation, feature/wraith-soul-ray-integration]
   push:
     branches: [main]
     paths:
