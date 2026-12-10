@@ -1,0 +1,36 @@
+{
+  "format_version": "1.8.0",
+  "render_controllers": {
+    "controller.render.gravebound": {
+      "arrays": {
+        "geometries": {
+          "Array.gravebound_models": [
+            "Geometry.bone_guard_common",
+            "Geometry.bone_guard_advanced",
+            "Geometry.bone_guard_elite",
+            "Geometry.bone_guard_champion",
+            "Geometry.bone_guard_legendary"
+          ]
+        },
+        "textures": {
+          "Array.gravebound_textures": [
+            "Texture.bone_guard_common",
+            "Texture.bone_guard_advanced",
+            "Texture.bone_guard_elite",
+            "Texture.bone_guard_champion",
+            "Texture.bone_guard_legendary"
+          ]
+        }
+      },
+      "geometry": "Array.gravebound_models[query.variant]",
+      "materials": [
+        {
+          "*": "Material.default"
+        }
+      ],
+      "textures": [
+        "Array.gravebound_textures[query.variant]"
+      ]
+    }
+  }
+}

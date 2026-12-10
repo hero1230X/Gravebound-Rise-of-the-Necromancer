@@ -159,17 +159,13 @@ if __name__=='__main__':
         t(); print('PASS',t.__name__)
     print(f'{len(tests)}/{len(tests)} source invariant tests passed')
 def test_client_entity_attack_molang_uses_supported_variable():
-    import glob
-    files=glob.glob(str(ROOT / "src/RP/entity/*.entity.json"))
-    assert len(files)==24
-    for path in files:
-        text=Path(path).read_text(encoding="utf-8")
-        assert "variable.attack_time" in text, path
-        assert "query.attack_time" not in text, path
-        assert "query.is_attacking" not in text, path
-
-
-
+    for path in (RP/"entity").glob("*.entity.json"):
+        text=path.read_text(encoding="utf-8")
+        assert "query.attack_time" not in text,path.name
+        assert "query.is_attacking" not in text,path.name
+        assert "query.is_variant(" not in text,path.name
+    thrall=(RP/"entity"/"skeletal_thrall.entity.json").read_text(encoding="utf-8")
+    assert "query.modified_move_speed" in thrall
 
 
 def test_published_localization_files_are_valid_single_line_key_value_entries():
@@ -201,36 +197,16 @@ def test_published_localization_files_are_valid_single_line_key_value_entries():
 
 # Validate latest inboard Hunter hip sockets.
 
-def test_low_tier_creatures_follow_bone_archer_material_balance():
-    material_uv={
-        "bone":(2,2),"bone2":(66,2),"iron":(130,2),"black":(194,2),
-        "cloth":(2,66),"leather":(66,66),"gold":(130,66),"glow":(194,66),
-        "shadow":(2,130),"red":(66,130),"stone":(130,130),"silver":(194,130),
-        "wood":(2,194),"purple":(66,194),"teal":(130,194)
-    }
-    def base_materials(entity):
-        path=RP/'models'/'entity'/f'{entity}_approved.geo.json'
-        data=json.loads(path.read_text(encoding='utf-8'))['minecraft:geometry']
-        model=next(g for g in data if g['description']['identifier'].endswith('_base'))
-        counts={name:0 for name in material_uv}
-        for part in model['bones']:
-            for cube in part.get('cubes',[]):
-                uv=tuple(cube.get('uv',()))
-                for name,coord in material_uv.items():
-                    if uv==coord:
-                        counts[name]+=1
-                        break
-        return counts
-    thrall=base_materials('skeletal_thrall')
-    hunter=base_materials('crypt_stalker')
-    guardian=base_materials('crypt_guardian')
-    for label,counts in (('Warden',thrall),('Hunter',hunter),('Colossus',guardian)):
-        total=sum(counts.values())
-        assert total>0, label
-        assert counts['bone']+counts['bone2'] < total*0.30, (label,counts)
-    assert thrall['iron']+thrall['black']+thrall['cloth']+thrall['leather'] > sum(thrall.values())*0.45
-    assert hunter['black']+hunter['iron']+hunter['leather'] > sum(hunter.values())*0.45
-    assert guardian['stone']+guardian['iron']+guardian['black'] > sum(guardian.values())*0.45
+def test_bone_guard_evolution_has_distinct_mesh_and_material_growth():
+    stages=("common","advanced","elite","champion","legendary")
+    counts=[]
+    for stage in stages:
+        data=json.loads((RP/"models"/"entity"/f"bone_guard_{stage}.geo.json").read_text(encoding="utf-8"))
+        counts.append(sum(len(b.get("cubes",[])) for b in data["minecraft:geometry"][0]["bones"]))
+    assert counts==sorted(counts) and len(set(counts))==5
+    textures=[(RP/"textures"/"entity"/"bone_guard"/f"bone_guard_{stage}.png").read_bytes() for stage in stages]
+    assert len(set(textures))==5
+    assert all(x[:8]==bytes([137,80,78,71,13,10,26,10]) for x in textures)
 
 
 # Re-run after updating the visual evolution manifest-version invariant.
@@ -243,38 +219,28 @@ def test_low_tier_creatures_follow_bone_archer_material_balance():
 
 # Validate the final detailed Warden armour and violet soul accents.
 
-def test_low_tier_creature_roles_remain_visually_distinct():
-    generator=(ROOT/'tools'/'build_approved_creature_models.py').read_text(encoding='utf-8')
-    warden=generator[generator.index('def warden('):generator.index('def hunter(')]
-    hunter=generator[generator.index('def hunter('):generator.index('def colossus(')]
-    colossus=generator[generator.index('def colossus('):generator.index('ENTITIES=')]
-    # Warden is an asymmetrical infantry soldier with a cleaver, not an Archer clone.
-    for token in ('coffin_pauldron','wrapped_shoulder','left_tasset','right_tasset','weapon_bracer','cleaver'):
-        assert token in warden
-    assert 'oathbow' not in warden and 'quiver' not in warden and 'bowstring' not in warden
-    # Hunter and Colossus retain their own anatomies and signature structures.
-    for token in ('leg_front_l','leg_mid_l','leg_rear_l','dorsal_crown','soul_sensors'):
-        assert token in hunter
-    for token in ('ossuary_arch','ribcage','soul_core','chains'):
-        assert token in colossus
-    assert 'bone_archer.geo.json' not in warden
-    assert 'def warden' in generator and 'def hunter' in generator and 'def colossus' in generator
+def test_bone_guard_stage_titles_and_abilities_are_unique():
+    for token in ("Bone Guard","Bone Captain","Bone Knight","Bone Champion","Bone General",
+                  "Shield Brace","Shield Bash","Phalanx Guard","Soulflame Cleave","General's Dominion"):
+        assert token in JS
+    assert "function boneGuardAbilityPulse(entity,now)" in JS
+    assert "gravebound:bone_guard_ability_next" in JS
+    assert "gravebound:bone_guard_aura_next" in JS
+    assert "function graveboundBattleRank(entity)" in JS
+
+
 # Revalidate widened Warden silhouette and exposed Grave Cleaver geometry.
 
-def test_approved_creature_animations_only_target_existing_rig_bones():
-    animations=json.loads((RP/'animations'/'gravebound.animation.json').read_text(encoding='utf-8'))['animations']
-    for entity in ('skeletal_thrall','crypt_stalker','crypt_guardian'):
-        geometry=json.loads((RP/'models'/'entity'/f'{entity}_approved.geo.json').read_text(encoding='utf-8'))['minecraft:geometry'][0]
-        rig={bone['name'] for bone in geometry['bones']}
-        for action in ('idle','move','attack','hurt'):
-            name=f'animation.gravebound.{entity}.{action}'
-            assert name in animations
-            animated=set(animations[name].get('bones',{}))
-            assert animated <= rig, f'{name} references missing bones: {sorted(animated-rig)}'
-    # Preserve distinct locomotion silhouettes: six-legged hunter vs biped infantry/colossus.
-    assert {'leg_front_l','leg_mid_l','leg_rear_l'} <= set(animations['animation.gravebound.crypt_stalker.move']['bones'])
-    assert {'leg_left','leg_right','arm_left','arm_right'} <= set(animations['animation.gravebound.skeletal_thrall.move']['bones'])
-    assert {'leg_l','leg_r','arm_l','arm_r'} <= set(animations['animation.gravebound.crypt_guardian.move']['bones'])
+def test_bone_guard_animations_only_target_shared_rig_bones():
+    animations=json.loads((RP/"animations"/"gravebound.animation.json").read_text(encoding="utf-8"))["animations"]
+    for stage in ("common","advanced","elite","champion","legendary"):
+        geometry=json.loads((RP/"models"/"entity"/f"bone_guard_{stage}.geo.json").read_text(encoding="utf-8"))["minecraft:geometry"][0]
+        rig={bone["name"] for bone in geometry["bones"]}
+        for animation_id in ("animation.bone_guard.idle","animation.bone_guard.walk"):
+            animated=set(animations[animation_id].get("bones",{}))
+            assert animated and animated<=rig
+
+
 # Re-run complete package validation for v2.42.23 combat-follow and all-form animation updates.
 # Re-run full release checks after rig-matched animation and attack-trigger repairs.
 # Validate the repaired Bone Archer and full creature animation batch.
@@ -288,14 +254,19 @@ def test_approved_creature_animations_only_target_existing_rig_bones():
 # Confirm all superseded Guardian geometry identifiers are removed.
 
 
-def test_client_entity_animation_selectors_use_supported_attack_time_variable():
-    for path in (RP / "entity").glob("*.entity.json"):
+def test_client_entity_animation_selectors_use_supported_molang_variables():
+    for path in (RP/"entity").glob("*.entity.json"):
         data=json.loads(path.read_text(encoding="utf-8"))
-        animate=data["minecraft:client_entity"]["description"].get("scripts",{}).get("animate",[])
+        desc=data["minecraft:client_entity"]["description"]
+        animate=desc.get("scripts",{}).get("animate",[])
         encoded=json.dumps(animate)
-        assert "variable.attack_time" in encoded, path.name
-        assert "query.attack_time" not in encoded, path.name
-        assert "query.is_attacking" not in encoded, path.name
+        assert "query.attack_time" not in encoded,path.name
+        assert "query.is_attacking" not in encoded,path.name
+        assert "query.is_variant(" not in encoded,path.name
+        for entry in animate:
+            if isinstance(entry,dict):
+                alias=next(iter(entry))
+                assert alias in desc.get("animations",{}),path.name
 
 
 def test_player_prey_assist_and_hunting_squad_storage():

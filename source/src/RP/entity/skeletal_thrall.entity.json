@@ -7,16 +7,34 @@
         "default": "entity_alphatest"
       },
       "textures": {
-        "default": "textures/entity/remodel_low_tier/skeletal_thrall_standard",
-        "elite": "textures/entity/remodel_low_tier/skeletal_thrall_standard",
-        "champion": "textures/entity/remodel_low_tier/skeletal_thrall_standard",
-        "legendary": "textures/entity/remodel_low_tier/skeletal_thrall_standard",
-        "evolution_standard": "textures/entity/remodel_low_tier/skeletal_thrall_standard",
-        "evolution_spectral": "textures/entity/remodel_low_tier/skeletal_thrall_spectral",
-        "evolution_royal": "textures/entity/remodel_low_tier/skeletal_thrall_royal",
-        "evolution_corrupted": "textures/entity/remodel_low_tier/skeletal_thrall_corrupted",
-        "invisible": "textures/entity/bone_archer_forms/invisible"
-      }
+        "bone_guard_common": "textures/entity/bone_guard/bone_guard_common",
+        "bone_guard_advanced": "textures/entity/bone_guard/bone_guard_advanced",
+        "bone_guard_elite": "textures/entity/bone_guard/bone_guard_elite",
+        "bone_guard_champion": "textures/entity/bone_guard/bone_guard_champion",
+        "bone_guard_legendary": "textures/entity/bone_guard/bone_guard_legendary"
+      },
+      "geometry": {
+        "bone_guard_common": "geometry.gravebound.bone_guard.common",
+        "bone_guard_advanced": "geometry.gravebound.bone_guard.advanced",
+        "bone_guard_elite": "geometry.gravebound.bone_guard.elite",
+        "bone_guard_champion": "geometry.gravebound.bone_guard.champion",
+        "bone_guard_legendary": "geometry.gravebound.bone_guard.legendary"
+      },
+      "animations": {
+        "idle": "animation.bone_guard.idle",
+        "walk": "animation.bone_guard.walk"
+      },
+      "scripts": {
+        "animate": [
+          "idle",
+          {
+            "walk": "query.modified_move_speed > 0.02"
+          }
+        ]
+      },
+      "render_controllers": [
+        "controller.render.gravebound"
+      ]
     }
   }
 }

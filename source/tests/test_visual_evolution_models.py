@@ -1,13 +1,76 @@
 from __future__ import annotations
 import json
+import struct
 from pathlib import Path
 
 ROOT=Path(__file__).resolve().parents[1]
 RP=ROOT/"src"/"RP"
 TOOLS=ROOT/"tools"
+STAGES=["common","advanced","elite","champion","legendary"]
+CORE={"root","body","head","right_arm","left_arm","right_leg","left_leg","sword","shield"}
 
-def test_reset_branch_contains_no_geometry_definitions():
-    assert not list((RP/"models"/"entity").rglob("*.geo.json"))
+def read_json(path: Path):
+    return json.loads(path.read_text(encoding="utf-8"))
+
+def test_bone_guard_has_five_distinct_geometry_forms_with_shared_core_rig():
+    files=sorted((RP/"models"/"entity").glob("bone_guard_*.geo.json"))
+    assert {p.stem for p in files}=={f"bone_guard_{stage}.geo" for stage in STAGES}
+    pivots=[]
+    counts=[]
+    identifiers=set()
+    for stage in STAGES:
+        data=read_json(RP/"models"/"entity"/f"bone_guard_{stage}.geo.json")
+        geometry=data["minecraft:geometry"][0]
+        desc=geometry["description"]
+        assert desc["identifier"]==f"geometry.gravebound.bone_guard.{stage}"
+        assert desc["texture_width"]==128 and desc["texture_height"]==128
+        bones=geometry["bones"]
+        by_name={bone["name"]:bone for bone in bones}
+        assert CORE.issubset(by_name)
+        pivots.append({name:by_name[name]["pivot"] for name in CORE})
+        counts.append(sum(len(b.get("cubes",[])) for b in bones))
+        identifiers.add(desc["identifier"])
+        assert all(len(cube.get("origin",[]))==3 and len(cube.get("size",[]))==3
+                   for bone in bones for cube in bone.get("cubes",[]))
+        assert by_name["sword"]["pivot"]==[-5,7,0]
+        assert by_name["shield"]["pivot"]==[5,7,0]
+        assert by_name["crest"]["pivot"]==[0,26,0]
+        for side in ("right_arm","left_arm"):
+            arm_segments=by_name[side]["cubes"][:4]
+            assert [cube["origin"][1] for cube in arm_segments]==[-8,-10,-14,-16]
+            assert [cube["size"][1] for cube in arm_segments]==[6,2,4,2]
+    assert len(identifiers)==5
+    assert all(p==pivots[0] for p in pivots[1:])
+    assert counts==sorted(counts) and len(set(counts))==5
+    assert max(counts)<=90
+
+def test_bone_guard_has_five_128_pixel_texture_atlases():
+    for stage in STAGES:
+        path=RP/"textures"/"entity"/"bone_guard"/f"bone_guard_{stage}.png"
+        raw=path.read_bytes()
+        assert raw[:8]==bytes([137,80,78,71,13,10,26,10])
+        assert struct.unpack(">II",raw[16:24])==(128,128)
+
+def test_bone_guard_client_mapping_selects_five_models_textures_and_shared_animations():
+    client=read_json(RP/"entity"/"skeletal_thrall.entity.json")["minecraft:client_entity"]["description"]
+    assert set(client["geometry"])=={f"bone_guard_{stage}" for stage in STAGES}
+    assert set(client["textures"])=={f"bone_guard_{stage}" for stage in STAGES}
+    assert set(client["animations"])=={"idle","walk"}
+    assert client["render_controllers"]==["controller.render.gravebound"]
+    animations=read_json(RP/"animations"/"gravebound.animation.json")["animations"]
+    assert set(animations)=={"animation.bone_guard.idle","animation.bone_guard.walk"}
+    assert animations["animation.bone_guard.idle"]["bones"]
+    assert animations["animation.bone_guard.walk"]["bones"]
+
+def test_other_creatures_remain_unmapped_until_their_own_rebuild():
+    for path in (RP/"entity").glob("*.entity.json"):
+        if path.name=="skeletal_thrall.entity.json":
+            continue
+        desc=read_json(path)["minecraft:client_entity"]["description"]
+        assert not desc.get("geometry"),path.name
+        assert not desc.get("animations"),path.name
+        assert not desc.get("render_controllers"),path.name
+        assert not desc.get("scripts",{}).get("animate"),path.name
 
 def test_legacy_geometry_generators_and_source_archive_are_absent():
     forbidden=[
@@ -17,18 +80,5 @@ def test_legacy_geometry_generators_and_source_archive_are_absent():
         "remodel_low_tier_batch.py","prepare_v2_42_29.py",
     ]
     for name in forbidden:
-        assert not (TOOLS/name).exists(), name
+        assert not (TOOLS/name).exists(),name
     assert not list(ROOT.parent.glob("*_Source.zip"))
-
-def test_legacy_animation_bone_tracks_are_cleared():
-    data=json.loads((RP/"animations"/"gravebound.animation.json").read_text(encoding="utf-8"))
-    assert data.get("animations")=={}
-
-def test_all_client_entities_are_unmapped_for_new_geometry_and_animations():
-    for path in (RP/"entity").glob("*.entity.json"):
-        desc=json.loads(path.read_text(encoding="utf-8"))["minecraft:client_entity"]["description"]
-        assert "geometry" not in desc, path.name
-        assert "animations" not in desc, path.name
-        assert "animation_controllers" not in desc, path.name
-        assert "render_controllers" not in desc, path.name
-        assert not desc.get("scripts",{}).get("animate"), path.name

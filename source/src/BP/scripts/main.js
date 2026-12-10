@@ -111,6 +111,60 @@ function defaultAscensionPath(roleKey){return ASCENSION_PATHS.find(x=>x.roleKey=
 function doctrineForRole(roleKey){return ASCENSION_PATHS.filter(x=>x.roleKey===roleKey);}
 // Physical ascension forms use dedicated Bedrock variant IDs. Values 10-21 are Champion looks;
 // values 30-41 are Legendary looks. Dynamic properties remain the source of doctrine identity.
+// Five-stage battle evolution is stored separately from the legacy combat tier.
+// This preserves existing AI thresholds while new visuals and progression are migrated.
+function graveboundBattleRank(entity){
+  try{
+    const saved=entity.getDynamicProperty("gravebound:battle_rank");
+    if(saved!==undefined&&saved!==null&&Number.isFinite(Number(saved)))return Math.max(0,Math.min(4,Math.floor(Number(saved))));
+    const legacy=Math.max(0,Math.min(3,Math.floor(Number(entity.getDynamicProperty("gravebound:rank")||0))));
+    return [0,2,3,4][legacy]??0;
+  }catch{return 0;}
+}
+function graveboundLegacyRank(stage){const value=Math.max(0,Math.min(4,Math.floor(Number(stage)||0)));return value<=1?0:value-1;}
+function ensureBattleRankMigration(entity){
+  try{
+    if(!entity||!entity.isValid)return 0;
+    const saved=entity.getDynamicProperty("gravebound:battle_rank"),stage=graveboundBattleRank(entity);
+    if(saved===undefined||saved===null)entity.setDynamicProperty("gravebound:battle_rank",stage);
+    if(entity.typeId==="gravebound:skeletal_thrall"){
+      const visual=Number(entity.getDynamicProperty("gravebound:bone_guard_visual_stage")??-1);
+      if(visual!==stage){
+        const names=["common","advanced","elite","champion","legendary"];
+        entity.triggerEvent("gravebound:bone_guard_stage_"+names[stage]);
+        entity.setDynamicProperty("gravebound:bone_guard_visual_stage",stage);
+      }
+    }
+    return stage;
+  }catch(e){console.warn("[Gravebound] battle-rank migration: "+e);return 0;}
+}
+function setGraveboundBattleRank(entity,stage){
+  const value=Math.max(0,Math.min(4,Math.floor(Number(stage)||0))),legacy=graveboundLegacyRank(value);
+  entity.setDynamicProperty("gravebound:battle_rank",value);entity.setDynamicProperty("gravebound:rank",legacy);
+  if(entity.typeId==="gravebound:skeletal_thrall"){
+    const names=["common","advanced","elite","champion","legendary"];
+    entity.triggerEvent("gravebound:bone_guard_stage_"+names[value]);
+    entity.setDynamicProperty("gravebound:bone_guard_visual_stage",value);
+  }else if(legacy>0)entity.triggerEvent(legacy===1?"gravebound:set_elite":legacy===2?"gravebound:set_champion":"gravebound:set_legendary");
+  return {battleRank:value,legacyRank:legacy};
+}
+const BONE_GUARD_STAGE_INFO=[
+  {title:"Bone Guard",rank:"Common",ability:"Shield Brace",description:"Braces behind its shield, briefly reducing incoming damage and slowing the closest attacker."},
+  {title:"Bone Captain",rank:"Advanced",ability:"Shield Bash",description:"Bashes one nearby enemy with its reinforced shield, dealing damage, knockback and a short slow."},
+  {title:"Bone Knight",rank:"Elite",ability:"Phalanx Guard",description:"Projects a defensive ward that grants nearby allied undead temporary resistance."},
+  {title:"Bone Champion",rank:"Champion",ability:"Soulflame Cleave",description:"Sweeps a short-range violet soulflame arc through several nearby enemies, damaging and weakening them."},
+  {title:"Bone General",rank:"Legendary",ability:"General's Dominion",description:"Issues a battlefield command: nearby allied undead gain resistance, strength and absorption while nearby enemies are weakened and slowed."}
+];
+function boneGuardStageSummary(entity){
+  if(entity?.typeId!=="gravebound:skeletal_thrall")return "";
+  const info=BONE_GUARD_STAGE_INFO[graveboundBattleRank(entity)]||BONE_GUARD_STAGE_INFO[0];
+  return info.title+" — "+info.rank;
+}
+function boneGuardAbilitySummary(entity){
+  if(entity?.typeId!=="gravebound:skeletal_thrall")return "";
+  const info=BONE_GUARD_STAGE_INFO[graveboundBattleRank(entity)]||BONE_GUARD_STAGE_INFO[0];
+  return "\nSignature ability: "+info.ability+"\n"+info.description;
+}
 function applyDoctrineAppearance(entity,pathId,rank){
   const path=ASCENSION_PATHS.find(x=>x.id===String(pathId));
   if(!path||rank<2||rank>3||path.roleKey!==legionCombatRole(entity))return false;
@@ -1171,9 +1225,9 @@ function openPersonalEvolutionRite(player,entity){
   }
 }
 function openEvolutionHub(player,entity){
-  const rank=Math.max(0,Math.min(3,Number(entity.getDynamicProperty("gravebound:rank")||0))),stage=unitEvolutionStage(entity),name=String(entity.getDynamicProperty("gravebound:unit_name")||entity.typeId.split(":").pop());
-  const body=`${name}\nPhysical ascension: ${["Base","Elite","Champion","Legendary"][rank]}\nPersonal evolution: ${personalEvolutionSummary(entity)}\n\nChoose which independent progression to inspect. Physical ascension changes rank, form and doctrine. Personal evolution records the unit's own service-earned legacy and unlocks a specialised passive. Neither resets the other.`;
-  openForm(player,"BONE FORGE — UNIT PROGRESSION",body,["Physical Ascension (Base → Legendary)",`Personal Evolution (${stage>=3?"Exalted":"Awakened → Exalted"})`,"Inspect Unit Dossier","Back to Unit Selection"],i=>{
+  const rank=graveboundBattleRank(entity),stage=unitEvolutionStage(entity),name=String(entity.getDynamicProperty("gravebound:unit_name")||entity.typeId.split(":").pop());
+  const body=`${name}\nPhysical ascension: ${boneGuardStageSummary(entity)||["Common","Advanced","Elite","Champion","Legendary"][rank]}\nPersonal evolution: ${personalEvolutionSummary(entity)}\n\nChoose which independent progression to inspect. Physical ascension changes rank, form and doctrine. Personal evolution records the unit's own service-earned legacy and unlocks a specialised passive. Neither resets the other.`;
+  openForm(player,"BONE FORGE — UNIT PROGRESSION",body,["Physical Ascension (Common → Legendary)",`Personal Evolution (${stage>=3?"Exalted":"Awakened → Exalted"})`,"Inspect Unit Dossier","Back to Unit Selection"],i=>{
     if(i===0)evolveUnit(player,entity);else if(i===1)openPersonalEvolutionRite(player,entity);else if(i===2)openDossierUnit(player,entity);else openEvolution(player);
   },["textures/items/soul_core","textures/items/soul_staff",DOSSIER_ICONS.registry,DOSSIER_ICONS.back]);
 }
@@ -1201,13 +1255,13 @@ function assignAscensionPath(player,e,pathId){
   try{if(!e||!e.isValid)throw new Error("The selected undead is no longer loaded.");}catch(err){say(player,String(err).slice(0,100));return;}
   if(e.getDynamicProperty("gravebound:owner")!==player.id||e.hasTag("gb_temporary")||e.hasTag("gb_boss")){say(player,"Only your permanent legion undead can receive an ascension doctrine.");return;}
   if(distance(e.location,player.location)>16){say(player,"Keep the selected Champion within 16 blocks while assigning its doctrine.");return;}
-  if(Number(e.getDynamicProperty("gravebound:rank")||0)<2){say(player,"A doctrine awakens when an undead reaches Champion.");return;}
+  if(graveboundBattleRank(e)<3){say(player,"A doctrine awakens when an undead reaches Champion.");return;}
   if(path.roleKey!==legionCombatRole(e)){say(player,`The ${path.name} doctrine is incompatible with this undead's ${legionCombatRole(e)} role.`);return;}
   const existing=String(e.getDynamicProperty("gravebound:ascension_path")||"");if(existing){say(player,`This undead is already bound to ${ASCENSION_PATHS.find(x=>x.id===existing)?.name||existing}. Its doctrine cannot be rewritten.`);return;}
   const p=getProfile(player);const prior=e.getDynamicProperty("gravebound:imprint");
   try{
     e.setDynamicProperty("gravebound:ascension_path",path.id);
-    const appearanceRank=Number(e.getDynamicProperty("gravebound:rank")||2);
+    const appearanceRank=graveboundLegacyRank(graveboundBattleRank(e));
     applyDoctrineAppearance(e,path.id,appearanceRank);
     const imprint=JSON.parse(prior||"{}");imprint.ascensionPath=path.id;e.setDynamicProperty("gravebound:imprint",JSON.stringify(imprint));
     const rec=p.units.find(x=>x.key===e.getDynamicProperty("gravebound:unit_key"));if(rec)rec.ascensionPath=path.id;
@@ -1223,40 +1277,42 @@ function evolveUnit(player,e,chosenPathId=null){
   if(e.getDynamicProperty("gravebound:owner")!==player.id){say(player,"That undead is not bound to your legion.");return;}
   if(e.hasTag("gb_temporary")||e.hasTag("gb_boss")){say(player,"Temporary reinforcements and ritual bosses cannot be evolved through the Legion Forge.");return;}
   if(distance(e.location,player.location)>16){say(player,"Bring the selected undead within 16 blocks of the Soul Crucible.");return;}
-  const old=Number(e.getDynamicProperty("gravebound:rank")||0);
-  const existingPath=String(e.getDynamicProperty("gravebound:ascension_path")||"");
-  // Backfill doctrine for Champion/Legendary units from older saves without charging again.
-  if(old>=2&&!existingPath){openAscensionPath(player,e,false);return;}
-  if(old>=3){say(player,"This undead is already Legendary.");return;}
-  // The doctrine is chosen when an Elite first ascends into a Champion.
-  if(old===1&&!chosenPathId){openAscensionPath(player,e,true);return;}
-  const chosenPath=old===1?ASCENSION_PATHS.find(x=>x.id===chosenPathId):null;
-  if(old===1&&!chosenPath){say(player,"Choose a valid Champion doctrine before performing this ascension.");return;}
-  if(old===1&&chosenPath.roleKey!==legionCombatRole(e)){say(player,"That doctrine does not match this undead's innate combat role. Choose one of its compatible specialisations.");return;}
-  const costs=[{mana:55,souls:{warrior:4,raw:3}},{mana:110,souls:{warrior:7,ancient:4}},{mana:190,souls:{ancient:9,sovereign:2,void:3}}];
-  const c=costs[old];if(!c){say(player,"This undead has an invalid ascension rank.");return;}
+  const oldBattleValue=e.getDynamicProperty("gravebound:battle_rank"),oldLegacyRank=Math.max(0,Math.min(3,Number(e.getDynamicProperty("gravebound:rank")||0)));
+  const old=graveboundBattleRank(e),existingPath=String(e.getDynamicProperty("gravebound:ascension_path")||"");
+  if(old>=3&&!existingPath){openAscensionPath(player,e,false);return;}
+  if(old>=4){say(player,"This undead is already Legendary.");return;}
+  if(old===2&&!chosenPathId){openAscensionPath(player,e,true);return;}
+  const chosenPath=old===2?ASCENSION_PATHS.find(x=>x.id===chosenPathId):null;
+  if(old===2&&!chosenPath){say(player,"Choose a valid Champion doctrine before performing this ascension.");return;}
+  if(old===2&&chosenPath.roleKey!==legionCombatRole(e)){say(player,"That doctrine does not match this undead's innate combat role. Choose one of its compatible specialisations.");return;}
+  const costs=[{mana:45,souls:{warrior:3,raw:2}},{mana:70,souls:{warrior:4,raw:3}},{mana:110,souls:{warrior:7,ancient:4}},{mana:190,souls:{ancient:9,sovereign:2,void:3}}];
+  const c=costs[old];if(!c){say(player,"This undead has an invalid battle-evolution stage.");return;}
   const tx=transaction(p,c.mana,c.souls);if(tx.error){say(player,tx.error);return;}
-  const oldImprint=e.getDynamicProperty("gravebound:imprint");const oldPath=e.getDynamicProperty("gravebound:ascension_path");
+  const oldImprint=e.getDynamicProperty("gravebound:imprint"),oldPath=e.getDynamicProperty("gravebound:ascension_path");
   try{
-    const next=old+1;const prior=JSON.parse(oldImprint||"{}");
-    const combined=mergeImprint(prior,tx.used);combined.evolutionStage=next;
-    if(next===2){combined.ascensionPath=chosenPath.id;e.setDynamicProperty("gravebound:ascension_path",chosenPath.id);}
-    e.setDynamicProperty("gravebound:imprint",JSON.stringify(combined));e.setDynamicProperty("gravebound:rank",next);
-    applyImprint(e,combined,p);
-    e.triggerEvent(next===1?"gravebound:set_elite":next===2?"gravebound:set_champion":"gravebound:set_legendary");
-    if(next>=2)applyDoctrineAppearance(e,String(e.getDynamicProperty("gravebound:ascension_path")||""),next);
-    const rec=p.units.find(x=>x.key===e.getDynamicProperty("gravebound:unit_key"));if(rec){rec.rank=next;if(next===2)rec.ascensionPath=chosenPath.id;rec.mutations=combined.mutations||[];}
+    const next=old+1,prior=JSON.parse(oldImprint||"{}"),combined=mergeImprint(prior,tx.used);combined.evolutionStage=next;
+    if(next===3){combined.ascensionPath=chosenPath.id;e.setDynamicProperty("gravebound:ascension_path",chosenPath.id);}
+    const mapped=setGraveboundBattleRank(e,next);e.setDynamicProperty("gravebound:imprint",JSON.stringify(combined));applyImprint(e,combined,p);
+    if(next>=3)applyDoctrineAppearance(e,String(e.getDynamicProperty("gravebound:ascension_path")||""),mapped.legacyRank);
+    const rec=p.units.find(x=>x.key===e.getDynamicProperty("gravebound:unit_key"));
+    if(rec){rec.rank=mapped.legacyRank;rec.battleRank=next;if(next===3)rec.ascensionPath=chosenPath.id;rec.mutations=combined.mutations||[];}
     const awakened=recordSoulMutations(p,e,combined.mutations,prior);
     if(!saveProfile(player,p))throw new Error("The Soul Ledger could not save this ascension.");
-    ringFX(e.dimension,e.location,2.3+next*0.35,14+next*2);burstFX(e.dimension,e.location,3);soundFX(e.dimension,"ritual_bind",e.location,1,0.78-next*0.06);playMutationAwakening(e,awakened);if(next>=2)playDoctrineAwakening(e,String(e.getDynamicProperty("gravebound:ascension_path")||""),next);
-    const names=["Base","Elite","Champion","Legendary"];const doctrine=next>=2?` Doctrine: ${ASCENSION_PATHS.find(x=>x.id===String(e.getDynamicProperty("gravebound:ascension_path")))?.name||"Unbound"}.`:"";
+    ringFX(e.dimension,e.location,2.3+next*0.35,14+next*2);burstFX(e.dimension,e.location,3);soundFX(e.dimension,"ritual_bind",e.location,1,0.78-next*0.06);playMutationAwakening(e,awakened);
+    if(next>=3)playDoctrineAwakening(e,String(e.getDynamicProperty("gravebound:ascension_path")||""),mapped.legacyRank);
+    const names=["Common","Advanced","Elite","Champion","Legendary"];
+    const doctrine=next>=3?` Doctrine: ${ASCENSION_PATHS.find(x=>x.id===String(e.getDynamicProperty("gravebound:ascension_path")))?.name||"Unbound"}.`:"";
     const mutationText=awakened.length?` New soul mutation: ${mutationNames(awakened).join(", ")}.`:"";
     say(player,`${e.typeId.split(":").pop()} evolved to ${names[next]}. Its soul imprint was reforged from the sacrificed traits.${doctrine}${mutationText}`);
   }catch(err){
-    try{e.setDynamicProperty("gravebound:imprint",oldImprint);e.setDynamicProperty("gravebound:rank",old);if(oldPath===undefined)e.setDynamicProperty("gravebound:ascension_path",undefined);else e.setDynamicProperty("gravebound:ascension_path",oldPath);}catch{}
+    try{
+      e.setDynamicProperty("gravebound:imprint",oldImprint);e.setDynamicProperty("gravebound:rank",oldLegacyRank);
+      if(oldBattleValue===undefined)e.setDynamicProperty("gravebound:battle_rank",undefined);else e.setDynamicProperty("gravebound:battle_rank",oldBattleValue);
+      if(oldPath===undefined)e.setDynamicProperty("gravebound:ascension_path",undefined);else e.setDynamicProperty("gravebound:ascension_path",oldPath);
+      if(e.typeId==="gravebound:skeletal_thrall"){const names=["common","advanced","elite","champion","legendary"];e.triggerEvent("gravebound:bone_guard_stage_"+names[old]);e.setDynamicProperty("gravebound:bone_guard_visual_stage",old);}
+    }catch{}
     try{applyImprint(e,JSON.parse(oldImprint||"{}"),p);}catch{}
-    restoreProfileState(p,profileBefore);saveProfile(player,p);
-    say(player,`Evolution failed; resources refunded. ${String(err).slice(0,100)}`);
+    restoreProfileState(p,profileBefore);saveProfile(player,p);say(player,`Evolution failed; resources refunded. ${String(err).slice(0,100)}`);
   }
 }
 function evolveNearest(player){
@@ -1270,7 +1326,7 @@ function openEvolution(player){
   if(!units.length){say(player,"Your loaded legion has no permanent undead to evolve.");return;}
   units.sort((a,b)=>distance(a.location,player.location)-distance(b.location,player.location));
   const labels=units.slice(0,20).map(e=>{
-    const tier=["Base","Elite","Champion","Legendary"][Math.max(0,Math.min(3,Number(e.getDynamicProperty("gravebound:rank")||0)))];
+    const tier=["Common","Advanced","Elite","Champion","Legendary"][graveboundBattleRank(e)];
     const resonance=String(e.getDynamicProperty("gravebound:resonance")||"Unfused");
     const path=ASCENSION_PATHS.find(x=>x.id===String(e.getDynamicProperty("gravebound:ascension_path")||""));
     return `${e.typeId.split(":").pop()} • ${tier} • ${personalEvolutionSummary(e)} • ${lineageName(String(e.getDynamicProperty("gravebound:lineage")||"raw"))} Bloodline • ${path?path.name:"Doctrine unbound"} • ${resonance} • ${mutationSummary(e)} • ${Math.floor(distance(e.location,player.location))} blocks`;
@@ -1376,14 +1432,14 @@ function openProfile(player){
   const p=getProfile(player),unlocked=unlockedEpithets(p);
   const title=unlocked.find(x=>x.id===p.epithet)||unlocked[0];
   const units=ownedUnits(player).filter(e=>!e.hasTag("gb_temporary")&&!e.hasTag("gb_boss"));
-  const counts=[0,0,0,0];const doctrineCounts={};
+  const counts=[0,0,0,0,0];const doctrineCounts={};
   for(const e of units){
-    const tier=Math.max(0,Math.min(3,Number(e.getDynamicProperty("gravebound:rank")||0)));counts[tier]++;
+    const tier=graveboundBattleRank(e);counts[tier]++;
     const id=String(e.getDynamicProperty("gravebound:ascension_path")||"");if(id)doctrineCounts[id]=(doctrineCounts[id]||0)+1;
   }
   const permanentRecord=(p.units||[]).filter(x=>!x.temp&&!x.boss).length;
   const souls=SOUL_KEYS.reduce((n,k)=>n+(Number(p.souls[k])||0),0);
-  const body=`§5✦ THE NECROMANCER'S DOSSIER ✦§r\n§d${player.name}§r  •  ${title.name}\n${RANKS[p.rank].name}  •  ${p.lichdom?"§5Phylactery Bound":"Mortal Vessel"}\n\n§8━━━━━━━━━━━━━━━━━━━━§r\n§fCURRENT ASCENSION§r\nXP ${p.xp.toLocaleString()}  •  ${p.rank>=6?"MAXIMUM RANK":`${Math.max(0,RANKS[Math.min(6,p.rank+1)].xp-p.xp)} XP to ${RANKS[Math.min(6,p.rank+1)].name}`}\n${dossierBar(p.rank>=6?1:p.xp-(RANKS[p.rank]?.xp||0),p.rank>=6?1:Math.max(1,(RANKS[Math.min(6,p.rank+1)]?.xp||0)-(RANKS[p.rank]?.xp||0)),14,"§d")}\nMana ${Math.floor(p.mana)}/${p.maxMana}  •  Rite ${p.ritualTier}/4\n\n§fLEGION IN SERVICE§r\n${units.length}/20 permanent undead currently loaded\n${counts.map((n,i)=>`${["Base","Elite","Champion","Legendary"][i]} ${n}`).join("  •  ")}\n${permanentRecord} permanent roster records  •  ${p.generals.filter(Boolean).length}/4 Generals\n\n§fTHE VAULT§r\n${souls} stored souls  •  ${p.soulRecords.length} imprints recorded\n${(p.mutationLegacy||[]).length} mutation strains mastered\n\n§8${dossierAge(p.profileCreatedAt)}. The Veil remembers every oath.§r`;
+  const body=`§5✦ THE NECROMANCER'S DOSSIER ✦§r\n§d${player.name}§r  •  ${title.name}\n${RANKS[p.rank].name}  •  ${p.lichdom?"§5Phylactery Bound":"Mortal Vessel"}\n\n§8━━━━━━━━━━━━━━━━━━━━§r\n§fCURRENT ASCENSION§r\nXP ${p.xp.toLocaleString()}  •  ${p.rank>=6?"MAXIMUM RANK":`${Math.max(0,RANKS[Math.min(6,p.rank+1)].xp-p.xp)} XP to ${RANKS[Math.min(6,p.rank+1)].name}`}\n${dossierBar(p.rank>=6?1:p.xp-(RANKS[p.rank]?.xp||0),p.rank>=6?1:Math.max(1,(RANKS[Math.min(6,p.rank+1)]?.xp||0)-(RANKS[p.rank]?.xp||0)),14,"§d")}\nMana ${Math.floor(p.mana)}/${p.maxMana}  •  Rite ${p.ritualTier}/4\n\n§fLEGION IN SERVICE§r\n${units.length}/20 permanent undead currently loaded\n${counts.map((n,i)=>`${["Common","Advanced","Elite","Champion","Legendary"][i]} ${n}`).join("  •  ")}\n${permanentRecord} permanent roster records  •  ${p.generals.filter(Boolean).length}/4 Generals\n\n§fTHE VAULT§r\n${souls} stored souls  •  ${p.soulRecords.length} imprints recorded\n${(p.mutationLegacy||[]).length} mutation strains mastered\n\n§8${dossierAge(p.profileCreatedAt)}. The Veil remembers every oath.§r`;
   openForm(player,"✦ NECROMANCER PROFILE ✦",body,["Identity & Ascension","Legion Registry","Soul Legacy","Deeds & Crypts","Choose Epithet","Return to Grimoire"],i=>{
     if(i===0)openDossierIdentity(player);else if(i===1)openDossierLegion(player);else if(i===2)openDossierLegacy(player);else if(i===3)openDossierDeeds(player);else if(i===4)openEpithetSelection(player);else openGrimoire(player);
   },[DOSSIER_ICONS.identity,DOSSIER_ICONS.registry,DOSSIER_ICONS.legacy,DOSSIER_ICONS.deeds,DOSSIER_ICONS.epithet,DOSSIER_ICONS.back]);
@@ -1398,12 +1454,12 @@ function openDossierIdentity(player){
 }
 function openDossierLegion(player){
   const p=getProfile(player),all=ownedUnits(player),units=all.filter(e=>!e.hasTag("gb_temporary")&&!e.hasTag("gb_boss"));
-  const tiers=[0,0,0,0];const roles={};const doctrines={};
-  for(const e of units){const tier=Math.max(0,Math.min(3,Number(e.getDynamicProperty("gravebound:rank")||0)));tiers[tier]++;const role=legionCombatRole(e);roles[role]=(roles[role]||0)+1;const path=String(e.getDynamicProperty("gravebound:ascension_path")||"");if(path)doctrines[path]=(doctrines[path]||0)+1;}
+  const tiers=[0,0,0,0,0];const roles={};const doctrines={};
+  for(const e of units){const tier=graveboundBattleRank(e);tiers[tier]++;}const role=legionCombatRole(e);roles[role]=(roles[role]||0)+1;const path=String(e.getDynamicProperty("gravebound:ascension_path")||"");if(path)doctrines[path]=(doctrines[path]||0)+1;}
   const squads=(p.squads||[[],[],[],[]]).map((a,i)=>`Squad ${i+1}: ${(a||[]).length} assigned`);
   const doctrineText=Object.entries(doctrines).map(([id,n])=>`${ASCENSION_PATHS.find(x=>x.id===id)?.name||id} ×${n}`).join("\n")||"No ascension doctrines recorded on loaded units.";
   const roleText=Object.entries(roles).map(([id,n])=>`${id[0].toUpperCase()+id.slice(1)} ${n}`).join("  •  ")||"None loaded";
-  const body=`§fLEGION REGISTRY§r\nLoaded permanent: ${units.length}/20\nTemporary reinforcements: ${all.filter(e=>e.hasTag("gb_temporary")).length}/4\nBound bosses loaded: ${all.filter(e=>e.hasTag("gb_boss")).length}\nPermanent roster records: ${(p.units||[]).filter(x=>!x.temp&&!x.boss).length}\n\n§fASCENSION DISTRIBUTION§r\n${tiers.map((n,i)=>`${["Base","Elite","Champion","Legendary"][i]} ${n}`).join("  •  ")}\n\n§fCOMBAT ROLES§r\n${roleText}\n\n§fASCENSION DOCTRINES§r\n${doctrineText}\n\n§fCOMMAND STRUCTURE§r\n${squads.join("\n")}\nGenerals appointed: ${p.generals.filter(Boolean).length}/4\n\n§8The registry lists currently loaded permanent units across accessible dimensions. Unloaded entities cannot be inspected until their chunks are loaded.§r`;
+  const body=`§fLEGION REGISTRY§r\nLoaded permanent: ${units.length}/20\nTemporary reinforcements: ${all.filter(e=>e.hasTag("gb_temporary")).length}/4\nBound bosses loaded: ${all.filter(e=>e.hasTag("gb_boss")).length}\nPermanent roster records: ${(p.units||[]).filter(x=>!x.temp&&!x.boss).length}\n\n§fASCENSION DISTRIBUTION§r\n${tiers.map((n,i)=>`${["Common","Advanced","Elite","Champion","Legendary"][i]} ${n}`).join("  •  ")}\n\n§fCOMBAT ROLES§r\n${roleText}\n\n§fASCENSION DOCTRINES§r\n${doctrineText}\n\n§fCOMMAND STRUCTURE§r\n${squads.join("\n")}\nGenerals appointed: ${p.generals.filter(Boolean).length}/4\n\n§8The registry lists currently loaded permanent units across accessible dimensions. Unloaded entities cannot be inspected until their chunks are loaded.§r`;
   const squadDetails=(p.squads||[[],[],[],[]]).map((a,i)=>{
     const formation=SQUAD_FORMATIONS.find(x=>x.id===p.squadFormations?.[i])?.name||"Vanguard Wedge";
     const doctrine=SQUAD_DOCTRINES.find(x=>x.id===p.squadDoctrines?.[i])?.name||"Balanced Cohort";
@@ -1414,17 +1470,17 @@ function openDossierLegion(player){
 }
 function openDossierRoster(player){
   const p=getProfile(player),units=ownedUnits(player).filter(e=>!e.hasTag("gb_temporary")&&!e.hasTag("gb_boss"));
-  units.sort((a,b)=>Number(b.getDynamicProperty("gravebound:rank")||0)-Number(a.getDynamicProperty("gravebound:rank")||0)||distance(a.location,player.location)-distance(b.location,player.location));
+  units.sort((a,b)=>graveboundBattleRank(b)-graveboundBattleRank(a)||distance(a.location,player.location)-distance(b.location,player.location));
   if(!units.length){say(player,"No permanent Gravebound undead are currently loaded. Load the chunk containing a legion unit and reopen the registry.");return openDossierLegion(player);}
   let identityDirty=false;
   const labels=units.slice(0,20).map((e,i)=>{
-    const rank=Math.max(0,Math.min(3,Number(e.getDynamicProperty("gravebound:rank")||0)));
+    const rank=graveboundBattleRank(e);
     const key=String(e.getDynamicProperty("gravebound:unit_key")||""),record=p.units.find(x=>x.key===key);
     if(ensureUnitIdentity(e,p,record))identityDirty=true;
     const path=ASCENSION_PATHS.find(x=>x.id===String(e.getDynamicProperty("gravebound:ascension_path")||""));
     const callsign=String(e.getDynamicProperty("gravebound:unit_name")||e.nameTag||e.typeId.split(":").pop()).replace(/§./g,"");
     const xp=Math.max(0,Number(e.getDynamicProperty("gravebound:unit_xp")||0));
-    return `${i+1}. ${callsign} • ${["Base","Elite","Champion","Legendary"][rank]}\n§7${xp} unit XP • ${path?path.name:legionCombatRole(e)} • ${lineageName(String(e.getDynamicProperty("gravebound:lineage")||"raw"))} Bloodline§r`;
+    return `${i+1}. ${callsign} • ${["Common","Advanced","Elite","Champion","Legendary"][rank]}\n§7${xp} unit XP • ${path?path.name:legionCombatRole(e)} • ${lineageName(String(e.getDynamicProperty("gravebound:lineage")||"raw"))} Bloodline§r`;
   });
   if(identityDirty)saveProfile(player,p);
   labels.push("Back to Legion Registry");
@@ -1432,7 +1488,7 @@ function openDossierRoster(player){
 }
 function openDossierUnit(player,e){
   try{if(!e||!e.isValid)throw new Error("The selected undead is no longer loaded.");}catch(err){say(player,String(err));return openDossierRoster(player);}
-  const p=getProfile(player),key=String(e.getDynamicProperty("gravebound:unit_key")||""),rank=Math.max(0,Math.min(3,Number(e.getDynamicProperty("gravebound:rank")||0)));const rosterRecord=p.units.find(x=>x.key===key);if(ensureUnitIdentity(e,p,rosterRecord))saveProfile(player,p);
+  const p=getProfile(player),key=String(e.getDynamicProperty("gravebound:unit_key")||""),rank=graveboundBattleRank(e);const rosterRecord=p.units.find(x=>x.key===key);if(ensureUnitIdentity(e,p,rosterRecord))saveProfile(player,p);
   const imprint=(()=>{try{return JSON.parse(e.getDynamicProperty("gravebound:imprint")||"{}");}catch{return {};}})();
   const path=ASCENSION_PATHS.find(x=>x.id===String(e.getDynamicProperty("gravebound:ascension_path")||""));
   const health=e.getComponent("minecraft:health"),hp=health?`${Math.ceil(health.currentValue)} / ${Math.ceil(health.effectiveMax)}`:"Unknown";
@@ -1457,13 +1513,13 @@ function openDossierUnit(player,e){
   const adaptiveCount=Math.max(0,Number(e.getDynamicProperty("gravebound:elite_adapt_count")||0));
   const adaptiveLabel=adaptiveUntil>world.getAbsoluteTime()?`${adaptiveKind} • ${adaptiveCount} recent read${adaptiveCount===1?"":"s"}`:"No active threat pattern";
   const retreatLabel=Number(e.getDynamicProperty("gravebound:elite_retreat_until")||0)>world.getAbsoluteTime()?"Tactical withdrawal":"Holding position";
-  const persona=rank>=3?legendaryTemperament(e,rank):null;
+  const persona=rank>=4?legendaryTemperament(e,graveboundLegacyRank(rank)):null;
   const doctrineMood=String(e.getDynamicProperty("gravebound:doctrine_stance")||path?.stance||"Doctrine inactive");
   const doctrineTarget=String(e.getDynamicProperty("gravebound:doctrine_target_type")||"").split(":").pop();
   const personalPath=unitEvolutionPath(e),personalHistory=readUnitEvolutionHistory(e);
   const personalRecord=`\n§fPERSONAL EVOLUTION§r\n${personalEvolutionSummary(e)}${personalPath?`\nLegacy: ${personalPath.title} — ${personalPath.description}`:"\nA personal legacy awakens through service, kills and engagements."}\nRites recorded: ${personalHistory.length}`;
   const personalityRecord=path?`\nInstinct: ${path.instinct||doctrinePersonality(path.id)?.instinct||path.desc}\nDoctrine stance: ${doctrineMood}\n${persona?`Legendary personality: ${persona.name}\nTemperament: ${persona.description}`:`Personality imprint: Awakens at Legendary`}\nDoctrine target: ${doctrineTarget||"None recorded"}\nDoctrine decisions: ${Number(e.getDynamicProperty("gravebound:doctrine_decisions")||0)}`:"";
-  const body=`§f${name.toUpperCase()}§r\n${e.typeId}\n\n§fASCENDED FORM§r\n${["Base","Elite","Champion","Legendary"][rank]}${path?` • ${path.name}`:" • Doctrine unbound"}\nCombat role: ${legionCombatRole(e)}\nHealth: ${hp}  ${dossierBar(legionHealthRatio(e),1,10,"§c")}${personalityRecord}${personalRecord}\n\n§fINDIVIDUAL SERVICE RECORD§r\nCallsign: ${name}\nBound: ${dossierAge(Number(e.getDynamicProperty("gravebound:unit_created_at")||Date.now()))}\nExperience: ${unitXP} total  •  Combat ${combatXP}  •  Battle ${battleXP}\nKills: ${unitKills}  •  Engagements entered: ${unitBattles}\nActive battle time: ${unitBattleSeconds}s\nDamage dealt / endured: ${damageDealt} / ${damageTaken}\n\n§fSOUL IMPRINT§r\nBloodline: ${lineageName(String(e.getDynamicProperty("gravebound:lineage")||"raw"))}\nResonance: ${String(e.getDynamicProperty("gravebound:resonance")||"Unfused")}\nMutations: ${mutationSummary(e)}\nQuality: ${String(imprint.quality||"Unrecorded")}  •  Potential: ${Number(imprint.potential||0).toFixed(1)}/5\nTrait: ${String(imprint.trait||"No singular trait recorded")}\nImprint traits: ${unitTraitText}\nLearned instincts: ${learnedTraitText}\n\n§fCOMMAND & FORMATION§r\nDirective: ${commandName}${command==="guard"&&guard?` (${Math.floor(guard.x)}, ${Math.floor(guard.y)}, ${Math.floor(guard.z)})`:""}\nSquad: ${squad>=0?`Squad ${squad+1}`:"Unassigned"}\nFormation: ${formation}\nBattle doctrine: ${battleDoctrine}\nBattlefield manoeuvre: ${battlefieldManeuver}\nGeneral: ${general>=0?`Appointed — Squad ${general+1}`:"No appointment"}\nTactical memory: ${e.getDynamicProperty("gravebound:brain_target")?"Target retained":"No remembered target"}\nSquad threat intel: ${intelLabel}\nAdaptive reading: ${adaptiveLabel}\nBattle stance: ${retreatLabel}\nNavigation memory: ${(()=>{const m=readLegionNavigationMemory(e);return m.phase==="detour_cached"||m.phase==="detour_planned"?"Detour retained":m.stuckCount>=4||m.blockedCount>=2?"Awaiting squad recovery":"Stable / no obstruction";})()}\n\n§fCURRENT LOCATION§r\n${e.dimension.id}\n${pos}  •  ${Math.floor(distance(e.location,player.location))} blocks from you\n§8Entity key: ${key||"Unavailable"}§r`;
+  const body=`§f${name.toUpperCase()}§r\n${e.typeId}\n\n§fASCENDED FORM§r\n${boneGuardStageSummary(e)||["Common","Advanced","Elite","Champion","Legendary"][rank]}${boneGuardAbilitySummary(e)}${path?` • ${path.name}`:" • Doctrine unbound"}\nCombat role: ${legionCombatRole(e)}\nHealth: ${hp}  ${dossierBar(legionHealthRatio(e),1,10,"§c")}${personalityRecord}${personalRecord}\n\n§fINDIVIDUAL SERVICE RECORD§r\nCallsign: ${name}\nBound: ${dossierAge(Number(e.getDynamicProperty("gravebound:unit_created_at")||Date.now()))}\nExperience: ${unitXP} total  •  Combat ${combatXP}  •  Battle ${battleXP}\nKills: ${unitKills}  •  Engagements entered: ${unitBattles}\nActive battle time: ${unitBattleSeconds}s\nDamage dealt / endured: ${damageDealt} / ${damageTaken}\n\n§fSOUL IMPRINT§r\nBloodline: ${lineageName(String(e.getDynamicProperty("gravebound:lineage")||"raw"))}\nResonance: ${String(e.getDynamicProperty("gravebound:resonance")||"Unfused")}\nMutations: ${mutationSummary(e)}\nQuality: ${String(imprint.quality||"Unrecorded")}  •  Potential: ${Number(imprint.potential||0).toFixed(1)}/5\nTrait: ${String(imprint.trait||"No singular trait recorded")}\nImprint traits: ${unitTraitText}\nLearned instincts: ${learnedTraitText}\n\n§fCOMMAND & FORMATION§r\nDirective: ${commandName}${command==="guard"&&guard?` (${Math.floor(guard.x)}, ${Math.floor(guard.y)}, ${Math.floor(guard.z)})`:""}\nSquad: ${squad>=0?`Squad ${squad+1}`:"Unassigned"}\nFormation: ${formation}\nBattle doctrine: ${battleDoctrine}\nBattlefield manoeuvre: ${battlefieldManeuver}\nGeneral: ${general>=0?`Appointed — Squad ${general+1}`:"No appointment"}\nTactical memory: ${e.getDynamicProperty("gravebound:brain_target")?"Target retained":"No remembered target"}\nSquad threat intel: ${intelLabel}\nAdaptive reading: ${adaptiveLabel}\nBattle stance: ${retreatLabel}\nNavigation memory: ${(()=>{const m=readLegionNavigationMemory(e);return m.phase==="detour_cached"||m.phase==="detour_planned"?"Detour retained":m.stuckCount>=4||m.blockedCount>=2?"Awaiting squad recovery":"Stable / no obstruction";})()}\n\n§fCURRENT LOCATION§r\n${e.dimension.id}\n${pos}  •  ${Math.floor(distance(e.location,player.location))} blocks from you\n§8Entity key: ${key||"Unavailable"}§r`;
   openForm(player,"DOSSIER — UNIT RECORD",body,["Personal Evolution","Back to Unit Index","Back to Legion Registry"],i=>{if(i===0)openPersonalEvolutionRite(player,e);else if(i===1)openDossierRoster(player);else openDossierLegion(player);},["textures/items/soul_staff",DOSSIER_ICONS.back,DOSSIER_ICONS.registry]);
 }
 function openDossierLegacy(player){
@@ -1696,7 +1752,7 @@ function openAdminUnitSelect(admin,target){
   const units=ownedUnits(target);
   if(!units.length){say(admin,`${target.name} has no loaded Gravebound undead to manage.`);return openAdminLegionTools(admin,target);}
   const labels=units.slice(0,40).map(e=>{
-    const tier=["Base","Elite","Champion","Legendary"][Math.max(0,Math.min(3,Number(e.getDynamicProperty("gravebound:rank")||0)))];
+    const tier=["Common","Advanced","Elite","Champion","Legendary"][graveboundBattleRank(e)];
     const kind=e.typeId.split(":").pop().replaceAll("_"," ");
     return `${kind}  •  ${tier}${e.hasTag("gb_boss")?"  §c[BOSS]§r":e.hasTag("gb_temporary")?"  §e[TEMP]§r":""}\n§7${e.dimension.id} @ ${Math.floor(e.location.x)}, ${Math.floor(e.location.y)}, ${Math.floor(e.location.z)}§r`;
   });labels.push("Back");
@@ -1707,39 +1763,34 @@ function setAdminUnitTier(admin,target,entity,tier){
   try{if(!entity||!entity.isValid)throw new Error("The selected undead is no longer loaded.");}catch(e){say(admin,String(e));return;}
   if(entity.getDynamicProperty("gravebound:owner")!==target.id){say(admin,"Ownership verification failed; no changes were made.");return;}
   if(entity.hasTag("gb_boss")||entity.hasTag("gb_temporary")){say(admin,"Bosses and temporary reinforcements use encounter stages or timed lifespans, not legion ascension tiers.");return;}
-  const old=Math.max(0,Math.min(3,Number(entity.getDynamicProperty("gravebound:rank")||0)));
-  if(tier<=old){say(admin,"Administrative tier control only ascends units. It does not downgrade or rewrite an existing soul form.");return;}
-  const eventName={1:"gravebound:set_elite",2:"gravebound:set_champion",3:"gravebound:set_legendary"}[tier];
+  const old=graveboundBattleRank(entity);
+  if(tier<=old||tier>4){say(admin,"Administrative tier control only ascends units. It does not downgrade or rewrite an existing soul form.");return;}
   try{
-    entity.triggerEvent(eventName);entity.setDynamicProperty("gravebound:rank",tier);
+    const mapped=setGraveboundBattleRank(entity,tier);
     const key=entity.getDynamicProperty("gravebound:unit_key"),p=getProfile(target),record=p.units.find(x=>x.key===key);
-    if(record)record.rank=tier;
+    if(record){record.rank=mapped.legacyRank;record.battleRank=tier;}
     let imprint={};try{imprint=JSON.parse(entity.getDynamicProperty("gravebound:imprint")||"{}");}catch{}
     imprint.evolutionStage=tier;
-    if(tier>=2&&!entity.getDynamicProperty("gravebound:ascension_path")){const path=defaultAscensionPath(legionCombatRole(entity));imprint.ascensionPath=path.id;entity.setDynamicProperty("gravebound:ascension_path",path.id);}
+    if(tier>=3&&!entity.getDynamicProperty("gravebound:ascension_path")){const path=defaultAscensionPath(legionCombatRole(entity));imprint.ascensionPath=path.id;entity.setDynamicProperty("gravebound:ascension_path",path.id);}
     entity.setDynamicProperty("gravebound:imprint",JSON.stringify(imprint));if(record&&imprint.ascensionPath)record.ascensionPath=imprint.ascensionPath;
-    if(tier>=2&&imprint.ascensionPath)applyDoctrineAppearance(entity,String(imprint.ascensionPath),tier);
+    if(tier>=3&&imprint.ascensionPath)applyDoctrineAppearance(entity,String(imprint.ascensionPath),mapped.legacyRank);
     applyImprint(entity,imprint,p);saveProfile(target,p);
     burstFX(entity.dimension,entity.location,3);particle(entity.dimension,"lich_crown",{x:entity.location.x,y:entity.location.y+1,z:entity.location.z});
-    say(admin,`${entity.typeId.split(":").pop()} administratively ascended to ${["Base","Elite","Champion","Legendary"][tier]}.`);
-  }catch(e){say(admin,`Ascension failed: ${String(e).slice(0,110)}`);}
+    say(admin,entity.typeId.split(":").pop()+" administratively ascended to "+["Common","Advanced","Elite","Champion","Legendary"][tier]+".");
+  }catch(e){say(admin,"Ascension failed: "+String(e).slice(0,110));}
 }
 function openAdminUnitActions(admin,target,entity){
   if(!requireGraveboundOperator(admin))return;
   try{if(!entity||!entity.isValid)throw new Error("The selected undead is no longer loaded.");}catch(e){say(admin,String(e));return openAdminUnitSelect(admin,target);}
-  const tier=Math.max(0,Math.min(3,Number(entity.getDynamicProperty("gravebound:rank")||0)));
+  const tier=graveboundBattleRank(entity),names=["Common","Advanced","Elite","Champion","Legendary"];
   const canAscend=!entity.hasTag("gb_boss")&&!entity.hasTag("gb_temporary");
-  const labels=["Restore Full Health"];
-  if(canAscend)labels.push("Ascend to Elite","Ascend to Champion","Ascend to Legendary");
-  labels.push("Dismiss This Undead","Back to Legion");
-  adminForm(admin,"ADMINISTRATION — UNIT DIRECTIVES",`${entity.typeId.split(":").pop()}
-Tier: ${["Base","Elite","Champion","Legendary"][tier]}
-Owner: ${target.name}
-Location: ${entity.dimension.id} ${Math.floor(entity.location.x)}, ${Math.floor(entity.location.y)}, ${Math.floor(entity.location.z)}
-Soul lineage: ${lineageName(String(entity.getDynamicProperty("gravebound:lineage")||"raw"))}`,labels,i=>{
+  const ascensions=canAscend?[1,2,3,4].filter(stage=>stage>tier):[];
+  const labels=["Restore Full Health",...ascensions.map(stage=>"Ascend to "+names[stage]),"Dismiss This Undead","Back to Legion"];
+  const body=entity.typeId.split(":").pop()+"\nTier: "+names[tier]+"\nOwner: "+target.name+"\nLocation: "+entity.dimension.id+" "+Math.floor(entity.location.x)+", "+Math.floor(entity.location.y)+", "+Math.floor(entity.location.z)+"\nSoul lineage: "+lineageName(String(entity.getDynamicProperty("gravebound:lineage")||"raw"));
+  adminForm(admin,"ADMINISTRATION — UNIT DIRECTIVES",body,labels,i=>{
     if(i===0){const h=entity.getComponent("minecraft:health");if(h)h.setCurrentValue(h.effectiveMax);say(admin,"Undead health restored.");openAdminUnitActions(admin,target,entity);}
-    else if(canAscend&&i>=1&&i<=3){setAdminUnitTier(admin,target,entity,i);openAdminUnitActions(admin,target,entity);}
-    else if(i===(canAscend?4:1)){const key=entity.getDynamicProperty("gravebound:unit_key");removeRoster(target,key);try{entity.remove();}catch{}say(admin,"Selected undead dismissed and removed from its owner's roster.");openAdminUnitSelect(admin,target);}
+    else if(canAscend&&i>=1&&i<=ascensions.length){setAdminUnitTier(admin,target,entity,ascensions[i-1]);openAdminUnitActions(admin,target,entity);}
+    else if(i===ascensions.length+1){const key=entity.getDynamicProperty("gravebound:unit_key");removeRoster(target,key);try{entity.remove();}catch{}say(admin,"Selected undead dismissed and removed from its owner\u0027s roster.");openAdminUnitSelect(admin,target);}
     else openAdminUnitSelect(admin,target);
   });
 }
@@ -1841,7 +1892,7 @@ Every summon has requirements. The menu displays its mana cost, required souls, 
 Your current rank, mana and Ritual Tier are shown in the Grimoire. If a unit is not listed, you have not met its unlock requirements yet.
 
 §7First available rite§r
-The Gravebound Warden is the first standard summon. It requires 32 mana, Warrior Souls ×2 and Raw Soul ×1, with Rank Initiate and Ritual Tier 1.`},
+The Bone Guard is the first standard summon. It requires 32 mana, Warrior Souls ×2 and Raw Soul ×1, with Rank Initiate and Ritual Tier 1.`},
   {id:"souls",title:"III. Souls & the Ledger",icon:"textures/items/sovereign_soul",body:`§5SOULS & THE LEDGER§r
 
 Your Soul Lantern opens the Soul Vault & Ledger. It displays your persistent reserves and recorded soul imprints. The Grimoire also contains the same vault.
@@ -2106,7 +2157,7 @@ function openResonanceBearer(player,path){
   units.sort((a,b)=>distance(a.location,crucible)-distance(b.location,crucible));
   const eligible=units.filter(e=>distance(e.location,crucible)<=12).slice(0,20);
   if(!eligible.length){say(player,"No unawakened permanent legion unit is within 12 blocks of the Soul Crucible. No resources were spent.");return openSoulFusion(player);}
-  const labels=eligible.map(e=>`${e.typeId.split(":").pop()} • ${["Base","Elite","Champion","Legendary"][Math.max(0,Math.min(3,Number(e.getDynamicProperty("gravebound:rank")||0)))]} • ${Math.floor(distance(e.location,crucible))} blocks from Crucible`);
+  const labels=eligible.map(e=>`${e.typeId.split(":").pop()} • ${["Common","Advanced","Elite","Champion","Legendary"][graveboundBattleRank(e)]} • ${Math.floor(distance(e.location,crucible))} blocks from Crucible`);
   labels.push("Back to Resonance Paths");
   openForm(player,"SOUL RESONANCE — SELECT BEARER",`${path.name}\n${path.desc}\nCost: ${path.mana} mana • ${soulCostText(path.souls)}\n\nChoose the exact permanent legion undead to receive this resonance. The next screen reviews the permanent choice before anything is spent.`,labels,i=>{if(i===labels.length-1)return openSoulFusion(player);openResonanceReview(player,path,eligible[i]);});
 }
@@ -2114,7 +2165,7 @@ function openResonanceReview(player,path,e){
   if(!path||!e){say(player,"The selected resonance or bearer is no longer available.");return openSoulFusion(player);}
   const p=getProfile(player);
   let name="Unknown undead",rank="Unknown",valid=false;
-  try{valid=!!e.isValid&&e.getDynamicProperty("gravebound:owner")===player.id&&!e.hasTag("gb_temporary")&&!e.hasTag("gb_boss")&&!String(e.getDynamicProperty("gravebound:resonance")||"");name=String(e.getDynamicProperty("gravebound:unit_name")||e.typeId.split(":").pop());rank=["Base","Elite","Champion","Legendary"][Math.max(0,Math.min(3,Number(e.getDynamicProperty("gravebound:rank")||0)))];}catch{}
+  try{valid=!!e.isValid&&e.getDynamicProperty("gravebound:owner")===player.id&&!e.hasTag("gb_temporary")&&!e.hasTag("gb_boss")&&!String(e.getDynamicProperty("gravebound:resonance")||"");name=String(e.getDynamicProperty("gravebound:unit_name")||e.typeId.split(":").pop());rank=["Common","Advanced","Elite","Champion","Legendary"][graveboundBattleRank(e)];}catch{}
   const crucible=findNearbyBlock(player,"gravebound:soul_crucible",6);
   const ready=valid&&!!crucible&&distance(e.location,crucible)<=12&&p.rank>=path.rank&&p.ritualTier>=path.ritual&&p.mana>=path.mana&&Object.entries(path.souls||{}).every(([k,v])=>(Number(p.souls[k])||0)>=v);
   const missing=[];
@@ -2549,7 +2600,7 @@ function openSquadDetail(player,squadIndex){
   const doctrine=SQUAD_DOCTRINES.find(x=>x.id===p.squadDoctrines[squadIndex])||SQUAD_DOCTRINES[0];
   const maneuver=SQUAD_MANEUVERS.find(x=>x.id===p.squadManeuvers[squadIndex])||SQUAD_MANEUVERS[0];
   const generalKey=p.generals[squadIndex],general=members.find(e=>String(e.getDynamicProperty("gravebound:unit_key")||"")===generalKey);
-  const generalName=general?`${general.typeId.split(":").pop()} • ${["Base","Elite","Champion","Legendary"][Math.max(0,Math.min(3,Number(general.getDynamicProperty("gravebound:rank")||0)))]}`:generalKey?"Appointed; not currently loaded":"No General appointed";
+  const generalName=general?`${general.typeId.split(":").pop()} • ${["Common","Advanced","Elite","Champion","Legendary"][graveboundBattleRank(general)]}`:generalKey?"Appointed; not currently loaded":"No General appointed";
   const recoveryState=p.squadRecovery?.[squadIndex];const recoveryLabel=recoveryState?.active?"§eRegrouping at a remembered rally point§r":"Ready / no recovery active";
   const intel=p.squadIntel?.[squadIndex],intelFresh=!!(intel&&intel.expiresAt>world.getAbsoluteTime()&&intel.dimension===player.dimension.id&&intel.position);
   const intelLabel=intelFresh?`${intel.targetType.split(":").pop()} • ${intel.reason.replace(/_/g," ")} • ${intel.confidence}% confidence • ${Math.max(0,Math.floor((world.getAbsoluteTime()-intel.seenAt)/20))}s ago`:(intel?"Last contact expired / outside this dimension":"No shared threat contact");
@@ -2577,7 +2628,7 @@ function openSquadCommands(player){
 }
 function openGeneral(player,returnSquad=-1){
   const p=getProfile(player);const units=ownedUnits(player).filter(e=>!e.hasTag("gb_temporary")&&!e.hasTag("gb_boss"));if(!units.length){say(player,"No loaded legion unit can be promoted.");return;}
-  const labels=units.slice(0,20).map(e=>`${e.typeId.split(":").pop()} • Tier ${Number(e.getDynamicProperty("gravebound:rank")||0)} • ${e.getDynamicProperty("gravebound:resonance")||"Unfused"} • ${e.getDynamicProperty("gravebound:unit_key")}`);labels.push("Back");
+  const labels=units.slice(0,20).map(e=>`${e.typeId.split(":").pop()} • ${["Common","Advanced","Elite","Champion","Legendary"][graveboundBattleRank(e)]} • ${e.getDynamicProperty("gravebound:resonance")||"Unfused"} • ${e.getDynamicProperty("gravebound:unit_key")}`);labels.push("Back");
   openForm(player,"PROMOTE A GENERAL","Choose one undead. It will command the selected squad and gain a permanent leadership mark. Generals remain part of the permanent legion and can be reassigned at any time.",labels,i=>{
     if(i===labels.length-1)return returnSquad>=0?openSquadDetail(player,returnSquad):openCommands(player);const e=units[i];const key=e.getDynamicProperty("gravebound:unit_key");const squads=["Squad I","Squad II","Squad III","Squad IV","Cancel"];
     openForm(player,"GENERAL ASSIGNMENT",`Promote ${e.typeId.split(":").pop()} to command a squad?`,squads,j=>{
@@ -5913,6 +5964,21 @@ function updateOwnedFollowMovement(){
     }
   }
 }
+function boneGuardAbilityPulse(entity,now){
+  if(!entity||!entity.isValid||entity.typeId!=="gravebound:skeletal_thrall"||entity.hasTag("gb_temporary")||entity.hasTag("gb_boss"))return;
+  const stage=ensureBattleRankMigration(entity);
+  const at={x:entity.location.x,y:entity.location.y+0.9,z:entity.location.z};
+  if(stage>=3){
+    const auraNext=Number(entity.getDynamicProperty("gravebound:bone_guard_aura_next")||0);
+    if(now>=auraNext){entity.setDynamicProperty("gravebound:bone_guard_aura_next",now+40);particle(entity.dimension,"wraith_flame",{x:entity.location.x+0.25,y:entity.location.y+1.05,z:entity.location.z});if(stage===4)particle(entity.dimension,"grave_rune",{x:entity.location.x,y:entity.location.y+1.35,z:entity.location.z});}
+  }
+  const next=Number(entity.getDynamicProperty("gravebound:bone_guard_ability_next")||0);if(now<next)return;
+  if(stage===0){const target=hostileNear(entity,3.4)[0];if(!target)return;entity.setDynamicProperty("gravebound:bone_guard_ability_next",now+100);entity.addEffect("resistance",36,{amplifier:0,showParticles:false});target.addEffect("slowness",24,{amplifier:0,showParticles:false});particle(entity.dimension,"bone_ward",at);}
+  else if(stage===1){const target=hostileNear(entity,3.8).sort((a,b)=>distance(a.location,entity.location)-distance(b.location,entity.location))[0];if(!target)return;entity.setDynamicProperty("gravebound:bone_guard_ability_next",now+120);target.applyDamage(5,{cause:"entityAttack",damagingEntity:entity});const dx=target.location.x-entity.location.x,dz=target.location.z-entity.location.z,len=Math.max(0.01,Math.hypot(dx,dz));target.applyImpulse({x:dx/len*0.38,y:0.07,z:dz/len*0.38});target.addEffect("slowness",38,{amplifier:0,showParticles:false});particle(entity.dimension,"bone_shard",{x:target.location.x,y:target.location.y+0.7,z:target.location.z});}
+  else if(stage===2){const allies=alliesNear(entity,8).filter(a=>a.id!==entity.id&&a.dimension.id===entity.dimension.id);if(!allies.length)return;entity.setDynamicProperty("gravebound:bone_guard_ability_next",now+180);for(const ally of allies.slice(0,6))ally.addEffect("resistance",55,{amplifier:0,showParticles:false});entity.addEffect("resistance",55,{amplifier:0,showParticles:false});ringFX(entity.dimension,entity.location,5.2,18);particle(entity.dimension,"grave_rune",at);}
+  else if(stage===3){const targets=hostileNear(entity,4.8).sort((a,b)=>distance(a.location,entity.location)-distance(b.location,entity.location)).slice(0,4);if(!targets.length)return;entity.setDynamicProperty("gravebound:bone_guard_ability_next",now+170);for(const target of targets){target.applyDamage(7,{cause:"magic",damagingEntity:entity});target.addEffect("weakness",48,{amplifier:0,showParticles:false});target.addEffect("slowness",28,{amplifier:0,showParticles:false});particle(entity.dimension,"wraith_flame",{x:target.location.x,y:target.location.y+0.8,z:target.location.z});}ringFX(entity.dimension,entity.location,4.8,22);particle(entity.dimension,"grave_rune",at);}
+  else{const allies=alliesNear(entity,10).filter(a=>a.id!==entity.id&&a.dimension.id===entity.dimension.id).slice(0,8),targets=hostileNear(entity,8).slice(0,6);if(!allies.length&&!targets.length)return;entity.setDynamicProperty("gravebound:bone_guard_ability_next",now+240);for(const ally of allies){ally.addEffect("resistance",75,{amplifier:0,showParticles:false});ally.addEffect("strength",65,{amplifier:0,showParticles:false});ally.addEffect("absorption",55,{amplifier:0,showParticles:false});}for(const target of targets){target.addEffect("weakness",65,{amplifier:0,showParticles:false});target.addEffect("slowness",45,{amplifier:0,showParticles:false});}ringFX(entity.dimension,entity.location,7.5,30);particle(entity.dimension,"lich_crown",{x:at.x,y:at.y+0.8,z:at.z});particle(entity.dimension,"grave_rune",at);}
+}
 function updateLegion(){
   for(const player of world.getAllPlayers()){
     const p=getProfile(player);updateGraveworkTrials(player,p);const weaving=p.schools.soulweaving||0;const before=p.mana;p.maxMana=RANKS[p.rank].mana+weaving*22;if(p.mana<p.maxMana)p.mana=Math.min(p.maxMana,p.mana+1+weaving);if(before!==p.mana)saveProfile(player,p);
@@ -5929,6 +5995,8 @@ function updateLegion(){
     for(const e of loadedUnits){
       try{
         if(!e.hasTag("gb_temporary")&&!e.hasTag("gb_boss")){
+          ensureBattleRankMigration(e);
+          boneGuardAbilityPulse(e,now);
           const key=String(e.getDynamicProperty("gravebound:unit_key")||""),record=p.units.find(x=>x.key===key);
           if(ensureUnitIdentity(e,p,record))identityProfileDirty=true;
           const learnedTrait=evaluateUnitTraitGrowth(e);

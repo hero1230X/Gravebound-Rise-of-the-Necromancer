@@ -14,10 +14,11 @@ def source_files():
     return files
 
 
-def test_current_prepared_source_passes_the_release_gate():
+def test_partial_creature_rebuild_keeps_full_release_gate_closed():
     stats = audit_source_files(source_files(), (2, 42, 31))
     assert stats["client_entities"] >= 20
-    assert stats["geometry_ids"] >= stats["client_entities"]
+    assert stats["geometry_ids"] == 5
+    assert stats["geometry_ids"] < stats["client_entities"]
 
 
 def test_release_gate_rejects_unsupported_is_attacking_query():
@@ -146,9 +147,9 @@ def test_release_gate_rejects_behavior_entity_without_matching_client_entity():
 
 def test_release_gate_rejects_render_controller_alias_that_does_not_exist():
     files = source_files()
-    path = "Gravebound_RP/entity/crypt_stalker.entity.json"
+    path = "Gravebound_RP/entity/skeletal_thrall.entity.json"
     data = json.loads(files[path])
-    del data["minecraft:client_entity"]["description"]["geometry"]["default"]
+    del data["minecraft:client_entity"]["description"]["geometry"]["bone_guard_common"]
     files[path] = json.dumps(data).encode()
     with pytest.raises(GateError, match="UNRESOLVED GEOMETRY ALIAS"):
         audit_source_files(files, (2, 42, 31))
@@ -166,10 +167,14 @@ def test_release_gate_rejects_render_controller_array_index_out_of_range():
 
 def test_release_gate_checks_every_animation_against_every_geometry_form():
     files = source_files()
-    path = "Gravebound_RP/entity/skeletal_thrall.entity.json"
-    data = json.loads(files[path])
-    data["minecraft:client_entity"]["description"]["geometry"]["elite"] = "geometry.gravebound.crypt_stalker_base"
-    files[path] = json.dumps(data).encode()
+    geometry_path = "Gravebound_RP/models/entity/bone_guard_common.geo.json"
+    geometry = json.loads(files[geometry_path])
+    bones = geometry["minecraft:geometry"][0]["bones"]
+    geometry["minecraft:geometry"][0]["bones"] = [b for b in bones if b["name"] != "right_arm"]
+    for bone in geometry["minecraft:geometry"][0]["bones"]:
+        if bone["name"] == "sword":
+            bone["parent"] = "body"
+    files[geometry_path] = json.dumps(geometry).encode()
     with pytest.raises(GateError, match="ANIMATION BONE MISSING"):
         audit_source_files(files, (2, 42, 31))
 

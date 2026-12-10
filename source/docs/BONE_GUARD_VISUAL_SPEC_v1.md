@@ -1,6 +1,6 @@
 # Bone Guard — Five-Stage Visual Production Specification
 Version 1.0 · 11 December 2026
-Status: visual direction drafted from the user's approved Common concept and five-stage evolution direction; final model geometry is not yet approved.
+Status: concept direction approved; five-stage geometry and texture implementation drafted in source. Final visual approval remains pending in-game review.
 
 ## 1. Creature identity
 
@@ -125,9 +125,9 @@ Never remove the defining sword-and-shield silhouette. Never make Champion or Le
 
 The final deliverable is native Minecraft Bedrock geometry, not a high-poly GLB wrapped in a texture. A generated concept image is a visual reference only; it does not become the in-game model automatically.
 
-- Build five geometry definitions in one Bone Guard geometry family, one for each battle-evolution stage, while preserving a compatible animated skeleton.
-- Keep the core animated bone names and pivots identical across all five definitions. Rank-specific armour, cloth, crest, sword, shield and standard pieces must be children of stable core bones.
-- Proposed core rig: `root`, `body`, `head`, `right_arm`, `left_arm`, `right_leg`, `left_leg`. Confirm the exact rig and naming before authoring animation tracks.
+- Five independent geometry definitions now exist in the Bone Guard geometry family, one per battle-evolution stage, with five corresponding 128×128 texture atlases.
+- The shared animation rig uses identical pivots in all five forms. Core animated bones are `root`, `body`, `head`, `right_arm`, `left_arm`, `right_leg`, and `left_leg`; attached equipment bones are `sword` and `shield`; rank-specific additions use `armor`, `crest`, `mantle`, and `standard`.
+- Idle and walk tracks now target only shared core bones. The five-form render controller selects geometry and texture using the battle-stage `minecraft:variant`.
 - Keep sword and shield attached to the correct hand bones; verify the grip visually in idle, walk, guard and attack poses. Add explicit hand/item locators only when required by the final implementation; every locator must include both offset and rotation data.
 - Keep every evolution's core pivots identical so one animation set can drive all five. Rank-only pieces must not require new animation tracks.
 - Use a shared pixel-art UV layout across the five tier textures where practical. Target five stage atlases at 128×128 or 256×256, selecting the smallest size that preserves face, bone, metal and rune readability. No high-resolution texture dependency.
@@ -135,7 +135,7 @@ The final deliverable is native Minecraft Bedrock geometry, not a high-poly GLB 
 - Target a compact geometry budget: start around 45–60 cubes for Common and add only meaningful stage-specific pieces; set a hard review ceiling of 90 cubes for Legendary unless profiling proves more is safe. Avoid invisible internal cubes, overlapping duplicate surfaces and tiny detail that disappears in-game.
 - Keep the General's standard and all accessories within a reviewed vertical envelope so it does not clip ordinary ceilings or require a disproportionate collision box.
 - Do not assume the current legacy `skeletal_thrall` client entity is a valid visual foundation. It currently has texture keys but no geometry, animation or render-controller mapping. The clean rebuild must explicitly register all five geometry/texture stages and valid render controllers.
-- Battle evolution needs five explicit values: Common 0, Advanced 1, Elite 2, Champion 3, Legendary 4. Reconcile the BP events, script selectors, client render-controller mapping and tests together; do not leave the legacy 0–3 mapping in place.
+- Battle evolution uses `gravebound:battle_rank` values Common 0, Advanced 1, Elite 2, Champion 3, Legendary 4. The older `gravebound:rank` remains a compatibility tier for existing combat and doctrine systems; Common/Advanced map to legacy 0, Elite to 1, Champion to 2, Legendary to 3. BP stage events, Forge progression, client render-controller mapping and static tests now use the five-stage value.
 - Do not use unsupported `query.is_variant()`. Validate the actual supported Molang query and render-controller expressions with the packager and Mojang Creator Tools.
 - Use only supported Bedrock locator schema, including required `offset` and `rotation` children. Validate the complete geometry JSON rather than relying on visual inspection alone.
 - The creature collision box must be brought into agreement with the final base and Legendary envelope. Do not keep the legacy 1.15 × 1.35 collision dimensions without a measured fit check.
@@ -154,13 +154,14 @@ The final deliverable is native Minecraft Bedrock geometry, not a high-poly GLB 
 8. Creator Tools reports no geometry or locator errors; static tests and package gates pass.
 9. Only after the final concept is approved should the geometry be locked and the first implementation merged into the active creature source.
 
-## 7. Known branch baseline at the time this specification was drafted
+## 7. Current implementation state
 
-- Working branch: `rebuild/all-models-reset`.
-- Branch head inspected: `776fed50f3f9f07aaa8d11d16691d5a93c878cb8`.
-- Active `.geo.json` count: zero.
-- `gravebound:skeletal_thrall` is still the old behavior-pack identifier and its summon menu label is still “Gravebound Warden”; its client entity currently has no geometry, render-controller or animation mapping.
-- Existing legacy texture files and the old texture-atlas painter are still present in the branch and must be reconciled during implementation. They are not approval to reuse the old Thrall art.
-- The reset tests intentionally require zero geometry until the new model system is installed; update those tests deliberately alongside the first approved geometry rather than bypassing them.
+- Working branch: `rebuild/all-models-reset`; all changes are being prepared on this branch, not `main`.
+- Five Bone Guard geometry files and five matching 128×128 texture atlases have been drafted. Their cube counts are 45, 47, 52, 61 and 67 respectively.
+- `gravebound:skeletal_thrall` remains the persistent behavior-pack identifier. The summon/display identity is Bone Guard; the former Warden concept is not used.
+- The client entity now maps all five geometry/texture forms, shared idle/walk animations and the five-stage render controller.
+- Other creature client entities remain intentionally unmapped until their own new models are rebuilt. The full add-on release/package gate must remain closed while those mappings are incomplete.
+- Legacy texture assets and old atlas tooling still require a separate reference/cleanup audit; they are not approval to reuse the old Thrall art.
+- The current Bone Guard geometry is an implementation draft, not a final art approval. Verify scale, collision envelope, sword/shield grip, armour readability and particle visibility in a proper Bedrock preview before calling the model finished.
 
 This specification supersedes the earlier first-unit Warden visual direction. The Bone Guard is the first-unit visual identity.

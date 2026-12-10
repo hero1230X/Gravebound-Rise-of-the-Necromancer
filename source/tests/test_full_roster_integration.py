@@ -87,7 +87,7 @@ def test_capacity_and_boss_slot_rules_are_separate_and_enforced():
     assert "altarRite&&!nearbyBlock(player,\"gravebound:soul_altar\",6)" in spawn
 
 
-def test_every_entity_has_doctrine_groups_matching_its_runtime_combat_role():
+def test_every_entity_has_doctrine_groups_and_new_render_work_is_incremental():
     roles = {
         "skeletal_thrall": "vanguard", "bone_archer": "artillery",
         "grave_knight": "vanguard", "wraith": "artillery",
@@ -127,35 +127,35 @@ def test_every_entity_has_doctrine_groups_matching_its_runtime_combat_role():
         'return "vanguard";',
     ):
         assert token in role_function
-
-    assert set(roles) == {p.stem for p in (BP / "entities").glob("*.json")}
-    for unit, role in roles.items():
-        entity = json.loads((BP / "entities" / f"{unit}.json").read_text(encoding="utf-8"))["minecraft:entity"]
-        client = json.loads((RP / "entity" / f"{unit}.entity.json").read_text(encoding="utf-8"))["minecraft:client_entity"]["description"]
-        groups = entity["component_groups"]
-        events = entity["events"]
-        expected = set()
-        for doctrine, champion_variant, legendary_variant in doctrine_pairs[role]:
-            expected.update((f"gravebound:champion_{doctrine}", f"gravebound:legendary_{doctrine}"))
-            assert groups[f"gravebound:champion_{doctrine}"]["minecraft:variant"]["value"] == champion_variant, unit
-            assert groups[f"gravebound:legendary_{doctrine}"]["minecraft:variant"]["value"] == legendary_variant, unit
-            assert f"gravebound:appearance_champion_{doctrine}" in events, unit
-            assert f"gravebound:appearance_legendary_{doctrine}" in events, unit
-            assert f"champion_{doctrine}" in client["geometry"], unit
-            assert f"legendary_{doctrine}" in client["geometry"], unit
-
-        actual = {name for name in groups if re.match(r"gravebound:(champion|legendary)_", name)}
-        # Soul Devourer retains old Hexer component aliases for compatibility with
-        # already-bound entities; the active role and selectable doctrines are Vanguard.
-        legacy = {
-            "gravebound:champion_harbinger", "gravebound:legendary_harbinger",
-            "gravebound:champion_plague_oracle", "gravebound:legendary_plague_oracle",
-        } if unit == "soul_devourer" else set()
-        assert actual == expected | legacy, (unit, sorted(actual - expected))
+    assert set(roles)=={p.stem for p in (BP/"entities").glob("*.json")}
+    for unit,role in roles.items():
+        entity=json.loads((BP/"entities"/f"{unit}.json").read_text(encoding="utf-8"))["minecraft:entity"]
+        client=json.loads((RP/"entity"/f"{unit}.entity.json").read_text(encoding="utf-8"))["minecraft:client_entity"]["description"]
+        groups,events=entity["component_groups"],entity["events"]
+        expected=set()
+        for doctrine,champion_variant,legendary_variant in doctrine_pairs[role]:
+            expected.update((f"gravebound:champion_{doctrine}",f"gravebound:legendary_{doctrine}"))
+            champion=groups[f"gravebound:champion_{doctrine}"]
+            legendary=groups[f"gravebound:legendary_{doctrine}"]
+            variant_key="minecraft:mark_variant" if unit=="skeletal_thrall" else "minecraft:variant"
+            assert champion[variant_key]["value"]==champion_variant,unit
+            assert legendary[variant_key]["value"]==legendary_variant,unit
+            assert f"gravebound:appearance_champion_{doctrine}" in events,unit
+            assert f"gravebound:appearance_legendary_{doctrine}" in events,unit
+        actual={name for name in groups if re.match(r"gravebound:(champion|legendary)_",name)}
+        legacy={
+            "gravebound:champion_harbinger","gravebound:legendary_harbinger",
+            "gravebound:champion_plague_oracle","gravebound:legendary_plague_oracle",
+        } if unit=="soul_devourer" else set()
+        assert actual==expected|legacy,(unit,sorted(actual-expected))
+        if unit=="skeletal_thrall":
+            assert set(client["geometry"])=={f"bone_guard_{stage}" for stage in ("common","advanced","elite","champion","legendary")}
+        else:
+            assert not client.get("geometry"),unit
 
 
 def test_grimoire_uses_current_approved_undead_display_names():
-    assert 'name:"Gravebound Warden"' in MAIN
+    assert 'name:"Bone Guard"' in MAIN
     assert 'name:"Ossuary Hunter"' in MAIN
     assert 'name:"Tombbound Colossus"' in MAIN
     assert 'name:"Skeletal Thrall"' not in MAIN

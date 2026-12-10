@@ -1,32 +1,32 @@
+from __future__ import annotations
+import json
 from pathlib import Path
-from PIL import Image, ImageStat
+
 ROOT=Path(__file__).resolve().parents[1]
-RP=ROOT/'src'/'RP'
-def test_thrall_atlases_are_uv_aligned_detailed_material_textures():
-    for style in ('standard','spectral','royal','corrupted'):
-        path=RP/'textures'/'entity'/'remodel_low_tier'/f'skeletal_thrall_{style}.png'
-        with Image.open(path) as source:
-            assert source.size==(256,256), f'{style} atlas must remain 256x256'
-            image=source.convert('RGB')
-            for y in range(4):
-                for x in range(4):
-                    tile=image.crop((x*64,y*64,(x+1)*64,(y+1)*64))
-                    assert sum(ImageStat.Stat(tile).stddev)/3>3.0, f'{style} tile {x},{y} is still a flat swatch'
-    standard=Image.open(RP/'textures'/'entity'/'remodel_low_tier'/'skeletal_thrall_standard.png').convert('RGB')
-    spectral=Image.open(RP/'textures'/'entity'/'remodel_low_tier'/'skeletal_thrall_spectral.png').convert('RGB')
-    assert standard.tobytes()!=spectral.tobytes(), 'evolution atlases must have distinct accents'
+RP=ROOT/"src"/"RP"
+STAGES=("common","advanced","elite","champion","legendary")
 
+def test_thrall_resource_pack_registers_all_five_bone_guard_forms():
+    client=json.loads((RP/"entity"/"skeletal_thrall.entity.json").read_text(encoding="utf-8"))["minecraft:client_entity"]["description"]
+    assert len(client["geometry"])==5
+    assert len(client["textures"])==5
+    assert client["render_controllers"]==["controller.render.gravebound"]
+    for stage in STAGES:
+        geometry=RP/"models"/"entity"/f"bone_guard_{stage}.geo.json"
+        texture=RP/"textures"/"entity"/"bone_guard"/f"bone_guard_{stage}.png"
+        assert geometry.is_file()
+        assert texture.is_file()
+        assert client["geometry"][f"bone_guard_{stage}"]==f"geometry.gravebound.bone_guard.{stage}"
+        assert client["textures"][f"bone_guard_{stage}"]==f"textures/entity/bone_guard/bone_guard_{stage}"
 
-def test_thrall_animations_match_the_approved_runtime_geometry():
-    import json
-    approved=json.loads((RP/'models'/'entity'/'skeletal_thrall_approved.geo.json').read_text(encoding='utf-8'))
-    client=json.loads((RP/'entity'/'skeletal_thrall.entity.json').read_text(encoding='utf-8'))['minecraft:client_entity']['description']
-    animations=json.loads((RP/'animations'/'gravebound.animation.json').read_text(encoding='utf-8'))['animations']
-    geometry_ids={g['description']['identifier'] for g in approved['minecraft:geometry']}
-    assert set(client['geometry'].values()) <= geometry_ids
-    available=set.intersection(*(set(b['name'] for b in g['bones']) for g in approved['minecraft:geometry']))
-    for key in ('idle','move','attack','hurt'):
-        animation_id=client['animations'][key]
-        animated=set(animations[animation_id]['bones'])
-        assert animated, f'{animation_id} has no bone tracks'
-        assert animated <= available, f'{animation_id} references missing Thrall bones: {sorted(animated-available)}'
+def test_thrall_idle_and_walk_tracks_match_every_evolution_rig():
+    client=json.loads((RP/"entity"/"skeletal_thrall.entity.json").read_text(encoding="utf-8"))["minecraft:client_entity"]["description"]
+    animations=json.loads((RP/"animations"/"gravebound.animation.json").read_text(encoding="utf-8"))["animations"]
+    for alias in ("idle","walk"):
+        animation_id=client["animations"][alias]
+        animated=set(animations[animation_id]["bones"])
+        assert animated
+        for stage in STAGES:
+            data=json.loads((RP/"models"/"entity"/f"bone_guard_{stage}.geo.json").read_text(encoding="utf-8"))
+            available={bone["name"] for bone in data["minecraft:geometry"][0]["bones"]}
+            assert animated<=available,(stage,alias,sorted(animated-available))
