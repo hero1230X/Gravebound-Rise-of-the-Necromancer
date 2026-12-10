@@ -2247,26 +2247,46 @@ function collectArmyLoot(player,index){
   say(player,"The Soul Ledger could not commit this withdrawal. No hunting loot was delivered.");
   return openArmyLootChest(player);
  }
- let delivered=0;
+ let delivered=0;const undeliveredByType=new Map();
  for(const item of planned){
   let remaining=item.amount;
   while(remaining>0){
-   const amount=Math.min(255,remaining);
+   const amount=Math.min(255,remaining);let beforeCount;
+   try{beforeCount=countItem(player,item.typeId);}catch(e){console.warn("[Gravebound] could not verify inventory before loot delivery: "+e);break;}
    let overflow;
    try{overflow=inventory.addItem(new ItemStack(item.typeId,amount));}
-   catch(e){console.warn("[Gravebound] committed loot inventory delivery failed: "+e);break;}
-   delivered+=amount-(overflow?.amount||0);
-   remaining=overflow?.amount||0;
+   catch(e){
+    try{const afterCount=countItem(player,item.typeId);const inserted=Math.max(0,afterCount-beforeCount);delivered+=inserted;remaining=Math.max(0,remaining-inserted);}catch{remaining=0;console.warn("[Gravebound] inventory mutation after exception could not be measured; no duplicate chest credit was restored.");}
+    console.warn("[Gravebound] committed loot inventory delivery failed: "+e);break;
+   }
+   const overflowAmount=Math.max(0,Number(overflow?.amount)||0);
+   delivered+=Math.max(0,amount-overflowAmount);remaining=overflowAmount;
    if(overflow){
-    // The preflight planned exact capacity; if the inventory changed before
-    // delivery, drop the returned remainder rather than restoring stored value
-    // after already delivering part of the same withdrawal.
-    try{player.dimension.spawnItem(overflow,player.location);delivered+=overflow.amount;remaining=0;}
-    catch(e){console.warn("[Gravebound] committed loot overflow could not be dropped: "+e);remaining=0;}
+    try{
+     const dropped=player.dimension.spawnItem(overflow,player.location);
+     if(!dropped)throw new Error("overflow drop was not created");
+     delivered+=overflowAmount;remaining=0;
+    }catch(e){console.warn("[Gravebound] committed loot overflow could not be dropped: "+e);break;}
    }
   }
+  if(remaining>0)undeliveredByType.set(item.typeId,(undeliveredByType.get(item.typeId)||0)+remaining);
  }
- say(player,"Army loot withdrawn. "+delivered+" item(s) delivered; any space-limited remainder remains stored.");
+ let restoredToChest=0,restoreFailed=0;
+ for(const [typeId,total] of undeliveredByType){
+  let remaining=total;
+  while(remaining>0){
+   let stored=p.huntingLoot.find(x=>x.typeId===typeId&&Number(x.count)<9999);
+   if(!stored){if(p.huntingLoot.length>=80)break;stored={typeId,count:0};p.huntingLoot.push(stored);}
+   const current=Math.max(0,Math.min(9999,Math.floor(Number(stored.count)||0)));
+   const moved=Math.min(9999-current,remaining);stored.count=current+moved;remaining-=moved;restoredToChest+=moved;
+  }
+  restoreFailed+=remaining;
+ }
+ if(restoredToChest>0&&!saveProfile(player,p)){
+  restoreFailed+=restoredToChest;restoredToChest=0;
+  console.warn("[Gravebound] undelivered loot could not be re-credited to the Army Loot Chest.");
+ }
+ say(player,"Army loot withdrawn. "+delivered+" item(s) delivered; "+restoredToChest+" undelivered item(s) returned to the chest."+(restoreFailed?" "+restoreFailed+" item(s) could not be safely returned; no duplicate credit was issued.":""));
  openArmyLootChest(player);
 }
 function updateHuntingSquads(){
