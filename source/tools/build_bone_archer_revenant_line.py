@@ -119,9 +119,9 @@ class Model:
         self.bone('leg_right',(3,12,0),'root')
         self.bone('arm_bow',(-6,26,0),'torso_core')
         self.bone('arm_draw',(6,26,0),'torso_core')
-        self.bone('oathbow_stave',(-12,27,-8),'root')
-        self.bone('bowstring',(-12,27,-7),'root')
-        self.bone('drawn_arrow',(-7,31,-12),'root')
+        self.bone('oathbow_stave',(-12,27,-8),'arm_bow')
+        self.bone('bowstring',(-12,27,-7),'arm_bow')
+        self.bone('drawn_arrow',(-7,31,-12),'arm_bow')
         self.bone('soul_reliquary',(0,24,-5),'torso_core')
         self.bone('back_sigil',(0,24,4),'mantle')
         self.bone('quiver_case',(5.0,27.0,5.0),'mantle')
@@ -453,6 +453,21 @@ for style,stage,ident in FORMS:
     evo.append(Model(style,stage,ident).build())
 (GEO_DIR/'bone_archer.geo.json').write_text(json.dumps({'format_version':'1.12.0','minecraft:geometry':[base]},indent=2)+'\n')
 (GEO_DIR/'bone_archer_evolution.geo.json').write_text(json.dumps({'format_version':'1.12.0','minecraft:geometry':evo},indent=2)+'\n')
+# Keep every physical rank/doctrine model on the same current armoured-revenant rig.
+# Each file retains its own geometry identifier so existing client-entity selectors remain valid.
+RANK_FORMS=[
+ ('bone_archer_elite.geo.json','geometry.gravebound.bone_archer_elite'),
+ ('bone_archer_champion.geo.json','geometry.gravebound.bone_archer_champion'),
+ ('bone_archer_legendary.geo.json','geometry.gravebound.bone_archer_legendary'),
+ ('bone_archer_champion_soul_sniper.geo.json','geometry.gravebound.bone_archer_champion_soul_sniper'),
+ ('bone_archer_legendary_soul_sniper.geo.json','geometry.gravebound.bone_archer_legendary_soul_sniper'),
+ ('bone_archer_champion_bone_ballista.geo.json','geometry.gravebound.bone_archer_champion_bone_ballista'),
+ ('bone_archer_legendary_bone_ballista.geo.json','geometry.gravebound.bone_archer_legendary_bone_ballista'),
+]
+for filename,identifier in RANK_FORMS:
+    rank_model=Model('standard','standard',identifier).build()
+    (GEO_DIR/filename).write_text(json.dumps({'format_version':'1.12.0','minecraft:geometry':[rank_model]},indent=2)+'\n')
+
 
 # Rebuild all Bone Archer animations against the new rig, retaining the same aliases in the client entity.
 anim_path=RP/'animations'/'gravebound.animation.json'
@@ -466,10 +481,9 @@ anims['animation.gravebound.bone_archer.idle']={
   'mantle_left_tail':{'rotation':keyframes([0,1.5,3],[[0,0,0],[0,0,-2.5],[0,0,0]])},
   'mantle_right_tail':{'rotation':keyframes([0,1.5,3],[[0,0,0],[0,0,2.5],[0,0,0]])},
   'soul_reliquary':{'rotation':keyframes([0,1.5,3],[[0,0,0],[0,8,0],[0,0,0]])},
-  'spine_lattice':{'rotation':keyframes([0,1.5,3],[[0,0,0],[0,1.5,0],[0,0,0]]),'position':keyframes([0,1.5,3],[[0,0,0],[0,0.18,0],[0,0,0]])},
-  'beak_mask':{'rotation':keyframes([0,1.5,3],[[0,0,0],[0,2,0],[0,0,0]])},
-  'bow_frame':{'rotation':keyframes([0,1.5,3],[[0,0,0],[0,0,2],[0,0,0]])},
-  'shoulder_quill':{'rotation':keyframes([0,1.5,3],[[0,0,0],[0,0,-2],[0,0,0]])}
+  'oathbow_stave':{'rotation':keyframes([0,1.5,3],[[0,0,0],[0,0,2],[0,0,0]])},
+  'shoulder_left':{'rotation':keyframes([0,1.5,3],[[0,0,0],[0,0,-2],[0,0,0]])},
+  'shoulder_right':{'rotation':keyframes([0,1.5,3],[[0,0,0],[0,0,2],[0,0,0]])}
  }}
 anims['animation.gravebound.bone_archer.move']={
  'loop':True,'animation_length':1.0,'bones':{
@@ -478,13 +492,9 @@ anims['animation.gravebound.bone_archer.move']={
   'torso_core':{'position':keyframes([0,0.5,1],[[0,0,0],[0,0.55,0],[0,0,0]])},
   'mantle_left_tail':{'rotation':keyframes([0,0.5,1],[[0,0,-6],[0,0,5],[0,0,-6]])},
   'mantle_right_tail':{'rotation':keyframes([0,0.5,1],[[0,0,6],[0,0,-5],[0,0,6]])},
-  'stilt_leg_left':{'rotation':keyframes([0,0.5,1],[[32,0,15],[-32,0,15],[32,0,15]])},
-  'stilt_leg_right':{'rotation':keyframes([0,0.5,1],[[-32,0,-15],[32,0,-15],[-32,0,-15]])},
-  'spine_lattice':{'position':keyframes([0,0.5,1],[[0,0,0],[0,0.5,0],[0,0,0]])},
-  'bow_frame':{'rotation':keyframes([0,0.5,1],[[0,0,-3],[0,0,3],[0,0,-3]])},
-  'shoulder_quill':{'rotation':keyframes([0,0.5,1],[[0,0,-4],[0,0,4],[0,0,-4]])},
-  'hook_arm':{'rotation':keyframes([0,0.5,1],[[0,0,0],[12,0,0],[0,0,0]])},
-  'draw_arm':{'rotation':keyframes([0,0.5,1],[[0,0,0],[-12,0,0],[0,0,0]])}
+  'arm_bow':{'rotation':keyframes([0,0.5,1],[[0,0,0],[12,0,0],[0,0,0]])},
+  'arm_draw':{'rotation':keyframes([0,0.5,1],[[0,0,0],[-12,0,0],[0,0,0]])},
+  'oathbow_stave':{'rotation':keyframes([0,0.5,1],[[0,0,-3],[0,0,3],[0,0,-3]])}
  }}
 anims['animation.gravebound.bone_archer.attack']={
  'loop':False,'animation_length':0.85,'bones':{
@@ -492,10 +502,8 @@ anims['animation.gravebound.bone_archer.attack']={
   'bowstring':{'position':keyframes([0,0.18,0.42,0.62,0.85],[[0,0,0],[0,0,-0.15],[0,0,-1.0],[0,0,0.45],[0,0,0]])},
   'torso_core':{'rotation':keyframes([0,0.18,0.42,0.62,0.85],[[0,0,0],[0,-2,0],[0,5,0],[0,-2,0],[0,0,0]])},
   'oathbow_stave':{'rotation':keyframes([0,0.18,0.42,0.62,0.85],[[0,0,0],[0,0,-1],[0,0,2],[0,0,-1],[0,0,0]])},
-  'draw_arm':{'rotation':keyframes([0,0.18,0.42,0.62,0.85],[[0,0,0],[-8,0,0],[-22,0,0],[8,0,0],[0,0,0]])},
-  'hook_arm':{'rotation':keyframes([0,0.18,0.42,0.62,0.85],[[0,0,0],[0,0,-8],[0,0,-22],[0,0,6],[0,0,0]])},
-  'bow_frame':{'rotation':keyframes([0,0.18,0.42,0.62,0.85],[[0,0,0],[0,0,-2],[0,0,5],[0,0,-2],[0,0,0]])},
-  'beak_mask':{'rotation':keyframes([0,0.18,0.42,0.62,0.85],[[0,0,0],[4,0,0],[10,0,0],[-2,0,0],[0,0,0]])}
+  'arm_bow':{'rotation':keyframes([0,0.18,0.42,0.62,0.85],[[0,0,0],[0,0,-8],[0,0,-22],[0,0,6],[0,0,0]])},
+  'drawn_arrow':{'position':keyframes([0,0.18,0.42,0.62,0.85],[[0,0,0],[0,0,0],[0,0,-4],[0,0,-4],[0,0,0]])}
  }}
 anims['animation.gravebound.bone_archer.hurt']={
  'loop':False,'animation_length':0.5,'bones':{
@@ -503,10 +511,8 @@ anims['animation.gravebound.bone_archer.hurt']={
   'helm':{'rotation':keyframes([0,0.08,0.22,0.5],[[0,0,0],[8,0,0],[-4,0,0],[0,0,0]])},
   'arm_bow':{'rotation':keyframes([0,0.08,0.22,0.5],[[0,0,0],[-7,0,5],[4,0,-3],[0,0,0]])},
   'arm_draw':{'rotation':keyframes([0,0.08,0.22,0.5],[[0,0,0],[7,0,-5],[-4,0,3],[0,0,0]])},
-  'spine_lattice':{'rotation':keyframes([0,0.08,0.22,0.5],[[0,0,0],[0,-8,6],[8,0,-4],[0,0,0]])},
-  'beak_mask':{'rotation':keyframes([0,0.08,0.22,0.5],[[0,0,0],[8,0,0],[-4,0,0],[0,0,0]])},
-  'shoulder_quill':{'rotation':keyframes([0,0.08,0.22,0.5],[[0,0,0],[0,0,-8],[0,0,4],[0,0,0]])},
-  'hook_arm':{'rotation':keyframes([0,0.08,0.22,0.5],[[0,0,0],[6,0,8],[-4,0,-3],[0,0,0]])}
+  'shoulder_left':{'rotation':keyframes([0,0.08,0.22,0.5],[[0,0,0],[0,0,-8],[0,0,4],[0,0,0]])},
+  'shoulder_right':{'rotation':keyframes([0,0.08,0.22,0.5],[[0,0,0],[0,0,8],[0,0,-4],[0,0,0]])}
  }}
 anim_path.write_text(json.dumps(data,indent=2)+'\n')
 
