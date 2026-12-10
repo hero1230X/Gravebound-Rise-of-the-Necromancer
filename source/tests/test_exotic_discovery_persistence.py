@@ -12,7 +12,7 @@ def _body(source: str, start: str, end: str) -> str:
 
 def test_online_exotic_discovery_rolls_back_before_queueing_failed_save():
     source = (ROOT / "src/BP/scripts/main.js").read_text(encoding="utf-8")
-    body = _body(source, "function recordExoticEncounterDiscovery(", "function openCryptMap(")
+    body = _body(source, "function recordExoticEncounterDiscovery(", "function resolveDamageSourceEntity(")
     assert "snapshotProfileState(profile)" in body
     assert body.index("if(!saveProfile(player,profile))") < body.index("restoreProfileState(profile,profileBefore)")
     assert body.index("restoreProfileState(profile,profileBefore)") < body.index("queueOfflineExoticDiscovery(ownerId,id)")
