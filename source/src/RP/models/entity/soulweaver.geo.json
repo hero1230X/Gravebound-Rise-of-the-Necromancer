@@ -2098,6 +2098,9 @@
             46.0,
             2.0
           ],
+          "locators": {
+            "soulweaver_halo": { "offset": [0, 0, 0] }
+          },
           "cubes": [
             {
               "origin": [
@@ -2435,6 +2438,9 @@
             28.0,
             -5.0
           ],
+          "locators": {
+            "soulweaver_core": { "offset": [0, 0, 0] }
+          },
           "cubes": [
             {
               "origin": [
@@ -5089,6 +5095,9 @@
             46.0,
             2.0
           ],
+          "locators": {
+            "soulweaver_halo": { "offset": [0, 0, 0] }
+          },
           "cubes": [
             {
               "origin": [
@@ -5594,6 +5603,9 @@
             28.0,
             -5.0
           ],
+          "locators": {
+            "soulweaver_core": { "offset": [0, 0, 0] }
+          },
           "cubes": [
             {
               "origin": [
@@ -8248,6 +8260,9 @@
             46.0,
             2.0
           ],
+          "locators": {
+            "soulweaver_halo": { "offset": [0, 0, 0] }
+          },
           "cubes": [
             {
               "origin": [
@@ -8753,6 +8768,9 @@
             28.0,
             -5.0
           ],
+          "locators": {
+            "soulweaver_core": { "offset": [0, 0, 0] }
+          },
           "cubes": [
             {
               "origin": [
@@ -11407,6 +11425,9 @@
             46.0,
             2.0
           ],
+          "locators": {
+            "soulweaver_halo": { "offset": [0, 0, 0] }
+          },
           "cubes": [
             {
               "origin": [
@@ -11912,6 +11933,9 @@
             28.0,
             -5.0
           ],
+          "locators": {
+            "soulweaver_core": { "offset": [0, 0, 0] }
+          },
           "cubes": [
             {
               "origin": [

@@ -61,7 +61,9 @@
         "idle": "animation.gravebound.soulweaver.idle",
         "move": "animation.gravebound.soulweaver.move",
         "attack": "animation.gravebound.soulweaver.attack",
-        "hurt": "animation.gravebound.soulweaver.hurt"
+        "hurt": "animation.gravebound.soulweaver.hurt",
+        "champion_mote": "animation.gravebound.soulweaver.champion_mote",
+        "legendary_halo": "animation.gravebound.soulweaver.legendary_halo"
       },
       "scripts": {
         "animate": [
@@ -76,8 +78,18 @@
           },
           {
             "hurt": "query.hurt_time > 0.0"
+          },
+          {
+            "champion_mote": "query.is_variant(2) || query.is_variant(10) || query.is_variant(11)"
+          },
+          {
+            "legendary_halo": "query.is_variant(3) || query.is_variant(30) || query.is_variant(31)"
           }
         ]
+      },
+      "particle_effects": {
+        "soulweaver_champion_mote": "gravebound:soulweaver_champion_mote",
+        "soulweaver_legendary_halo": "gravebound:soulweaver_legendary_halo"
       }
     }
   }
