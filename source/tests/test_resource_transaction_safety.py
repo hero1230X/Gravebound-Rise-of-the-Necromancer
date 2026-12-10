@@ -53,3 +53,16 @@ def test_spell_effects_do_not_run_when_mana_debit_cannot_be_saved():
     assert body.index("p.mana-=spell.mana;") < body.index("if(!saveProfile(player,p))")
     assert body.index("if(!saveProfile(player,p))") < body.index('const dim=player.dimension,origin=')
     assert "The Soul Ledger could not save the mana cost. The spell was cancelled." in body
+
+
+def test_army_loot_withdrawal_commits_reduced_balance_before_item_delivery():
+    source = (ROOT / "src/BP/scripts/main.js").read_text(encoding="utf-8")
+    body = _function_body(source, "function collectArmyLoot(", "function updateHuntingSquads(")
+    assert "snapshotProfileState(p)" in body
+    assert body.index("if(!saveProfile(player,p)){") < body.index("inventory.addItem(")
+    failed = body.index("if(!saveProfile(player,p)){")
+    assert body.index("restoreProfileState(p,profileBefore)", failed) < body.index("return openArmyLootChest(player);", failed)
+    assert "const capacity=Math.max(0,slot.maxAmount-slot.amount)" in body
+    assert "if(!planned.length)" in body
+    assert "player.dimension.spawnItem(overflow,player.location)" in body
+    assert body.index("if(!saveProfile(player,p)){") < body.index("let delivered=0;")
