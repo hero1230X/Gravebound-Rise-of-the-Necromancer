@@ -9,8 +9,8 @@ BP = ROOT / "src" / "BP"
 
 def test_rank_selectors_cover_specialist_variants():
     desc = json.loads((RP / "entity/archlich.entity.json").read_text())["minecraft:client_entity"]["description"]
-    assert {"archlich_champion_mote": "query.is_variant(2) || query.is_variant(16) || query.is_variant(17)"} in desc["scripts"]["animate"]
-    assert {"archlich_legendary_crown": "query.is_variant(3) || query.is_variant(36) || query.is_variant(37)"} in desc["scripts"]["animate"]
+    assert {"archlich_champion_mote": "query.is_variant(2) || query.is_variant(20) || query.is_variant(21)"} in desc["scripts"]["animate"]
+    assert {"archlich_legendary_crown": "query.is_variant(3) || query.is_variant(40) || query.is_variant(41)"} in desc["scripts"]["animate"]
     assert desc["particle_effects"]["archlich_champion_mote"] == "gravebound:archlich_champion_mote"
     assert desc["particle_effects"]["archlich_legendary_sigil"] == "gravebound:archlich_legendary_sigil"
 
@@ -53,7 +53,64 @@ def test_ranged_archlich_and_rank_values_remain_intact():
     assert entity["components"]["minecraft:shooter"]["def"] == "minecraft:shulker_bullet"
     assert entity["components"]["minecraft:behavior.ranged_attack"]
     groups = entity["component_groups"]
-    for key, variant in (("gravebound:elite", 1), ("gravebound:champion", 2), ("gravebound:legendary", 3),
-                         ("gravebound:champion_soul_sniper", 16), ("gravebound:legendary_soul_sniper", 36),
-                         ("gravebound:champion_bone_ballista", 17), ("gravebound:legendary_bone_ballista", 37)):
-        assert groups[key]["minecraft:variant"]["value"] == variant
+    expected = {
+        "gravebound:elite": (309, 13, 0.2756, 1),
+        "gravebound:champion": (405, 15, 0.2862, 2),
+        "gravebound:legendary": (524, 18, 0.2968, 3),
+        "gravebound:champion_harbinger": (405, 15, 0.2862, 20),
+        "gravebound:champion_plague_oracle": (405, 15, 0.2862, 21),
+        "gravebound:legendary_harbinger": (524, 18, 0.2968, 40),
+        "gravebound:legendary_plague_oracle": (524, 18, 0.2968, 41),
+    }
+    for key, (hp, attack, speed, variant) in expected.items():
+        block = groups[key]
+        assert block["minecraft:health"]["value"] == hp
+        assert block["minecraft:attack"]["damage"] == attack
+        assert abs(block["minecraft:movement"]["value"] - speed) < 1e-8
+        assert block["minecraft:variant"]["value"] == variant
+    assert not any("soul_sniper" in key or "bone_ballista" in key for key in groups)
+    events = entity["events"]
+    doctrine_names = tuple(key for key in expected if "harbinger" in key or "plague_oracle" in key)
+    for key in ("gravebound:set_elite", "gravebound:set_champion", "gravebound:set_legendary"):
+        assert set(doctrine_names).issubset(events[key]["remove"]["component_groups"])
+    for name in doctrine_names:
+        stage, doctrine = name.removeprefix("gravebound:").split("_", 1)
+        event = events[f"gravebound:appearance_{stage}_{doctrine}"]
+        assert event["add"]["component_groups"] == [name]
+        assert set(doctrine_names).issubset(event["remove"]["component_groups"])
+
+
+def test_archlich_is_native_rank_five_owned_arcane_hexer_with_owner_progression():
+    main = (BP / "scripts/main.js").read_text()
+    assert '{id:"archlich",name:"Archlich",mana:290,rank:5,ritual:4,souls:{arcane:15,sovereign:5,void:8,ancient:7}' in main
+    ownable = main.split("GRAVEBOUND_OWNABLE_ENTITY_IDS=new Set([", 1)[1].split("]);", 1)[0]
+    assert '"gravebound:archlich"' in ownable
+    assert 'id.includes("archlich")' in main.split("function classifySoul", 1)[1].split("function isHostileEntity", 1)[0]
+    assert 'id==="plague_hierophant"||id==="archlich")return "hexer"' in main
+    assert "buildNecromancerKillCredit(dead)" in main
+    assert "grantNecromancerKillProgress(ownerPlayer,credit)" in main
+    assert "queueOfflineNecromancerKillCredit(ownerId,credit)" in main
+    assert "recordExoticEncounterDiscovery(dead,killer)" in main
+
+
+def test_archlich_keeps_flight_ranged_attacks_and_both_ascended_pulses():
+    entity = json.loads((BP / "entities/archlich.json").read_text())["minecraft:entity"]
+    components = entity["components"]
+    assert components["minecraft:can_fly"] == {}
+    assert components["minecraft:movement.fly"] == {}
+    assert components["minecraft:navigation.fly"]["can_path_from_air"] is True
+    assert components["minecraft:shooter"]["def"] == "minecraft:shulker_bullet"
+    assert components["minecraft:behavior.ranged_attack"]["attack_radius"] == 30
+    main = (BP / "scripts/main.js").read_text()
+    start = main.index("function ascendedSpeciesPulse")
+    end = main.index("function ascendedMissingSpeciesPulse", start)
+    standard = main[start:end]
+    assert 'id==="archlich"' in standard
+    assert 'hostileNear(entity,25).slice(0,4)' in standard
+    assert 't.addEffect("weakness",100,{amplifier:0,showParticles:false})' in standard
+    assert 't.addEffect("slowness",75,{amplifier:0,showParticles:false})' in standard
+    ascended = main[end:]
+    assert 'id==="archlich"' in ascended
+    assert 'hostileNear(entity,legendary?32:27).slice(0,legendary?8:5)' in ascended
+    assert 't.addEffect("weakness",legendary?160:125,{amplifier:1,showParticles:false})' in ascended
+    assert 't.addEffect("slowness",legendary?130:95,{amplifier:1,showParticles:false})' in ascended
