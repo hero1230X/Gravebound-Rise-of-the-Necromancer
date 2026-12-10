@@ -70,9 +70,12 @@ def test_offline_multi_soul_queue_acknowledges_each_saved_kind_before_advancing(
     assert "const saved=saveProfile(player,p);" in update_rank
     assert "return saved;" in update_rank
     assert "const saved=updateRank(player,p);" in add_soul
-    assert "return saved;" in add_soul
-    assert apply_queue.index("if(!grantNecromancerKillProgress") < apply_queue.index("delete pending[kind]")
-    assert apply_queue.index("delete pending[kind]") < apply_queue.index("world.setDynamicProperty(id,remaining?")
+    assert "restoreProfileState(p,profileBefore);" in add_soul
+    assert "return true;" in add_soul
+    assert 'if(offlineReceipt&&offlineReceipt.kind===kind' in add_soul
+    assert 'p.offlineKillCreditAck[kind]=Math.max(0,offlineReceipt.total);' in add_soul
+    assert apply_queue.index('if(!addSoul(player,kind,amount,"owned_undead:offline",null,null,{kind,total}))') < apply_queue.index("world.setDynamicProperty(id,JSON.stringify(profile.offlineKillCreditAck))")
+    assert "const amount=Math.max(0,total-acknowledged);" in apply_queue
     assert "return applied;" in apply_queue
 
 
