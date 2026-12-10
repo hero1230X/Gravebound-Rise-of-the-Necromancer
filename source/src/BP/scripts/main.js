@@ -22,7 +22,7 @@ const TRAITS = {
 };
 const QUALITY = {raw:["Faint",1],beast:["Common",2],warrior:["Common",2],arcane:["Uncommon",3],void:["Rare",4],ancient:["Epic",4],sovereign:["Legendary",5],refined:["Refined",4]};
 const SUMMONS = [
- {id:"skeletal_thrall",name:"Gravebound Warden",mana:32,rank:0,ritual:1,souls:{warrior:2,raw:1},desc:"Fast, dependable frontline infantry."},
+ {id:"skeletal_thrall",name:"Bone Guard",mana:32,rank:0,ritual:1,souls:{warrior:2,raw:1},desc:"Frontline skeletal infantry with a sword and shield."},
  {id:"bone_archer",name:"Bone Archer",mana:42,rank:1,ritual:1,souls:{warrior:1,arcane:2},desc:"Long-range skeletal marksman."},
  {id:"grave_knight",name:"Grave Knight",mana:78,rank:2,ritual:2,souls:{warrior:5,ancient:1},desc:"Armoured shock unit with a heavy cleaver."},
  {id:"wraith",name:"Wraith",mana:74,rank:2,ritual:2,souls:{arcane:4,void:2},desc:"Aerial spectral skirmisher."},
