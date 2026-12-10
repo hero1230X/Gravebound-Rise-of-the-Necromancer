@@ -47,13 +47,26 @@ def test_lichdom_and_gravework_roll_back_when_ledger_cannot_commit():
     assert "restoreProfileState(p,profileBefore)" in structure
 
 
-def test_spell_effects_do_not_run_when_mana_debit_cannot_be_saved():
+def test_spell_effects_do_not_run_when_mana_debit_or_cooldown_commit_fails():
     source = (ROOT / "src/BP/scripts/main.js").read_text(encoding="utf-8")
     body = _function_body(source, "function castSpell(", "function openSpellCodex(")
     assert body.index("p.mana-=spell.mana;") < body.index("if(!saveProfile(player,p))")
-    assert body.index("if(!saveProfile(player,p))") < body.index('const dim=player.dimension,origin=')
+    assert body.index("if(!saveProfile(player,p))") < body.index("if(!spellCooldownReady(player,spell,true))")
+    assert body.index("if(!spellCooldownReady(player,spell,true))") < body.index('const dim=player.dimension,origin=')
     assert "The Soul Ledger could not save the mana cost. The spell was cancelled." in body
+    assert "The spell cooldown could not be secured. The cast was cancelled." in source
 
+
+def test_partial_spell_effect_failure_never_refunds_a_committed_cost():
+    source = (ROOT / "src/BP/scripts/main.js").read_text(encoding="utf-8")
+    body = _function_body(source, "function castSpell(", "function openSpellCodex(")
+    catch = body[body.index("}catch(e){", body.index('const dim=player.dimension,origin=')):]
+    assert "p.mana=" not in catch
+    assert "saveProfile(player,p)" not in catch
+    assert "No refund was issued because partial effects may already have occurred" in catch
+    cooldown = _function_body(source, "function spellCooldownReady(", "function findSpellTarget(")
+    assert "spell cooldown read-back mismatch" in cooldown
+    assert "return false;" in cooldown
 
 def test_army_loot_withdrawal_commits_reduced_balance_before_item_delivery():
     source = (ROOT / "src/BP/scripts/main.js").read_text(encoding="utf-8")
