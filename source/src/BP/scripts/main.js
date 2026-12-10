@@ -4806,7 +4806,7 @@ function getCryptLedger(){
     const raw=world.getDynamicProperty(CRYPT_LEDGER_KEY);
     if(typeof raw==="string"){
       const data=JSON.parse(raw);
-      if(data&&Array.isArray(data.sites))return {version:1,sites:data.sites.filter(x=>x&&typeof x.id==="string").slice(-64)};
+      if(data&&Array.isArray(data.sites))return {version:1,sites:data.sites.filter(x=>x&&typeof x.id==="string")};
     }
   }catch(e){console.warn(`[Gravebound] crypt ledger read: ${e}`);}
   return {version:1,sites:[]};
@@ -4828,7 +4828,7 @@ function saveCryptLedger(ledger){
 }
 function ensureCryptLedgerCapacity(ledger){
   while(ledger.sites.length>=CRYPT_MAX_SITES){
-    const oldest=ledger.sites.filter(x=>x.cleared).sort((a,b)=>(Number(a.clearedAt)||Number(a.createdAt)||0)-(Number(b.clearedAt)||Number(b.createdAt)||0))[0];
+    const oldest=ledger.sites.filter(x=>x.cleared&&!(Array.isArray(x.rewardPending)&&x.rewardPending.length)).sort((a,b)=>(Number(a.clearedAt)||Number(a.createdAt)||0)-(Number(b.clearedAt)||Number(b.createdAt)||0))[0];
     if(!oldest)return false;
     ledger.sites.splice(ledger.sites.indexOf(oldest),1);
   }
@@ -5177,7 +5177,6 @@ function grantCryptCompletionReward(player,site){
     console.warn(`[Gravebound] crypt reward for ${site.id} was not committed; it remains queued.`);
     return false;
   }
-  if(!site.lootFilled)give(player,"gravebound:soul_core",1);
   say(player,`${site.name} sealed. The vault's treasury is now yours; crypt completion recorded in your Dossier.`);
   try{
     const dimension=world.getDimension(site.dimension),pos={x:Number(site.x)+0.5,y:Number(site.floorY)+1,z:Number(site.z)+0.5};
