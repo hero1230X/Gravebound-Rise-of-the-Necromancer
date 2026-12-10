@@ -20,7 +20,7 @@ def test_soulfall_site_awakens_ashen_soulkeeper_from_corrupted_altar():
     assert 'function handleSoulfallAltarInteraction(player,block)' in MAIN
     assert 'block.location.x===x.x&&block.location.y===x.floorY+1&&block.location.z===x.z-1' in MAIN
     assert 'site.soulkeeperSummoned=true' in MAIN
-    assert 'site.style===3&&!x.cleared&&!x.soulkeeperSummoned' in MAIN
+    assert 'x.style===3&&!x.cleared&&!x.soulkeeperSummoned' in MAIN
 
 def test_soulkeeper_discovery_credits_player_or_owned_legion_kills():
     assert 'dead.hasTag(rule.roleTag)' in MAIN
