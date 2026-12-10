@@ -45,20 +45,25 @@ def apply(root:Path)->dict:
         test_source=version_test.read_text(encoding="utf-8").replace("[2,42,29]","[2,42,30]")
         version_test.write_text(test_source,encoding="utf-8")
 
-    locator_count=0;geometry_count=0
+    locator_count=0;geometry_count=0;locator_rotations_added=0;locator_files=[]
     for path in (rp/"models"/"entity").glob("*.geo.json"):
-        data=read(path)
+        data=read(path);changed=False
         for geometry in data.get("minecraft:geometry",[]):
             geometry_count+=1
             for bone in geometry.get("bones",[]):
                 for name,locator in bone.get("locators",{}).items():
                     if isinstance(locator,dict):
                         rotation=locator.get("rotation")
-                        if not isinstance(rotation,list) or len(rotation)!=3:
-                            raise ValueError(f"{path.name}:{geometry['description']['identifier']}:{bone['name']}:{name} missing rotation")
-                    elif not isinstance(locator,list) or len(locator)!=3:
-                        raise ValueError(f"{path.name}:{geometry['description']['identifier']}:{bone['name']}:{name} invalid locator")
+                        if rotation is None:
+                            locator["rotation"]=[0,0,0]
+                            locator_rotations_added+=1;changed=True
+                        elif not isinstance(rotation,list) or len(rotation)!=3 or not all(isinstance(v,(int,float)) and not isinstance(v,bool) for v in rotation):
+                            raise ValueError(f"{path.name}:{geometry['description']['identifier']}:{bone['name']}:{name} has invalid rotation")
+                    elif not isinstance(locator,list) or len(locator)!=3 or not all(isinstance(v,(int,float)) and not isinstance(v,bool) for v in locator):
+                        raise ValueError(f"{path.name}:{geometry['description']['identifier']}:{bone['name']}:{name} invalid compact locator")
                     locator_count+=1
+        if changed:
+            write(path,data);locator_files.append(path.name)
 
     animation_data=read(rp/"animations"/"gravebound.animation.json")["animations"]
     for name,animation in animation_data.items():
@@ -103,7 +108,7 @@ def apply(root:Path)->dict:
     return {
         "version":VERSION,
         "geometry_definitions":geometry_count,
-        "locators_checked":locator_count,
+        "locators_checked":locator_count,\n        "locator_rotations_added":locator_rotations_added,\n        "locator_files_repaired":locator_files,
         "client_entities_checked":len(clients),
         "runtime_fixes":"locator rotations, non-empty animation maps, supported variant query, Thrall and Bone Archer rig coverage"
     }
