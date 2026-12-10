@@ -53,66 +53,6 @@
           "value": 3
         }
       },
-      "gravebound:champion_ravager": {
-        "minecraft:health": {
-          "value": 324,
-          "max": 324
-        },
-        "minecraft:attack": {
-          "damage": 31
-        },
-        "minecraft:movement": {
-          "value": 0.259
-        },
-        "minecraft:variant": {
-          "value": 10
-        }
-      },
-      "gravebound:legendary_ravager": {
-        "minecraft:health": {
-          "value": 436,
-          "max": 436
-        },
-        "minecraft:attack": {
-          "damage": 38
-        },
-        "minecraft:movement": {
-          "value": 0.274
-        },
-        "minecraft:variant": {
-          "value": 30
-        }
-      },
-      "gravebound:champion_oathbreaker": {
-        "minecraft:health": {
-          "value": 324,
-          "max": 324
-        },
-        "minecraft:attack": {
-          "damage": 31
-        },
-        "minecraft:movement": {
-          "value": 0.259
-        },
-        "minecraft:variant": {
-          "value": 11
-        }
-      },
-      "gravebound:legendary_oathbreaker": {
-        "minecraft:health": {
-          "value": 436,
-          "max": 436
-        },
-        "minecraft:attack": {
-          "damage": 38
-        },
-        "minecraft:movement": {
-          "value": 0.274
-        },
-        "minecraft:variant": {
-          "value": 31
-        }
-      },
       "gravebound:follow_owner": {
         "minecraft:behavior.follow_owner": {
           "priority": 4,
@@ -183,6 +123,66 @@
               "max_dist": 36
             }
           ]
+        }
+      },
+      "gravebound:champion_veil_stalker": {
+        "minecraft:health": {
+          "value": 303,
+          "max": 303
+        },
+        "minecraft:attack": {
+          "damage": 32
+        },
+        "minecraft:movement": {
+          "value": 0.3618
+        },
+        "minecraft:variant": {
+          "value": 14
+        }
+      },
+      "gravebound:champion_riftblade": {
+        "minecraft:health": {
+          "value": 303,
+          "max": 303
+        },
+        "minecraft:attack": {
+          "damage": 32
+        },
+        "minecraft:movement": {
+          "value": 0.3618
+        },
+        "minecraft:variant": {
+          "value": 15
+        }
+      },
+      "gravebound:legendary_veil_stalker": {
+        "minecraft:health": {
+          "value": 392,
+          "max": 392
+        },
+        "minecraft:attack": {
+          "damage": 40
+        },
+        "minecraft:movement": {
+          "value": 0.3752
+        },
+        "minecraft:variant": {
+          "value": 34
+        }
+      },
+      "gravebound:legendary_riftblade": {
+        "minecraft:health": {
+          "value": 392,
+          "max": 392
+        },
+        "minecraft:attack": {
+          "damage": 40
+        },
+        "minecraft:movement": {
+          "value": 0.3752
+        },
+        "minecraft:variant": {
+          "value": 35
         }
       }
     },
@@ -281,10 +281,10 @@
           "component_groups": [
             "gravebound:champion",
             "gravebound:legendary",
-            "gravebound:champion_ravager",
-            "gravebound:legendary_ravager",
-            "gravebound:champion_oathbreaker",
-            "gravebound:legendary_oathbreaker"
+            "gravebound:champion_veil_stalker",
+            "gravebound:champion_riftblade",
+            "gravebound:legendary_veil_stalker",
+            "gravebound:legendary_riftblade"
           ]
         },
         "add": {
@@ -298,10 +298,10 @@
           "component_groups": [
             "gravebound:elite",
             "gravebound:legendary",
-            "gravebound:champion_ravager",
-            "gravebound:legendary_ravager",
-            "gravebound:champion_oathbreaker",
-            "gravebound:legendary_oathbreaker"
+            "gravebound:champion_veil_stalker",
+            "gravebound:champion_riftblade",
+            "gravebound:legendary_veil_stalker",
+            "gravebound:legendary_riftblade"
           ]
         },
         "add": {
@@ -315,87 +315,15 @@
           "component_groups": [
             "gravebound:elite",
             "gravebound:champion",
-            "gravebound:champion_ravager",
-            "gravebound:legendary_ravager",
-            "gravebound:champion_oathbreaker",
-            "gravebound:legendary_oathbreaker"
+            "gravebound:champion_veil_stalker",
+            "gravebound:champion_riftblade",
+            "gravebound:legendary_veil_stalker",
+            "gravebound:legendary_riftblade"
           ]
         },
         "add": {
           "component_groups": [
             "gravebound:legendary"
-          ]
-        }
-      },
-      "gravebound:appearance_champion_ravager": {
-        "remove": {
-          "component_groups": [
-            "gravebound:elite",
-            "gravebound:champion",
-            "gravebound:legendary",
-            "gravebound:champion_ravager",
-            "gravebound:legendary_ravager",
-            "gravebound:champion_oathbreaker",
-            "gravebound:legendary_oathbreaker"
-          ]
-        },
-        "add": {
-          "component_groups": [
-            "gravebound:champion_ravager"
-          ]
-        }
-      },
-      "gravebound:appearance_legendary_ravager": {
-        "remove": {
-          "component_groups": [
-            "gravebound:elite",
-            "gravebound:champion",
-            "gravebound:legendary",
-            "gravebound:champion_ravager",
-            "gravebound:legendary_ravager",
-            "gravebound:champion_oathbreaker",
-            "gravebound:legendary_oathbreaker"
-          ]
-        },
-        "add": {
-          "component_groups": [
-            "gravebound:legendary_ravager"
-          ]
-        }
-      },
-      "gravebound:appearance_champion_oathbreaker": {
-        "remove": {
-          "component_groups": [
-            "gravebound:elite",
-            "gravebound:champion",
-            "gravebound:legendary",
-            "gravebound:champion_ravager",
-            "gravebound:legendary_ravager",
-            "gravebound:champion_oathbreaker",
-            "gravebound:legendary_oathbreaker"
-          ]
-        },
-        "add": {
-          "component_groups": [
-            "gravebound:champion_oathbreaker"
-          ]
-        }
-      },
-      "gravebound:appearance_legendary_oathbreaker": {
-        "remove": {
-          "component_groups": [
-            "gravebound:elite",
-            "gravebound:champion",
-            "gravebound:legendary",
-            "gravebound:champion_ravager",
-            "gravebound:legendary_ravager",
-            "gravebound:champion_oathbreaker",
-            "gravebound:legendary_oathbreaker"
-          ]
-        },
-        "add": {
-          "component_groups": [
-            "gravebound:legendary_oathbreaker"
           ]
         }
       },
@@ -538,6 +466,78 @@
         "remove": {
           "component_groups": [
             "gravebound:hunting_mode"
+          ]
+        }
+      },
+      "gravebound:appearance_champion_veil_stalker": {
+        "remove": {
+          "component_groups": [
+            "gravebound:elite",
+            "gravebound:champion",
+            "gravebound:legendary",
+            "gravebound:champion_veil_stalker",
+            "gravebound:champion_riftblade",
+            "gravebound:legendary_veil_stalker",
+            "gravebound:legendary_riftblade"
+          ]
+        },
+        "add": {
+          "component_groups": [
+            "gravebound:champion_veil_stalker"
+          ]
+        }
+      },
+      "gravebound:appearance_champion_riftblade": {
+        "remove": {
+          "component_groups": [
+            "gravebound:elite",
+            "gravebound:champion",
+            "gravebound:legendary",
+            "gravebound:champion_veil_stalker",
+            "gravebound:champion_riftblade",
+            "gravebound:legendary_veil_stalker",
+            "gravebound:legendary_riftblade"
+          ]
+        },
+        "add": {
+          "component_groups": [
+            "gravebound:champion_riftblade"
+          ]
+        }
+      },
+      "gravebound:appearance_legendary_veil_stalker": {
+        "remove": {
+          "component_groups": [
+            "gravebound:elite",
+            "gravebound:champion",
+            "gravebound:legendary",
+            "gravebound:champion_veil_stalker",
+            "gravebound:champion_riftblade",
+            "gravebound:legendary_veil_stalker",
+            "gravebound:legendary_riftblade"
+          ]
+        },
+        "add": {
+          "component_groups": [
+            "gravebound:legendary_veil_stalker"
+          ]
+        }
+      },
+      "gravebound:appearance_legendary_riftblade": {
+        "remove": {
+          "component_groups": [
+            "gravebound:elite",
+            "gravebound:champion",
+            "gravebound:legendary",
+            "gravebound:champion_veil_stalker",
+            "gravebound:champion_riftblade",
+            "gravebound:legendary_veil_stalker",
+            "gravebound:legendary_riftblade"
+          ]
+        },
+        "add": {
+          "component_groups": [
+            "gravebound:legendary_riftblade"
           ]
         }
       }
