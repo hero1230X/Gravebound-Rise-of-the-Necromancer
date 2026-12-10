@@ -874,6 +874,9 @@ function spawnUnit(player,id,opts={}){
   try{
     const pos=findLegionSpawnPosition(player,id);
     if(!pos)throw new Error("No safe, unoccupied space nearby. Move into a clearer area and summon again.");
+    // Spell-driven temporary summons commit their cooldown after all spawn
+    // preflight checks but before the entity can enter the world.
+    if(opts.cooldownSpell&&!spellCooldownReady(player,opts.cooldownSpell,true))throw new Error("The spell cooldown could not be secured; the summon was cancelled.");
     e=player.dimension.spawnEntity(`gravebound:${id}`,pos);
     addOwnerData(e,player,key,id,temp,boss,tx.imprint);
     const roster={key,id,boss,temp,rank:0,created:Date.now(),mutations:tx.imprint?.mutations||[]};if(!temp&&!boss)ensureUnitIdentity(e,p,roster);p.units.push(roster);
@@ -2861,7 +2864,7 @@ function castSpell(player,id){
   const p=getProfile(player);if(p.rank<spell.rank){say(player,`${spell.name} requires ${RANKS[spell.rank].name} rank.`);return;}
   if(id==="raise_fallen"){
     if(!spellCooldownReady(player,spell,false))return;
-    if(spawnUnit(player,"skeletal_thrall",{temp:true})){spellCooldownReady(player,spell,true);particle(player.dimension,"wraith_afterimage",{x:player.location.x,y:player.location.y+0.9,z:player.location.z});burstFX(player.dimension,player.location,2);ringFX(player.dimension,player.location,1.7,10);soundFX(player.dimension,"ritual_bind",player.location,0.75,0.9);}
+    if(spawnUnit(player,"skeletal_thrall",{temp:true,cooldownSpell:spell})){particle(player.dimension,"wraith_afterimage",{x:player.location.x,y:player.location.y+0.9,z:player.location.z});burstFX(player.dimension,player.location,2);ringFX(player.dimension,player.location,1.7,10);soundFX(player.dimension,"ritual_bind",player.location,0.75,0.9);}
     return;
   }
   const targeted=["veil_lance","grave_chains","soul_rend","soul_nova","soulstorm"].includes(id);
