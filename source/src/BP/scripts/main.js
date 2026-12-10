@@ -521,8 +521,10 @@ function updateRank(player,p){
   const old=Math.max(0,Math.min(6,Number(p.rank)||0));
   const next=currentRank(p);const gained=Math.max(0,next-old);p.rank=next;
   p.maxMana=RANKS[p.rank].mana+(p.schools.soulweaving||0)*22;p.mana=Math.min(p.maxMana,p.mana);
-  if(gained>0){p.schoolPoints+=gained;say(player,`Rank advanced to §d${RANKS[p.rank].name}§r. You gained ${gained} School Point${gained===1?"":"s"}.`);}
-  return saveProfile(player,p);
+  if(gained>0)p.schoolPoints+=gained;
+  const saved=saveProfile(player,p);
+  if(saved&&gained>0)say(player,`Rank advanced to §d${RANKS[p.rank].name}§r. You gained ${gained} School Point${gained===1?"":"s"}.`);
+  return saved;
 }
 function qualityFor(kind){return QUALITY[kind]||QUALITY.raw;}
 function lineageFromWeights(weights,fallback="raw"){
@@ -609,14 +611,22 @@ function canPay(p,mana,costs){if(p.mana<mana)return "Not enough mana.";for(const
 function transaction(p,mana,costs){const error=canPay(p,mana,costs);if(error)return {error};p.mana-=mana;const used=collectSoulRecords(p,costs);return {used,imprint:imprintFromRecords(used),mana,costs:{...costs}};}
 function refund(p,tx){p.mana+=tx.mana;for(const [k,v] of Object.entries(tx.costs))p.souls[k]=(p.souls[k]||0)+v;p.soulRecords.push(...tx.used);}
 function addSoul(player,kind,amount=1,source="unknown",origin=null,originDimension=null){
-  const p=getProfile(player);const active=Number(player.getDynamicProperty("gravebound:siphon_until")||0)>Date.now();if(active)amount*=2;
+  const p=getProfile(player);let profileBefore;
+  try{profileBefore=snapshotProfileState(p);}catch{console.warn("[Gravebound] soul reward cancelled: profile snapshot failed.");return false;}
+  const active=Number(player.getDynamicProperty("gravebound:siphon_until")||0)>Date.now();if(active)amount*=2;
   const traits=TRAITS[kind]||TRAITS.raw;const q=qualityFor(kind);
   for(let i=0;i<amount;i++){
     p.souls[kind]=(p.souls[kind]||0)+1;const potential=Math.min(5,Math.max(1,q[1]+(Math.random()<0.2?1:0)));
     p.soulRecords.push({kind,quality:q[0],potential,trait:traits[Math.floor(Math.random()*traits.length)],source:String(source).slice(0,64),stamp:Date.now()});
   }
   p.xp+=amount*(kind==="sovereign"?30:kind==="ancient"?16:kind==="void"?14:9);
-  const saved=updateRank(player,p);const effectDim=originDimension||player.dimension;const effectLoc=origin||player.location;particle(effectDim,"soul_mote",{x:effectLoc.x,y:effectLoc.y+0.7,z:effectLoc.z});particle(effectDim,"grave_rune",{x:effectLoc.x+0.35,y:effectLoc.y+0.8,z:effectLoc.z});particle(effectDim,"necrotic_ash",{x:effectLoc.x,y:effectLoc.y+0.35,z:effectLoc.z});say(player,`Captured ${amount} ${kind} soul${amount===1?"":"s"}.`);return saved;
+  const saved=updateRank(player,p);
+  if(!saved){
+    restoreProfileState(p,profileBefore);
+    console.warn("[Gravebound] soul reward was not committed; profile state rolled back for safe retry.");
+    return false;
+  }
+  const effectDim=originDimension||player.dimension;const effectLoc=origin||player.location;particle(effectDim,"soul_mote",{x:effectLoc.x,y:effectLoc.y+0.7,z:effectLoc.z});particle(effectDim,"grave_rune",{x:effectLoc.x+0.35,y:effectLoc.y+0.8,z:effectLoc.z});particle(effectDim,"necrotic_ash",{x:effectLoc.x,y:effectLoc.y+0.35,z:effectLoc.z});say(player,`Captured ${amount} ${kind} soul${amount===1?"":"s"}.`);return true;
 }
 function classifySoul(entity){
   const id=entity.typeId||"";
