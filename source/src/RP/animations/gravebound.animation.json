@@ -15750,6 +15750,52 @@
           "locator": "colossus_crown"
         }
       }
+    },
+    "animation.gravebound.hollow_king.champion_void": {
+      "loop": true,
+      "animation_length": 1,
+      "bones": {},
+      "particle_effects": {
+        "0.0": {
+          "effect": "hollow_king_champion_void",
+          "locator": "hollow_king_core"
+        },
+        "0.25": {
+          "effect": "hollow_king_champion_void",
+          "locator": "hollow_king_crown"
+        },
+        "0.5": {
+          "effect": "hollow_king_champion_void",
+          "locator": "hollow_king_rift_left"
+        },
+        "0.75": {
+          "effect": "hollow_king_champion_void",
+          "locator": "hollow_king_rift_right"
+        }
+      }
+    },
+    "animation.gravebound.hollow_king.legendary_rift": {
+      "loop": true,
+      "animation_length": 1.2,
+      "bones": {},
+      "particle_effects": {
+        "0.0": {
+          "effect": "hollow_king_legendary_rift",
+          "locator": "hollow_king_crown"
+        },
+        "0.3": {
+          "effect": "hollow_king_legendary_rift",
+          "locator": "hollow_king_rift_left"
+        },
+        "0.6": {
+          "effect": "hollow_king_legendary_rift",
+          "locator": "hollow_king_core"
+        },
+        "0.9": {
+          "effect": "hollow_king_legendary_rift",
+          "locator": "hollow_king_rift_right"
+        }
+      }
     }
   }
 }
