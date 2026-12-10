@@ -59,4 +59,21 @@ assert.ok(main.includes("function syncRankAppearance(entity)"), "Missing rank ap
 assert.ok(main.includes("syncRankAppearance(e);"), "Rank appearance synchronizer is not called");
 assert.ok(main.includes("function syncPersonalEvolutionAppearance(entity)"), "Missing evolution appearance synchronizer");
 assert.ok(main.includes("syncPersonalEvolutionAppearance(e)"), "Evolution appearance synchronizer is not called");
+
+const cryptStalker = read(path.join(rpDir, "crypt_stalker.entity.json"))["minecraft:client_entity"].description;
+for (const rank of ["elite", "champion", "legendary"]) {
+  const texturePath = path.join(root, "src/RP", cryptStalker.textures[rank] + ".png");
+  assert.ok(fs.existsSync(texturePath), "Crypt Stalker " + rank + " texture must resolve");
+  assert.notEqual(cryptStalker.textures[rank], cryptStalker.textures.default, "Crypt Stalker " + rank + " must not silently reuse the Standard material");
+}
+for (const [key, id] of Object.entries({
+  champion_veil_stalker: "geometry.gravebound.crypt_stalker_champion_veil_stalker",
+  legendary_veil_stalker: "geometry.gravebound.crypt_stalker_legendary_veil_stalker",
+  champion_riftblade: "geometry.gravebound.crypt_stalker_champion_riftblade",
+  legendary_riftblade: "geometry.gravebound.crypt_stalker_legendary_riftblade"
+})) {
+  assert.equal(cryptStalker.geometry[key], id, "Crypt Stalker " + key + " must use its dedicated doctrine mesh");
+  assert.ok(geometryIds.has(id), "Crypt Stalker " + key + " mesh must resolve");
+}
+
 console.log("Rank appearance regression passed: 24 undead, four ranks, seven evolution forms and runtime synchronization.");
