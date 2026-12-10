@@ -11,8 +11,8 @@ def test_grave_lancer_rank_effects_are_variant_gated():
     client = json.loads((RP / "entity/grave_lancer.entity.json").read_text())
     desc = client["minecraft:client_entity"]["description"]
     scripts = desc["scripts"]["animate"]
-    assert {"champion_spark": "query.is_variant(2) || query.is_variant(10) || query.is_variant(11)"} in scripts
-    assert {"legendary_wake": "(query.is_variant(3) || query.is_variant(30) || query.is_variant(31)) && query.modified_move_speed > 0.02"} in scripts
+    assert {"champion_spark": "query.is_variant(2) || query.is_variant(14) || query.is_variant(15)"} in scripts
+    assert {"legendary_wake": "(query.is_variant(3) || query.is_variant(34) || query.is_variant(35)) && query.modified_move_speed > 0.02"} in scripts
     assert desc["particle_effects"]["grave_lancer_champion_spark"] == "gravebound:grave_lancer_champion_spark"
     assert desc["particle_effects"]["grave_lancer_legendary_wake"] == "gravebound:grave_lancer_legendary_wake"
 
@@ -54,10 +54,10 @@ def test_grave_lancer_variant_values_match_behavior_entity():
     expected = {
         "gravebound:champion": 2,
         "gravebound:legendary": 3,
-        "gravebound:champion_ravager": 10,
-        "gravebound:champion_oathbreaker": 11,
-        "gravebound:legendary_ravager": 30,
-        "gravebound:legendary_oathbreaker": 31,
+        "gravebound:champion_veil_stalker": 14,
+        "gravebound:champion_riftblade": 15,
+        "gravebound:legendary_veil_stalker": 34,
+        "gravebound:legendary_riftblade": 35,
     }
     for group, value in expected.items():
         assert groups[group]["minecraft:variant"]["value"] == value
