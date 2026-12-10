@@ -35,12 +35,12 @@ def make_source_tree(root: Path, version: list[int], banner_version: str) -> Non
 
 
 def test_package_builder_skips_repreparing_a_current_release(tmp_path, monkeypatch):
-    make_source_tree(tmp_path, [2, 42, 30], "2.42.30")
+    make_source_tree(tmp_path, [2, 42, 31], "2.42.31")
     called = []
     monkeypatch.setattr(
         package_mcaddon,
         "PREPARERS",
-        tuple(lambda root, index=index: called.append(index) for index in range(11)),
+        tuple(lambda root, index=index: called.append(index) for index in range(12)),
     )
     assert package_mcaddon.source_is_prepared(tmp_path)
     assert package_mcaddon.prepare_source(tmp_path) is False
@@ -54,7 +54,7 @@ def test_package_builder_keeps_legacy_prepare_chain_for_older_source(tmp_path, m
         "apply_v217_fixes", "apply_v218_fixes", "apply_v221_fixes",
         "apply_v223_fixes", "apply_v224_fixes", "apply_v225_fixes",
         "apply_v226_fixes", "apply_v227_fixes", "apply_v228_fixes",
-        "apply_v229_fixes", "apply_v230_fixes",
+        "apply_v229_fixes", "apply_v230_fixes", "apply_v231_fixes",
     ]
     monkeypatch.setattr(
         package_mcaddon,
@@ -66,10 +66,10 @@ def test_package_builder_keeps_legacy_prepare_chain_for_older_source(tmp_path, m
 
 
 def test_manifest_summary_reports_actual_bp_and_rp_versions():
-    bp = {"header": {"version": [2, 42, 30]}}
-    rp = {"header": {"version": [2, 42, 30]}}
+    bp = {"header": {"version": [2, 42, 31]}}
+    rp = {"header": {"version": [2, 42, 31]}}
     assert package_mcaddon.manifest_summary(bp, rp) == (
-        "MANIFESTS: BP 2.42.30; RP 2.42.30; UUID dependency matched"
+        "MANIFESTS: BP 2.42.31; RP 2.42.31; UUID dependency matched"
     )
 
 
