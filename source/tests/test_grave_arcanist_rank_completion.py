@@ -140,7 +140,7 @@ def test_player_and_owned_arcanist_kills_share_necromancer_soul_credit():
     assert "component?.owner?.isValid" in resolver
     assert "function buildNecromancerKillCredit(dead)" in MAIN
     assert "const kind=classifySoul(dead);" in extract_function("buildNecromancerKillCredit")
-    assert 'addSoul(player,credit.kind,credit.amount,credit.source,credit.origin,credit.dimension)' in grant
+    assert 'addSoul(player,credit.kind,rewardAmount,credit.source,credit.origin,credit.dimension,null,true)' in grant
     assert 'killer.getDynamicProperty("gravebound:owner")' in record
     assert "grantNecromancerKillProgress(ownerPlayer,credit)" in record
     assert "queueOfflineNecromancerKillCredit(ownerId,credit)" in record
