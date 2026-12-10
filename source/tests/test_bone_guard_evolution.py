@@ -50,6 +50,10 @@ def test_bone_guard_five_stage_abilities_are_scripted_and_rank_gated():
     assert "return [0,2,3,4][legacy]" in source
     assert "return value<=1?0:value-1" in source
     assert "boneGuardAbilityPulse(e,now)" in source
+    legendary=source[source.index('else{const allies=alliesNear(entity,10)'):source.index("\n}",source.index('else{const allies=alliesNear(entity,10)'))]
+    assert 'entity.addEffect("resistance",75' in legendary
+    assert 'entity.addEffect("strength",65' in legendary
+    assert 'entity.addEffect("absorption",55' in legendary
 
 def test_forge_has_five_battle_stages_and_inserts_advanced_without_relabeling_base_unlocks():
     source=(BP/"scripts"/"main.js").read_text(encoding="utf-8")
