@@ -54,7 +54,7 @@ def test_void_revenant_rank_stats_and_skirmisher_doctrines_are_consistent():
         assert group["minecraft:attack"]["damage"] == attack
         assert group["minecraft:movement"]["value"] == speed
         assert group["minecraft:variant"]["value"] == variant
-    assert 'if(["wraith","crypt_stalker","void_revenant"].includes(id))return "skirmisher"' in MAIN
+    assert 'if(id==="wraith")return "artillery";\n  if(["crypt_stalker","void_revenant"].includes(id))return "skirmisher";' in MAIN
     assert 'id:"veil_stalker",name:"Veil Stalker",role:"Flanker",roleKey:"skirmisher"' in MAIN
     assert 'id:"riftblade",name:"Riftblade",role:"Phase Duelist",roleKey:"skirmisher"' in MAIN
     assert "gravebound:appearance_champion_veil_stalker" in ENTITY["events"]
