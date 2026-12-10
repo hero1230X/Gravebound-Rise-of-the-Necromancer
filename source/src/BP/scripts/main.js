@@ -2781,7 +2781,7 @@ world.afterEvents.playerSpawn.subscribe(event=>{
   // Every fresh spawn receives a short recovery window; natural hunts never appear at the spawn point.
   try{player.setDynamicProperty("gravebound:spawn_grace_until",Date.now()+300000);}catch{}
   system.runTimeout(()=>{try{
-    const p=getProfile(player);applyOfflineRosterRemovals(player,p);
+    const p=getProfile(player);applyOfflineRosterRemovals(player,p);processPendingCryptCompletionRewards(player);
     if(!player.getDynamicProperty("gravebound:starter_kit_v2")){
       give(player,"gravebound:necromancers_grimoire");give(player,"gravebound:soul_lantern");give(player,"gravebound:bound_bone",8);give(player,"gravebound:raw_soul",3);
       player.setDynamicProperty("gravebound:starter_kit_v2",true);saveProfile(player,p);
@@ -4817,7 +4817,7 @@ function saveCryptLedger(ledger){
     // schema growth and preserve every active dungeon; only sealed records may be pruned.
     let encoded=JSON.stringify({version:1,sites:ledger.sites});
     while(ledger.sites.length>CRYPT_MAX_SITES||encoded.length>CRYPT_MAX_LEDGER_CHARS){
-      const oldest=ledger.sites.filter(x=>x.cleared).sort((a,b)=>(Number(a.clearedAt)||Number(a.createdAt)||0)-(Number(b.clearedAt)||Number(b.createdAt)||0))[0];
+      const oldest=ledger.sites.filter(x=>x.cleared&&!(Array.isArray(x.rewardPending)&&x.rewardPending.length)).sort((a,b)=>(Number(a.clearedAt)||Number(a.createdAt)||0)-(Number(b.clearedAt)||Number(b.createdAt)||0))[0];
       if(!oldest)return false;
       ledger.sites.splice(ledger.sites.indexOf(oldest),1);
       encoded=JSON.stringify({version:1,sites:ledger.sites});
@@ -5151,35 +5151,81 @@ function fillCryptLootChest(dimension,site){
   for(const cache of site.cacheChests||[])fill(cache,[["gravebound:ancient_soul",1],["gravebound:raw_soul",3],["minecraft:gold_ingot",3],["minecraft:iron_ingot",4]]);
   return mainFilled;
 }
+function grantCryptCompletionReward(player,site){
+  const profile=getProfile(player);let profileBefore;
+  try{profileBefore=snapshotProfileState(profile);}catch{return false;}
+  if(!Array.isArray(profile.cryptRewardClaims))profile.cryptRewardClaims=[];
+  if(profile.cryptRewardClaims.includes(site.id))return true;
+  const siphon=Number(player.getDynamicProperty("gravebound:siphon_until")||0)>Date.now();
+  const rewards=[["ancient",3],["void",2]];
+  for(const [kind,baseAmount] of rewards){
+    const amount=baseAmount*(siphon?2:1),traits=TRAITS[kind]||TRAITS.raw,q=qualityFor(kind);
+    for(let i=0;i<amount;i++){
+      profile.souls[kind]=(profile.souls[kind]||0)+1;
+      const potential=Math.min(5,Math.max(1,q[1]+(Math.random()<0.2?1:0)));
+      profile.soulRecords.push({kind,quality:q[0],potential,trait:traits[Math.floor(Math.random()*traits.length)],source:`crypt:${site.name}`.slice(0,64),stamp:Date.now()});
+    }
+    profile.xp+=amount*(kind==="ancient"?16:14);
+  }
+  profile.cryptsSealed=(Number(profile.cryptsSealed)||0)+1;
+  profile.cryptRewardClaims.push(site.id);
+  // A pending site is retained in the world ledger until this receipt is saved
+  // and acknowledged. 256 receipts safely exceed the 64-site world-ledger cap.
+  profile.cryptRewardClaims=profile.cryptRewardClaims.slice(-256);
+  if(!updateRank(player,profile)){
+    restoreProfileState(profile,profileBefore);
+    console.warn(`[Gravebound] crypt reward for ${site.id} was not committed; it remains queued.`);
+    return false;
+  }
+  if(!site.lootFilled)give(player,"gravebound:soul_core",1);
+  say(player,`${site.name} sealed. The vault's treasury is now yours; crypt completion recorded in your Dossier.`);
+  try{
+    const dimension=world.getDimension(site.dimension),pos={x:Number(site.x)+0.5,y:Number(site.floorY)+1,z:Number(site.z)+0.5};
+    particle(dimension,"soul_mote",{x:pos.x,y:pos.y+0.7,z:pos.z});
+    particle(dimension,"grave_rune",{x:pos.x+0.35,y:pos.y+0.8,z:pos.z});
+  }catch{}
+  return true;
+}
+function processPendingCryptCompletionRewards(player){
+  try{
+    const ledger=getCryptLedger();let changed=false,processed=0;
+    for(const site of ledger.sites){
+      if(!Array.isArray(site.rewardPending)||!site.rewardPending.includes(String(player.id)))continue;
+      if(!grantCryptCompletionReward(player,site))continue;
+      site.rewardPending=site.rewardPending.filter(id=>id!==String(player.id));
+      changed=true;processed++;
+    }
+    if(changed&&!saveCryptLedger(ledger))console.warn("[Gravebound] crypt reward receipt saved, but world-ledger acknowledgement failed; duplicate payment is blocked by the player receipt.");
+    return processed;
+  }catch(e){console.warn(`[Gravebound] pending crypt rewards failed: ${e}`);return 0;}
+}
 function completeCryptSite(dead,killer){
   const siteId=String(dead.getDynamicProperty("gravebound:crypt_site_id")||"");const ledger=getCryptLedger();const site=ledger.sites.find(x=>x.id===siteId);
   if(!site||site.cleared)return false;
-  // Persist the one-way completion flag before touching chests or granting player
-  // rewards. If persistence fails, stop here so a retry cannot duplicate loot.
   let prior;
   try{prior=JSON.parse(JSON.stringify(site));}catch{return false;}
+  const party=world.getAllPlayers().filter(p=>p.dimension.id===dead.dimension.id&&distance(p.location,dead.location)<=34);
+  const recipientIds=new Set(party.map(p=>String(p.id)));
+  if(killer?.typeId==="minecraft:player")recipientIds.add(String(killer.id));
+  else if(killer?.hasTag?.("gb_owned")){const owner=String(killer.getDynamicProperty("gravebound:owner")||"");if(owner)recipientIds.add(owner);}
   site.cleared=true;site.wardenSpawned=true;site.clearedAt=world.getAbsoluteTime();
+  site.rewardPending=Array.from(new Set([...(Array.isArray(site.rewardPending)?site.rewardPending:[]),...recipientIds]));
+  // The recipient queue and one-way completion flag are committed together,
+  // before chest changes or any player reward is delivered.
   if(!saveCryptLedger(ledger)){
     for(const key of Object.keys(site))delete site[key];
     Object.assign(site,prior);
-    console.warn("[Gravebound] crypt completion cancelled because the site ledger could not be saved.");
+    console.warn("[Gravebound] crypt completion cancelled because its reward queue could not be saved.");
     return false;
   }
   site.lootFilled=fillCryptLootChest(dead.dimension,site);
   if(!saveCryptLedger(ledger))console.warn("[Gravebound] crypt completion was saved, but chest-fill status could not be persisted.");
-  // Once the seal is broken, surviving defenders are consumed by the binding and cannot idle forever.
   try{for(const entity of dead.dimension.getEntities({tags:["gb_crypt_entity"]}))if(entity.id!==dead.id&&String(entity.getDynamicProperty("gravebound:crypt_site_id")||"")===siteId)entity.kill();}catch{}
   CRYPT_RUNTIME.delete(siteId);
-  const party=world.getAllPlayers().filter(p=>p.dimension.id===dead.dimension.id&&distance(p.location,dead.location)<=34);
-  if(killer?.typeId==="minecraft:player"&&!party.some(p=>p.id===killer.id))party.push(killer);
-  for(const player of party){
-    const profile=getProfile(player);profile.cryptsSealed=(Number(profile.cryptsSealed)||0)+1;saveProfile(player,profile);
-    addSoul(player,"ancient",3,`crypt:${site.name}`,dead.location,dead.dimension);
-    addSoul(player,"void",2,`crypt:${site.name}`,dead.location,dead.dimension);
-    if(!site.lootFilled)give(player,"gravebound:soul_core",1);
-    say(player,`${site.name} sealed. The vault's treasury is now yours; crypt completion recorded in your Dossier.`);
-  }
+  for(const player of party)processPendingCryptCompletionRewards(player);
+  if(killer?.typeId==="minecraft:player"&&!party.some(p=>p.id===killer.id))processPendingCryptCompletionRewards(killer);
   try{ringFX(dead.dimension,dead.location,7,34);burstFX(dead.dimension,dead.location,5);particle(dead.dimension,"soulstorm_vortex",{x:dead.location.x,y:dead.location.y+1,z:dead.location.z});soundFX(dead.dimension,"ritual_bind",dead.location,1,0.5);}catch{}
+  return true;
 }
 function nearestPlayerInDimensionSafe(dimensionId,location,radius){
   try{return nearestPlayerInDimension(world.getDimension(dimensionId),location,radius);}catch{return null;}
