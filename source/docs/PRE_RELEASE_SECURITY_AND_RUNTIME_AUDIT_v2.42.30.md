@@ -1,4 +1,4 @@
-# Pre-release security and runtime audit — v2.42.30
+# Pre-release security and runtime audit — v2.42.31
 
 ## Persistence and reward integrity
 
@@ -14,7 +14,7 @@
 - Geometry locator rotations, animation bone maps, client animation rig references, and supported Molang variant queries are checked by the final preparation and release gates.
 - The Skeletal Thrall and Bone Archer active rigs are validated against every geometry selected by their client entities.
 - Texture optimization and the hard texture-memory budget remain part of the package pipeline.
-- Behavior Pack and Resource Pack versions and their dependency are aligned to 2.42.30.
+- Behavior Pack and Resource Pack versions and their dependency are aligned to 2.42.31.
 - GitHub Actions dependencies are pinned to Node 24-compatible releases.
 
 ## Verification boundary
@@ -60,3 +60,7 @@ Automated validation covers source tests, JavaScript syntax, resource-pack invar
 - Physical item removal now rejects zero/negative/non-finite quantities, snapshots every inventory slot before mutation, verifies the resulting count, and restores the original stacks if any slot operation fails or the read-back differs. This prevents a partial catalyst removal from being reported as a successful full transaction.
 
 - Spell cooldown validation now checks every stored entry, not only the root JSON shape. Non-numeric, non-finite, negative, or empty-key timer records cancel casting without overwriting the saved timer map.
+
+## v2.42.31 package release
+
+- This release is version-only relative to the statically validated v2.42.30 source state. The package workflow applies the v2.42.31 version mutator after all v2.42.30 runtime/security preparations, then reruns the complete release gate, source test suite, package archive audit, and Mojang Creator Tools validation against the exact v2.42.31 artifact.
