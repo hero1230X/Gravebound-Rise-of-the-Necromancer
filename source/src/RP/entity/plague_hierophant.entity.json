@@ -61,7 +61,9 @@
         "idle": "animation.gravebound.plague_hierophant.idle",
         "move": "animation.gravebound.plague_hierophant.move",
         "attack": "animation.gravebound.plague_hierophant.attack",
-        "hurt": "animation.gravebound.plague_hierophant.hurt"
+        "hurt": "animation.gravebound.plague_hierophant.hurt",
+        "champion_miasma": "animation.gravebound.plague_hierophant.champion_miasma",
+        "legendary_pestilence": "animation.gravebound.plague_hierophant.legendary_pestilence"
       },
       "scripts": {
         "animate": [
@@ -76,8 +78,18 @@
           },
           {
             "hurt": "query.hurt_time > 0.0"
+          },
+          {
+            "champion_miasma": "query.is_variant(2) || query.is_variant(16) || query.is_variant(17)"
+          },
+          {
+            "legendary_pestilence": "query.is_variant(3) || query.is_variant(36) || query.is_variant(37)"
           }
         ]
+      },
+      "particle_effects": {
+        "plague_hierophant_champion_mote": "gravebound:plague_hierophant_champion_mote",
+        "plague_hierophant_legendary_miasma": "gravebound:plague_hierophant_legendary_miasma"
       }
     }
   }

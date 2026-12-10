@@ -15466,6 +15466,42 @@
           "locator": "crypt_chariot_sigil"
         }
       }
+    },
+    "animation.gravebound.plague_hierophant.champion_miasma": {
+      "loop": true,
+      "animation_length": 1.4,
+      "particle_effects": {
+        "0.12": {
+          "effect": "plague_hierophant_champion_mote",
+          "locator": "plague_hierophant_censer"
+        },
+        "0.78": {
+          "effect": "plague_hierophant_champion_mote",
+          "locator": "plague_hierophant_staff"
+        }
+      }
+    },
+    "animation.gravebound.plague_hierophant.legendary_pestilence": {
+      "loop": true,
+      "animation_length": 1.8,
+      "particle_effects": {
+        "0.1": {
+          "effect": "plague_hierophant_legendary_miasma",
+          "locator": "plague_hierophant_halo"
+        },
+        "0.48": {
+          "effect": "plague_hierophant_legendary_miasma",
+          "locator": "plague_hierophant_censer"
+        },
+        "0.92": {
+          "effect": "plague_hierophant_legendary_miasma",
+          "locator": "plague_hierophant_staff"
+        },
+        "1.38": {
+          "effect": "plague_hierophant_legendary_miasma",
+          "locator": "plague_hierophant_halo"
+        }
+      }
     }
   }
 }
