@@ -16,10 +16,6 @@
         "evolution_royal": "textures/entity/evolution/royal_armour",
         "evolution_corrupted": "textures/entity/evolution/corrupted_armour"
       },
-      "render_controllers": [
-        "controller.render.gravebound",
-        "controller.render.gravebound_evolution"
-      ],
       "particle_effects": {
         "plague_hierophant_champion_mote": "gravebound:plague_hierophant_champion_mote",
         "plague_hierophant_legendary_miasma": "gravebound:plague_hierophant_legendary_miasma"
