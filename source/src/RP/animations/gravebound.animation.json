@@ -4,13 +4,6 @@
     "animation.gravebound.skeletal_thrall.idle": {
       "loop": true,
       "bones": {
-        "root": {
-          "position": [
-            0,
-            "math.sin(query.anim_time * 2) * 0.06",
-            0
-          ]
-        },
         "torso": {
           "position": [
             0,
@@ -34,7 +27,7 @@
           "rotation": [
             0,
             0,
-            "math.sin(query.anim_time * 1.4) * 1.0"
+            "math.sin(query.anim_time * 1.5) * 1.2"
           ]
         },
         "back_cloth": {
@@ -42,6 +35,13 @@
             2,
             0,
             "math.sin(query.anim_time * 1.8) * 2.2"
+          ]
+        },
+        "coffin_pauldron": {
+          "rotation": [
+            0,
+            0,
+            "math.sin(query.anim_time * 1.4) * 1.0"
           ]
         },
         "wrapped_shoulder": {
@@ -57,19 +57,19 @@
             0,
             "math.sin(query.anim_time * 1.5) * 2.0"
           ]
+        },
+        "root": {
+          "position": [
+            0,
+            "math.sin(query.anim_time * 2) * 0.06",
+            0
+          ]
         }
       }
     },
     "animation.gravebound.skeletal_thrall.move": {
       "loop": true,
       "bones": {
-        "root": {
-          "position": [
-            0,
-            "math.sin(query.anim_time * 1.8) * 0.04",
-            0
-          ]
-        },
         "arm_left": {
           "rotation": [
             "math.sin(query.anim_time * 9) * 22",
@@ -79,9 +79,9 @@
         },
         "arm_right": {
           "rotation": [
+            "math.sin(query.anim_time * 9 + 3.14) * 30",
             0,
-            0,
-            "-8 + math.sin(query.anim_time * 9 + 3.14) * 8"
+            0
           ]
         },
         "leg_left": {
@@ -116,6 +116,20 @@
             0,
             "math.sin(query.anim_time * 9) * 7"
           ]
+        },
+        "cleaver": {
+          "rotation": [
+            0,
+            0,
+            "-8 + math.sin(query.anim_time * 9 + 3.14) * 8"
+          ]
+        },
+        "root": {
+          "position": [
+            0,
+            "math.sin(query.anim_time * 1.8) * 0.04",
+            0
+          ]
         }
       }
     },
@@ -123,13 +137,6 @@
       "loop": false,
       "animation_length": 0.72,
       "bones": {
-        "root": {
-          "position": [
-            0,
-            "math.sin(query.anim_time * 1.8) * 0.04",
-            0
-          ]
-        },
         "torso": {
           "rotation": {
             "0": [
@@ -160,6 +167,35 @@
           }
         },
         "arm_right": {
+          "rotation": {
+            "0": [
+              0,
+              0,
+              0
+            ],
+            "0.18": [
+              -38,
+              0,
+              -12
+            ],
+            "0.36": [
+              -112,
+              0,
+              -8
+            ],
+            "0.52": [
+              18,
+              0,
+              5
+            ],
+            "0.72": [
+              0,
+              0,
+              0
+            ]
+          }
+        },
+        "cleaver": {
           "rotation": {
             "0": [
               0,
@@ -225,6 +261,13 @@
               0
             ]
           }
+        },
+        "root": {
+          "position": [
+            0,
+            "math.sin(query.anim_time * 1.8) * 0.04",
+            0
+          ]
         }
       }
     },
@@ -232,13 +275,6 @@
       "loop": false,
       "animation_length": 0.34,
       "bones": {
-        "root": {
-          "position": [
-            0,
-            "math.sin(query.anim_time * 1.8) * 0.04",
-            0
-          ]
-        },
         "torso": {
           "rotation": {
             "0": [
@@ -324,6 +360,13 @@
               0
             ]
           }
+        },
+        "root": {
+          "position": [
+            0,
+            "math.sin(query.anim_time * 1.8) * 0.04",
+            0
+          ]
         }
       }
     },
