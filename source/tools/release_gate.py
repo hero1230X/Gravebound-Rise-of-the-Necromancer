@@ -368,10 +368,9 @@ def audit_all_animation_rigs(clients, animations, geometry_bones):
                 fail(f"ANIMATION HAS NO BONES {animation_id} ({name}, alias={alias})")
             for geometry_id in geometry_ids:
                 rig = geometry_bones.get(geometry_id, set())
-                overlap = len(animated_bones.intersection(rig))
-                required = min(len(animated_bones), max(2, math.ceil(len(animated_bones) * 0.4)))
-                if overlap < required:
-                    fail(f"ANIMATION BONE COVERAGE TOO LOW {animation_id} / {geometry_id}: {overlap}/{len(animated_bones)}; requires {required} ({name}, alias={alias})")
+                missing_bones = sorted(animated_bones - rig)
+                if missing_bones:
+                    fail(f"ANIMATION BONE MISSING {animation_id} / {geometry_id}: {missing_bones} ({name}, alias={alias})")
                 checked += 1
     return checked
 
