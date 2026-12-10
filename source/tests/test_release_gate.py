@@ -120,13 +120,13 @@ def test_release_gate_rejects_empty_animation_bone_map():
     animation = next(v for v in data["animations"].values() if v.get("bones"))
     animation["bones"] = {}
     files[path] = json.dumps(data).encode()
-    with pytest.raises(GateError, match="ANIMATION HAS NO BONES"):
+    with pytest.raises(GateError, match="ANIMATION DOES NOT TOUCH ANY ENTITY RIG BONE"):
         audit_source_files(files, (2, 42, 29))
 
 
 def test_release_gate_rejects_query_in_wrong_molang_context():
     files = source_files()
-    path = "Gravebound_RP/entity/crypt_stalker.entity.json"
+    path = "Gravebound_RP/animations/gravebound.animation.json"
     data = json.loads(files[path])
     data["animations"][next(iter(data["animations"]))]["anim_time_update"] = "query.variant"
     files[path] = json.dumps(data).encode()
