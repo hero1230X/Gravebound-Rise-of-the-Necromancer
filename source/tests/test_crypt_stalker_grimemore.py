@@ -33,10 +33,10 @@ def test_crypt_stalker_has_all_three_physical_ranks_and_evolution_visuals():
     for visual in ("spectral_ascendant", "royal_ascendant", "corrupted_ascendant", "spectral_exalted", "royal_exalted", "corrupted_exalted"):
         assert f"gravebound:visual_{visual}" in groups
         assert f"gravebound:set_visual_{visual}" in BP_ENTITY["events"]
-    assert RP_ENTITY["geometry"]["champion_veil_stalker"] == "geometry.gravebound.crypt_stalker_champion_veil_stalker"
-    assert RP_ENTITY["geometry"]["legendary_veil_stalker"] == "geometry.gravebound.crypt_stalker_legendary_veil_stalker"
-    assert RP_ENTITY["geometry"]["champion_riftblade"] == "geometry.gravebound.crypt_stalker_champion_riftblade"
-    assert RP_ENTITY["geometry"]["legendary_riftblade"] == "geometry.gravebound.crypt_stalker_legendary_riftblade"
+    assert RP_ENTITY["geometry"]["champion_veil_stalker"] == "geometry.gravebound.crypt_stalker_champion"
+    assert RP_ENTITY["geometry"]["legendary_veil_stalker"] == "geometry.gravebound.crypt_stalker_legendary"
+    assert RP_ENTITY["geometry"]["champion_riftblade"] == "geometry.gravebound.crypt_stalker_champion"
+    assert RP_ENTITY["geometry"]["legendary_riftblade"] == "geometry.gravebound.crypt_stalker_legendary"
 
 
 def test_crypt_stalker_remains_a_natural_crypt_encounter_and_owned_units_are_persistent():
