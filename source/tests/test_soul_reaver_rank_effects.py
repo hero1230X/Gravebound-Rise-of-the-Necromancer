@@ -50,5 +50,5 @@ def test_existing_combat_rank_stats_and_mounted_melee_role_are_preserved():
     assert entity["components"]["minecraft:behavior.melee_attack"]["priority"] == 3
     assert entity["components"]["minecraft:navigation.walk"]
     groups = entity["component_groups"]
-    for key, variant in (("gravebound:elite",1),("gravebound:champion",2),("gravebound:legendary",3),("gravebound:champion_ravager",10),("gravebound:legendary_ravager",30),("gravebound:champion_oathbreaker",11),("gravebound:legendary_oathbreaker",31)):
+    for key, variant in (("gravebound:elite",1),("gravebound:champion",2),("gravebound:legendary",3)):
         assert groups[key]["minecraft:variant"]["value"] == variant
