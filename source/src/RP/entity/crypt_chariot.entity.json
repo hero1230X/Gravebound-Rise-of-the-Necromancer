@@ -61,7 +61,9 @@
         "idle": "animation.gravebound.crypt_chariot.idle",
         "move": "animation.gravebound.crypt_chariot.move",
         "attack": "animation.gravebound.crypt_chariot.attack",
-        "hurt": "animation.gravebound.crypt_chariot.hurt"
+        "hurt": "animation.gravebound.crypt_chariot.hurt",
+        "champion_siege_charge": "animation.gravebound.crypt_chariot.champion_siege_charge",
+        "legendary_gravewake": "animation.gravebound.crypt_chariot.legendary_gravewake"
       },
       "scripts": {
         "animate": [
@@ -76,8 +78,18 @@
           },
           {
             "hurt": "query.hurt_time > 0.0"
+          },
+          {
+            "champion_siege_charge": "query.is_variant(2) || query.is_variant(10) || query.is_variant(11)"
+          },
+          {
+            "legendary_gravewake": "query.is_variant(3) || query.is_variant(30) || query.is_variant(31)"
           }
         ]
+      },
+      "particle_effects": {
+        "crypt_chariot_champion_sigil": "gravebound:crypt_chariot_champion_sigil",
+        "crypt_chariot_legendary_wake": "gravebound:crypt_chariot_legendary_wake"
       }
     }
   }
