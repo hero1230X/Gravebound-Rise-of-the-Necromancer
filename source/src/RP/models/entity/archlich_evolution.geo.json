@@ -4771,6 +4771,9 @@
             29.0,
             -4.0
           ],
+          "locators": {
+            "archlich_staff": [11, 29, -4]
+          },
           "cubes": [
             {
               "origin": [
@@ -5500,6 +5503,9 @@
             57.0,
             1.0
           ],
+          "locators": {
+            "archlich_orb": [0, 57, 1]
+          },
           "cubes": [
             {
               "origin": [
@@ -5659,6 +5665,9 @@
             53.0,
             4.0
           ],
+          "locators": {
+            "archlich_halo": [0, 53, 4]
+          },
           "cubes": [
             {
               "origin": [
@@ -12044,6 +12053,9 @@
             29.0,
             -4.0
           ],
+          "locators": {
+            "archlich_staff": [11, 29, -4]
+          },
           "cubes": [
             {
               "origin": [
@@ -12773,6 +12785,9 @@
             57.0,
             1.0
           ],
+          "locators": {
+            "archlich_orb": [0, 57, 1]
+          },
           "cubes": [
             {
               "origin": [
@@ -12932,6 +12947,9 @@
             53.0,
             4.0
           ],
+          "locators": {
+            "archlich_halo": [0, 53, 4]
+          },
           "cubes": [
             {
               "origin": [
@@ -19559,6 +19577,9 @@
             29.0,
             -4.0
           ],
+          "locators": {
+            "archlich_staff": [11, 29, -4]
+          },
           "cubes": [
             {
               "origin": [
@@ -20288,6 +20309,9 @@
             57.0,
             1.0
           ],
+          "locators": {
+            "archlich_orb": [0, 57, 1]
+          },
           "cubes": [
             {
               "origin": [
@@ -20447,6 +20471,9 @@
             53.0,
             4.0
           ],
+          "locators": {
+            "archlich_halo": [0, 53, 4]
+          },
           "cubes": [
             {
               "origin": [
@@ -26916,6 +26943,9 @@
             29.0,
             -4.0
           ],
+          "locators": {
+            "archlich_staff": [11, 29, -4]
+          },
           "cubes": [
             {
               "origin": [
@@ -27645,6 +27675,9 @@
             57.0,
             1.0
           ],
+          "locators": {
+            "archlich_orb": [0, 57, 1]
+          },
           "cubes": [
             {
               "origin": [
@@ -27804,6 +27837,9 @@
             53.0,
             4.0
           ],
+          "locators": {
+            "archlich_halo": [0, 53, 4]
+          },
           "cubes": [
             {
               "origin": [
@@ -34189,6 +34225,9 @@
             29.0,
             -4.0
           ],
+          "locators": {
+            "archlich_staff": [11, 29, -4]
+          },
           "cubes": [
             {
               "origin": [
@@ -34918,6 +34957,9 @@
             57.0,
             1.0
           ],
+          "locators": {
+            "archlich_orb": [0, 57, 1]
+          },
           "cubes": [
             {
               "origin": [
@@ -35151,6 +35193,9 @@
             53.0,
             4.0
           ],
+          "locators": {
+            "archlich_halo": [0, 53, 4]
+          },
           "cubes": [
             {
               "origin": [
@@ -41946,6 +41991,9 @@
             29.0,
             -4.0
           ],
+          "locators": {
+            "archlich_staff": [11, 29, -4]
+          },
           "cubes": [
             {
               "origin": [
@@ -42675,6 +42723,9 @@
             57.0,
             1.0
           ],
+          "locators": {
+            "archlich_orb": [0, 57, 1]
+          },
           "cubes": [
             {
               "origin": [
@@ -42908,6 +42959,9 @@
             53.0,
             4.0
           ],
+          "locators": {
+            "archlich_halo": [0, 53, 4]
+          },
           "cubes": [
             {
               "origin": [
@@ -49545,6 +49599,9 @@
             29.0,
             -4.0
           ],
+          "locators": {
+            "archlich_staff": [11, 29, -4]
+          },
           "cubes": [
             {
               "origin": [
@@ -50274,6 +50331,9 @@
             57.0,
             1.0
           ],
+          "locators": {
+            "archlich_orb": [0, 57, 1]
+          },
           "cubes": [
             {
               "origin": [
@@ -50507,6 +50567,9 @@
             53.0,
             4.0
           ],
+          "locators": {
+            "archlich_halo": [0, 53, 4]
+          },
           "cubes": [
             {
               "origin": [

@@ -15502,6 +15502,46 @@
           "locator": "plague_hierophant_halo"
         }
       }
+    },
+    "animation.gravebound.archlich.champion_mote": {
+      "loop": true,
+      "animation_length": 1.4,
+      "particle_effects": {
+        "0.1": {
+          "effect": "archlich_champion_mote",
+          "locator": "archlich_orb"
+        },
+        "0.58": {
+          "effect": "archlich_champion_mote",
+          "locator": "archlich_staff"
+        },
+        "1.05": {
+          "effect": "archlich_champion_mote",
+          "locator": "archlich_orb"
+        }
+      }
+    },
+    "animation.gravebound.archlich.legendary_crown": {
+      "loop": true,
+      "animation_length": 1.8,
+      "particle_effects": {
+        "0.1": {
+          "effect": "archlich_legendary_sigil",
+          "locator": "archlich_halo"
+        },
+        "0.48": {
+          "effect": "archlich_legendary_sigil",
+          "locator": "archlich_orb"
+        },
+        "0.9": {
+          "effect": "archlich_legendary_sigil",
+          "locator": "archlich_staff"
+        },
+        "1.35": {
+          "effect": "archlich_legendary_sigil",
+          "locator": "archlich_halo"
+        }
+      }
     }
   }
 }
