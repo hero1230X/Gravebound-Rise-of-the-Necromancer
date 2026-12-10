@@ -3,7 +3,7 @@ name: Package Gravebound Android Add-on
 
 on:
   pull_request:
-    branches: [main, feature/soul-devourer-exotic-implementation, feature/wraith-soul-ray-integration]
+    branches: [main, feature/soul-devourer-exotic-implementation, feature/wraith-soul-ray-integration, feature/crypt-stalker-grimemore-implementation]
   workflow_dispatch:
   push:
     branches: [main]
