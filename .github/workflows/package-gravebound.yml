@@ -1,12 +1,12 @@
 name: Package Gravebound Android Add-on
-# v2.42.27 disciplined AI package: Bedrock Creator Tools, strict Molang, entity/rig/render/audio/texture and archive checks, elongated Hunter and towering Colossus model rebuild, Bone Archer rig, follow steering, Thrall atlases and full regression suite
+# Full 24-undead roster package: source integrity, Bedrock Creator Tools, strict Molang, entity/rig/render/audio/texture and archive checks, all rank/doctrine/evolution assets and regression suite
 
 on:
   pull_request:
-    branches: [main, feature/soul-devourer-exotic-implementation, feature/wraith-soul-ray-integration, feature/crypt-stalker-grimemore-implementation, feature/death-knight-rank-completion, feature/soul-colossus-rank-completion, feature/dread-cavalier-rank-completion, feature/grave-lancer-rank-completion, feature/grave-arcanist-rank-completion, feature/soulweaver-rank-completion, feature/soul-reaver-rank-completion, feature/crypt-chariot-rank-completion, feature/plague-hierophant-rank-completion, feature/archlich-rank-completion, feature/eclipse-abomination-rank-completion, feature/grave-seraph-rank-completion, feature/crypt-king-rank-completion, feature/hollow-king-rank-completion, feature/abyssal-colossus-rank-completion, feature/ashen-revenant-rank-completion, feature/void-revenant-rank-completion, feature/soul-devourer-rank-completion]
+    branches: [main, feature/soul-devourer-exotic-implementation, feature/wraith-soul-ray-integration, feature/crypt-stalker-grimemore-implementation, feature/death-knight-rank-completion, feature/soul-colossus-rank-completion, feature/dread-cavalier-rank-completion, feature/grave-lancer-rank-completion, feature/grave-arcanist-rank-completion, feature/soulweaver-rank-completion, feature/soul-reaver-rank-completion, feature/crypt-chariot-rank-completion, feature/plague-hierophant-rank-completion, feature/archlich-rank-completion, feature/eclipse-abomination-rank-completion, feature/grave-seraph-rank-completion, feature/crypt-king-rank-completion, feature/hollow-king-rank-completion, feature/abyssal-colossus-rank-completion, feature/ashen-revenant-rank-completion, feature/void-revenant-rank-completion, feature/soul-devourer-rank-completion, feature/full-roster-integration-audit]
   workflow_dispatch:
   push:
-    branches: [main, feature/death-knight-rank-completion, feature/soul-colossus-rank-completion, feature/dread-cavalier-rank-completion, feature/grave-lancer-rank-completion, feature/grave-arcanist-rank-completion, feature/soulweaver-rank-completion, feature/soul-reaver-rank-completion, feature/crypt-chariot-rank-completion, feature/plague-hierophant-rank-completion, feature/archlich-rank-completion, feature/eclipse-abomination-rank-completion, feature/grave-seraph-rank-completion, feature/crypt-king-rank-completion, feature/abyssal-colossus-rank-completion, feature/ashen-revenant-rank-completion, feature/void-revenant-rank-completion, feature/soul-devourer-rank-completion]
+    branches: [main, feature/death-knight-rank-completion, feature/soul-colossus-rank-completion, feature/dread-cavalier-rank-completion, feature/grave-lancer-rank-completion, feature/grave-arcanist-rank-completion, feature/soulweaver-rank-completion, feature/soul-reaver-rank-completion, feature/crypt-chariot-rank-completion, feature/plague-hierophant-rank-completion, feature/archlich-rank-completion, feature/eclipse-abomination-rank-completion, feature/grave-seraph-rank-completion, feature/crypt-king-rank-completion, feature/abyssal-colossus-rank-completion, feature/ashen-revenant-rank-completion, feature/void-revenant-rank-completion, feature/soul-devourer-rank-completion, feature/wraith-soul-ray-integration, feature/crypt-stalker-grimemore-implementation, feature/hollow-king-rank-completion, feature/full-roster-integration-audit]
     paths:
       - "source/src/**"
       - "source/tools/**"
@@ -96,5 +96,4 @@ jobs:
           path: source/dist/Gravebound_Rise_of_the_Necromancer_v2.42.29.mcaddon
           if-no-files-found: error
           retention-days: 30
-# Recheck v2.42.24 movement, close summoning and animation compatibility.
-# Final revalidation: v2.42.24 summon spacing, follow and 24-roster animation selectors.
+# Integration audit: verify all 24 roster entries, owner progression, and rank/doctrine/evolution selectors.
