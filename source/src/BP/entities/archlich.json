@@ -53,66 +53,6 @@
           "value": 3
         }
       },
-      "gravebound:champion_soul_sniper": {
-        "minecraft:health": {
-          "value": 51,
-          "max": 51
-        },
-        "minecraft:attack": {
-          "damage": 7
-        },
-        "minecraft:movement": {
-          "value": 0.27
-        },
-        "minecraft:variant": {
-          "value": 16
-        }
-      },
-      "gravebound:legendary_soul_sniper": {
-        "minecraft:health": {
-          "value": 69,
-          "max": 69
-        },
-        "minecraft:attack": {
-          "damage": 9
-        },
-        "minecraft:movement": {
-          "value": 0.285
-        },
-        "minecraft:variant": {
-          "value": 36
-        }
-      },
-      "gravebound:champion_bone_ballista": {
-        "minecraft:health": {
-          "value": 51,
-          "max": 51
-        },
-        "minecraft:attack": {
-          "damage": 7
-        },
-        "minecraft:movement": {
-          "value": 0.27
-        },
-        "minecraft:variant": {
-          "value": 17
-        }
-      },
-      "gravebound:legendary_bone_ballista": {
-        "minecraft:health": {
-          "value": 69,
-          "max": 69
-        },
-        "minecraft:attack": {
-          "damage": 9
-        },
-        "minecraft:movement": {
-          "value": 0.285
-        },
-        "minecraft:variant": {
-          "value": 37
-        }
-      },
       "gravebound:follow_owner": {
         "minecraft:behavior.follow_owner": {
           "priority": 4,
@@ -183,6 +123,66 @@
               "max_dist": 36
             }
           ]
+        }
+      },
+      "gravebound:champion_harbinger": {
+        "minecraft:health": {
+          "value": 405,
+          "max": 405
+        },
+        "minecraft:attack": {
+          "damage": 15
+        },
+        "minecraft:movement": {
+          "value": 0.2862
+        },
+        "minecraft:variant": {
+          "value": 20
+        }
+      },
+      "gravebound:champion_plague_oracle": {
+        "minecraft:health": {
+          "value": 405,
+          "max": 405
+        },
+        "minecraft:attack": {
+          "damage": 15
+        },
+        "minecraft:movement": {
+          "value": 0.2862
+        },
+        "minecraft:variant": {
+          "value": 21
+        }
+      },
+      "gravebound:legendary_harbinger": {
+        "minecraft:health": {
+          "value": 524,
+          "max": 524
+        },
+        "minecraft:attack": {
+          "damage": 18
+        },
+        "minecraft:movement": {
+          "value": 0.2968
+        },
+        "minecraft:variant": {
+          "value": 40
+        }
+      },
+      "gravebound:legendary_plague_oracle": {
+        "minecraft:health": {
+          "value": 524,
+          "max": 524
+        },
+        "minecraft:attack": {
+          "damage": 18
+        },
+        "minecraft:movement": {
+          "value": 0.2968
+        },
+        "minecraft:variant": {
+          "value": 41
         }
       }
     },
@@ -292,10 +292,10 @@
           "component_groups": [
             "gravebound:champion",
             "gravebound:legendary",
-            "gravebound:champion_soul_sniper",
-            "gravebound:legendary_soul_sniper",
-            "gravebound:champion_bone_ballista",
-            "gravebound:legendary_bone_ballista"
+            "gravebound:champion_harbinger",
+            "gravebound:champion_plague_oracle",
+            "gravebound:legendary_harbinger",
+            "gravebound:legendary_plague_oracle"
           ]
         },
         "add": {
@@ -309,10 +309,10 @@
           "component_groups": [
             "gravebound:elite",
             "gravebound:legendary",
-            "gravebound:champion_soul_sniper",
-            "gravebound:legendary_soul_sniper",
-            "gravebound:champion_bone_ballista",
-            "gravebound:legendary_bone_ballista"
+            "gravebound:champion_harbinger",
+            "gravebound:champion_plague_oracle",
+            "gravebound:legendary_harbinger",
+            "gravebound:legendary_plague_oracle"
           ]
         },
         "add": {
@@ -326,87 +326,15 @@
           "component_groups": [
             "gravebound:elite",
             "gravebound:champion",
-            "gravebound:champion_soul_sniper",
-            "gravebound:legendary_soul_sniper",
-            "gravebound:champion_bone_ballista",
-            "gravebound:legendary_bone_ballista"
+            "gravebound:champion_harbinger",
+            "gravebound:champion_plague_oracle",
+            "gravebound:legendary_harbinger",
+            "gravebound:legendary_plague_oracle"
           ]
         },
         "add": {
           "component_groups": [
             "gravebound:legendary"
-          ]
-        }
-      },
-      "gravebound:appearance_champion_soul_sniper": {
-        "remove": {
-          "component_groups": [
-            "gravebound:elite",
-            "gravebound:champion",
-            "gravebound:legendary",
-            "gravebound:champion_soul_sniper",
-            "gravebound:legendary_soul_sniper",
-            "gravebound:champion_bone_ballista",
-            "gravebound:legendary_bone_ballista"
-          ]
-        },
-        "add": {
-          "component_groups": [
-            "gravebound:champion_soul_sniper"
-          ]
-        }
-      },
-      "gravebound:appearance_legendary_soul_sniper": {
-        "remove": {
-          "component_groups": [
-            "gravebound:elite",
-            "gravebound:champion",
-            "gravebound:legendary",
-            "gravebound:champion_soul_sniper",
-            "gravebound:legendary_soul_sniper",
-            "gravebound:champion_bone_ballista",
-            "gravebound:legendary_bone_ballista"
-          ]
-        },
-        "add": {
-          "component_groups": [
-            "gravebound:legendary_soul_sniper"
-          ]
-        }
-      },
-      "gravebound:appearance_champion_bone_ballista": {
-        "remove": {
-          "component_groups": [
-            "gravebound:elite",
-            "gravebound:champion",
-            "gravebound:legendary",
-            "gravebound:champion_soul_sniper",
-            "gravebound:legendary_soul_sniper",
-            "gravebound:champion_bone_ballista",
-            "gravebound:legendary_bone_ballista"
-          ]
-        },
-        "add": {
-          "component_groups": [
-            "gravebound:champion_bone_ballista"
-          ]
-        }
-      },
-      "gravebound:appearance_legendary_bone_ballista": {
-        "remove": {
-          "component_groups": [
-            "gravebound:elite",
-            "gravebound:champion",
-            "gravebound:legendary",
-            "gravebound:champion_soul_sniper",
-            "gravebound:legendary_soul_sniper",
-            "gravebound:champion_bone_ballista",
-            "gravebound:legendary_bone_ballista"
-          ]
-        },
-        "add": {
-          "component_groups": [
-            "gravebound:legendary_bone_ballista"
           ]
         }
       },
@@ -549,6 +477,78 @@
         "remove": {
           "component_groups": [
             "gravebound:hunting_mode"
+          ]
+        }
+      },
+      "gravebound:appearance_champion_harbinger": {
+        "remove": {
+          "component_groups": [
+            "gravebound:elite",
+            "gravebound:champion",
+            "gravebound:legendary",
+            "gravebound:champion_harbinger",
+            "gravebound:champion_plague_oracle",
+            "gravebound:legendary_harbinger",
+            "gravebound:legendary_plague_oracle"
+          ]
+        },
+        "add": {
+          "component_groups": [
+            "gravebound:champion_harbinger"
+          ]
+        }
+      },
+      "gravebound:appearance_champion_plague_oracle": {
+        "remove": {
+          "component_groups": [
+            "gravebound:elite",
+            "gravebound:champion",
+            "gravebound:legendary",
+            "gravebound:champion_harbinger",
+            "gravebound:champion_plague_oracle",
+            "gravebound:legendary_harbinger",
+            "gravebound:legendary_plague_oracle"
+          ]
+        },
+        "add": {
+          "component_groups": [
+            "gravebound:champion_plague_oracle"
+          ]
+        }
+      },
+      "gravebound:appearance_legendary_harbinger": {
+        "remove": {
+          "component_groups": [
+            "gravebound:elite",
+            "gravebound:champion",
+            "gravebound:legendary",
+            "gravebound:champion_harbinger",
+            "gravebound:champion_plague_oracle",
+            "gravebound:legendary_harbinger",
+            "gravebound:legendary_plague_oracle"
+          ]
+        },
+        "add": {
+          "component_groups": [
+            "gravebound:legendary_harbinger"
+          ]
+        }
+      },
+      "gravebound:appearance_legendary_plague_oracle": {
+        "remove": {
+          "component_groups": [
+            "gravebound:elite",
+            "gravebound:champion",
+            "gravebound:legendary",
+            "gravebound:champion_harbinger",
+            "gravebound:champion_plague_oracle",
+            "gravebound:legendary_harbinger",
+            "gravebound:legendary_plague_oracle"
+          ]
+        },
+        "add": {
+          "component_groups": [
+            "gravebound:legendary_plague_oracle"
           ]
         }
       }
