@@ -129,7 +129,7 @@ def test_crypt_chariot_ascended_pulse_and_owner_kill_credit_are_integrated():
     assert "hostileNear(entity,legendary?28:23).slice(0,legendary?10:7)" in pulse
     assert 't.applyDamage(Math.round((legendary?18:14)*scale),{cause:"magic",damagingEntity:entity})' in pulse
     assert 't.addEffect("slowness",140,{amplifier:1,showParticles:false})' in pulse
-    assert "function resolveDamageSourceEntity(source)" in main
+    assert "function resolveDamageSourceEntity(source,projectile)" in main
     assert "buildNecromancerKillCredit(dead)" in main
     assert "grantNecromancerKillProgress(ownerPlayer,credit)" in main
     assert "queueOfflineNecromancerKillCredit(ownerId,credit)" in main
