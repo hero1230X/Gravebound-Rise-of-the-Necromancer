@@ -378,24 +378,49 @@ function isUnitActivelyEngaged(entity,now,nearbyHostiles){
   const last=Number(entity.getDynamicProperty("gravebound:unit_last_combat_at")||-9999);
   return Number(now)-last<=160;
 }
+function pendingExoticDiscoveryProperty(owner){return `gravebound:exotic_discovery_${safeTag(owner)}`;}
+function queueOfflineExoticDiscovery(owner,id){
+  try{
+    if(!owner||!EXOTIC_SUMMONS.has(id))return false;
+    const property=pendingExoticDiscoveryProperty(owner);let pending=[];
+    try{const raw=world.getDynamicProperty(property);if(typeof raw==="string")pending=JSON.parse(raw)||[];}catch{}
+    if(!Array.isArray(pending))pending=[];
+    if(!pending.includes(id))pending.push(id);
+    world.setDynamicProperty(property,JSON.stringify(pending.slice(-16)));return true;
+  }catch(e){console.warn(`[Gravebound] offline exotic discovery queue failed: ${e}`);return false;}
+}
+function applyOfflineExoticDiscoveries(player,profile){
+  try{
+    const property=pendingExoticDiscoveryProperty(player.id),raw=world.getDynamicProperty(property);
+    if(typeof raw!=="string")return 0;
+    const pending=JSON.parse(raw);if(!Array.isArray(pending))return 0;
+    if(!Array.isArray(profile.exoticDiscoveries))profile.exoticDiscoveries=[];
+    const added=[];
+    for(const id of pending)if(EXOTIC_SUMMONS.has(id)&&!profile.exoticDiscoveries.includes(id)){profile.exoticDiscoveries.push(id);added.push(id);}
+    if(added.length&&!saveProfile(player,profile))return 0;
+    world.setDynamicProperty(property,undefined);
+    for(const id of added){const rule=EXOTIC_ENCOUNTER_RULES[id];if(rule)say(player,rule.message+" Its form is now available in the Grimoire.");}
+    return added.length;
+  }catch(e){console.warn(`[Gravebound] offline exotic discovery restore failed: ${e}`);return 0;}
+}
 function recordExoticEncounterDiscovery(dead,killer){
   try{
     if(!dead)return false;
     const id=String(dead.typeId||"").split(":").pop();const rule=EXOTIC_ENCOUNTER_RULES[id];if(!rule||!dead.hasTag(rule.roleTag))return false;
     const siteId=String(dead.getDynamicProperty("gravebound:crypt_site_id")||"");if(!siteId)return false;
     const site=getCryptLedger().sites.find(x=>x.id===siteId);if(!site||site.style!==rule.siteStyle)return false;
-    let source=killer;
-    try{const projectile=source?.getComponent("minecraft:projectile");if(projectile?.owner)source=projectile.owner;}catch{}
-    let ownerId="";
+    const source=resolveDamageSourceEntity(killer);let ownerId="";
     if(source?.typeId==="minecraft:player")ownerId=String(source.id);
     else if(source?.hasTag?.("gb_owned"))ownerId=String(source.getDynamicProperty("gravebound:owner")||"");
     if(!ownerId)return false;
-    const player=world.getAllPlayers().find(p=>String(p.id)===ownerId);if(!player)return false;
+    const player=world.getAllPlayers().find(p=>String(p.id)===ownerId);
+    if(!player)return queueOfflineExoticDiscovery(ownerId,id);
     const profile=getProfile(player);if(!Array.isArray(profile.exoticDiscoveries))profile.exoticDiscoveries=[];
     if(profile.exoticDiscoveries.includes(id))return false;
-    profile.exoticDiscoveries.push(id);saveProfile(player,profile);
+    profile.exoticDiscoveries.push(id);
+    if(!saveProfile(player,profile)){queueOfflineExoticDiscovery(ownerId,id);return false;}
     say(player,rule.message+" Its form is now available in the Grimoire.");
-    try{ringFX(player.dimension,dead.location,5,28);burstFX(player.dimension,dead.location,4);particle(player.dimension,id==="void_revenant"?"void_rift":id==="soul_devourer"?"soul_burst":"necrotic_ash",{x:dead.location.x,y:dead.location.y+1,z:dead.location.z});particle(player.dimension,"soul_arc",{x:dead.location.x,y:dead.location.y+1.4,z:dead.location.z});soundFX(player.dimension,"ritual_bind",dead.location,0.9,id==="void_revenant"?0.72:0.58);}catch{}
+    try{ringFX(dead.dimension,dead.location,5,28);burstFX(dead.dimension,dead.location,4);particle(dead.dimension,id==="void_revenant"?"void_rift":id==="soul_devourer"?"soul_burst":"necrotic_ash",{x:dead.location.x,y:dead.location.y+1,z:dead.location.z});particle(dead.dimension,"soul_arc",{x:dead.location.x,y:dead.location.y+1.4,z:dead.location.z});soundFX(dead.dimension,"ritual_bind",dead.location,0.9,id==="void_revenant"?0.72:0.58);}catch{}
     return true;
   }catch(e){console.warn("[Gravebound] exotic discovery: "+e);return false;}
 }
@@ -2115,6 +2140,7 @@ function applyOfflineRosterRemovals(player,p){
     }
     if(hadRosterQueue)world.setDynamicProperty(id,undefined);
     if(hadFallenQueue)world.setDynamicProperty(fallenId,undefined);
+    applyOfflineExoticDiscoveries(player,p);
     applyOfflineNecromancerKillCredits(player);
   }catch(e){console.warn(`[Gravebound] offline roster cleanup failed: ${e}`);}
 }
@@ -2559,7 +2585,7 @@ function alliesNear(entity,radius){
 }
 function legionCombatRole(entity){
   const id=entity.typeId.split(":").pop();
-  if(["crypt_guardian","soul_colossus","crypt_king"].includes(id))return "bulwark";
+  if(["crypt_guardian","soul_colossus","crypt_king","ashen_revenant"].includes(id))return "bulwark";
   if(id==="bone_archer")return "artillery";
   if(id==="grave_arcanist")return "hexer";
   if(id==="soulweaver")return "support";
@@ -2568,7 +2594,7 @@ function legionCombatRole(entity){
   if(id==="plague_hierophant"||id==="archlich")return "hexer";
   if(id==="grave_seraph")return "support";
   if(["wraith","crypt_stalker","void_revenant"].includes(id))return "skirmisher";
-  if(["ashen_revenant","eclipse_abomination","hollow_king","abyssal_colossus"].includes(id))return "hexer";
+  if(["eclipse_abomination","hollow_king","abyssal_colossus"].includes(id))return "hexer";
   return "vanguard";
 }
 function legionHealthRatio(entity){
