@@ -54,3 +54,7 @@ Automated validation covers source tests, JavaScript syntax, resource-pack invar
 - Crypt gate unlocking now restores the physical gate if the world-ledger commit fails. The key is not refunded after an ambiguous save result, avoiding a possible free key. Crypt keybearer claims are committed before physical key delivery, so a failed registry write cannot create a repeatable key drop.
 
 - Army Loot Chest withdrawal now verifies each inventory mutation, counts successfully delivered overflow drops only when `spawnItem` returns an entity, and re-credits any verified undelivered remainder to the chest. If the delivery result cannot be measured, it fails closed rather than restoring a possibly duplicated balance.
+
+## Physical catalyst removal
+
+- Physical item removal now rejects zero/negative/non-finite quantities, snapshots every inventory slot before mutation, verifies the resulting count, and restores the original stacks if any slot operation fails or the read-back differs. This prevents a partial catalyst removal from being reported as a successful full transaction.
