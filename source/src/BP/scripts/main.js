@@ -458,17 +458,19 @@ function buildNecromancerKillCredit(dead){
 function grantNecromancerKillProgress(player,credit){
   try{
     if(!player||!credit||!SOUL_KEYS.includes(credit.kind))return false;
-    // Freeze Siphon's multiplier at the time of the kill. If persistence fails,
-    // the queued retry receives this exact effective amount instead of reevaluating
-    // a temporary buff when the owner next joins.
+    // Read profile-dependent follow-up state before committing the reward.
+    // A post-commit lookup failure must never queue the same reward a second time.
+    const profile=getProfile(player);
+    const bloodcraftLevel=Math.max(0,Math.min(3,Number(profile.schools.bloodcraft)||0));
+    // Freeze Siphon's multiplier at the time of the kill so offline retries
+    // receive the same effective amount instead of reevaluating a temporary buff.
     const siphonActive=Number(player.getDynamicProperty("gravebound:siphon_until")||0)>Date.now();
-    const rewardAmount=credit.amount*(siphonActive?2:1);
+    const rewardAmount=Math.max(1,Math.floor(Number(credit.amount)||1))*(siphonActive?2:1);
     const saved=addSoul(player,credit.kind,rewardAmount,credit.source,credit.origin,credit.dimension,null,true);
     if(!saved){credit.amount=rewardAmount;return false;}
-    const profile=getProfile(player);
-    if((profile.schools.bloodcraft||0)>0){try{player.addEffect("regeneration",60,{amplifier:Math.min(2,profile.schools.bloodcraft-1),showParticles:false});}catch(e){console.warn(`[Gravebound] bloodcraft reward effect failed after commit: ${e}`);}}
+    if(bloodcraftLevel>0){try{player.addEffect("regeneration",60,{amplifier:Math.min(2,bloodcraftLevel-1),showParticles:false});}catch(e){console.warn("[Gravebound] bloodcraft reward effect failed after commit: "+e);}}
     return true;
-  }catch(e){console.warn(`[Gravebound] necromancer kill progress: ${e}`);return false;}
+  }catch(e){console.warn("[Gravebound] necromancer kill progress: "+e);return false;}
 }
 function recordUnitKill(killer,dead){
   try{
@@ -2775,10 +2777,19 @@ world.afterEvents.entityDie.subscribe(event=>{
       if(permanent)ensureUnitIdentity(dead,profile,rosterRecord);
       const archive=permanent?createUnitChronicleEntry(dead,rosterRecord,event.damageSource):null;
       if(player){
-        if(archive)appendUnitChronicle(profile,archive);removeRosterFromProfile(profile,key);saveProfile(player,profile);
-        if(archive)say(player,`${archive.name} has fallen. Its service and soul imprint are preserved in the Unit Chronicle.`);
+        if(archive)appendUnitChronicle(profile,archive);
+        removeRosterFromProfile(profile,key);
+        if(!saveProfile(player,profile)){
+          // The entity has already died. Persist a retry for both roster cleanup
+          // and the idempotent fallen-unit archive instead of leaving a stale unit.
+          queueOfflineRosterRemoval(owner,key);
+          if(archive)queueOfflineFallenArchive(owner,archive);
+        }else if(archive){
+          say(player,archive.name+" has fallen. Its service and soul imprint are preserved in the Unit Chronicle.");
+        }
       }else{
-        queueOfflineRosterRemoval(owner,key);if(archive)queueOfflineFallenArchive(owner,archive);
+        queueOfflineRosterRemoval(owner,key);
+        if(archive)queueOfflineFallenArchive(owner,archive);
       }
       burstFX(dead.dimension,dead.location,2);particle(dead.dimension,"soul_burst",{x:dead.location.x,y:dead.location.y+0.5,z:dead.location.z});particle(dead.dimension,"necrotic_ash",{x:dead.location.x,y:dead.location.y+0.4,z:dead.location.z});return;
     }
