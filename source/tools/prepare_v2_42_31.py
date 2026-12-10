@@ -41,10 +41,6 @@ def apply(root:Path)->dict:
     if old in source:source=source.replace(old,new,1)
     elif new not in source:raise ValueError("Startup banner does not match v2.42.30 or v2.42.31")
     main.write_text(source,encoding="utf-8")
-    version_test=root/"tests"/"test_visual_evolution_models.py"
-    if version_test.exists():
-        test_source=version_test.read_text(encoding="utf-8").replace("[2,42,30]","[2,42,31]")
-        version_test.write_text(test_source,encoding="utf-8")
     return {"version":VERSION,"behavior_pack":"updated","resource_pack":"updated","dependency":"verified"}
 
 if __name__=="__main__":
