@@ -11,8 +11,8 @@ def test_grave_arcanist_effects_are_gated_to_champion_and_legendary_variants():
     client = json.loads((RP / "entity/grave_arcanist.entity.json").read_text())
     desc = client["minecraft:client_entity"]["description"]
     scripts = desc["scripts"]["animate"]
-    assert {"champion_mote": "query.is_variant(2) || query.is_variant(20) || query.is_variant(21)"} in scripts
-    assert {"legendary_sigil": "query.is_variant(3) || query.is_variant(40) || query.is_variant(41)"} in scripts
+    assert {"champion_mote": "query.variant == 2 || query.variant == 20 || query.variant == 21"} in scripts
+    assert {"legendary_sigil": "query.variant == 3 || query.variant == 40 || query.variant == 41"} in scripts
     assert desc["particle_effects"]["grave_arcanist_champion_mote"] == "gravebound:grave_arcanist_champion_mote"
     assert desc["particle_effects"]["grave_arcanist_legendary_sigil"] == "gravebound:grave_arcanist_legendary_sigil"
 
