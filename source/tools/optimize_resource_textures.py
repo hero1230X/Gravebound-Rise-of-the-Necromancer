@@ -8,7 +8,7 @@ from pathlib import Path
 
 from PIL import Image
 
-# These are the exact 31 paths reported as unlinked by Mojang Creator Tools
+# These are the exact 27 remaining legacy paths reported as unlinked by Mojang Creator Tools
 # for the current prepared resource pack. Each is rechecked against all text
 # assets at build time; a newly referenced file is retained automatically.
 UNUSED_TEXTURES = (
@@ -26,7 +26,6 @@ UNUSED_TEXTURES = (
     "entity/grave_lancer_forms/spectral.png",
     "entity/plague_hierophant_forms/corrupted.png",
     "entity/plague_hierophant_forms/spectral.png",
-    "entity/skeletal_thrall.png",
     "entity/soul_reaver_forms/corrupted.png",
     "entity/soul_reaver_forms/spectral.png",
     "entity/soulweaver_forms/corrupted.png",
@@ -37,9 +36,6 @@ UNUSED_TEXTURES = (
     "entity/variants/crypt_stalker_champion.png",
     "entity/variants/crypt_stalker_elite.png",
     "entity/variants/crypt_stalker_legendary.png",
-    "entity/variants/skeletal_thrall_champion.png",
-    "entity/variants/skeletal_thrall_elite.png",
-    "entity/variants/skeletal_thrall_legendary.png",
     "entity/variants/wraith_champion.png",
     "entity/variants/wraith_elite.png",
     "entity/variants/wraith_legendary.png",
