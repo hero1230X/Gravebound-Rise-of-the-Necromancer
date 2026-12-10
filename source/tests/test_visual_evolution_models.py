@@ -127,8 +127,8 @@ def test_main_script_maps_each_personal_legacy_to_visual_form():
 
 def test_all_manifest_versions_are_aligned():
     b=json.loads((BP/"manifest.json").read_text()); r=json.loads((RP/"manifest.json").read_text())
-    assert b["header"]["version"]==r["header"]["version"]==[2,42,28]
-    assert any(x.get("uuid")==r["header"]["uuid"] and x.get("version")==[2,42,28] for x in b["dependencies"])
+    assert b["header"]["version"]==r["header"]["version"]==[2,42,29]
+    assert any(x.get("uuid")==r["header"]["uuid"] and x.get("version")==[2,42,29] for x in b["dependencies"])
 
 def test_personal_evolution_events_do_not_overwrite_physical_rank_or_doctrine():
     for p in (BP/"entities").glob("*.json"):
