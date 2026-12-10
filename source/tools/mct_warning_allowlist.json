@@ -1,29 +1,193 @@
 {
-  "unlinked_textures": [],
-  "intentional_boss_damage_over_50": {
-    "abyssal_colossus.json": [
-      52,
-      63,
-      77,
-      95
+  "approved_warnings": {
+    "/behavior_packs/Gravebound_BP/entities/abyssal_colossus.json": [
+      "At minecraft:entity.component_groups.gravebound:champion.minecraft:attack.damage, value 77 is above maximum value 50.",
+      "At minecraft:entity.component_groups.gravebound:champion_harbinger.minecraft:attack.damage, value 77 is above maximum value 50.",
+      "At minecraft:entity.component_groups.gravebound:champion_plague_oracle.minecraft:attack.damage, value 77 is above maximum value 50.",
+      "At minecraft:entity.component_groups.gravebound:elite.minecraft:attack.damage, value 63 is above maximum value 50.",
+      "At minecraft:entity.component_groups.gravebound:legendary.minecraft:attack.damage, value 95 is above maximum value 50.",
+      "At minecraft:entity.component_groups.gravebound:legendary_harbinger.minecraft:attack.damage, value 95 is above maximum value 50.",
+      "At minecraft:entity.component_groups.gravebound:legendary_plague_oracle.minecraft:attack.damage, value 95 is above maximum value 50.",
+      "At minecraft:entity.components.minecraft:attack.damage, value 52 is above maximum value 50."
     ],
-    "crypt_king.json": [
-      53,
-      66
+    "/behavior_packs/Gravebound_BP/entities/crypt_king.json": [
+      "At minecraft:entity.component_groups.gravebound:champion.minecraft:attack.damage, value 53 is above maximum value 50.",
+      "At minecraft:entity.component_groups.gravebound:champion_bastion.minecraft:attack.damage, value 53 is above maximum value 50.",
+      "At minecraft:entity.component_groups.gravebound:champion_grave_sentinel.minecraft:attack.damage, value 53 is above maximum value 50.",
+      "At minecraft:entity.component_groups.gravebound:legendary.minecraft:attack.damage, value 66 is above maximum value 50.",
+      "At minecraft:entity.component_groups.gravebound:legendary_bastion.minecraft:attack.damage, value 66 is above maximum value 50.",
+      "At minecraft:entity.component_groups.gravebound:legendary_grave_sentinel.minecraft:attack.damage, value 66 is above maximum value 50."
     ],
-    "eclipse_abomination.json": [
-      58
+    "/behavior_packs/Gravebound_BP/entities/eclipse_abomination.json": [
+      "At minecraft:entity.component_groups.gravebound:legendary.minecraft:attack.damage, value 58 is above maximum value 50.",
+      "At minecraft:entity.component_groups.gravebound:legendary_harbinger.minecraft:attack.damage, value 58 is above maximum value 50.",
+      "At minecraft:entity.component_groups.gravebound:legendary_plague_oracle.minecraft:attack.damage, value 58 is above maximum value 50."
     ],
-    "hollow_king.json": [
-      54,
-      65,
-      80
+    "/behavior_packs/Gravebound_BP/entities/hollow_king.json": [
+      "At minecraft:entity.component_groups.gravebound:champion.minecraft:attack.damage, value 65 is above maximum value 50.",
+      "At minecraft:entity.component_groups.gravebound:champion_harbinger.minecraft:attack.damage, value 65 is above maximum value 50.",
+      "At minecraft:entity.component_groups.gravebound:champion_plague_oracle.minecraft:attack.damage, value 65 is above maximum value 50.",
+      "At minecraft:entity.component_groups.gravebound:elite.minecraft:attack.damage, value 54 is above maximum value 50.",
+      "At minecraft:entity.component_groups.gravebound:legendary.minecraft:attack.damage, value 80 is above maximum value 50.",
+      "At minecraft:entity.component_groups.gravebound:legendary_harbinger.minecraft:attack.damage, value 80 is above maximum value 50.",
+      "At minecraft:entity.component_groups.gravebound:legendary_plague_oracle.minecraft:attack.damage, value 80 is above maximum value 50."
     ],
-    "soul_colossus.json": [
-      53
+    "/behavior_packs/Gravebound_BP/entities/soul_colossus.json": [
+      "At minecraft:entity.component_groups.gravebound:legendary.minecraft:attack.damage, value 53 is above maximum value 50.",
+      "At minecraft:entity.component_groups.gravebound:legendary_bastion.minecraft:attack.damage, value 53 is above maximum value 50.",
+      "At minecraft:entity.component_groups.gravebound:legendary_grave_sentinel.minecraft:attack.damage, value 53 is above maximum value 50."
     ]
   },
-  "texture_memory_max_bytes": 146800640,
-  "texture_memory_tiers": [],
-  "recommendations_max": 109
+  "approved_recommendations": {
+    "ENTITYTYPE": {
+      "message": "Behavior pack entity type format version (1.20.0) has a lower minor version number compared to the current version or the previous current minor version",
+      "paths": [
+        "/behavior_packs/Gravebound_BP/entities/abyssal_colossus.json",
+        "/behavior_packs/Gravebound_BP/entities/archlich.json",
+        "/behavior_packs/Gravebound_BP/entities/ashen_revenant.json",
+        "/behavior_packs/Gravebound_BP/entities/bone_archer.json",
+        "/behavior_packs/Gravebound_BP/entities/crypt_chariot.json",
+        "/behavior_packs/Gravebound_BP/entities/crypt_guardian.json",
+        "/behavior_packs/Gravebound_BP/entities/crypt_king.json",
+        "/behavior_packs/Gravebound_BP/entities/crypt_stalker.json",
+        "/behavior_packs/Gravebound_BP/entities/death_knight.json",
+        "/behavior_packs/Gravebound_BP/entities/dread_cavalier.json",
+        "/behavior_packs/Gravebound_BP/entities/eclipse_abomination.json",
+        "/behavior_packs/Gravebound_BP/entities/grave_arcanist.json",
+        "/behavior_packs/Gravebound_BP/entities/grave_knight.json",
+        "/behavior_packs/Gravebound_BP/entities/grave_lancer.json",
+        "/behavior_packs/Gravebound_BP/entities/grave_seraph.json",
+        "/behavior_packs/Gravebound_BP/entities/hollow_king.json",
+        "/behavior_packs/Gravebound_BP/entities/plague_hierophant.json",
+        "/behavior_packs/Gravebound_BP/entities/skeletal_thrall.json",
+        "/behavior_packs/Gravebound_BP/entities/soul_colossus.json",
+        "/behavior_packs/Gravebound_BP/entities/soul_devourer.json",
+        "/behavior_packs/Gravebound_BP/entities/soul_reaver.json",
+        "/behavior_packs/Gravebound_BP/entities/soulweaver.json",
+        "/behavior_packs/Gravebound_BP/entities/void_revenant.json",
+        "/behavior_packs/Gravebound_BP/entities/wraith.json"
+      ]
+    },
+    "FORMATVER": [
+      {
+        "message": "Block type version (1.26.20) has a lower patch version number compared to the expected version (1.26.70)",
+        "paths": [
+          "/behavior_packs/Gravebound_BP/blocks/bone_forge.json",
+          "/behavior_packs/Gravebound_BP/blocks/grave_spire.json",
+          "/behavior_packs/Gravebound_BP/blocks/soul_altar.json",
+          "/behavior_packs/Gravebound_BP/blocks/soul_crucible.json"
+        ]
+      },
+      {
+        "message": "Item type version (1.26.60) has a lower patch version number compared to the expected version (1.26.70)",
+        "paths": [
+          "/behavior_packs/Gravebound_BP/items/ancient_soul.json",
+          "/behavior_packs/Gravebound_BP/items/arcane_soul.json",
+          "/behavior_packs/Gravebound_BP/items/architects_sigil.json",
+          "/behavior_packs/Gravebound_BP/items/beast_soul.json",
+          "/behavior_packs/Gravebound_BP/items/bone_blade.json",
+          "/behavior_packs/Gravebound_BP/items/bone_forge.json",
+          "/behavior_packs/Gravebound_BP/items/bound_bone.json",
+          "/behavior_packs/Gravebound_BP/items/eclipse_heart.json",
+          "/behavior_packs/Gravebound_BP/items/grave_boots.json",
+          "/behavior_packs/Gravebound_BP/items/grave_cuirass.json",
+          "/behavior_packs/Gravebound_BP/items/grave_greaves.json",
+          "/behavior_packs/Gravebound_BP/items/grave_helm.json",
+          "/behavior_packs/Gravebound_BP/items/grave_key.json",
+          "/behavior_packs/Gravebound_BP/items/grave_spire.json",
+          "/behavior_packs/Gravebound_BP/items/lich_crown.json",
+          "/behavior_packs/Gravebound_BP/items/necromancers_grimoire.json",
+          "/behavior_packs/Gravebound_BP/items/raw_soul.json",
+          "/behavior_packs/Gravebound_BP/items/refined_soul.json",
+          "/behavior_packs/Gravebound_BP/items/soul_altar.json",
+          "/behavior_packs/Gravebound_BP/items/soul_core.json",
+          "/behavior_packs/Gravebound_BP/items/soul_crucible.json",
+          "/behavior_packs/Gravebound_BP/items/soul_lantern.json",
+          "/behavior_packs/Gravebound_BP/items/soul_siphon.json",
+          "/behavior_packs/Gravebound_BP/items/soul_staff.json",
+          "/behavior_packs/Gravebound_BP/items/sovereign_soul.json",
+          "/behavior_packs/Gravebound_BP/items/void_soul.json",
+          "/behavior_packs/Gravebound_BP/items/warrior_soul.json"
+        ]
+      },
+      {
+        "message": "Entity type resource version (1.10.0) has a lower minor version number compared to the expected version (1.26.70) or its previous minor version",
+        "paths": [
+          "/resource_packs/Gravebound_RP/entity/abyssal_colossus.entity.json",
+          "/resource_packs/Gravebound_RP/entity/archlich.entity.json",
+          "/resource_packs/Gravebound_RP/entity/ashen_revenant.entity.json",
+          "/resource_packs/Gravebound_RP/entity/bone_archer.entity.json",
+          "/resource_packs/Gravebound_RP/entity/crypt_chariot.entity.json",
+          "/resource_packs/Gravebound_RP/entity/crypt_guardian.entity.json",
+          "/resource_packs/Gravebound_RP/entity/crypt_king.entity.json",
+          "/resource_packs/Gravebound_RP/entity/crypt_stalker.entity.json",
+          "/resource_packs/Gravebound_RP/entity/death_knight.entity.json",
+          "/resource_packs/Gravebound_RP/entity/dread_cavalier.entity.json",
+          "/resource_packs/Gravebound_RP/entity/eclipse_abomination.entity.json",
+          "/resource_packs/Gravebound_RP/entity/grave_arcanist.entity.json",
+          "/resource_packs/Gravebound_RP/entity/grave_knight.entity.json",
+          "/resource_packs/Gravebound_RP/entity/grave_lancer.entity.json",
+          "/resource_packs/Gravebound_RP/entity/grave_seraph.entity.json",
+          "/resource_packs/Gravebound_RP/entity/hollow_king.entity.json",
+          "/resource_packs/Gravebound_RP/entity/plague_hierophant.entity.json",
+          "/resource_packs/Gravebound_RP/entity/skeletal_thrall.entity.json",
+          "/resource_packs/Gravebound_RP/entity/soul_colossus.entity.json",
+          "/resource_packs/Gravebound_RP/entity/soul_devourer.entity.json",
+          "/resource_packs/Gravebound_RP/entity/soul_reaver.entity.json",
+          "/resource_packs/Gravebound_RP/entity/soulweaver.entity.json",
+          "/resource_packs/Gravebound_RP/entity/void_revenant.entity.json",
+          "/resource_packs/Gravebound_RP/entity/wraith.entity.json"
+        ]
+      }
+    ],
+    "ITEMTYPE": {
+      "message": "Behavior pack item type format version (1.26.60) has a lower patch version number compared to current version",
+      "paths": [
+        "/behavior_packs/Gravebound_BP/items/ancient_soul.json",
+        "/behavior_packs/Gravebound_BP/items/arcane_soul.json",
+        "/behavior_packs/Gravebound_BP/items/architects_sigil.json",
+        "/behavior_packs/Gravebound_BP/items/beast_soul.json",
+        "/behavior_packs/Gravebound_BP/items/bone_blade.json",
+        "/behavior_packs/Gravebound_BP/items/bone_forge.json",
+        "/behavior_packs/Gravebound_BP/items/bound_bone.json",
+        "/behavior_packs/Gravebound_BP/items/eclipse_heart.json",
+        "/behavior_packs/Gravebound_BP/items/grave_boots.json",
+        "/behavior_packs/Gravebound_BP/items/grave_cuirass.json",
+        "/behavior_packs/Gravebound_BP/items/grave_greaves.json",
+        "/behavior_packs/Gravebound_BP/items/grave_helm.json",
+        "/behavior_packs/Gravebound_BP/items/grave_key.json",
+        "/behavior_packs/Gravebound_BP/items/grave_spire.json",
+        "/behavior_packs/Gravebound_BP/items/lich_crown.json",
+        "/behavior_packs/Gravebound_BP/items/necromancers_grimoire.json",
+        "/behavior_packs/Gravebound_BP/items/raw_soul.json",
+        "/behavior_packs/Gravebound_BP/items/refined_soul.json",
+        "/behavior_packs/Gravebound_BP/items/soul_altar.json",
+        "/behavior_packs/Gravebound_BP/items/soul_core.json",
+        "/behavior_packs/Gravebound_BP/items/soul_crucible.json",
+        "/behavior_packs/Gravebound_BP/items/soul_lantern.json",
+        "/behavior_packs/Gravebound_BP/items/soul_siphon.json",
+        "/behavior_packs/Gravebound_BP/items/soul_staff.json",
+        "/behavior_packs/Gravebound_BP/items/sovereign_soul.json",
+        "/behavior_packs/Gravebound_BP/items/void_soul.json",
+        "/behavior_packs/Gravebound_BP/items/warrior_soul.json"
+      ]
+    },
+    "UNLINK": [
+      {
+        "path": "/behavior_packs/Gravebound_BP/loot_tables/entities/ashen_revenant.json",
+        "message": "Link to vanilla item type item; avoid if possible",
+        "data": "minecraft:coal"
+      },
+      {
+        "path": "/behavior_packs/Gravebound_BP/loot_tables/entities/crypt_stalker.json",
+        "message": "Link to vanilla item type item; avoid if possible",
+        "data": "minecraft:bone"
+      },
+      {
+        "path": "/behavior_packs/Gravebound_BP/loot_tables/entities/soul_devourer.json",
+        "message": "Link to vanilla item type item; avoid if possible",
+        "data": "minecraft:rotten_flesh"
+      }
+    ]
+  }
 }
