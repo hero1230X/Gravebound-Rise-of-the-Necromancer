@@ -5104,18 +5104,20 @@ function getCryptLedger(){
 function saveCryptLedger(ledger){
   if(CRYPT_LEDGER_QUARANTINED||!ledger||!Array.isArray(ledger.sites))return false;
   try{
-    // World dynamic-property strings are capped at 32,767 bytes. Keep headroom for
-    // schema growth and preserve every active dungeon; only sealed records may be pruned.
-    let encoded=JSON.stringify({version:1,sites:ledger.sites});
-    while(ledger.sites.length>CRYPT_MAX_SITES||encoded.length>CRYPT_MAX_LEDGER_CHARS){
-      const oldest=ledger.sites.filter(x=>x.cleared&&!(Array.isArray(x.rewardPending)&&x.rewardPending.length)).sort((a,b)=>(Number(a.clearedAt)||Number(a.createdAt)||0)-(Number(b.clearedAt)||Number(b.createdAt)||0))[0];
+    // Prune a candidate copy so a failed commit cannot discard records in memory.
+    // Only sealed sites without pending recipients may be removed.
+    const candidate=ledger.sites.slice();
+    let encoded=JSON.stringify({version:1,sites:candidate});
+    while(candidate.length>CRYPT_MAX_SITES||encoded.length>CRYPT_MAX_LEDGER_CHARS){
+      const oldest=candidate.filter(x=>x.cleared&&!(Array.isArray(x.rewardPending)&&x.rewardPending.length)).sort((a,b)=>(Number(a.clearedAt)||Number(a.createdAt)||0)-(Number(b.clearedAt)||Number(b.createdAt)||0))[0];
       if(!oldest)return false;
-      ledger.sites.splice(ledger.sites.indexOf(oldest),1);
-      encoded=JSON.stringify({version:1,sites:ledger.sites});
+      candidate.splice(candidate.indexOf(oldest),1);
+      encoded=JSON.stringify({version:1,sites:candidate});
     }
     if(encoded.length>CRYPT_MAX_LEDGER_CHARS)return false;
     world.setDynamicProperty(CRYPT_LEDGER_KEY,encoded);
     if(world.getDynamicProperty(CRYPT_LEDGER_KEY)!==encoded)throw new Error("crypt ledger read-back did not match the committed value");
+    ledger.sites=candidate;
     return true;
   }catch(e){
     CRYPT_LEDGER_QUARANTINED=true;
