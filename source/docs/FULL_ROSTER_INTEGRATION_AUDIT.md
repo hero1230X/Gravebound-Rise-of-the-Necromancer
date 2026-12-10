@@ -35,7 +35,7 @@ All implementation PRs #31–#49 were inspected as open draft, unmerged branches
 - PR #39 (Crypt Chariot) had three commits behind its Soul Reaver base. Direct comparison of the Soul Reaver Behavior Pack entity and both Soul Reaver rank test files showed that the parent fixes are already present byte-for-byte in the #49 integration tree. No additional backport is needed.
 - PR #42 (Eclipse Abomination) had one commit behind its Archlich base. The missed Plague Hierophant regression-test correction is present in the downstream tree: the base rank uses `minecraft:mark_variant`, and the function-boundary test searches for an actual newline. Downstream PRs and the final integration tree inherit that correction.
 
-The source-validation and package workflow branch filters now include the Wraith, Crypt Stalker, Hollow King and full-roster audit branches for push events, matching the pull-request coverage.
+The source-validation and package workflow branch filters now include the Wraith, Crypt Stalker, Hollow King and full-roster audit branches for push events, matching the pull-request coverage. The sequential release preparation pipeline remains authoritative for the runtime banner and manifest version; the source banner is intentionally left at its expected pre-preparation stage so the version scripts remain idempotent.
 
 ## Verification boundary
 
