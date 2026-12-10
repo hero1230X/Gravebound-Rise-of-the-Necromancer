@@ -269,3 +269,22 @@ def test_current_pack_has_no_unsupported_variant_queries_or_empty_animations():
     animations = json.loads(files["Gravebound_RP/animations/gravebound.animation.json"])
     empty = [name for name, body in animations["animations"].items() if not body.get("bones")]
     assert not empty, f"Animations have no bone tracks: {empty}"
+
+
+def test_release_gate_rejects_texture_memory_over_budget():
+    import struct
+
+    files = source_files()
+    source = next(
+        raw for name, raw in files.items()
+        if name.startswith("Gravebound_RP/textures/")
+        and name.lower().endswith(".png")
+        and len(raw) >= 24
+        and struct.unpack(">II", raw[16:24]) == (1024, 1024)
+    )
+    # The optimized pack sits below the 140 MiB limit. Twelve additional
+    # 1024x1024 RGBA textures must push it over the limit and block release.
+    for index in range(12):
+        files[f"Gravebound_RP/textures/__budget_test_{index}.png"] = source
+    with pytest.raises(GateError, match="TEXTURE MEMORY BUDGET EXCEEDED"):
+        audit_source_files(files, (2, 42, 29))
