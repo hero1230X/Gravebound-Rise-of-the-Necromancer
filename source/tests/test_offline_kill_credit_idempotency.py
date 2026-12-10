@@ -22,7 +22,7 @@ def test_failed_world_queue_cleanup_cannot_repay_an_already_acknowledged_credit(
     source = (ROOT / "src/BP/scripts/main.js").read_text(encoding="utf-8")
     body = _body(source, "function applyOfflineNecromancerKillCredits(", "function applyOfflineRosterRemovals(")
     assert "const amount=Math.max(0,total-acknowledged);" in body
-    assert 'addSoul(player,kind,amount,"owned_undead:offline",null,null,{kind,total})' in body
+    assert 'addSoul(player,kind,amount,"owned_undead:offline",null,null,{kind,total},true)' in body
     assert "world.setDynamicProperty(id,JSON.stringify(profile.offlineKillCreditAck))" in body
     assert body.index("if(!addSoul(") < body.index("world.setDynamicProperty(id,JSON.stringify(profile.offlineKillCreditAck))")
 
