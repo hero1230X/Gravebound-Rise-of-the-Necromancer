@@ -61,7 +61,9 @@
         "idle": "animation.gravebound.dread_cavalier.idle",
         "move": "animation.gravebound.dread_cavalier.move",
         "attack": "animation.gravebound.dread_cavalier.attack",
-        "hurt": "animation.gravebound.dread_cavalier.hurt"
+        "hurt": "animation.gravebound.dread_cavalier.hurt",
+        "champion_aura": "animation.gravebound.dread_cavalier.champion_aura",
+        "legendary_aura": "animation.gravebound.dread_cavalier.legendary_aura"
       },
       "scripts": {
         "animate": [
@@ -76,8 +78,18 @@
           },
           {
             "hurt": "query.hurt_time > 0.0"
+          },
+          {
+            "champion_aura": "query.is_variant(2) || query.is_variant(10) || query.is_variant(11)"
+          },
+          {
+            "legendary_aura": "query.is_variant(3) || query.is_variant(30) || query.is_variant(31)"
           }
         ]
+      },
+      "particle_effects": {
+        "dread_cavalier_champion_mote": "gravebound:dread_cavalier_champion_mote",
+        "dread_cavalier_legendary_wake": "gravebound:dread_cavalier_legendary_wake"
       }
     }
   }

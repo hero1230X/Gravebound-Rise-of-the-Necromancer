@@ -22,6 +22,10 @@
             0.0,
             0.0
           ],
+          "locators": {
+            "dread_cavalier_lance_tip": { "offset": [8, 29, -17] },
+            "dread_cavalier_mount_wake": { "offset": [0, 14, 13] }
+          },
           "cubes": []
         },
         {
@@ -10596,6 +10600,10 @@
             0.0,
             0.0
           ],
+          "locators": {
+            "dread_cavalier_lance_tip": { "offset": [8, 29, -17] },
+            "dread_cavalier_mount_wake": { "offset": [0, 14, 13] }
+          },
           "cubes": []
         },
         {
@@ -21338,6 +21346,10 @@
             0.0,
             0.0
           ],
+          "locators": {
+            "dread_cavalier_lance_tip": { "offset": [8, 29, -17] },
+            "dread_cavalier_mount_wake": { "offset": [0, 14, 13] }
+          },
           "cubes": []
         },
         {
@@ -32080,6 +32092,10 @@
             0.0,
             0.0
           ],
+          "locators": {
+            "dread_cavalier_lance_tip": { "offset": [8, 29, -17] },
+            "dread_cavalier_mount_wake": { "offset": [0, 14, 13] }
+          },
           "cubes": []
         },
         {

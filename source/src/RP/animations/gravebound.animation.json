@@ -12979,6 +12979,26 @@
         }
       }
     },
+    "animation.gravebound.dread_cavalier.champion_aura": {
+      "loop": true,
+      "animation_length": 1.2,
+      "bones": {},
+      "particle_effects": {
+        "0.0": { "effect": "dread_cavalier_champion_mote", "locator": "dread_cavalier_lance_tip" },
+        "0.4": { "effect": "dread_cavalier_champion_mote", "locator": "dread_cavalier_lance_tip" },
+        "0.8": { "effect": "dread_cavalier_champion_mote", "locator": "dread_cavalier_lance_tip" }
+      }
+    },
+    "animation.gravebound.dread_cavalier.legendary_aura": {
+      "loop": true,
+      "animation_length": 1.2,
+      "bones": {},
+      "particle_effects": {
+        "0.0": { "effect": "dread_cavalier_legendary_wake", "locator": "dread_cavalier_mount_wake" },
+        "0.4": { "effect": "dread_cavalier_legendary_wake", "locator": "dread_cavalier_mount_wake" },
+        "0.8": { "effect": "dread_cavalier_legendary_wake", "locator": "dread_cavalier_mount_wake" }
+      }
+    },
     "animation.gravebound.grave_lancer.idle": {
       "loop": true,
       "animation_length": 2.4,
