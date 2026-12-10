@@ -183,14 +183,14 @@
       },
       "gravebound:champion_bastion": {
         "minecraft:health": {
-          "value": 2093,
-          "max": 2093
+          "value": 175,
+          "max": 175
         },
         "minecraft:attack": {
-          "damage": 53
+          "damage": 22
         },
         "minecraft:movement": {
-          "value": 0.259
+          "value": 0.27
         },
         "minecraft:variant": {
           "value": 12
@@ -198,14 +198,14 @@
       },
       "gravebound:legendary_bastion": {
         "minecraft:health": {
-          "value": 2818,
-          "max": 2818
+          "value": 236,
+          "max": 236
         },
         "minecraft:attack": {
-          "damage": 66
+          "damage": 27
         },
         "minecraft:movement": {
-          "value": 0.274
+          "value": 0.285
         },
         "minecraft:variant": {
           "value": 32
@@ -213,14 +213,14 @@
       },
       "gravebound:champion_grave_sentinel": {
         "minecraft:health": {
-          "value": 2093,
-          "max": 2093
+          "value": 175,
+          "max": 175
         },
         "minecraft:attack": {
-          "damage": 53
+          "damage": 22
         },
         "minecraft:movement": {
-          "value": 0.259
+          "value": 0.27
         },
         "minecraft:variant": {
           "value": 13
@@ -228,14 +228,14 @@
       },
       "gravebound:legendary_grave_sentinel": {
         "minecraft:health": {
-          "value": 2818,
-          "max": 2818
+          "value": 236,
+          "max": 236
         },
         "minecraft:attack": {
-          "damage": 66
+          "damage": 27
         },
         "minecraft:movement": {
-          "value": 0.274
+          "value": 0.285
         },
         "minecraft:variant": {
           "value": 33
