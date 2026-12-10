@@ -16,10 +16,6 @@
         "evolution_royal": "textures/entity/evolution/royal_armour",
         "evolution_corrupted": "textures/entity/evolution/corrupted_armour"
       },
-      "render_controllers": [
-        "controller.render.gravebound",
-        "controller.render.gravebound_evolution"
-      ],
       "particle_effects": {
         "eclipse_champion_soul": "gravebound:eclipse_champion_soul",
         "eclipse_legendary_rift": "gravebound:eclipse_legendary_rift"
