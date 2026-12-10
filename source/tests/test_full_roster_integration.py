@@ -148,3 +148,12 @@ def test_every_entity_has_doctrine_groups_matching_its_runtime_combat_role():
             "gravebound:champion_plague_oracle", "gravebound:legendary_plague_oracle",
         } if unit == "soul_devourer" else set()
         assert actual == expected | legacy, (unit, sorted(actual - expected))
+
+
+def test_grimoire_uses_current_approved_undead_display_names():
+    assert 'name:"Gravebound Warden"' in MAIN
+    assert 'name:"Ossuary Hunter"' in MAIN
+    assert 'name:"Tombbound Colossus"' in MAIN
+    assert 'name:"Skeletal Thrall"' not in MAIN
+    assert 'name:"Crypt Stalker"' not in MAIN
+    assert 'name:"Crypt Guardian"' not in MAIN
