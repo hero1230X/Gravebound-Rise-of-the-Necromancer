@@ -6,7 +6,7 @@ on:
     branches: [main, feature/soul-devourer-exotic-implementation, feature/wraith-soul-ray-integration, feature/crypt-stalker-grimemore-implementation]
   workflow_dispatch:
   push:
-    branches: [main]
+    branches: [main, feature/death-knight-rank-completion]
     paths:
       - "source/src/**"
       - "source/tools/**"
