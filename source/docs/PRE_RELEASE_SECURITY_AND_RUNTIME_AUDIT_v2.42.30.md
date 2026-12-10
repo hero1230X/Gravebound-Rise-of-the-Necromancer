@@ -44,3 +44,5 @@ Automated validation covers source tests, JavaScript syntax, resource-pack invar
 ## Physical item delivery boundary
 
 - Item delivery compares the inventory count before and after insertion. If inventory mutation partially succeeds but overflow spawning fails, delivery is treated as partially committed rather than returning failure and triggering a full resource refund. The remaining quantity is reported as undelivered; this prefers a shortfall over a free partial item.
+
+- Raise Fallen now passes its cooldown into the summon transaction. The cooldown is committed after mana/capacity/spawn-position preflight but before entity creation, so a cooldown-storage failure cannot create a temporary undead without a cooldown.
