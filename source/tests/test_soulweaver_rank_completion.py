@@ -170,5 +170,5 @@ def test_soulweaver_core_and_halo_locators_cover_all_rank_and_evolution_meshes()
         assert len(geometries) == expected
         for geometry in geometries:
             bones = {bone["name"]: bone for bone in geometry["bones"]}
-            assert "soulweaver_core" in bones["soul_core"]["locators"]
+            assert "soulweaver_core" in bones["core"]["locators"]
             assert "soulweaver_halo" in bones["halo"]["locators"]
