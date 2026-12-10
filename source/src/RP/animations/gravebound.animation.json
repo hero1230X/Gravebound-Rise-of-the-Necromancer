@@ -15292,6 +15292,23 @@
         "0.9": { "effect": "grave_arcanist_legendary_sigil", "locator": "grave_arcanist_sigil" },
         "1.3": { "effect": "grave_arcanist_legendary_sigil", "locator": "grave_arcanist_sigil" }
       }
+    },
+    "animation.gravebound.soulweaver.champion_mote": {
+      "loop": true, "animation_length": 1.4,
+      "particle_effects": {
+        "0.1": {"effect":"soulweaver_champion_mote","locator":"soulweaver_core"},
+        "0.55": {"effect":"soulweaver_champion_mote","locator":"soulweaver_core"},
+        "1.0": {"effect":"soulweaver_champion_mote","locator":"soulweaver_core"}
+      }
+    },
+    "animation.gravebound.soulweaver.legendary_halo": {
+      "loop": true, "animation_length": 1.8,
+      "particle_effects": {
+        "0.1": {"effect":"soulweaver_legendary_halo","locator":"soulweaver_halo"},
+        "0.55": {"effect":"soulweaver_legendary_halo","locator":"soulweaver_halo"},
+        "1.0": {"effect":"soulweaver_legendary_halo","locator":"soulweaver_halo"},
+        "1.45": {"effect":"soulweaver_legendary_halo","locator":"soulweaver_halo"}
+      }
     }
   }
 }
