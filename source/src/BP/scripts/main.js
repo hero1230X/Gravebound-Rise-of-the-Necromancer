@@ -706,7 +706,7 @@ function addOwnerData(e,player,key,kind,temporary,boss,imprint){
   e.setDynamicProperty("gravebound:imprint",JSON.stringify(imprint||{quality:"Faint",potential:1,traits:["Faint Echo"]}));
   if(temporary)e.setDynamicProperty("gravebound:temp_until",Date.now()+90000);
   if(boss)e.setDynamicProperty("gravebound:boss_phase",1);
-  if(String(e.typeId||"")==="gravebound:void_revenant")e.triggerEvent("gravebound:make_boss_ally");
+  if(["gravebound:void_revenant","gravebound:soul_devourer"].includes(String(e.typeId||"")))e.triggerEvent("gravebound:make_boss_ally");
   if(GRAVEBOUND_DESPAWNABLE_OWNER_TYPES.has(String(e.typeId||"")))e.triggerEvent("gravebound:enable_owner_persistence");
   if(!syncOwnedUnitFollowBehavior(e,player,"follow"))throw new Error("Could not bind the undead to its summoner for follow navigation.");
 }
@@ -2587,6 +2587,7 @@ function alliesNear(entity,radius){
 function legionCombatRole(entity){
   const id=entity.typeId.split(":").pop();
   if(["crypt_guardian","soul_colossus","crypt_king","ashen_revenant"].includes(id))return "bulwark";
+  if(id==="soul_devourer")return "vanguard";
   if(id==="bone_archer")return "artillery";
   if(id==="grave_arcanist")return "hexer";
   if(id==="soulweaver")return "support";
@@ -3978,7 +3979,8 @@ function abilityPulse(entity,ownerProfile){
             try{
               if(!foe.getComponent("minecraft:health"))continue;
               const amount=rank>=3?14:rank>=2?11:8;
-              foe.applyDamage(amount,{cause:"magic",damagingEntity:entity});
+              const applied=foe.applyDamage(amount,{cause:"magic",damagingEntity:entity});
+              if(!applied)continue;
               stolen+=amount;feeds++;
               foe.addEffect("weakness",rank>=3?90:65,{amplifier:0,showParticles:false});
               particle(dim,"soul_arc",{x:foe.location.x,y:foe.location.y+0.8,z:foe.location.z});
@@ -3988,7 +3990,7 @@ function abilityPulse(entity,ownerProfile){
         }
         const reserve=Math.min(100,Math.max(0,Number(entity.getDynamicProperty("gravebound:soul_feast_reserve")||0))+stolen);
         entity.setDynamicProperty("gravebound:soul_feast_reserve",reserve);
-        const threshold=rank>=3?28:36;
+        const threshold=rank>=2?28:36;
         if(reserve>=threshold){
           entity.setDynamicProperty("gravebound:soul_feast_reserve",0);
           const pulseDamage=Math.min(rank>=3?16:rank>=2?13:10,Math.max(4,Math.floor(reserve*0.18)));

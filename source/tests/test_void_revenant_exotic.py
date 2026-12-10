@@ -115,7 +115,7 @@ def test_six_personal_evolution_marks_and_render_meshes_are_registered():
 
 
 def test_recruited_void_revenant_switches_to_ally_target_profile():
-    assert 'if(String(e.typeId||"")==="gravebound:void_revenant")e.triggerEvent("gravebound:make_boss_ally")' in MAIN
+    assert 'if(["gravebound:void_revenant","gravebound:soul_devourer"].includes(String(e.typeId||"")))e.triggerEvent("gravebound:make_boss_ally")' in MAIN
     ally_group=ENTITY["component_groups"]["gravebound:boss_bound_minion"]
     assert "gravebound_allied" in ally_group["minecraft:type_family"]["family"]
     target=ally_group["minecraft:behavior.nearest_attackable_target"]["entity_types"]
