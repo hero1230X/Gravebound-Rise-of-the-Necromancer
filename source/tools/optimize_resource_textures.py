@@ -65,7 +65,7 @@ def _reference_corpus(rp: Path) -> str:
             chunks.append(path.read_text(encoding="utf-8"))
         except (OSError, UnicodeError):
             continue
-    return "\\n".join(chunks)
+    return "\n".join(chunks)
 
 
 def _referenced(reference_corpus: str, relative_texture: str) -> bool:
