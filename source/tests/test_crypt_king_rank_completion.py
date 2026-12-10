@@ -91,7 +91,7 @@ def test_three_phase_boss_escalation_and_crypt_stalker_guard():
     assert 'const radius=phase>=3?6.1:phase>=2?5.2:4.6' in main
     assert 't.applyDamage(10+phase*3,{cause:"entityAttack",damagingEntity:entity})' in main
     assert 't.applyDamage(20,{cause:"entityAttack",damagingEntity:entity})' in main
-    assert 'addOwnerData(add,ownerPlayer,keygen(),minion.split(":").pop(),true,false' in main
+    assert 'addBossReinforcementOwnerData(add,owner)' in main
 
 
 def test_boss_signatures_never_hit_players_or_owned_allies():
