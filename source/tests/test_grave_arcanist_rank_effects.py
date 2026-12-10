@@ -11,8 +11,8 @@ def test_grave_arcanist_effects_are_gated_to_champion_and_legendary_variants():
     client = json.loads((RP / "entity/grave_arcanist.entity.json").read_text())
     desc = client["minecraft:client_entity"]["description"]
     scripts = desc["scripts"]["animate"]
-    assert {"champion_mote": "query.is_variant(2) || query.is_variant(16) || query.is_variant(17)"} in scripts
-    assert {"legendary_sigil": "query.is_variant(3) || query.is_variant(36) || query.is_variant(37)"} in scripts
+    assert {"champion_mote": "query.is_variant(2) || query.is_variant(20) || query.is_variant(21)"} in scripts
+    assert {"legendary_sigil": "query.is_variant(3) || query.is_variant(40) || query.is_variant(41)"} in scripts
     assert desc["particle_effects"]["grave_arcanist_champion_mote"] == "gravebound:grave_arcanist_champion_mote"
     assert desc["particle_effects"]["grave_arcanist_legendary_sigil"] == "gravebound:grave_arcanist_legendary_sigil"
 
@@ -54,10 +54,10 @@ def test_grave_arcanist_rank_values_match_behavior_entity():
     expected = {
         "gravebound:champion": 2,
         "gravebound:legendary": 3,
-        "gravebound:champion_soul_sniper": 16,
-        "gravebound:champion_bone_ballista": 17,
-        "gravebound:legendary_soul_sniper": 36,
-        "gravebound:legendary_bone_ballista": 37,
+        "gravebound:champion_harbinger": 20,
+        "gravebound:champion_plague_oracle": 21,
+        "gravebound:legendary_harbinger": 40,
+        "gravebound:legendary_plague_oracle": 41,
     }
     for group, value in expected.items():
         assert groups[group]["minecraft:variant"]["value"] == value
