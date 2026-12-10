@@ -16,10 +16,6 @@
         "evolution_royal": "textures/entity/evolution/royal_armour",
         "evolution_corrupted": "textures/entity/evolution/corrupted_armour"
       },
-      "render_controllers": [
-        "controller.render.gravebound",
-        "controller.render.gravebound_evolution"
-      ],
       "particle_effects": {
         "grave_arcanist_champion_mote": "gravebound:grave_arcanist_champion_mote",
         "grave_arcanist_legendary_sigil": "gravebound:grave_arcanist_legendary_sigil"
