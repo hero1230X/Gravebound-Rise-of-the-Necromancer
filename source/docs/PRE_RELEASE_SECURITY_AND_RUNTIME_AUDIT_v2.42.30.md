@@ -40,3 +40,7 @@ Automated validation covers source tests, JavaScript syntax, resource-pack invar
 - Spell mana is durably debited before effects, and cooldown persistence is verified before the first effect. If cooldown commit fails, the cast is cancelled and the mana refund is saved before returning. Once world effects begin, later failures do not refund mana or clear the cooldown, because Bedrock damage/effects/teleports cannot be rolled back atomically; this prevents partial-effect free casts.
 
 - Spell cooldown reads are also fail-closed: unreadable, malformed, non-string, or non-object timer data cancels the cast without overwriting the saved timer value.
+
+## Physical item delivery boundary
+
+- Item delivery compares the inventory count before and after insertion. If inventory mutation partially succeeds but overflow spawning fails, delivery is treated as partially committed rather than returning failure and triggering a full resource refund. The remaining quantity is reported as undelivered; this prefers a shortfall over a free partial item.
