@@ -17,69 +17,10 @@
         "evolution_corrupted": "textures/entity/remodel_low_tier/skeletal_thrall_corrupted",
         "invisible": "textures/entity/bone_archer_forms/invisible"
       },
-      "geometry": {
-        "default": "geometry.gravebound.skeletal_thrall_base",
-        "elite": "geometry.gravebound.skeletal_thrall_elite",
-        "champion": "geometry.gravebound.skeletal_thrall_champion",
-        "legendary": "geometry.gravebound.skeletal_thrall_legendary",
-        "champion_ravager": "geometry.gravebound.skeletal_thrall_champion",
-        "legendary_ravager": "geometry.gravebound.skeletal_thrall_legendary",
-        "champion_oathbreaker": "geometry.gravebound.skeletal_thrall_champion",
-        "legendary_oathbreaker": "geometry.gravebound.skeletal_thrall_legendary",
-        "champion_bastion": "geometry.gravebound.skeletal_thrall_champion",
-        "legendary_bastion": "geometry.gravebound.skeletal_thrall_legendary",
-        "champion_grave_sentinel": "geometry.gravebound.skeletal_thrall_champion",
-        "legendary_grave_sentinel": "geometry.gravebound.skeletal_thrall_legendary",
-        "champion_veil_stalker": "geometry.gravebound.skeletal_thrall_champion",
-        "legendary_veil_stalker": "geometry.gravebound.skeletal_thrall_legendary",
-        "champion_riftblade": "geometry.gravebound.skeletal_thrall_champion",
-        "legendary_riftblade": "geometry.gravebound.skeletal_thrall_legendary",
-        "champion_soul_sniper": "geometry.gravebound.skeletal_thrall_champion",
-        "legendary_soul_sniper": "geometry.gravebound.skeletal_thrall_legendary",
-        "champion_bone_ballista": "geometry.gravebound.skeletal_thrall_champion",
-        "legendary_bone_ballista": "geometry.gravebound.skeletal_thrall_legendary",
-        "champion_grave_cantor": "geometry.gravebound.skeletal_thrall_champion",
-        "legendary_grave_cantor": "geometry.gravebound.skeletal_thrall_legendary",
-        "champion_soul_shepherd": "geometry.gravebound.skeletal_thrall_champion",
-        "legendary_soul_shepherd": "geometry.gravebound.skeletal_thrall_legendary",
-        "champion_harbinger": "geometry.gravebound.skeletal_thrall_champion",
-        "legendary_harbinger": "geometry.gravebound.skeletal_thrall_legendary",
-        "champion_plague_oracle": "geometry.gravebound.skeletal_thrall_champion",
-        "legendary_plague_oracle": "geometry.gravebound.skeletal_thrall_legendary",
-        "evolution_standard": "geometry.gravebound.skeletal_thrall_evolution_standard",
-        "evolution_spectral_ascendant": "geometry.gravebound.skeletal_thrall_evolution_spectral_ascendant",
-        "evolution_royal_ascendant": "geometry.gravebound.skeletal_thrall_evolution_royal_ascendant",
-        "evolution_corrupted_ascendant": "geometry.gravebound.skeletal_thrall_evolution_corrupted_ascendant",
-        "evolution_spectral_exalted": "geometry.gravebound.skeletal_thrall_evolution_spectral_exalted",
-        "evolution_royal_exalted": "geometry.gravebound.skeletal_thrall_evolution_royal_exalted",
-        "evolution_corrupted_exalted": "geometry.gravebound.skeletal_thrall_evolution_corrupted_exalted"
-      },
       "render_controllers": [
         "controller.render.gravebound_full_body_base",
         "controller.render.gravebound_full_body_evolution"
-      ],
-      "animations": {
-        "idle": "animation.gravebound.skeletal_thrall.idle",
-        "move": "animation.gravebound.skeletal_thrall.move",
-        "attack": "animation.gravebound.skeletal_thrall.attack",
-        "hurt": "animation.gravebound.skeletal_thrall.hurt"
-      },
-      "scripts": {
-        "animate": [
-          {
-            "idle": "query.modified_move_speed <= 0.02 && query.attack_time <= 0.0"
-          },
-          {
-            "move": "query.modified_move_speed > 0.02 && query.attack_time <= 0.0"
-          },
-          {
-            "attack": "query.attack_time > 0.0"
-          },
-          {
-            "hurt": "query.hurt_time > 0.0"
-          }
-        ]
-      }
+      ]
     }
   }
 }
