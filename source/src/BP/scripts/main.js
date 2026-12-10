@@ -1757,9 +1757,24 @@ School Mastery improves your necromancer. The Spell Codex contains active arts. 
 }
 function soulCostText(costs){return Object.entries(costs||{}).map(([k,v])=>`${k} ${v}`).join(", ")||"none";}
 function openSummons(player){
-  const p=getProfile(player);const list=SUMMONS.filter(x=>x.rank<=p.rank&&x.ritual<=p.ritualTier&&(!EXOTIC_SUMMONS.has(x.id)||(p.exoticDiscoveries||[]).includes(x.id)));
-  const labels=list.map(x=>`${x.name}\n§7${x.desc}\n§d${x.mana} mana • ${soulCostText(x.souls)}${x.cores?` • ${x.cores} Soul Core`:``}${x.hearts?` • ${x.hearts} Eclipse Heart`:``}§r`);labels.push("Back to Grimoire");
-  openForm(player,"LEGION SUMMONING",`Rank ${RANKS[p.rank].name} • Mana ${Math.floor(p.mana)}/${p.maxMana}\nSouls are consumed from your persistent Soul Ledger.`,labels,i=>{if(i===list.length)return openGrimoire(player);spawnUnit(player,list[i].id);});
+  const p=getProfile(player),early=SUMMONS.filter(x=>x.rank<=2&&x.rank<=p.rank&&x.ritual<=p.ritualTier&&(!EXOTIC_SUMMONS.has(x.id)||(p.exoticDiscoveries||[]).includes(x.id))).length;
+  const advanced=SUMMONS.filter(x=>x.rank>=3&&x.rank<=p.rank&&x.ritual<=p.ritualTier&&(!EXOTIC_SUMMONS.has(x.id)||(p.exoticDiscoveries||[]).includes(x.id))).length;
+  openForm(player,"SUMMON LEGION — CHOOSE A TIER",`§dAVAILABLE RECRUITS§r
+Necromancer Rank: ${RANKS[p.rank].name} • Ritual Tier: ${p.ritualTier}/4
+Mana: ${Math.floor(p.mana)}/${p.maxMana}
+
+§7Browse early recruits first, or open advanced recruits as your rank grows. Only currently unlocked units appear in each list. Encounter-bound exotics appear only after discovery.`,["Early Recruits • Rank 1–3","Advanced Recruits • Rank 4–6","Back to Army Hall"],i=>{if(i===0)openSummonList(player,0,2,"EARLY RECRUITS");else if(i===1)openSummonList(player,3,6,"ADVANCED RECRUITS");else openArmyHall(player);},["textures/items/warrior_soul","textures/items/ancient_soul",DOSSIER_ICONS.back]);
+}
+function openSummonList(player,minRank,maxRank,title){
+  const p=getProfile(player);
+  const list=SUMMONS.filter(x=>x.rank>=minRank&&x.rank<=maxRank&&x.rank<=p.rank&&x.ritual<=p.ritualTier&&(!EXOTIC_SUMMONS.has(x.id)||(p.exoticDiscoveries||[]).includes(x.id)));
+  const labels=list.map(x=>`${x.name} — Rank ${RANKS[x.rank].name}\n§7${x.desc}\n§d${x.mana} Mana • ${soulCostText(x.souls)}${x.cores?` • ${x.cores} Soul Core`:``}${x.hearts?` • ${x.hearts} Eclipse Heart`:``}§r`);
+  labels.push("Back to Summon Tiers");
+  const body=list.length?`§d${list.length} AVAILABLE RECRUIT(S)§r
+Mana: ${Math.floor(p.mana)}/${p.maxMana}
+
+§7Select a recruit to attempt its summon. The full cost is shown on every entry and checked again before payment.`:"§7No recruits in this tier are currently unlocked. Increase your Necromancer Rank or Ritual Tier, or discover the required encounter first.§r";
+  openForm(player,title,body,labels,i=>{if(i===list.length)return openSummons(player);spawnUnit(player,list[i].id);});
 }
 function openVault(player){
   const p=getProfile(player),total=SOUL_KEYS.reduce((n,k)=>n+(Number(p.souls[k])||0),0);
@@ -2008,10 +2023,19 @@ function depositHuntDrops(dimension,location,ownerId,snapshot){
  if(added){saveProfile(player,p);say(player,`Hunting party delivered ${added} item(s) to the Army Loot Chest.`);}
 }
 function openCommands(player){
-  const p=getProfile(player);const units=ownedUnits(player);const body=`Loaded legion nearby: ${units.length}\nRoster entries: ${p.units.length}\nPermanent cap 20 • Reinforcements 4 • Bound boss 1\nSquad commands apply to loaded units; use the Target Decree to focus signature attacks on one hostile. Soul bloodlines persist through evolution.`;
-  openForm(player,"LEGION COMMAND",body,["Follow","Guard this position","Assault","Mark a Priority Target","Command a Squad","Hunting Squad","Army Loot Chest","Promote a General","Temporary Reinforcements","Evolve nearest undead","Disband nearest undead","Back"],i=>{
-    if(i===0)commandAll(player,"follow");else if(i===1)commandAll(player,"guard");else if(i===2)commandAll(player,"assault");else if(i===3)openFocusMark(player);else if(i===4)openSquadCommands(player);else if(i===5)openHuntingCommand(player);else if(i===6)openArmyLootChest(player);else if(i===7)openGeneral(player);else if(i===8)openTemporary(player);else if(i===9)openEvolution(player);else if(i===10)disbandNearest(player);else openGrimoire(player);
-  },["textures/items/warrior_soul","textures/items/grave_helm","textures/items/bone_blade","textures/items/grave_key","textures/items/warrior_soul","textures/items/beast_soul","textures/items/soul_core","textures/items/lich_crown","textures/items/raw_soul","textures/items/soul_core","textures/items/void_soul",DOSSIER_ICONS.back]);
+  const units=ownedUnits(player),p=getProfile(player);
+  openForm(player,"QUICK LEGION ORDERS",`§dYOUR LEGION§r
+Loaded units: ${units.length} • Permanent records: ${p.units.length}
+
+Choose one clear order. These quick orders affect all loaded undead you own.
+
+§7Follow — regroup around you.
+Guard — hold your current position.
+Assault — engage hostile targets.`,["Follow Me","Guard This Position","Assault Hostiles","Advanced Command Tools","Back to Command Centre"],i=>{if(i===0)commandAll(player,"follow");else if(i===1)commandAll(player,"guard");else if(i===2)commandAll(player,"assault");else if(i===3)openAdvancedCommandTools(player);else openWarTable(player);},["textures/items/warrior_soul","textures/items/grave_helm","textures/items/bone_blade",DOSSIER_ICONS.authority,DOSSIER_ICONS.back]);
+}
+function openAdvancedCommandTools(player){
+  openForm(player,"ADVANCED LEGION TOOLS",`§dSPECIALIST COMMANDS§r
+Use these tools when you need to organise squads, assign Generals or manage individual units. They do not change your quick order unless you choose an order.`,["Mark a Priority Target","Command a Squad","Hunting Squad","Army Loot Chest","Promote a General","Temporary Reinforcements","Evolve Nearest Undead","Disband Nearest Undead","Back to Quick Orders"],i=>{if(i===0)openFocusMark(player);else if(i===1)openSquadCommands(player);else if(i===2)openHuntingCommand(player);else if(i===3)openArmyLootChest(player);else if(i===4)openGeneral(player);else if(i===5)openTemporary(player);else if(i===6)openEvolution(player);else if(i===7)disbandNearest(player);else openCommands(player);},["textures/items/grave_key","textures/items/warrior_soul","textures/items/beast_soul","textures/items/soul_core","textures/items/lich_crown","textures/items/raw_soul","textures/items/soul_core","textures/items/void_soul",DOSSIER_ICONS.back]);
 }
 function applyCommand(entity,player,command){
   entity.setDynamicProperty("gravebound:command",command);
