@@ -128,7 +128,7 @@ def test_release_gate_rejects_query_in_wrong_molang_context():
     files = source_files()
     path = "Gravebound_RP/entity/crypt_stalker.entity.json"
     data = json.loads(files[path])
-    data["minecraft:client_entity"]["description"]["scripts"]["animate"].append({"bad_context": "query.variant"})
+    data["animations"][next(iter(data["animations"]))]["anim_time_update"] = "query.variant"
     files[path] = json.dumps(data).encode()
     with pytest.raises(GateError, match="MOLANG QUERY IN WRONG CONTEXT"):
         audit_source_files(files, (2, 42, 29))
@@ -170,7 +170,7 @@ def test_release_gate_checks_every_animation_against_every_geometry_form():
     data = json.loads(files[path])
     data["minecraft:client_entity"]["description"]["geometry"]["elite"] = "geometry.gravebound.crypt_stalker_base"
     files[path] = json.dumps(data).encode()
-    with pytest.raises(GateError, match="ANIMATION BONE COVERAGE TOO LOW"):
+    with pytest.raises(GateError, match="ANIMATION BONE MISSING"):
         audit_source_files(files, (2, 42, 29))
 
 
