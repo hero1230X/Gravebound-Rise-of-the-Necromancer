@@ -1761,6 +1761,7 @@ function openSummons(player){
   const advanced=SUMMONS.filter(x=>x.rank>=3&&x.rank<=p.rank&&x.ritual<=p.ritualTier&&(!EXOTIC_SUMMONS.has(x.id)||(p.exoticDiscoveries||[]).includes(x.id))).length;
   openForm(player,"SUMMON LEGION — CHOOSE A TIER",`§dAVAILABLE RECRUITS§r
 Necromancer Rank: ${RANKS[p.rank].name} • Ritual Tier: ${p.ritualTier}/4
+Early recruits available: ${early} • Advanced recruits available: ${advanced}
 Mana: ${Math.floor(p.mana)}/${p.maxMana}
 
 §7Browse early recruits first, or open advanced recruits as your rank grows. Only currently unlocked units appear in each list. Encounter-bound exotics appear only after discovery.`,["Early Recruits • Rank 1–3","Advanced Recruits • Rank 4–6","Back to Army Hall"],i=>{if(i===0)openSummonList(player,0,2,"EARLY RECRUITS");else if(i===1)openSummonList(player,3,6,"ADVANCED RECRUITS");else openArmyHall(player);},["textures/items/warrior_soul","textures/items/ancient_soul",DOSSIER_ICONS.back]);
