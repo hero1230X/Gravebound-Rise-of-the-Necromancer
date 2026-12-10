@@ -33,7 +33,7 @@ def test_offline_credit_preserves_kill_time_siphon_multiplier():
     add_soul = _body(source, "function addSoul(", "function classifySoul(")
     offline = _body(source, "function applyOfflineNecromancerKillCredits(", "function applyOfflineRosterRemovals(")
     assert 'const siphonActive=Number(player.getDynamicProperty("gravebound:siphon_until")||0)>Date.now();' in grant
-    assert "const rewardAmount=credit.amount*(siphonActive?2:1);" in grant
+    assert "const rewardAmount=Math.max(1,Math.floor(Number(credit.amount)||1))*(siphonActive?2:1);" in grant
     assert "credit.amount=rewardAmount" in grant
     assert "null,true" in grant
     assert "offlineReceipt=null,skipSiphon=false" in add_soul
