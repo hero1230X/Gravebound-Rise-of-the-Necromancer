@@ -706,6 +706,7 @@ function addOwnerData(e,player,key,kind,temporary,boss,imprint){
   e.setDynamicProperty("gravebound:imprint",JSON.stringify(imprint||{quality:"Faint",potential:1,traits:["Faint Echo"]}));
   if(temporary)e.setDynamicProperty("gravebound:temp_until",Date.now()+90000);
   if(boss)e.setDynamicProperty("gravebound:boss_phase",1);
+  if(String(e.typeId||"")==="gravebound:void_revenant")e.triggerEvent("gravebound:make_boss_ally");
   if(GRAVEBOUND_DESPAWNABLE_OWNER_TYPES.has(String(e.typeId||"")))e.triggerEvent("gravebound:enable_owner_persistence");
   if(!syncOwnedUnitFollowBehavior(e,player,"follow"))throw new Error("Could not bind the undead to its summoner for follow navigation.");
 }
