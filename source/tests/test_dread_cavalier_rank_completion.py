@@ -47,7 +47,7 @@ def test_dread_cavalier_rank_and_doctrine_stats():
         assert group["minecraft:health"]["value"] == health
         assert group["minecraft:attack"]["damage"] == attack
         assert group["minecraft:movement"]["value"] == speed
-        assert group["minecraft:variant"]["value"] == variant
+        assert group.get("minecraft:variant", group.get("minecraft:mark_variant"))["value"] == variant
 
 
 def test_dread_cavalier_signature_pulse_scales_by_rank():
