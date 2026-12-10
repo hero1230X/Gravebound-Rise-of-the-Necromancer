@@ -81,6 +81,15 @@ def test_release_gate_rejects_unknown_molang_query_anywhere_in_resource_pack():
         audit_source_files(files, (2, 42, 28))
 
 
+def test_release_gate_accepts_entity_is_variant_query():
+    files = source_files()
+    path = "Gravebound_RP/entity/crypt_stalker.entity.json"
+    data = json.loads(files[path])
+    data["minecraft:client_entity"]["description"]["scripts"]["animate"].append({"rank": "query.is_variant(2)"})
+    files[path] = json.dumps(data).encode()
+    audit_source_files(files, (2, 42, 28))
+
+
 def test_release_gate_rejects_query_in_wrong_molang_context():
     files = source_files()
     path = "Gravebound_RP/entity/crypt_stalker.entity.json"
