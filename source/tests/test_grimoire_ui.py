@@ -109,3 +109,28 @@ if __name__ == "__main__":
         test()
         print("PASS", test.__name__)
     print(f"{len(tests)}/{len(tests)} beginner UI regression tests passed")
+
+
+def test_refinement_batch_picker_caps_and_previews_affordable_quantities():
+    helper = section("function maxRefinementBatch(p){", "function refineSouls(player,amount=1){")
+    picker = section("function openSoulRefining(player){", "function openSoulRefinementReview(player,amount){")
+    review = section("function openSoulRefinementReview(player,amount){", "function openSoulCoreReview(player){")
+    assert "Math.floor(raw/3)" in helper and "Math.floor(mana/20)" in helper
+    assert "Math.min(64" in helper
+    assert "Refine 1 Soul" in picker and "Refine 5 Souls" in picker
+    assert "Refine maximum" in picker and "openSoulRefinementReview(player,choices[i].amount)" in picker
+    assert "PROJECTED RESERVES" in review and "batch*3" in review and "batch*20" in review
+    assert "refineSouls(player,batch)" in review
+
+
+def test_ritual_hub_cannot_bypass_upgrade_confirmation():
+    hub = section("function openRitualHub(player){", "function openCharacterHub(player){")
+    assert "openRitualUpgradeReview(player)" in hub
+    assert "upgradeRitualTier(player)" not in hub
+
+
+def test_ritual_tier_upgrade_refunds_if_profile_save_fails():
+    upgrade = section("function upgradeRitualTier(player){", "function openRituals(player){")
+    assert "if(!saveProfile(player,p))" in upgrade
+    assert "p.ritualTier=previousTier" in upgrade
+    assert "refund(p,tx)" in upgrade
