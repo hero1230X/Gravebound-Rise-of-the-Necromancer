@@ -94,6 +94,13 @@ def prepare_source(root: pathlib.Path) -> bool:
     return True
 
 
+def manifest_summary(bp_manifest, rp_manifest):
+    """Report the manifest versions actually packaged, never a stale hard-coded value."""
+    bp_version = ".".join(str(part) for part in bp_manifest["header"]["version"])
+    rp_version = ".".join(str(part) for part in rp_manifest["header"]["version"])
+    return f"MANIFESTS: BP {bp_version}; RP {rp_version}; UUID dependency matched"
+
+
 def main():
     prepare_source(ROOT)
     from release_gate import audit_archive
@@ -162,7 +169,7 @@ def main():
     print(f"SIZE: {OUT.stat().st_size} bytes")
     print(f"SHA256: {digest}")
     print(f"FILES: {len(files)} | JSON: {json_count} | CLIENT ENTITIES: {client_count}")
-    print("MANIFESTS: BP/RP 2.42.29; UUID dependency matched")
+    print(manifest_summary(bm, rm))
     print("ZIP: readable; both pack roots and unique paths verified")
 
 if __name__ == "__main__":
