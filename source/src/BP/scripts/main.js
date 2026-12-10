@@ -4976,8 +4976,9 @@ function buildNaturalCrypt(dimension,cx,cz,surfaceY,styleIndex){
   }
 }
 function spawnCryptEntity(dimension,site,typeId,location,role,tier=0,doctrine=null){
+  let entity=null;
   try{
-    const entity=dimension.spawnEntity(typeId,location,{initialPersistence:true});entity.addTag("gb_crypt_entity");entity.addTag(`gb_crypt_${safeTag(site.id)}`);
+    entity=dimension.spawnEntity(typeId,location,{initialPersistence:true});entity.addTag("gb_crypt_entity");entity.addTag(`gb_crypt_${safeTag(site.id)}`);
     entity.setDynamicProperty("gravebound:crypt_site_id",site.id);entity.setDynamicProperty("gravebound:crypt_role",role);entity.setDynamicProperty("gravebound:crypt_doctrine",String(doctrine||role));
     entity.setDynamicProperty("gravebound:crypt_attack_next",0);entity.setDynamicProperty("gravebound:crypt_special_next",0);
     const style=CRYPT_STYLES[site.style]||CRYPT_STYLES[0];
@@ -4993,7 +4994,11 @@ function spawnCryptEntity(dimension,site,typeId,location,role,tier=0,doctrine=nu
     if(tier>0){const event=tier===1?"gravebound:set_elite":tier===2?"gravebound:set_champion":"gravebound:set_legendary";try{entity.triggerEvent(event);entity.setDynamicProperty("gravebound:rank",tier);}catch{}}
     if(role==="warden")entity.addEffect("resistance",2400,{amplifier:0,showParticles:false});
     return entity;
-  }catch(e){console.warn(`[Gravebound] crypt entity spawn ${typeId}: ${e}`);return null;}
+  }catch(e){
+    try{entity?.remove();}catch{}
+    console.warn(`[Gravebound] crypt entity spawn ${typeId}: ${e}`);
+    return null;
+  }
 }
 function spawnCryptDefenders(dimension,site){
   const style=CRYPT_STYLES[site.style]||CRYPT_STYLES[0];const positions=[
