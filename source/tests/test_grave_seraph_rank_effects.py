@@ -10,8 +10,8 @@ def read(path):
 
 def test_rank_selectors_and_animation_bindings():
     d=read(RP/"entity/grave_seraph.entity.json")["minecraft:client_entity"]["description"]
-    assert {"seraph_champion_aura":"query.is_variant(2) || query.is_variant(18) || query.is_variant(19)"} in d["scripts"]["animate"]
-    assert {"seraph_legendary_celestial":"query.is_variant(3) || query.is_variant(38) || query.is_variant(39)"} in d["scripts"]["animate"]
+    assert {"seraph_champion_aura":"query.variant == 2 || query.variant == 18 || query.variant == 19"} in d["scripts"]["animate"]
+    assert {"seraph_legendary_celestial":"query.variant == 3 || query.variant == 38 || query.variant == 39"} in d["scripts"]["animate"]
     assert d["animations"]["seraph_champion_aura"]=="animation.gravebound.grave_seraph.champion_aura"
     assert d["animations"]["seraph_legendary_celestial"]=="animation.gravebound.grave_seraph.legendary_celestial"
 
