@@ -45,3 +45,11 @@ def test_lichdom_and_gravework_roll_back_when_ledger_cannot_commit():
     assert 'if(!saveProfile(player,p))throw new Error("The Soul Ledger could not save this gravework.")' in structure
     assert "for(const entity of spawned){try{entity.remove();}catch{}}" in structure
     assert "restoreProfileState(p,profileBefore)" in structure
+
+
+def test_spell_effects_do_not_run_when_mana_debit_cannot_be_saved():
+    source = (ROOT / "src/BP/scripts/main.js").read_text(encoding="utf-8")
+    body = _function_body(source, "function castSpell(", "function openSpellCodex(")
+    assert body.index("p.mana-=spell.mana;") < body.index("if(!saveProfile(player,p))")
+    assert body.index("if(!saveProfile(player,p))") < body.index('const dim=player.dimension,origin=')
+    assert "The Soul Ledger could not save the mana cost. The spell was cancelled." in body
