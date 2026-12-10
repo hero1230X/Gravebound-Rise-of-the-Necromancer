@@ -15,8 +15,8 @@ def test_champion_and_legendary_selectors_cover_base_and_hexer_doctrines():
     d = read(RP / "entity/hollow_king.entity.json")["minecraft:client_entity"]["description"]
     assert d["animations"]["hollow_king_champion_void"] == "animation.gravebound.hollow_king.champion_void"
     assert d["animations"]["hollow_king_legendary_rift"] == "animation.gravebound.hollow_king.legendary_rift"
-    assert {"hollow_king_champion_void": "query.is_variant(2) || query.is_variant(20) || query.is_variant(21)"} in d["scripts"]["animate"]
-    assert {"hollow_king_legendary_rift": "query.is_variant(3) || query.is_variant(40) || query.is_variant(41)"} in d["scripts"]["animate"]
+    assert {"hollow_king_champion_void": "query.variant == 2 || query.variant == 20 || query.variant == 21"} in d["scripts"]["animate"]
+    assert {"hollow_king_legendary_rift": "query.variant == 3 || query.variant == 40 || query.variant == 41"} in d["scripts"]["animate"]
 
 
 def test_all_rank_doctrine_and_evolution_models_have_four_void_anchors():
