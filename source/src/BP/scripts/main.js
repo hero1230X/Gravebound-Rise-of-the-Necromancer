@@ -751,7 +751,7 @@ function spawnUnit(player,id,opts={}){
     if(!p.squads[0].includes(key))p.squads[0].push(key);
     applyImprint(e,tx.imprint,p);
     const awakened=recordSoulMutations(p,e,tx.imprint?.mutations,{});playMutationAwakening(e,awakened);
-    saveProfile(player,p);
+    if(!saveProfile(player,p))throw new Error("The Soul Ledger could not save the binding.");
     ringFX(player.dimension,pos,opts.ritual?3.0:1.8,opts.ritual?18:12);burstFX(player.dimension,pos,opts.ritual?3:2);soundFX(player.dimension,opts.ritual?"ritual_bind":"spell_impact",pos,opts.ritual?1:0.7,opts.ritual?0.72:1.0);
     say(player,`${def.name} bound. ${temp?`Temporary reinforcement: ${temps+1}/4.`:boss?"Ritual boss bound.":`Legion strength: ${regular+1}/20.`}`);
     return true;
@@ -820,9 +820,23 @@ function refineSouls(player,amount=1){
   return true;
 }
 function forgeSoulCore(player){
-  const p=getProfile(player);const tx=transaction(p,60,{beast:4,warrior:4,arcane:2});if(tx.error){say(player,tx.error);return;}
-  if(!give(player,"gravebound:soul_core",1)){refund(p,tx);saveProfile(player,p);say(player,"The Soul Core could not be delivered; all costs were refunded.");return;}
-  p.craftedCores++;saveProfile(player,p);say(player,"Soul Core forged. This is a physical crafting catalyst; the Soul Ledger remains authoritative.");
+  const p=getProfile(player),tx=transaction(p,60,{beast:4,warrior:4,arcane:2});
+  if(tx.error){say(player,tx.error);return false;}
+  p.craftedCores=Math.max(0,Number(p.craftedCores)||0)+1;
+  // Commit the soul debit before creating the physical item. A failed ledger
+  // write must never mint a free Soul Core.
+  if(!saveProfile(player,p)){
+    p.craftedCores=Math.max(0,p.craftedCores-1);refund(p,tx);saveProfile(player,p);
+    say(player,"Soul Core forging was cancelled because the Soul Ledger could not save. All costs were restored.");
+    return false;
+  }
+  if(!give(player,"gravebound:soul_core",1)){
+    p.craftedCores=Math.max(0,p.craftedCores-1);refund(p,tx);saveProfile(player,p);
+    say(player,"The Soul Core could not be delivered; all costs were restored.");
+    return false;
+  }
+  say(player,"Soul Core forged. This is a physical crafting catalyst; the Soul Ledger remains authoritative.");
+  return true;
 }
 function unitEvolutionStage(entity){
   try{return Math.max(0,Math.min(3,Number(entity.getDynamicProperty("gravebound:unit_evolution_stage")||0)));}catch{return 0;}
