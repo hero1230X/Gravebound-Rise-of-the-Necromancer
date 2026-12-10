@@ -5438,8 +5438,17 @@ function naturalCryptSpawn(){
 function handleCryptGateInteraction(player,block){
   if(!block||block.typeId!=="minecraft:iron_bars")return false;
   const loc=block.location;const ledger=getCryptLedger();if(!ledger){say(player,"Crypt records are unavailable. The gate remains sealed.");return true;}
-  const site=ledger.sites.find(x=>!x.cleared&&!x.vaultUnlocked&&x.dimension===player.dimension.id&&x.lock&&x.lock.x===loc.x&&x.lock.y===loc.y&&x.lock.z===loc.z);
+  const site=ledger.sites.find(x=>!x.cleared&&x.dimension===player.dimension.id&&x.lock&&x.lock.x===loc.x&&x.lock.y===loc.y&&x.lock.z===loc.z);
   if(!site)return false;
+  // Recover the physical gate if the unlock record committed but the earlier
+  // attempt had to restore blocks after an ambiguous read-back failure.
+  if(site.vaultUnlocked){
+    try{
+      for(let x=-2;x<=2;x++)for(let y=1;y<=3;y++)player.dimension.getBlock({x:site.x+x,y:site.floorY+y,z:site.z+3})?.setType("minecraft:air");
+    }catch(e){say(player,"The saved vault is unlocked, but its gate could not be reopened: "+String(e).slice(0,80));return true;}
+    if(!site.wardenSpawned&&!spawnCryptWarden(site))say(player,"The vault is open, but its warden has not awakened yet.");
+    return true;
+  }
   if(countItem(player,"gravebound:grave_key")<1){say(player,"The reliquary gate is sealed. Find and defeat the keybearer in the outer nave.");return true;}
   if(!takeItem(player,"gravebound:grave_key",1)){say(player,"The crypt key could not be used.");return true;}
   const opened=[];
