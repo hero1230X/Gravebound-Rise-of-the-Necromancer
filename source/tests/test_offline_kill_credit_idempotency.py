@@ -39,3 +39,27 @@ def test_offline_credit_preserves_kill_time_siphon_multiplier():
     assert "offlineReceipt=null,skipSiphon=false" in add_soul
     assert "if(active&&!skipSiphon)amount*=2" in add_soul
     assert 'addSoul(player,kind,amount,"owned_undead:offline",null,null,{kind,total},true)' in offline
+
+
+def test_large_offline_soul_batches_keep_reward_totals_but_bound_journal_work():
+    source = (ROOT / "src/BP/scripts/main.js").read_text(encoding="utf-8")
+    body = _body(source, "function addSoul(", "function classifySoul(")
+    assert "const requestedAmount=Math.floor(Number(amount));" in body
+    assert "requestedAmount>100000" in body
+    assert "const rewardCount=requestedAmount*(active&&!skipSiphon?2:1);" in body
+    assert "const recordCount=Math.min(120,rewardCount);" in body
+    assert "if(rewardCount>=120)p.soulRecords=[];" in body
+    assert "p.souls[kind]=(p.souls[kind]||0)+rewardCount;" in body
+    assert "p.xp+=rewardCount*" in body
+    assert "for(let i=0;i<recordCount;i++)" in body
+
+
+def test_loaded_soul_and_school_balances_are_normalized_to_finite_integers():
+    source = (ROOT / "src/BP/scripts/main.js").read_text(encoding="utf-8")
+    body = _body(source, "function getProfile(player){", "function saveProfile(")
+    assert "for(const kind of SOUL_KEYS)" in body
+    assert "Number.isFinite(count)" in body
+    assert "Math.floor(count)" in body
+    assert "for(const school of Object.keys(base.schools))" in body
+    assert "Number.isFinite(level)" in body
+    assert "Math.floor(level)" in body
