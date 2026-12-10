@@ -2728,7 +2728,14 @@
               ]
             }
           ],
-          "parent": "king_mask"
+          "parent": "king_mask",
+          "locators": {
+            "hollow_king_crown": [
+              5,
+              2,
+              0
+            ]
+          }
         },
         {
           "name": "broken_crown_r",

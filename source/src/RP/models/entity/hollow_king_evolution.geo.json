@@ -65,7 +65,14 @@
             0
           ],
           "parent": "king_mask",
-          "cubes": []
+          "cubes": [],
+          "locators": {
+            "hollow_king_crown": [
+              5,
+              2,
+              0
+            ]
+          }
         },
         {
           "name": "broken_crown_r",
@@ -992,7 +999,14 @@
             0
           ],
           "parent": "king_mask",
-          "cubes": []
+          "cubes": [],
+          "locators": {
+            "hollow_king_crown": [
+              5,
+              2,
+              0
+            ]
+          }
         },
         {
           "name": "broken_crown_r",
@@ -2266,7 +2280,14 @@
             0
           ],
           "parent": "king_mask",
-          "cubes": []
+          "cubes": [],
+          "locators": {
+            "hollow_king_crown": [
+              5,
+              2,
+              0
+            ]
+          }
         },
         {
           "name": "broken_crown_r",
@@ -3625,7 +3646,14 @@
             0
           ],
           "parent": "king_mask",
-          "cubes": []
+          "cubes": [],
+          "locators": {
+            "hollow_king_crown": [
+              5,
+              2,
+              0
+            ]
+          }
         },
         {
           "name": "broken_crown_r",
@@ -4774,7 +4802,14 @@
             0
           ],
           "parent": "king_mask",
-          "cubes": []
+          "cubes": [],
+          "locators": {
+            "hollow_king_crown": [
+              5,
+              2,
+              0
+            ]
+          }
         },
         {
           "name": "broken_crown_r",
@@ -6008,7 +6043,14 @@
             0
           ],
           "parent": "king_mask",
-          "cubes": []
+          "cubes": [],
+          "locators": {
+            "hollow_king_crown": [
+              5,
+              2,
+              0
+            ]
+          }
         },
         {
           "name": "broken_crown_r",
@@ -7230,7 +7272,14 @@
             0
           ],
           "parent": "king_mask",
-          "cubes": []
+          "cubes": [],
+          "locators": {
+            "hollow_king_crown": [
+              5,
+              2,
+              0
+            ]
+          }
         },
         {
           "name": "broken_crown_r",

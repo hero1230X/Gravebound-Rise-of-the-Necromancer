@@ -17,9 +17,9 @@ def test_all_geometry_definitions_have_effect_anchors():
  for name in names:
   for g in read(RP/"models/entity"/name)["minecraft:geometry"]:
    total+=1; bones={b["name"]:b for b in g["bones"]}
-   for bone,key in (("void_throne","hollow_king_core"),("king_mask","hollow_king_mask"),("orbital_shards","hollow_king_shards"),("scepter_arm","hollow_king_scepter")):
+   for bone,key in (("void_throne","hollow_king_core"),("king_mask","hollow_king_mask"),("broken_crown_l","hollow_king_crown"),("orbital_shards","hollow_king_shards"),("scepter_arm","hollow_king_scepter")):
     assert key in bones[bone]["locators"],(name,g["description"]["identifier"],key); placements+=1
- assert total==15 and placements==60
+ assert total==15 and placements==75
 def test_particle_animations_use_expected_locators():
  a=read(RP/"animations/gravebound.animation.json")["animations"]
  assert {v["locator"] for v in a["animation.gravebound.hollow_king.champion_aura"]["particle_effects"].values()}=={"hollow_king_core","hollow_king_shards"}
