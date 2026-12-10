@@ -31,7 +31,10 @@
             19,
             0
           ],
-          "cubes": []
+          "cubes": [],
+          "locators": {
+            "rift_core": [0, 0, 0]
+          }
         },
         {
           "name": "void_mask",
@@ -41,7 +44,10 @@
             -3
           ],
           "parent": "coil_core",
-          "cubes": []
+          "cubes": [],
+          "locators": {
+            "veil_crown": [0, 0, 0]
+          }
         },
         {
           "name": "serpent_neck",
@@ -71,7 +77,10 @@
             0
           ],
           "parent": "coil_core",
-          "cubes": []
+          "cubes": [],
+          "locators": {
+            "rift_fin_left": [0, 0, 0]
+          }
         },
         {
           "name": "veil_fin_r",
@@ -81,7 +90,10 @@
             0
           ],
           "parent": "coil_core",
-          "cubes": []
+          "cubes": [],
+          "locators": {
+            "rift_fin_right": [0, 0, 0]
+          }
         },
         {
           "name": "orbit_shard",
@@ -855,7 +867,10 @@
             19,
             0
           ],
-          "cubes": []
+          "cubes": [],
+          "locators": {
+            "rift_core": [0, 0, 0]
+          }
         },
         {
           "name": "void_mask",
@@ -865,7 +880,10 @@
             -3
           ],
           "parent": "coil_core",
-          "cubes": []
+          "cubes": [],
+          "locators": {
+            "veil_crown": [0, 0, 0]
+          }
         },
         {
           "name": "serpent_neck",
@@ -895,7 +913,10 @@
             0
           ],
           "parent": "coil_core",
-          "cubes": []
+          "cubes": [],
+          "locators": {
+            "rift_fin_left": [0, 0, 0]
+          }
         },
         {
           "name": "veil_fin_r",
@@ -905,7 +926,10 @@
             0
           ],
           "parent": "coil_core",
-          "cubes": []
+          "cubes": [],
+          "locators": {
+            "rift_fin_right": [0, 0, 0]
+          }
         },
         {
           "name": "orbit_shard",
@@ -1679,7 +1703,10 @@
             19,
             0
           ],
-          "cubes": []
+          "cubes": [],
+          "locators": {
+            "rift_core": [0, 0, 0]
+          }
         },
         {
           "name": "void_mask",
@@ -1689,7 +1716,10 @@
             -3
           ],
           "parent": "coil_core",
-          "cubes": []
+          "cubes": [],
+          "locators": {
+            "veil_crown": [0, 0, 0]
+          }
         },
         {
           "name": "serpent_neck",
@@ -1719,7 +1749,10 @@
             0
           ],
           "parent": "coil_core",
-          "cubes": []
+          "cubes": [],
+          "locators": {
+            "rift_fin_left": [0, 0, 0]
+          }
         },
         {
           "name": "veil_fin_r",
@@ -1729,7 +1762,10 @@
             0
           ],
           "parent": "coil_core",
-          "cubes": []
+          "cubes": [],
+          "locators": {
+            "rift_fin_right": [0, 0, 0]
+          }
         },
         {
           "name": "orbit_shard",
@@ -2682,7 +2718,10 @@
             19,
             0
           ],
-          "cubes": []
+          "cubes": [],
+          "locators": {
+            "rift_core": [0, 0, 0]
+          }
         },
         {
           "name": "void_mask",
@@ -2692,7 +2731,10 @@
             -3
           ],
           "parent": "coil_core",
-          "cubes": []
+          "cubes": [],
+          "locators": {
+            "veil_crown": [0, 0, 0]
+          }
         },
         {
           "name": "serpent_neck",
@@ -2722,7 +2764,10 @@
             0
           ],
           "parent": "coil_core",
-          "cubes": []
+          "cubes": [],
+          "locators": {
+            "rift_fin_left": [0, 0, 0]
+          }
         },
         {
           "name": "veil_fin_r",
@@ -2732,7 +2777,10 @@
             0
           ],
           "parent": "coil_core",
-          "cubes": []
+          "cubes": [],
+          "locators": {
+            "rift_fin_right": [0, 0, 0]
+          }
         },
         {
           "name": "orbit_shard",
@@ -3486,7 +3534,10 @@
             19,
             0
           ],
-          "cubes": []
+          "cubes": [],
+          "locators": {
+            "rift_core": [0, 0, 0]
+          }
         },
         {
           "name": "void_mask",
@@ -3496,7 +3547,10 @@
             -3
           ],
           "parent": "coil_core",
-          "cubes": []
+          "cubes": [],
+          "locators": {
+            "veil_crown": [0, 0, 0]
+          }
         },
         {
           "name": "serpent_neck",
@@ -3526,7 +3580,10 @@
             0
           ],
           "parent": "coil_core",
-          "cubes": []
+          "cubes": [],
+          "locators": {
+            "rift_fin_left": [0, 0, 0]
+          }
         },
         {
           "name": "veil_fin_r",
@@ -3536,7 +3593,10 @@
             0
           ],
           "parent": "coil_core",
-          "cubes": []
+          "cubes": [],
+          "locators": {
+            "rift_fin_right": [0, 0, 0]
+          }
         },
         {
           "name": "orbit_shard",
@@ -4469,7 +4529,10 @@
             19,
             0
           ],
-          "cubes": []
+          "cubes": [],
+          "locators": {
+            "rift_core": [0, 0, 0]
+          }
         },
         {
           "name": "void_mask",
@@ -4479,7 +4542,10 @@
             -3
           ],
           "parent": "coil_core",
-          "cubes": []
+          "cubes": [],
+          "locators": {
+            "veil_crown": [0, 0, 0]
+          }
         },
         {
           "name": "serpent_neck",
@@ -4509,7 +4575,10 @@
             0
           ],
           "parent": "coil_core",
-          "cubes": []
+          "cubes": [],
+          "locators": {
+            "rift_fin_left": [0, 0, 0]
+          }
         },
         {
           "name": "veil_fin_r",
@@ -4519,7 +4588,10 @@
             0
           ],
           "parent": "coil_core",
-          "cubes": []
+          "cubes": [],
+          "locators": {
+            "rift_fin_right": [0, 0, 0]
+          }
         },
         {
           "name": "orbit_shard",
@@ -5377,7 +5449,10 @@
             19,
             0
           ],
-          "cubes": []
+          "cubes": [],
+          "locators": {
+            "rift_core": [0, 0, 0]
+          }
         },
         {
           "name": "void_mask",
@@ -5387,7 +5462,10 @@
             -3
           ],
           "parent": "coil_core",
-          "cubes": []
+          "cubes": [],
+          "locators": {
+            "veil_crown": [0, 0, 0]
+          }
         },
         {
           "name": "serpent_neck",
@@ -5417,7 +5495,10 @@
             0
           ],
           "parent": "coil_core",
-          "cubes": []
+          "cubes": [],
+          "locators": {
+            "rift_fin_left": [0, 0, 0]
+          }
         },
         {
           "name": "veil_fin_r",
@@ -5427,7 +5508,10 @@
             0
           ],
           "parent": "coil_core",
-          "cubes": []
+          "cubes": [],
+          "locators": {
+            "rift_fin_right": [0, 0, 0]
+          }
         },
         {
           "name": "orbit_shard",

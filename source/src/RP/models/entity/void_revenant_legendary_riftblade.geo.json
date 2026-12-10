@@ -1014,7 +1014,10 @@
                 }
               }
             }
-          ]
+          ],
+          "locators": {
+            "rift_core": [0, 0, 0]
+          }
         },
         {
           "name": "void_mask",
@@ -2239,7 +2242,10 @@
               ]
             }
           ],
-          "parent": "coil_core"
+          "parent": "coil_core",
+          "locators": {
+            "veil_crown": [0, 0, 0]
+          }
         },
         {
           "name": "serpent_neck",
@@ -4029,7 +4035,10 @@
               ]
             }
           ],
-          "parent": "coil_core"
+          "parent": "coil_core",
+          "locators": {
+            "rift_fin_left": [0, 0, 0]
+          }
         },
         {
           "name": "veil_fin_r",
@@ -4509,7 +4518,10 @@
               ]
             }
           ],
-          "parent": "coil_core"
+          "parent": "coil_core",
+          "locators": {
+            "rift_fin_right": [0, 0, 0]
+          }
         },
         {
           "name": "orbit_shard",
