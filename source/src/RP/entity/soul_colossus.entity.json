@@ -80,10 +80,10 @@
             "hurt": "query.hurt_time > 0.0"
           },
           {
-            "champion_sigil": "query.is_variant(2) || query.is_variant(12) || query.is_variant(13)"
+            "champion_sigil": "query.variant == 2 || query.variant == 12 || query.variant == 13"
           },
           {
-            "legendary_gravity": "query.is_variant(3) || query.is_variant(32) || query.is_variant(33)"
+            "legendary_gravity": "query.variant == 3 || query.variant == 32 || query.variant == 33"
           }
         ]
       }
