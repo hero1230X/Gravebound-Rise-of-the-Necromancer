@@ -586,7 +586,44 @@ function give(player,id,count=1){
  }
 }
 function countItem(player,id){const c=inv(player);if(!c)return 0;let n=0;for(let i=0;i<c.size;i++){const s=c.getItem(i);if(s?.typeId===id)n+=s.amount;}return n;}
-function takeItem(player,id,amount=1){const c=inv(player);if(!c||countItem(player,id)<amount)return false;let left=amount;for(let i=0;i<c.size&&left>0;i++){const s=c.getItem(i);if(s?.typeId!==id)continue;const take=Math.min(left,s.amount);c.setItem(i,take<s.amount?new ItemStack(id,s.amount-take):undefined);left-=take;}return left===0;}
+function takeItem(player,id,amount=1){
+ const requested=Math.floor(Number(amount));
+ if(!Number.isFinite(requested)||requested<=0||typeof id!=="string"||!id)return false;
+ let container;try{container=inv(player);}catch{return false;}
+ if(!container)return false;
+ const before=[];let available=0;
+ try{
+  for(let slot=0;slot<container.size;slot++){
+   const stack=container.getItem(slot);before.push(stack);
+   if(stack?.typeId===id)available+=stack.amount;
+  }
+ }catch(e){console.warn("[Gravebound] inventory preflight failed for "+id+": "+e);return false;}
+ if(available<requested)return false;
+ let left=requested;
+ try{
+  for(let slot=0;slot<before.length&&left>0;slot++){
+   const stack=before[slot];if(stack?.typeId!==id)continue;
+   const take=Math.min(left,stack.amount);
+   container.setItem(slot,take<stack.amount?new ItemStack(id,stack.amount-take):undefined);
+   left-=take;
+  }
+  if(left!==0)throw new Error("inventory removal did not consume the requested amount");
+  let after=0;for(let slot=0;slot<container.size;slot++){const stack=container.getItem(slot);if(stack?.typeId===id)after+=stack.amount;}
+  if(after!==available-requested)throw new Error("inventory removal read-back mismatch");
+  return true;
+ }catch(e){
+  let restored=true;
+  for(let slot=0;slot<before.length;slot++)try{container.setItem(slot,before[slot]);}catch{restored=false;}
+  try{
+   for(let slot=0;slot<before.length;slot++){
+    const actual=container.getItem(slot),expected=before[slot];
+    if((actual?.typeId||null)!==(expected?.typeId||null)||(actual?.amount||0)!==(expected?.amount||0))restored=false;
+   }
+  }catch{restored=false;}
+  console.warn("[Gravebound] inventory removal failed for "+id+"; rollback "+(restored?"verified":"could not be verified")+": "+e);
+  return false;
+ }
+}
 function distance(a,b){const x=a.x-b.x,y=a.y-b.y,z=a.z-b.z;return Math.sqrt(x*x+y*y+z*z);}
 function findNearbyBlock(player,typeId,radius=6){
   const base=player.location,dim=player.dimension;let best=null,bestDistance=Infinity;
