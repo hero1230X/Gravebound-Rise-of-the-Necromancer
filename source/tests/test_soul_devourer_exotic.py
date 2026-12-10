@@ -41,4 +41,7 @@ def test_soul_feast_stores_souls_then_heals_and_pulses():
 
 def test_soul_devourer_keeps_owner_persistence_and_beast_soul_identity():
     assert "gravebound:enable_owner_persistence" in ENTITY["events"]
+    for path in ("champion_ravager", "champion_oathbreaker", "legendary_ravager", "legendary_oathbreaker"):
+        assert f"gravebound:appearance_{path}" in ENTITY["events"]
+        assert f"gravebound:{path}" in ENTITY["component_groups"]
     assert 'id.includes("soul_devourer")' in MAIN
