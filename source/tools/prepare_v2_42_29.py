@@ -212,11 +212,49 @@ def prepare_entity(bp:Path,rp:Path)->None:
     entity.setdefault("components",{}).pop("minecraft:behavior.melee_attack",None)
     for group in entity.get("component_groups",{}).values():
         group.pop("minecraft:behavior.melee_attack",None)
+    # Migrate the former skirmisher forms to the ranged Soul Executioner
+    # Artillery doctrines. This transform is idempotent for prepared trees.
+    doctrine_map={
+      "gravebound:champion_veil_stalker":("gravebound:champion_soul_sniper",16),
+      "gravebound:legendary_veil_stalker":("gravebound:legendary_soul_sniper",36),
+      "gravebound:champion_riftblade":("gravebound:champion_bone_ballista",17),
+      "gravebound:legendary_riftblade":("gravebound:legendary_bone_ballista",37)
+    }
+    groups=entity.setdefault("component_groups",{});events=entity.setdefault("events",{})
+    for old_id,(new_id,variant) in doctrine_map.items():
+        group=groups.pop(old_id,None) or groups.get(new_id)
+        if group is None:raise ValueError(f"Missing Wraith doctrine group {old_id}")
+        group.setdefault("minecraft:variant",{})["value"]=variant
+        groups[new_id]=group
+        old_event=old_id.replace("gravebound:","gravebound:appearance_")
+        new_event=new_id.replace("gravebound:","gravebound:appearance_")
+        event=events.pop(old_event,None) or events.get(new_event)
+        if event is None:raise ValueError(f"Missing Wraith doctrine event {old_event}")
+        events[new_event]=event
+    for event in events.values():
+        for side in ("add","remove"):
+            component_groups=event.get(side,{}).get("component_groups",[])
+            if component_groups:
+                event[side]["component_groups"]=[
+                  doctrine_map.get(item,(item,None))[0] for item in component_groups
+                ]
     write(path,doc)
     client_path=rp/"entity"/"wraith.entity.json";client=read(client_path)
     desc=client["minecraft:client_entity"]["description"]
     for key in list(desc.get("textures",{})):
         desc["textures"][key]="textures/entity/wraith"
+    geometry=desc.setdefault("geometry",{})
+    geometry.update({
+      "champion_soul_sniper":"geometry.gravebound.wraith_champion_soul_sniper",
+      "legendary_soul_sniper":"geometry.gravebound.wraith_legendary_soul_sniper",
+      "champion_bone_ballista":"geometry.gravebound.wraith_champion_bone_ballista",
+      "legendary_bone_ballista":"geometry.gravebound.wraith_legendary_bone_ballista",
+      # Safe aliases for saved entities that still carry former variant IDs.
+      "champion_veil_stalker":geometry.get("champion","geometry.gravebound.wraith_champion"),
+      "legendary_veil_stalker":geometry.get("legendary","geometry.gravebound.wraith_legendary"),
+      "champion_riftblade":geometry.get("champion","geometry.gravebound.wraith_champion"),
+      "legendary_riftblade":geometry.get("legendary","geometry.gravebound.wraith_legendary")
+    })
     desc.setdefault("animations",{}).update({
       "aim":"animation.gravebound.wraith.aim",
       "charge":"animation.gravebound.wraith.charge",
@@ -441,6 +479,14 @@ def apply(root:Path)->dict:
         if prop not in wraith["description"].get("properties",{}):raise ValueError(f"Missing Wraith sync property {prop}")
     client=read(rp/"entity"/"wraith.entity.json")["minecraft:client_entity"]["description"]
     if any(texture!="textures/entity/wraith" for texture in client.get("textures",{}).values()):raise ValueError("Wraith texture alias not mapped to new atlas")
+    required_groups={
+      "gravebound:champion_soul_sniper":16,"gravebound:champion_bone_ballista":17,
+      "gravebound:legendary_soul_sniper":36,"gravebound:legendary_bone_ballista":37
+    }
+    for group,variant in required_groups.items():
+        actual=wraith.get("component_groups",{}).get(group,{}).get("minecraft:variant",{}).get("value")
+        if actual!=variant:raise ValueError(f"Wraith Artillery doctrine mismatch: {group}={actual}")
+        if group.split(":",1)[1] not in client.get("geometry",{}):raise ValueError(f"Missing Wraith Artillery geometry selector: {group}")
     available=set()
     for model in (rp/"models"/"entity").glob("*.json"):
         for geometry in read(model).get("minecraft:geometry",[]):available.add(geometry.get("description",{}).get("identifier"))
