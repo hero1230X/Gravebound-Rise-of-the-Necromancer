@@ -67,7 +67,7 @@ def test_player_and_owned_undead_kills_share_one_necromancer_reward_path():
     assert "function buildNecromancerKillCredit(dead)" in MAIN
     assert "const kind=classifySoul(dead);" in MAIN
     assert 'function grantNecromancerKillProgress(player,credit)' in MAIN
-    assert "addSoul(player,credit.kind,credit.amount,credit.source,credit.origin,credit.dimension)" in MAIN
+    assert "addSoul(player,credit.kind,rewardAmount,credit.source,credit.origin,credit.dimension,null,true)" in MAIN
     assert "const killer=resolveDamageSourceEntity(event.damageSource?.damagingEntity,event.damageSource?.damagingProjectile)" in MAIN
     assert "const credit=buildNecromancerKillCredit(dead);" in MAIN
     assert "if(!grantNecromancerKillProgress(killer,credit))queueOfflineNecromancerKillCredit(killer.id,credit);" in MAIN
