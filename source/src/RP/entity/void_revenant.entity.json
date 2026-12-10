@@ -16,69 +16,10 @@
         "evolution_royal": "textures/entity/evolution/royal_armour",
         "evolution_corrupted": "textures/entity/evolution/corrupted_armour"
       },
-      "geometry": {
-        "default": "geometry.gravebound.void_revenant",
-        "elite": "geometry.gravebound.void_revenant_elite",
-        "champion": "geometry.gravebound.void_revenant_champion",
-        "legendary": "geometry.gravebound.void_revenant_legendary",
-        "champion_veil_stalker": "geometry.gravebound.void_revenant_champion_veil_stalker",
-        "legendary_veil_stalker": "geometry.gravebound.void_revenant_legendary_veil_stalker",
-        "champion_riftblade": "geometry.gravebound.void_revenant_champion_riftblade",
-        "legendary_riftblade": "geometry.gravebound.void_revenant_legendary_riftblade",
-        "champion_ravager": "geometry.gravebound.void_revenant_champion",
-        "legendary_ravager": "geometry.gravebound.void_revenant_legendary",
-        "champion_oathbreaker": "geometry.gravebound.void_revenant_champion",
-        "legendary_oathbreaker": "geometry.gravebound.void_revenant_legendary",
-        "champion_bastion": "geometry.gravebound.void_revenant_champion",
-        "legendary_bastion": "geometry.gravebound.void_revenant_legendary",
-        "champion_grave_sentinel": "geometry.gravebound.void_revenant_champion",
-        "legendary_grave_sentinel": "geometry.gravebound.void_revenant_legendary",
-        "champion_soul_sniper": "geometry.gravebound.void_revenant_champion",
-        "legendary_soul_sniper": "geometry.gravebound.void_revenant_legendary",
-        "champion_bone_ballista": "geometry.gravebound.void_revenant_champion",
-        "legendary_bone_ballista": "geometry.gravebound.void_revenant_legendary",
-        "champion_grave_cantor": "geometry.gravebound.void_revenant_champion",
-        "legendary_grave_cantor": "geometry.gravebound.void_revenant_legendary",
-        "champion_soul_shepherd": "geometry.gravebound.void_revenant_champion",
-        "legendary_soul_shepherd": "geometry.gravebound.void_revenant_legendary",
-        "champion_harbinger": "geometry.gravebound.void_revenant_champion",
-        "legendary_harbinger": "geometry.gravebound.void_revenant_legendary",
-        "champion_plague_oracle": "geometry.gravebound.void_revenant_champion",
-        "legendary_plague_oracle": "geometry.gravebound.void_revenant_legendary",
-        "evolution_standard": "geometry.gravebound.void_revenant_evolution_standard",
-        "evolution_spectral_ascendant": "geometry.gravebound.void_revenant_evolution_spectral_ascendant",
-        "evolution_royal_ascendant": "geometry.gravebound.void_revenant_evolution_royal_ascendant",
-        "evolution_corrupted_ascendant": "geometry.gravebound.void_revenant_evolution_corrupted_ascendant",
-        "evolution_spectral_exalted": "geometry.gravebound.void_revenant_evolution_spectral_exalted",
-        "evolution_royal_exalted": "geometry.gravebound.void_revenant_evolution_royal_exalted",
-        "evolution_corrupted_exalted": "geometry.gravebound.void_revenant_evolution_corrupted_exalted"
-      },
       "render_controllers": [
         "controller.render.gravebound",
         "controller.render.gravebound_evolution"
-      ],
-      "animations": {
-        "idle": "animation.gravebound.void_revenant.idle",
-        "move": "animation.gravebound.void_revenant.move",
-        "attack": "animation.gravebound.void_revenant.attack",
-        "hurt": "animation.gravebound.void_revenant.hurt"
-      },
-      "scripts": {
-        "animate": [
-          {
-            "idle": "query.modified_move_speed <= 0.02 && query.attack_time <= 0.0"
-          },
-          {
-            "move": "query.modified_move_speed > 0.02 && query.attack_time <= 0.0"
-          },
-          {
-            "attack": "query.attack_time > 0.0"
-          },
-          {
-            "hurt": "query.hurt_time > 0.0"
-          }
-        ]
-      }
+      ]
     }
   }
 }
