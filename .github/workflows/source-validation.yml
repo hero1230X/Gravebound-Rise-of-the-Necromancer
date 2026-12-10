@@ -62,6 +62,9 @@ jobs:
       - name: Prepare v2.42.29 Wraith Soul Executioner redesign
         working-directory: source
         run: python tools/prepare_v2_42_29.py --root .
+      - name: Optimize resource textures for Bedrock memory budgets
+        working-directory: source
+        run: python tools/optimize_resource_textures.py --rp src/RP
       - name: Validate with Mojang Minecraft Creator Tools
         working-directory: source
         run: |
