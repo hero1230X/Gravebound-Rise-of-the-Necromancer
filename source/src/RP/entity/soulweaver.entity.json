@@ -80,10 +80,10 @@
             "hurt": "query.hurt_time > 0.0"
           },
           {
-            "champion_mote": "query.is_variant(2) || query.is_variant(10) || query.is_variant(11)"
+            "champion_mote": "query.is_variant(2) || query.is_variant(18) || query.is_variant(19)"
           },
           {
-            "legendary_halo": "query.is_variant(3) || query.is_variant(30) || query.is_variant(31)"
+            "legendary_halo": "query.is_variant(3) || query.is_variant(38) || query.is_variant(39)"
           }
         ]
       },
