@@ -108,7 +108,9 @@ def apply(root:Path)->dict:
     return {
         "version":VERSION,
         "geometry_definitions":geometry_count,
-        "locators_checked":locator_count,\n        "locator_rotations_added":locator_rotations_added,\n        "locator_files_repaired":locator_files,
+        "locators_checked":locator_count,
+        "locator_rotations_added":locator_rotations_added,
+        "locator_files_repaired":locator_files,
         "client_entities_checked":len(clients),
         "runtime_fixes":"locator rotations, non-empty animation maps, supported variant query, Thrall and Bone Archer rig coverage"
     }
