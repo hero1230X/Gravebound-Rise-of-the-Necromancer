@@ -171,3 +171,14 @@ def test_partial_item_delivery_never_reports_failure_after_inventory_mutation():
     assert "return false;" in body
     assert "no resource refund was issued for an item already placed in your inventory." in body
 
+
+def test_army_loot_recredits_only_verified_undelivered_inventory_remainder():
+    source = (ROOT / "src/BP/scripts/main.js").read_text(encoding="utf-8")
+    body = _function_body(source, "function collectArmyLoot(", "function updateHuntingSquads(")
+    assert "const undeliveredByType=new Map();" in body
+    assert "beforeCount=countItem(player,item.typeId)" in body
+    assert "afterCount=countItem(player,item.typeId)" in body
+    assert "if(!dropped)throw new Error(\"overflow drop was not created\");" in body
+    assert "if(remaining>0)undeliveredByType.set(item.typeId" in body
+    assert "restoredToChest+=moved;" in body
+    assert body.index("if(restoredToChest>0&&!saveProfile(player,p))") < body.index("say(player,\"Army loot withdrawn.")
