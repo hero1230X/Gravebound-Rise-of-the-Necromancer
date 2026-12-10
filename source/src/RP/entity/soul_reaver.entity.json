@@ -61,7 +61,9 @@
         "idle": "animation.gravebound.soul_reaver.idle",
         "move": "animation.gravebound.soul_reaver.move",
         "attack": "animation.gravebound.soul_reaver.attack",
-        "hurt": "animation.gravebound.soul_reaver.hurt"
+        "hurt": "animation.gravebound.soul_reaver.hurt",
+        "champion_reaping": "animation.gravebound.soul_reaver.champion_reaping",
+        "legendary_harvest": "animation.gravebound.soul_reaver.legendary_harvest"
       },
       "scripts": {
         "animate": [
@@ -76,8 +78,18 @@
           },
           {
             "hurt": "query.hurt_time > 0.0"
+          },
+          {
+            "champion_reaping": "query.is_variant(2) || query.is_variant(10) || query.is_variant(11)"
+          },
+          {
+            "legendary_harvest": "query.is_variant(3) || query.is_variant(30) || query.is_variant(31)"
           }
         ]
+      },
+      "particle_effects": {
+        "soul_reaver_champion_mote": "gravebound:soul_reaver_champion_mote",
+        "soul_reaver_legendary_flame": "gravebound:soul_reaver_legendary_flame"
       }
     }
   }
