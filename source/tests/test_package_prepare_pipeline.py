@@ -87,3 +87,14 @@ def test_package_workflow_upload_path_matches_package_output():
     upload_path = path_line.split(":", 1)[1].strip()
     expected_path = package_mcaddon.OUT.relative_to(ROOT.parent).as_posix()
     assert upload_path == expected_path
+
+def test_current_bone_guard_pipeline_does_not_run_superseded_warden_texture_painter():
+    packager = (ROOT / "tools" / "package_mcaddon.py").read_text(encoding="utf-8")
+    assert "paint_thrall_texture_atlas" not in packager
+    assert "paint_thrall_texture_atlases(RP)" not in packager
+    for workflow in (
+        ROOT.parent / ".github" / "workflows" / "package-gravebound.yml",
+        ROOT.parent / ".github" / "workflows" / "source-validation.yml",
+    ):
+        content = workflow.read_text(encoding="utf-8")
+        assert "paint_thrall_texture_atlas.py" not in content
