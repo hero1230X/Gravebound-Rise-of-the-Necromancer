@@ -28,7 +28,7 @@ Its soul classification is Sovereign. It remains a grounded, heavy leviathan wit
 
 ## Three-stage abyssal encounter
 
-The phase controller advances at 66% and 30% health. Phase II and III call two and three temporary Soul Devourer reinforcements, respectively. Reinforcements are converted to owned boss allies and receive a timed encounter lifetime. Each ascension strengthens the Colossus, grants resistance and applies phase-scaled slow/weakness to nearby hostile quarry.
+The phase controller advances at 66% and 30% health. Phase II and III call two and three temporary Soul Devourer reinforcements, respectively. Reinforcements are converted to owned boss allies and receive a timed encounter lifetime. Their owner ID and `gb_owned` identity are assigned directly from the boss record, even if the summoner is offline; their kills therefore enter that owner's offline progression queue and they are excluded from hostile targeting. Each ascension strengthens the Colossus, grants resistance and applies phase-scaled slow/weakness to nearby hostile quarry.
 
 The signature loop runs every 220 ticks. It first telegraphs a wide pressure ring. Phase I detonates one pressure wave; Phase II adds inward undertow impulses before the strike; Phase III performs two successive pressure collapses—an inner crushing wave followed by the wider outer surge. The later phase increases the telegraph radius, target cap and control effects. Target selection explicitly excludes players and all gb_owned allies.
 
@@ -39,5 +39,5 @@ Champion effects cover variants 2, 20 (Soul Harbinger) and 21 (Plague Oracle). L
 ## Verification boundary
 
 - test_abyssal_colossus_rank_effects.py: rank selectors, animation bindings, particle assets, all geometry anchors and combat variants.
-- test_abyssal_colossus_rank_completion.py: ritual requirements, boss slot, owner binding, Sovereign classification, Hexer role/doctrines, rank stats, phase thresholds, Soul Devourer reinforcements, pressure signatures, target safety and shared owner progression.
+- test_abyssal_colossus_rank_completion.py: ritual requirements, boss slot, owner binding, Sovereign classification, Hexer role/doctrines, rank stats, phase thresholds, Soul Devourer reinforcements, pressure signatures, target safety and shared owner progression, including offline reinforcement ownership and kill-credit queuing.
 - Source Validation and Android package CI cover static validation, Mojang Creator Tools and installable package checks. They do not replace live Minecraft Bedrock gameplay verification on Android.
