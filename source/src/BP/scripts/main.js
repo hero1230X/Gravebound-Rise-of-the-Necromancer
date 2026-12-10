@@ -399,10 +399,14 @@ function applyOfflineExoticDiscoveries(player,profile){
     const property=pendingExoticDiscoveryProperty(player.id),raw=world.getDynamicProperty(property);
     if(typeof raw!=="string")return 0;
     const pending=JSON.parse(raw);if(!Array.isArray(pending))return 0;
+    const profileBefore=snapshotProfileState(profile);
     if(!Array.isArray(profile.exoticDiscoveries))profile.exoticDiscoveries=[];
     const added=[];
     for(const id of pending)if(EXOTIC_SUMMONS.has(id)&&!profile.exoticDiscoveries.includes(id)){profile.exoticDiscoveries.push(id);added.push(id);}
-    if(added.length&&!saveProfile(player,profile))return 0;
+    if(added.length&&!saveProfile(player,profile)){
+      restoreProfileState(profile,profileBefore);
+      return 0;
+    }
     world.setDynamicProperty(property,undefined);
     for(const id of added){const rule=EXOTIC_ENCOUNTER_RULES[id];if(rule)say(player,rule.message+" Its form is now available in the Grimoire.");}
     return added.length;
@@ -420,10 +424,16 @@ function recordExoticEncounterDiscovery(dead,killer){
     if(!ownerId)return false;
     const player=world.getAllPlayers().find(p=>String(p.id)===ownerId);
     if(!player)return queueOfflineExoticDiscovery(ownerId,id);
-    const profile=getProfile(player);if(!Array.isArray(profile.exoticDiscoveries))profile.exoticDiscoveries=[];
+    const profile=getProfile(player);let profileBefore;
+    try{profileBefore=snapshotProfileState(profile);}catch{return queueOfflineExoticDiscovery(ownerId,id);}
+    if(!Array.isArray(profile.exoticDiscoveries))profile.exoticDiscoveries=[];
     if(profile.exoticDiscoveries.includes(id))return false;
     profile.exoticDiscoveries.push(id);
-    if(!saveProfile(player,profile)){queueOfflineExoticDiscovery(ownerId,id);return false;}
+    if(!saveProfile(player,profile)){
+      restoreProfileState(profile,profileBefore);
+      queueOfflineExoticDiscovery(ownerId,id);
+      return false;
+    }
     say(player,rule.message+" Its form is now available in the Grimoire.");
     try{ringFX(dead.dimension,dead.location,5,28);burstFX(dead.dimension,dead.location,4);particle(dead.dimension,id==="void_revenant"?"void_rift":id==="soul_devourer"?"soul_burst":"necrotic_ash",{x:dead.location.x,y:dead.location.y+1,z:dead.location.z});particle(dead.dimension,"soul_arc",{x:dead.location.x,y:dead.location.y+1.4,z:dead.location.z});soundFX(dead.dimension,"ritual_bind",dead.location,0.9,id==="void_revenant"?0.72:0.58);}catch{}
     return true;
