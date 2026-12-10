@@ -40,7 +40,7 @@ def test_package_builder_skips_repreparing_a_current_release(tmp_path, monkeypat
     monkeypatch.setattr(
         package_mcaddon,
         "PREPARERS",
-        tuple(lambda root, index=index: called.append(index) for index in range(12)),
+        tuple(lambda root, index=index: called.append(index) for index in range(11)),
     )
     assert package_mcaddon.source_is_prepared(tmp_path)
     assert package_mcaddon.prepare_source(tmp_path) is False
@@ -54,7 +54,7 @@ def test_package_builder_keeps_legacy_prepare_chain_for_older_source(tmp_path, m
         "apply_v217_fixes", "apply_v218_fixes", "apply_v221_fixes",
         "apply_v223_fixes", "apply_v224_fixes", "apply_v225_fixes",
         "apply_v226_fixes", "apply_v227_fixes", "apply_v228_fixes",
-        "apply_v229_fixes", "apply_v230_fixes", "apply_v231_fixes",
+        "apply_v230_fixes", "apply_v231_fixes",
     ]
     monkeypatch.setattr(
         package_mcaddon,
