@@ -14,7 +14,7 @@ def test_grimemore_summon_and_owned_bulwark_registration():
     source = (BP / "scripts" / "main.js").read_text()
     assert re.search(r'id:"soul_colossus",name:"Soul Colossus",mana:225,rank:4,ritual:4,souls:\{ancient:10,void:7,sovereign:3\}', source)
     assert '"gravebound:soul_colossus"' in source
-    assert '["crypt_guardian","soul_colossus","crypt_king"].includes(id)' in source
+    assert '["crypt_guardian","soul_colossus","crypt_king","ashen_revenant"].includes(id)' in source
     assert 'id.includes("soul_colossus"))return "ancient"' in source
 
 def test_rank_stats_and_doctrine_variants():
