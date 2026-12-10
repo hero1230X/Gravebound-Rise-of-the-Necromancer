@@ -26,3 +26,11 @@ def test_bone_archer_animation_tracks_resolve_against_the_actual_rig():
                 animation=animations[f'animation.gravebound.bone_archer.{key}']
                 missing=set(animation.get('bones',{}))-bones
                 assert not missing, f"{form['description']['identifier']} / {key}: missing {sorted(missing)}"
+
+
+def test_all_tier_and_doctrine_aliases_use_the_unified_animated_bow_rig():
+    client=json.loads((RP/'entity'/'bone_archer.entity.json').read_text(encoding='utf-8'))['minecraft:client_entity']['description']
+    for alias,geometry in client['geometry'].items():
+        if alias.startswith('evolution_'):
+            continue
+        assert geometry=='geometry.gravebound.bone_archer', f'{alias} still routes to a legacy incompatible rig'
