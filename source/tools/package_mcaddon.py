@@ -13,7 +13,6 @@ from prepare_v2_42_27 import apply as apply_v227_fixes
 from prepare_v2_42_28 import apply as apply_v228_fixes
 from prepare_v2_42_30 import apply as apply_v230_fixes
 from prepare_v2_42_31 import apply as apply_v231_fixes
-from paint_thrall_texture_atlas import paint as paint_thrall_texture_atlases
 from optimize_resource_textures import optimize_resource_textures
 
 ROOT = pathlib.Path(__file__).resolve().parents[1]
@@ -106,7 +105,6 @@ def main():
         raise SystemExit("No creature geometry installed: clean model rebuild is in progress; packaging is blocked.")
     prepare_source(ROOT)
     from release_gate import audit_archive
-    paint_thrall_texture_atlases(RP)
     optimize_resource_textures(RP)
     if not BP.is_dir() or not RP.is_dir():
         raise SystemExit("Expected source/src/BP and source/src/RP")
