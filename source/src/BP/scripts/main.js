@@ -458,10 +458,15 @@ function buildNecromancerKillCredit(dead){
 function grantNecromancerKillProgress(player,credit){
   try{
     if(!player||!credit||!SOUL_KEYS.includes(credit.kind))return false;
-    const saved=addSoul(player,credit.kind,credit.amount,credit.source,credit.origin,credit.dimension);
-    if(!saved)return false;
+    // Freeze Siphon's multiplier at the time of the kill. If persistence fails,
+    // the queued retry receives this exact effective amount instead of reevaluating
+    // a temporary buff when the owner next joins.
+    const siphonActive=Number(player.getDynamicProperty("gravebound:siphon_until")||0)>Date.now();
+    const rewardAmount=credit.amount*(siphonActive?2:1);
+    const saved=addSoul(player,credit.kind,rewardAmount,credit.source,credit.origin,credit.dimension,null,true);
+    if(!saved){credit.amount=rewardAmount;return false;}
     const profile=getProfile(player);
-    if((profile.schools.bloodcraft||0)>0)player.addEffect("regeneration",60,{amplifier:Math.min(2,profile.schools.bloodcraft-1),showParticles:false});
+    if((profile.schools.bloodcraft||0)>0){try{player.addEffect("regeneration",60,{amplifier:Math.min(2,profile.schools.bloodcraft-1),showParticles:false});}catch(e){console.warn(`[Gravebound] bloodcraft reward effect failed after commit: ${e}`);}}
     return true;
   }catch(e){console.warn(`[Gravebound] necromancer kill progress: ${e}`);return false;}
 }
@@ -533,7 +538,7 @@ function updateRank(player,p){
   p.maxMana=RANKS[p.rank].mana+(p.schools.soulweaving||0)*22;p.mana=Math.min(p.maxMana,p.mana);
   if(gained>0)p.schoolPoints+=gained;
   const saved=saveProfile(player,p);
-  if(saved&&gained>0)say(player,`Rank advanced to §d${RANKS[p.rank].name}§r. You gained ${gained} School Point${gained===1?"":"s"}.`);
+  if(saved&&gained>0){try{say(player,`Rank advanced to §d${RANKS[p.rank].name}§r. You gained ${gained} School Point${gained===1?"":"s"}.`);}catch(e){console.warn(`[Gravebound] rank-up notification failed after commit: ${e}`);}}
   return saved;
 }
 function qualityFor(kind){return QUALITY[kind]||QUALITY.raw;}
@@ -620,10 +625,10 @@ function collectSoulRecords(p,costs){
 function canPay(p,mana,costs){if(p.mana<mana)return "Not enough mana.";for(const [k,v] of Object.entries(costs||{}))if((p.souls[k]||0)<v)return `Insufficient ${k} souls: ${p.souls[k]||0}/${v}.`;return null;}
 function transaction(p,mana,costs){const error=canPay(p,mana,costs);if(error)return {error};p.mana-=mana;const used=collectSoulRecords(p,costs);return {used,imprint:imprintFromRecords(used),mana,costs:{...costs}};}
 function refund(p,tx){p.mana+=tx.mana;for(const [k,v] of Object.entries(tx.costs))p.souls[k]=(p.souls[k]||0)+v;p.soulRecords.push(...tx.used);}
-function addSoul(player,kind,amount=1,source="unknown",origin=null,originDimension=null,offlineReceipt=null){
+function addSoul(player,kind,amount=1,source="unknown",origin=null,originDimension=null,offlineReceipt=null,skipSiphon=false){
   const p=getProfile(player);let profileBefore;
   try{profileBefore=snapshotProfileState(p);}catch{console.warn("[Gravebound] soul reward cancelled: profile snapshot failed.");return false;}
-  const active=Number(player.getDynamicProperty("gravebound:siphon_until")||0)>Date.now();if(active)amount*=2;
+  const active=Number(player.getDynamicProperty("gravebound:siphon_until")||0)>Date.now();if(active&&!skipSiphon)amount*=2;
   const traits=TRAITS[kind]||TRAITS.raw;const q=qualityFor(kind);
   for(let i=0;i<amount;i++){
     p.souls[kind]=(p.souls[kind]||0)+1;const potential=Math.min(5,Math.max(1,q[1]+(Math.random()<0.2?1:0)));
@@ -640,7 +645,14 @@ function addSoul(player,kind,amount=1,source="unknown",origin=null,originDimensi
     console.warn("[Gravebound] soul reward was not committed; profile state rolled back for safe retry.");
     return false;
   }
-  const effectDim=originDimension||player.dimension;const effectLoc=origin||player.location;particle(effectDim,"soul_mote",{x:effectLoc.x,y:effectLoc.y+0.7,z:effectLoc.z});particle(effectDim,"grave_rune",{x:effectLoc.x+0.35,y:effectLoc.y+0.8,z:effectLoc.z});particle(effectDim,"necrotic_ash",{x:effectLoc.x,y:effectLoc.y+0.35,z:effectLoc.z});say(player,`Captured ${amount} ${kind} soul${amount===1?"":"s"}.`);return true;
+  try{
+    const effectDim=originDimension||player.dimension;const effectLoc=origin||player.location;
+    particle(effectDim,"soul_mote",{x:effectLoc.x,y:effectLoc.y+0.7,z:effectLoc.z});
+    particle(effectDim,"grave_rune",{x:effectLoc.x+0.35,y:effectLoc.y+0.8,z:effectLoc.z});
+    particle(effectDim,"necrotic_ash",{x:effectLoc.x,y:effectLoc.y+0.35,z:effectLoc.z});
+    say(player,`Captured ${amount} ${kind} soul${amount===1?"":"s"}.`);
+  }catch(e){console.warn(`[Gravebound] soul reward effects failed after commit: ${e}`);}
+  return true;
 }
 function classifySoul(entity){
   const id=entity.typeId||"";
@@ -2363,7 +2375,7 @@ function applyOfflineNecromancerKillCredits(player){
       // The profile reward and its monotonic acknowledgement are committed in
       // the same dynamic-property write. A failed queue cleanup can never pay
       // an already-committed reward twice on the next spawn.
-      if(!addSoul(player,kind,amount,"owned_undead:offline",null,null,{kind,total}))return applied;
+      if(!addSoul(player,kind,amount,"owned_undead:offline",null,null,{kind,total},true))return applied;
       applied+=amount;
     }
     // Keep a compact high-water mark instead of deleting the queue. If this
