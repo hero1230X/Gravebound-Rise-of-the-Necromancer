@@ -1,7 +1,6 @@
 {
   "format_version": "1.10.0",
   "minecraft:client_entity": {
-    "format_version": "1.10.0",
     "description": {
       "identifier": "gravebound:archlich",
       "materials": {
