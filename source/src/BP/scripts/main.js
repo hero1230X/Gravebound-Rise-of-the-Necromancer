@@ -39,7 +39,7 @@ const SUMMONS = [
  {id:"archlich",name:"Archlich",mana:290,rank:5,ritual:4,souls:{arcane:15,sovereign:5,void:8,ancient:7},desc:"A floating sovereign archmage with four arms and a crown of orbiting soul-crystals. Commands devastating void rites."},
  {id:"ashen_revenant",name:"Ashen Revenant",mana:185,rank:3,ritual:3,souls:{warrior:8,ancient:7,void:3},desc:"The Cinder Bastion. A rare sepulchral guardian that anchors the frontline with an ash ward, hardening allied undead and smothering nearby enemies."},
  {id:"void_revenant",name:"Void Revenant",mana:195,rank:3,ritual:3,souls:{arcane:7,void:8,ancient:4},desc:"The Veilbound Curator. Opens battlefield rifts to reposition allied undead around priority targets and drag hostile formations off balance."},
- {id:"soul_devourer",name:"Soul Devourer",mana:205,rank:4,ritual:4,souls:{arcane:9,ancient:8,void:7},desc:"The Ashen Soulkeeper. Feasts on hostile vitality, restoring itself and empowering nearby allied undead with stolen soul-essence."}
+ {id:"soul_devourer",name:"Soul Devourer",mana:265,rank:5,ritual:4,souls:{beast:10,warrior:8,ancient:8,void:5},desc:"The Ashen Soulkeeper. Feasts on hostile vitality, restoring itself and empowering nearby allied undead with stolen soul-essence."}
 ];
 const UNIQUE = [
  {id:"eclipse_abomination",name:"Eclipse Abomination",mana:360,rank:4,ritual:4,cores:2,hearts:1,souls:{ancient:12,arcane:10,void:14,sovereign:8,refined:2},desc:"A six-limbed fusion beast. Ritual-bound."},
@@ -558,7 +558,7 @@ function classifySoul(entity){
   const id=entity.typeId||"";
   if(id.includes("ender_dragon")||id.includes("wither")||id.includes("warden")||id.includes("elder_guardian")||id.includes("abyssal_colossus")||id.includes("grave_seraph"))return "sovereign";
   if(id.includes("enderman")||id.includes("shulker")||id.includes("phantom")||id.includes("void_revenant")||id.includes("hollow_king")||id.includes("eclipse_abomination"))return "void";
-  if(id.includes("archlich")||id.includes("plague_hierophant")||id.includes("witch")||id.includes("evoker")||id.includes("blaze")||id.includes("ghast")||id.includes("soul_devourer")||id.includes("grave_arcanist")||id.includes("soulweaver"))return "arcane";
+  if(id.includes("archlich")||id.includes("plague_hierophant")||id.includes("witch")||id.includes("evoker")||id.includes("blaze")||id.includes("ghast")||id.includes("grave_arcanist")||id.includes("soulweaver"))return "arcane";
   if(id.includes("ancient")||id.includes("guardian")||id.includes("ravager")||id.includes("golem")||id.includes("ashen_revenant")||id.includes("soul_colossus"))return "ancient";
   if(id.includes("skeleton")||id.includes("zombie")||id.includes("pillager")||id.includes("vindicator")||id.includes("crypt_king")||id.includes("grave_knight")||id.includes("death_knight")||id.includes("bone_archer")||id.includes("skeletal_thrall")||id.includes("soul_reaver")||id.includes("crypt_chariot"))return "warrior";
   if(id.includes("crypt_stalker")||id.includes("dread_cavalier")||id.includes("grave_lancer")||id.startsWith("minecraft:")&&["cow","pig","sheep","wolf","fox","rabbit","horse","goat","camel","llama","bee","spider","creeper"].some(x=>id.includes(x)))return "beast";
@@ -660,7 +660,7 @@ function addOwnerData(e,player,key,kind,temporary,boss,imprint){
 function spawnUnit(player,id,opts={}){
   const p=getProfile(player);const def=[...SUMMONS,...UNIQUE,...BOSSES].find(x=>x.id===id);if(!def)return false;
   const temp=!!opts.temp,boss=!!opts.boss;
-  if(EXOTIC_SUMMONS.has(id)&&!(p.exoticDiscoveries||[]).includes(id)){const encounter=id==="void_revenant"?"the Veilbound Reliquary Curator":id==="soul_devourer"?"the Ashen Sepulchre Ashen Soulkeeper":"the Ashen Sepulchre warden";say(player,def.name+" knowledge is sealed. Defeat "+encounter+" with your own strength or your owned legion to learn its binding.");return false;}
+  if(EXOTIC_SUMMONS.has(id)&&!(p.exoticDiscoveries||[]).includes(id)){const encounter=id==="void_revenant"?"the Veilbound Reliquary Curator":id==="soul_devourer"?"the Ashen Soulkeeper at the Ashen Sepulchre":"the Ashen Sepulchre warden";say(player,def.name+" knowledge is sealed. Defeat "+encounter+" with your own strength or your owned legion to learn its binding.");return false;}
   if(temp&&EXOTIC_SUMMONS.has(id)){say(player,"Exotic encounter undead cannot be called as temporary reinforcements.");return false;}
   if(def.rank>p.rank){say(player,`Requires ${RANKS[def.rank].name} rank.`);return false;}
   if(def.ritual>p.ritualTier){say(player,`Requires Ritual Tier ${def.ritual}. Upgrade the Soul Altar.`);return false;}
@@ -2499,7 +2499,7 @@ function legionCombatRole(entity){
   if(id==="plague_hierophant"||id==="archlich")return "hexer";
   if(id==="grave_seraph")return "support";
   if(["wraith","crypt_stalker","void_revenant"].includes(id))return "skirmisher";
-  if(["ashen_revenant","eclipse_abomination","hollow_king","abyssal_colossus","soul_devourer"].includes(id))return "hexer";
+  if(["ashen_revenant","eclipse_abomination","hollow_king","abyssal_colossus"].includes(id))return "hexer";
   return "vanguard";
 }
 function legionHealthRatio(entity){
