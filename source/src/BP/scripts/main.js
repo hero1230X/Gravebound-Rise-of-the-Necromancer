@@ -22,12 +22,12 @@ const TRAITS = {
 };
 const QUALITY = {raw:["Faint",1],beast:["Common",2],warrior:["Common",2],arcane:["Uncommon",3],void:["Rare",4],ancient:["Epic",4],sovereign:["Legendary",5],refined:["Refined",4]};
 const SUMMONS = [
- {id:"skeletal_thrall",name:"Skeletal Thrall",mana:32,rank:0,ritual:1,souls:{warrior:2,raw:1},desc:"Fast, dependable frontline infantry."},
+ {id:"skeletal_thrall",name:"Gravebound Warden",mana:32,rank:0,ritual:1,souls:{warrior:2,raw:1},desc:"Fast, dependable frontline infantry."},
  {id:"bone_archer",name:"Bone Archer",mana:42,rank:1,ritual:1,souls:{warrior:1,arcane:2},desc:"Long-range skeletal marksman."},
  {id:"grave_knight",name:"Grave Knight",mana:78,rank:2,ritual:2,souls:{warrior:5,ancient:1},desc:"Armoured shock unit with a heavy cleaver."},
  {id:"wraith",name:"Wraith",mana:74,rank:2,ritual:2,souls:{arcane:4,void:2},desc:"Aerial spectral skirmisher."},
- {id:"crypt_guardian",name:"Crypt Guardian",mana:118,rank:3,ritual:3,souls:{warrior:7,ancient:4},desc:"Armoured quadruped guardian; excels at holding ground."},
- {id:"crypt_stalker",name:"Crypt Stalker",mana:96,rank:2,ritual:2,souls:{beast:5,warrior:3,void:2},desc:"Grimemore pursuit predator. Uses Grave Pounce to surge into prey, rend the target with venom and keep pressure on fleeing enemies."},
+ {id:"crypt_guardian",name:"Tombbound Colossus",mana:118,rank:3,ritual:3,souls:{warrior:7,ancient:4},desc:"Armoured quadruped guardian; excels at holding ground."},
+ {id:"crypt_stalker",name:"Ossuary Hunter",mana:96,rank:2,ritual:2,souls:{beast:5,warrior:3,void:2},desc:"Grimemore pursuit predator. Uses Grave Pounce to surge into prey, rend the target with venom and keep pressure on fleeing enemies."},
  {id:"death_knight",name:"Death Knight",mana:145,rank:3,ritual:3,souls:{warrior:10,ancient:5,void:2},desc:"Executioner with a signature reaping strike."},
  {id:"soul_colossus",name:"Soul Colossus",mana:225,rank:4,ritual:4,souls:{ancient:10,void:7,sovereign:3},desc:"Four-armed siege monolith with a ground-shattering pulse."},
  {id:"dread_cavalier",name:"Dread Cavalier",mana:110,rank:2,ritual:2,souls:{warrior:5,beast:4,ancient:2},desc:"Armoured shock cavalry. A barded warhorse and revenant rider break the enemy line with a crushing lance charge."},
@@ -1641,7 +1641,7 @@ Every summon has requirements. The menu displays its mana cost, required souls, 
 Your current rank, mana and Ritual Tier are shown in the Grimoire. If a unit is not listed, you have not met its unlock requirements yet.
 
 §7First available rite§r
-The Skeletal Thrall is the first standard summon. It requires 32 mana, Warrior Souls ×2 and Raw Soul ×1, with Rank Initiate and Ritual Tier 1.`},
+The Gravebound Warden is the first standard summon. It requires 32 mana, Warrior Souls ×2 and Raw Soul ×1, with Rank Initiate and Ritual Tier 1.`},
   {id:"souls",title:"III. Souls & the Ledger",icon:"textures/items/sovereign_soul",body:`§5SOULS & THE LEDGER§r
 
 Your Soul Lantern opens the Soul Vault & Ledger. It displays your persistent reserves and recorded soul imprints. The Grimoire also contains the same vault.
