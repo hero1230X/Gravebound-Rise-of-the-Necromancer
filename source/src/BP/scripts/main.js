@@ -2896,8 +2896,9 @@ world.afterEvents.entityDie.subscribe(event=>{
     const killer=resolveDamageSourceEntity(event.damageSource?.damagingEntity,event.damageSource?.damagingProjectile);recordUnitKill(killer,dead);recordExoticEncounterDiscovery(dead,killer);
     const huntOwner=String(dead.getDynamicProperty("gravebound:hunt_owner")||"");
     const huntUntil=Number(dead.getDynamicProperty("gravebound:hunt_prey_until")||0),huntSnapshot=HUNT_DROP_SNAPSHOTS.get(String(dead.id));
+    const killerOwner=String(killer?.getDynamicProperty?.("gravebound:owner")||"");
     HUNT_DROP_SNAPSHOTS.delete(String(dead.id));
-    if(huntOwner&&huntUntil>world.getAbsoluteTime()&&dead.hasTag("gb_hunt_prey")&&killer?.hasTag?.("gb_hunting_member")&&huntSnapshot){
+    if(huntOwner&&killerOwner===huntOwner&&huntUntil>world.getAbsoluteTime()&&dead.hasTag("gb_hunt_prey")&&killer?.hasTag?.("gb_hunting_member")&&huntSnapshot){
       const dim=dead.dimension,loc={x:dead.location.x,y:dead.location.y,z:dead.location.z};
       system.runTimeout(()=>depositHuntDrops(dim,loc,huntOwner,huntSnapshot),6);
     }
