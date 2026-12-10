@@ -218,6 +218,11 @@ function getProfile(player){
   return p;
 }
 function saveProfile(player,p){ try { while(p.soulRecords.length>120)p.soulRecords.shift();if(!Array.isArray(p.unitChronicle))p.unitChronicle=[];p.unitChronicle=p.unitChronicle.slice(-30);if(!Array.isArray(p.unitEvolutionChronicle))p.unitEvolutionChronicle=[];p.unitEvolutionChronicle=p.unitEvolutionChronicle.slice(-40);player.setDynamicProperty(PROFILE_KEY,JSON.stringify(p));return true; } catch(e){console.warn(`[Gravebound] profile save error: ${e}`);return false;} }
+function snapshotProfileState(profile){return JSON.parse(JSON.stringify(profile));}
+function restoreProfileState(profile,snapshot){
+  for(const key of Object.keys(profile))delete profile[key];
+  Object.assign(profile,snapshot);
+}
 function safeTag(s){return String(s).replace(/[^A-Za-z0-9_]/g,"_").slice(0,45);}
 function ownerTag(player){return OWNER_PREFIX+safeTag(player.id);}
 function unitTag(key){return "gb_unit_"+key;}
@@ -718,7 +723,9 @@ function addOwnerData(e,player,key,kind,temporary,boss,imprint){
   if(!syncOwnedUnitFollowBehavior(e,player,"follow"))throw new Error("Could not bind the undead to its summoner for follow navigation.");
 }
 function spawnUnit(player,id,opts={}){
-  const p=getProfile(player);const def=[...SUMMONS,...UNIQUE,...BOSSES].find(x=>x.id===id);if(!def)return false;
+  const p=getProfile(player);let profileBefore;
+  try{profileBefore=snapshotProfileState(p);}catch{say(player,"The Soul Ledger could not be read safely. Summoning was cancelled.");return false;}
+  const def=[...SUMMONS,...UNIQUE,...BOSSES].find(x=>x.id===id);if(!def)return false;
   const temp=!!opts.temp,boss=!!opts.boss;
   if(EXOTIC_SUMMONS.has(id)&&!(p.exoticDiscoveries||[]).includes(id)){const encounter=id==="void_revenant"?"the Veilbound Reliquary Curator":id==="soul_devourer"?"the Ashen Soulkeeper at the Soulfall Site":"the Ashen Sepulchre warden";say(player,def.name+" knowledge is sealed. Defeat "+encounter+" with your own strength or your owned legion to learn its binding.");return false;}
   if(temp&&EXOTIC_SUMMONS.has(id)){say(player,"Exotic encounter undead cannot be called as temporary reinforcements.");return false;}
@@ -755,7 +762,13 @@ function spawnUnit(player,id,opts={}){
     ringFX(player.dimension,pos,opts.ritual?3.0:1.8,opts.ritual?18:12);burstFX(player.dimension,pos,opts.ritual?3:2);soundFX(player.dimension,opts.ritual?"ritual_bind":"spell_impact",pos,opts.ritual?1:0.7,opts.ritual?0.72:1.0);
     say(player,`${def.name} bound. ${temp?`Temporary reinforcement: ${temps+1}/4.`:boss?"Ritual boss bound.":`Legion strength: ${regular+1}/20.`}`);
     return true;
-  }catch(err){try{e?.remove();}catch{}if(requiredCores)give(player,"gravebound:soul_core",requiredCores);if(requiredHearts)give(player,"gravebound:eclipse_heart",requiredHearts);refund(p,tx);saveProfile(player,p);say(player,`Summoning failed and its cost was refunded: ${String(err).slice(0,120)}`);return false;}
+  }catch(err){
+    try{e?.remove();}catch{}
+    if(requiredCores)give(player,"gravebound:soul_core",requiredCores);
+    if(requiredHearts)give(player,"gravebound:eclipse_heart",requiredHearts);
+    restoreProfileState(p,profileBefore);saveProfile(player,p);
+    say(player,`Summoning failed and its cost was refunded: ${String(err).slice(0,120)}`);return false;
+  }
 }
 function applyImprint(e,imprint,p){
   // Imprint effects use a long lease and are refreshed while the bound entity is loaded.
@@ -1042,7 +1055,8 @@ function assignAscensionPath(player,e,pathId){
   }catch(err){try{e.setDynamicProperty("gravebound:ascension_path",undefined);e.setDynamicProperty("gravebound:imprint",prior);}catch{}say(player,`Doctrine assignment failed: ${String(err).slice(0,100)}`);}
 }
 function evolveUnit(player,e,chosenPathId=null){
-  const p=getProfile(player);
+  const p=getProfile(player);let profileBefore;
+  try{profileBefore=snapshotProfileState(p);}catch{say(player,"The Soul Ledger could not be read safely. Evolution was cancelled.");return false;}
   try{if(!e||!e.isValid)throw new Error("The selected undead is no longer loaded.");}catch(err){say(player,String(err).slice(0,100));return;}
   if(e.getDynamicProperty("gravebound:owner")!==player.id){say(player,"That undead is not bound to your legion.");return;}
   if(e.hasTag("gb_temporary")||e.hasTag("gb_boss")){say(player,"Temporary reinforcements and ritual bosses cannot be evolved through the Legion Forge.");return;}
@@ -1071,13 +1085,16 @@ function evolveUnit(player,e,chosenPathId=null){
     if(next>=2)applyDoctrineAppearance(e,String(e.getDynamicProperty("gravebound:ascension_path")||""),next);
     const rec=p.units.find(x=>x.key===e.getDynamicProperty("gravebound:unit_key"));if(rec){rec.rank=next;if(next===2)rec.ascensionPath=chosenPath.id;rec.mutations=combined.mutations||[];}
     const awakened=recordSoulMutations(p,e,combined.mutations,prior);
-    saveProfile(player,p);ringFX(e.dimension,e.location,2.3+next*0.35,14+next*2);burstFX(e.dimension,e.location,3);soundFX(e.dimension,"ritual_bind",e.location,1,0.78-next*0.06);playMutationAwakening(e,awakened);if(next>=2)playDoctrineAwakening(e,String(e.getDynamicProperty("gravebound:ascension_path")||""),next);
+    if(!saveProfile(player,p))throw new Error("The Soul Ledger could not save this ascension.");
+    ringFX(e.dimension,e.location,2.3+next*0.35,14+next*2);burstFX(e.dimension,e.location,3);soundFX(e.dimension,"ritual_bind",e.location,1,0.78-next*0.06);playMutationAwakening(e,awakened);if(next>=2)playDoctrineAwakening(e,String(e.getDynamicProperty("gravebound:ascension_path")||""),next);
     const names=["Base","Elite","Champion","Legendary"];const doctrine=next>=2?` Doctrine: ${ASCENSION_PATHS.find(x=>x.id===String(e.getDynamicProperty("gravebound:ascension_path")))?.name||"Unbound"}.`:"";
     const mutationText=awakened.length?` New soul mutation: ${mutationNames(awakened).join(", ")}.`:"";
     say(player,`${e.typeId.split(":").pop()} evolved to ${names[next]}. Its soul imprint was reforged from the sacrificed traits.${doctrine}${mutationText}`);
   }catch(err){
     try{e.setDynamicProperty("gravebound:imprint",oldImprint);e.setDynamicProperty("gravebound:rank",old);if(oldPath===undefined)e.setDynamicProperty("gravebound:ascension_path",undefined);else e.setDynamicProperty("gravebound:ascension_path",oldPath);}catch{}
-    refund(p,tx);saveProfile(player,p);say(player,`Evolution failed; resources refunded. ${String(err).slice(0,100)}`);
+    try{applyImprint(e,JSON.parse(oldImprint||"{}"),p);}catch{}
+    restoreProfileState(p,profileBefore);saveProfile(player,p);
+    say(player,`Evolution failed; resources refunded. ${String(err).slice(0,100)}`);
   }
 }
 function evolveNearest(player){
@@ -1950,7 +1967,8 @@ function openResonanceReview(player,path,e){
 }
 function forgeResonance(player,path,e){
   if(!path)return;
-  const p=getProfile(player);
+  const p=getProfile(player);let profileBefore;
+  try{profileBefore=snapshotProfileState(p);}catch{say(player,"The Soul Ledger could not be read safely. Soul Resonance was cancelled.");return false;}
   if(p.rank<path.rank){say(player,`${path.name} requires ${RANKS[path.rank].name} rank.`);return;}
   if(p.ritualTier<path.ritual){say(player,`${path.name} requires Ritual Tier ${path.ritual}.`);return;}
   const crucible=findNearbyBlock(player,"gravebound:soul_crucible",6);
@@ -1971,7 +1989,7 @@ function forgeResonance(player,path,e){
     const quality=potential>=4.7?"Legendary":potential>=4?"Epic":potential>=3?"Rare":"Common";
     const fused={...inherited,quality,potential,traits,resonance:path.id};
     e.setDynamicProperty("gravebound:imprint",JSON.stringify(fused));e.setDynamicProperty("gravebound:resonance",path.id);
-    applyImprint(e,fused,p);const rec=p.units.find(x=>x.key===e.getDynamicProperty("gravebound:unit_key"));if(rec)rec.mutations=fused.mutations||[];const awakened=recordSoulMutations(p,e,fused.mutations,prior);playMutationAwakening(e,awakened);saveProfile(player,p);
+    applyImprint(e,fused,p);const rec=p.units.find(x=>x.key===e.getDynamicProperty("gravebound:unit_key"));if(rec)rec.mutations=fused.mutations||[];const awakened=recordSoulMutations(p,e,fused.mutations,prior);playMutationAwakening(e,awakened);if(!saveProfile(player,p))throw new Error("The Soul Ledger could not save this resonance.");
     const pos=e.location;ringFX(e.dimension,pos,2.6,20);ringFX(e.dimension,pos,1.6,12);burstFX(e.dimension,{x:pos.x,y:pos.y+0.8,z:pos.z},3);
     const fx=path.id==="feral"?"wraith_flame":path.id==="bastion"?"bone_shard":path.id==="arcanist"?"soul_arc":"void_rift";
     particle(e.dimension,fx,{x:pos.x,y:pos.y+1.1,z:pos.z});particle(e.dimension,"lich_crown",{x:pos.x,y:pos.y+2,z:pos.z});
@@ -1980,7 +1998,9 @@ function forgeResonance(player,path,e){
     say(player,`${e.typeId.split(":").pop()} awakened with ${path.name}. Its fused imprint is permanent.${mutationText}`);
   }catch(err){
     try{e.setDynamicProperty("gravebound:imprint",previousImprint);e.setDynamicProperty("gravebound:resonance",previousResonance);}catch{}
-    refund(p,tx);saveProfile(player,p);say(player,`Soul fusion failed; resources were refunded. ${String(err).slice(0,100)}`);
+    try{applyImprint(e,JSON.parse(previousImprint||"{}"),p);}catch{}
+    restoreProfileState(p,profileBefore);saveProfile(player,p);
+    say(player,`Soul fusion failed; resources were refunded. ${String(err).slice(0,100)}`);
   }
 }
 function openSchools(player){
@@ -2340,12 +2360,19 @@ function applyOfflineRosterRemovals(player,p){
   }catch(e){console.warn(`[Gravebound] offline roster cleanup failed: ${e}`);}
 }
 function openLichdom(player){
-  const p=getProfile(player);if(p.lichdom){say(player,"You have already attained Lichdom. Your phylactery is bound.");return;}
+  const p=getProfile(player);let profileBefore;
+  try{profileBefore=snapshotProfileState(p);}catch{say(player,"The Soul Ledger could not be read safely. Lichdom was cancelled.");return false;}
+  if(p.lichdom){say(player,"You have already attained Lichdom. Your phylactery is bound.");return;}
   if(p.xp<5000||p.rank<5){say(player,`Lichdom requires at least ${RANKS[5].name} and 5,000 XP. Current XP: ${p.xp}.`);return;}
   if(countItem(player,"gravebound:lich_crown")<1){say(player,"Lichdom requires the Crown of the Undying, forged from an Eclipse Heart and Soul Core at a crafting table.");return;}
   const tx=transaction(p,500,{sovereign:12,void:16,ancient:12,refined:4});if(tx.error){say(player,tx.error);return;}
   if(!takeItem(player,"gravebound:lich_crown",1)){refund(p,tx);saveProfile(player,p);say(player,"The Crown could not be secured; all soul costs were refunded.");return;}
-  p.lichdom=true;p.rank=6;p.maxMana=RANKS[6].mana+p.schools.soulweaving*22;p.mana=p.maxMana;saveProfile(player,p);
+  p.lichdom=true;p.rank=6;p.maxMana=RANKS[6].mana+p.schools.soulweaving*22;p.mana=p.maxMana;
+  if(!saveProfile(player,p)){
+    restoreProfileState(p,profileBefore);give(player,"gravebound:lich_crown",1);saveProfile(player,p);
+    say(player,"Lichdom was cancelled because the Soul Ledger could not save. The Crown and all soul costs were restored.");
+    return false;
+  }
   player.addEffect("resistance",2400,{amplifier:0,showParticles:false});player.addEffect("night_vision",2400,{amplifier:0,showParticles:false});
   player.setDynamicProperty("gravebound:lich_aura_refresh_at",world.getAbsoluteTime()+1200);
   say(player,"§dLichdom achieved. Your phylactery now anchors a permanent necromantic ward.");
