@@ -259,3 +259,13 @@ def test_release_gate_rejects_stale_startup_version_banner():
     files[path] = source.encode("utf-8")
     with pytest.raises(GateError, match="STARTUP VERSION BANNER MISMATCH"):
         audit_source_files(files, (2, 42, 29))
+
+
+def test_current_pack_has_no_unsupported_variant_queries_or_empty_animations():
+    files = source_files()
+    for path, raw in files.items():
+        if path.startswith("Gravebound_RP/entity/") and path.endswith(".entity.json"):
+            assert b"query.is_variant" not in raw, path
+    animations = json.loads(files["Gravebound_RP/animations/gravebound.animation.json"])
+    empty = [name for name, body in animations["animations"].items() if not body.get("bones")]
+    assert not empty, f"Animations have no bone tracks: {empty}"
