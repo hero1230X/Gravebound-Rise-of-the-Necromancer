@@ -77,3 +77,39 @@ def test_hunting_drop_deposit_saves_ledger_before_removing_physical_drops():
     assert body.index("if(!saveProfile(player,p)){") < body.index("entry.item.remove()")
     assert body.index("if(!saveProfile(player,p)){") < body.index("entry.stack.amount=")
     assert "The hunting drops were left on the ground." in body
+
+
+def test_school_mastery_spends_points_only_after_a_successful_profile_commit():
+    source = (ROOT / "src/BP/scripts/main.js").read_text(encoding="utf-8")
+    body = _function_body(source, "function openSchools(", "function openRitualUpgradeReview(")
+    assert "snapshotProfileState(q)" in body
+    assert body.index("q.schoolPoints--;") < body.index("if(!saveProfile(player,q))")
+    assert body.index("if(!saveProfile(player,q))") < body.index("say(player,`${SCHOOLS[key]} mastery is now")
+    assert "restoreProfileState(q,profileBefore)" in body
+
+
+def test_hunting_preys_are_snapshotted_before_owner_marking_and_cache_is_bounded():
+    source = (ROOT / "src/BP/scripts/main.js").read_text(encoding="utf-8")
+    update = _function_body(source, "function updateHuntingSquads(){", "function snapshotHuntDrops(")
+    assert update.index("snapshotHuntDrops(target)") < update.index('target.setDynamicProperty("gravebound:hunt_owner"')
+    snapshot = _function_body(source, "function snapshotHuntDrops(", "function depositHuntDrops(")
+    assert "HUNT_DROP_SNAPSHOTS.size>256" in snapshot
+    assert "return true;" in snapshot and "return false;" in snapshot
+
+
+def test_hunting_kill_loot_requires_a_fresh_owner_mark_and_predeath_snapshot():
+    source = (ROOT / "src/BP/scripts/main.js").read_text(encoding="utf-8")
+    death = _function_body(source, "world.afterEvents.entityDie.subscribe(event=>{", "function focusUntilProperty(")
+    assert "huntUntil>world.getAbsoluteTime()" in death
+    assert 'dead.hasTag("gb_hunt_prey")' in death
+    assert "&&huntSnapshot" in death
+
+
+def test_hunting_drop_cleanup_failure_rolls_back_the_unremoved_loot_credit():
+    source = (ROOT / "src/BP/scripts/main.js").read_text(encoding="utf-8")
+    body = _function_body(source, "function depositHuntDrops(", "function openCommands(")
+    assert body.index("if(!saveProfile(player,p)){") < body.index("entry.item.remove()")
+    assert "if(entry.item.isValid)throw new Error(" in body
+    assert "const cleanupFailed=[];" in body
+    assert "stored.count=Math.max(0,Number(stored.count)||0)-failed.accepted;" in body
+    assert "if(!saveProfile(player,p))console.warn" in body
