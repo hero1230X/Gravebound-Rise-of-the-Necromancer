@@ -15588,9 +15588,18 @@
       "animation_length": 0.96,
       "bones": {},
       "particle_effects": {
-        "0.0": {"effect": "grave_seraph_champion_mote", "locator": "seraph_core"},
-        "0.32": {"effect": "grave_seraph_champion_mote", "locator": "seraph_halo"},
-        "0.64": {"effect": "grave_seraph_champion_mote", "locator": "seraph_core"}
+        "0.0": {
+          "effect": "grave_seraph_champion_mote",
+          "locator": "seraph_core"
+        },
+        "0.32": {
+          "effect": "grave_seraph_champion_mote",
+          "locator": "seraph_halo"
+        },
+        "0.64": {
+          "effect": "grave_seraph_champion_mote",
+          "locator": "seraph_core"
+        }
       }
     },
     "animation.gravebound.grave_seraph.legendary_celestial": {
@@ -15598,10 +15607,64 @@
       "animation_length": 0.8,
       "bones": {},
       "particle_effects": {
-        "0.0": {"effect": "grave_seraph_legendary_halo", "locator": "seraph_halo"},
-        "0.2": {"effect": "grave_seraph_legendary_halo", "locator": "seraph_core"},
-        "0.4": {"effect": "grave_seraph_legendary_halo", "locator": "seraph_wing_left"},
-        "0.6": {"effect": "grave_seraph_legendary_halo", "locator": "seraph_wing_right"}
+        "0.0": {
+          "effect": "grave_seraph_legendary_halo",
+          "locator": "seraph_halo"
+        },
+        "0.2": {
+          "effect": "grave_seraph_legendary_halo",
+          "locator": "seraph_core"
+        },
+        "0.4": {
+          "effect": "grave_seraph_legendary_halo",
+          "locator": "seraph_wing_left"
+        },
+        "0.6": {
+          "effect": "grave_seraph_legendary_halo",
+          "locator": "seraph_wing_right"
+        }
+      }
+    },
+    "animation.gravebound.crypt_king.champion_aura": {
+      "loop": true,
+      "animation_length": 1,
+      "bones": {},
+      "particle_effects": {
+        "0.0": {
+          "effect": "crypt_king_champion_soul",
+          "locator": "crypt_king_core"
+        },
+        "0.35": {
+          "effect": "crypt_king_champion_soul",
+          "locator": "crypt_king_crown"
+        },
+        "0.7": {
+          "effect": "crypt_king_champion_soul",
+          "locator": "crypt_king_core"
+        }
+      }
+    },
+    "animation.gravebound.crypt_king.legendary_crown": {
+      "loop": true,
+      "animation_length": 1.2,
+      "bones": {},
+      "particle_effects": {
+        "0.0": {
+          "effect": "crypt_king_legendary_crown",
+          "locator": "crypt_king_crown"
+        },
+        "0.3": {
+          "effect": "crypt_king_legendary_crown",
+          "locator": "crypt_king_pillar_left"
+        },
+        "0.6": {
+          "effect": "crypt_king_legendary_crown",
+          "locator": "crypt_king_core"
+        },
+        "0.9": {
+          "effect": "crypt_king_legendary_crown",
+          "locator": "crypt_king_pillar_right"
+        }
       }
     }
   }
