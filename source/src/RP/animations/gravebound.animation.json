@@ -12984,18 +12984,9 @@
       "animation_length": 1.2,
       "bones": {},
       "particle_effects": {
-        "0.0": {
-          "effect": "dread_cavalier_champion_mote",
-          "locator": "dread_cavalier_lance_tip"
-        },
-        "0.4": {
-          "effect": "dread_cavalier_champion_mote",
-          "locator": "dread_cavalier_lance_tip"
-        },
-        "0.8": {
-          "effect": "dread_cavalier_champion_mote",
-          "locator": "dread_cavalier_lance_tip"
-        }
+        "0.0": { "effect": "dread_cavalier_champion_mote", "locator": "dread_cavalier_lance_tip" },
+        "0.4": { "effect": "dread_cavalier_champion_mote", "locator": "dread_cavalier_lance_tip" },
+        "0.8": { "effect": "dread_cavalier_champion_mote", "locator": "dread_cavalier_lance_tip" }
       }
     },
     "animation.gravebound.dread_cavalier.legendary_aura": {
@@ -13003,18 +12994,9 @@
       "animation_length": 1.2,
       "bones": {},
       "particle_effects": {
-        "0.0": {
-          "effect": "dread_cavalier_legendary_wake",
-          "locator": "dread_cavalier_mount_wake"
-        },
-        "0.4": {
-          "effect": "dread_cavalier_legendary_wake",
-          "locator": "dread_cavalier_mount_wake"
-        },
-        "0.8": {
-          "effect": "dread_cavalier_legendary_wake",
-          "locator": "dread_cavalier_mount_wake"
-        }
+        "0.0": { "effect": "dread_cavalier_legendary_wake", "locator": "dread_cavalier_mount_wake" },
+        "0.4": { "effect": "dread_cavalier_legendary_wake", "locator": "dread_cavalier_mount_wake" },
+        "0.8": { "effect": "dread_cavalier_legendary_wake", "locator": "dread_cavalier_mount_wake" }
       }
     },
     "animation.gravebound.grave_lancer.champion_spark": {
@@ -13022,18 +13004,9 @@
       "animation_length": 0.96,
       "bones": {},
       "particle_effects": {
-        "0.0": {
-          "effect": "grave_lancer_champion_spark",
-          "locator": "grave_lancer_lance_tip"
-        },
-        "0.32": {
-          "effect": "grave_lancer_champion_spark",
-          "locator": "grave_lancer_lance_tip"
-        },
-        "0.64": {
-          "effect": "grave_lancer_champion_spark",
-          "locator": "grave_lancer_lance_tip"
-        }
+        "0.0": { "effect": "grave_lancer_champion_spark", "locator": "grave_lancer_lance_tip" },
+        "0.32": { "effect": "grave_lancer_champion_spark", "locator": "grave_lancer_lance_tip" },
+        "0.64": { "effect": "grave_lancer_champion_spark", "locator": "grave_lancer_lance_tip" }
       }
     },
     "animation.gravebound.grave_lancer.legendary_wake": {
@@ -13041,14 +13014,8 @@
       "animation_length": 0.8,
       "bones": {},
       "particle_effects": {
-        "0.0": {
-          "effect": "grave_lancer_legendary_wake",
-          "locator": "grave_lancer_mount_wake"
-        },
-        "0.4": {
-          "effect": "grave_lancer_legendary_wake",
-          "locator": "grave_lancer_mount_wake"
-        }
+        "0.0": { "effect": "grave_lancer_legendary_wake", "locator": "grave_lancer_mount_wake" },
+        "0.4": { "effect": "grave_lancer_legendary_wake", "locator": "grave_lancer_mount_wake" }
       }
     },
     "animation.gravebound.grave_lancer.idle": {
@@ -15306,45 +15273,24 @@
           }
         }
       }
-    },
-    "animation.gravebound.grave_arcanist.champion_mote": {
+    }
+    ,"animation.gravebound.grave_arcanist.champion_mote": {
       "loop": true,
       "animation_length": 1.2,
       "particle_effects": {
-        "0.1": {
-          "effect": "grave_arcanist_champion_mote",
-          "locator": "grave_arcanist_core"
-        },
-        "0.55": {
-          "effect": "grave_arcanist_champion_mote",
-          "locator": "grave_arcanist_core"
-        },
-        "1.0": {
-          "effect": "grave_arcanist_champion_mote",
-          "locator": "grave_arcanist_core"
-        }
+        "0.1": { "effect": "grave_arcanist_champion_mote", "locator": "grave_arcanist_core" },
+        "0.55": { "effect": "grave_arcanist_champion_mote", "locator": "grave_arcanist_core" },
+        "1.0": { "effect": "grave_arcanist_champion_mote", "locator": "grave_arcanist_core" }
       }
     },
     "animation.gravebound.grave_arcanist.legendary_sigil": {
       "loop": true,
       "animation_length": 1.6,
       "particle_effects": {
-        "0.1": {
-          "effect": "grave_arcanist_legendary_sigil",
-          "locator": "grave_arcanist_sigil"
-        },
-        "0.5": {
-          "effect": "grave_arcanist_legendary_sigil",
-          "locator": "grave_arcanist_sigil"
-        },
-        "0.9": {
-          "effect": "grave_arcanist_legendary_sigil",
-          "locator": "grave_arcanist_sigil"
-        },
-        "1.3": {
-          "effect": "grave_arcanist_legendary_sigil",
-          "locator": "grave_arcanist_sigil"
-        }
+        "0.1": { "effect": "grave_arcanist_legendary_sigil", "locator": "grave_arcanist_sigil" },
+        "0.5": { "effect": "grave_arcanist_legendary_sigil", "locator": "grave_arcanist_sigil" },
+        "0.9": { "effect": "grave_arcanist_legendary_sigil", "locator": "grave_arcanist_sigil" },
+        "1.3": { "effect": "grave_arcanist_legendary_sigil", "locator": "grave_arcanist_sigil" }
       }
     }
   }
