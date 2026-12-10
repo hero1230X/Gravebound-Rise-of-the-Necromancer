@@ -51,10 +51,12 @@ jobs:
         run: python source/tools/prepare_v2_42_28.py --root source
       - name: Prepare v2.42.29 Wraith Soul Executioner redesign
         run: python source/tools/prepare_v2_42_29.py --root source
+      - name: Prepare v2.42.30 runtime and transaction safety release
+        run: python source/tools/prepare_v2_42_30.py --root source
       - name: Optimize resource textures for Bedrock memory budgets
         run: python source/tools/optimize_resource_textures.py --rp source/src/RP
       - name: Fail-closed source compatibility and integrity gate
-        run: python source/tools/release_gate.py --root source --version 2.42.29
+        run: python source/tools/release_gate.py --root source --version 2.42.30
       - name: Validate JavaScript and full source test suite
         working-directory: source
         run: |
@@ -73,7 +75,7 @@ jobs:
       - name: Validate final .mcaddon with Mojang Creator Tools
         run: |
           mkdir -p "$RUNNER_TEMP/gravebound-final-unpacked" "$RUNNER_TEMP/gravebound-final-mct/behavior_packs" "$RUNNER_TEMP/gravebound-final-mct/resource_packs"
-          unzip -q source/dist/Gravebound_Rise_of_the_Necromancer_v2.42.29.mcaddon -d "$RUNNER_TEMP/gravebound-final-unpacked"
+          unzip -q source/dist/Gravebound_Rise_of_the_Necromancer_v2.42.30.mcaddon -d "$RUNNER_TEMP/gravebound-final-unpacked"
           cp -a "$RUNNER_TEMP/gravebound-final-unpacked/Gravebound_BP" "$RUNNER_TEMP/gravebound-final-mct/behavior_packs/Gravebound_BP"
           cp -a "$RUNNER_TEMP/gravebound-final-unpacked/Gravebound_RP" "$RUNNER_TEMP/gravebound-final-mct/resource_packs/Gravebound_RP"
           set +e
@@ -94,7 +96,7 @@ jobs:
       - name: Upload installable add-on
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
-          name: Gravebound-v2.42.29-Android-mcaddon
+          name: Gravebound-v2.42.30-Android-mcaddon
           path: source/dist/Gravebound_Rise_of_the_Necromancer_v2.42.29.mcaddon
           if-no-files-found: error
           retention-days: 30
