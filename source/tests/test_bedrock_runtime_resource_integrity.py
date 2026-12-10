@@ -40,4 +40,4 @@ def test_thrall_animation_tracks_match_its_current_geometry_rig():
     for animation_id in client['animations'].values():
         missing=set((animations[animation_id].get('bones') or {}))-available
         assert not missing, (animation_id,sorted(missing))
-    assert {'vertebral_sled','skull_maw','forelimb_left','forelimb_right','hindlimb_left','hindlimb_right'}.issubset(available)
+    assert {'torso','skull','arm_left','arm_right','leg_left','leg_right','cleaver'}.issubset(available)
