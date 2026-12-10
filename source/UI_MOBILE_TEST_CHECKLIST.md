@@ -26,3 +26,10 @@
 - Confirm custom Grimoire title and existing UI override still work.
 - Disable the Resource Pack in a separate test world; verify native forms remain usable.
 - Open vanilla inventory/settings and non-Gravebound forms; confirm no global UI changes.
+
+## Refinement batch acceptance
+- With enough reserves, verify the Soul Refinery offers 1, 5 (when affordable), and maximum affordable batch (capped at 64).
+- Verify each batch review shows exact inputs and projected remaining Raw, Arcane, Mana and Refined Soul balances.
+- Change reserves between opening the picker and confirming; verify the recipe is rechecked and no partial payment occurs.
+- Confirm cancellation leaves every reserve unchanged.
+- Verify a Ritual Chamber tier upgrade always opens its review screen, including when entered from the Ritual Hub.
