@@ -2704,7 +2704,7 @@
             }
           ],
           "parent": "monolith"
-        },
+        ,"locators":{"colossus_crown":{"offset":[0,0,0]}}},
         {
           "name": "upper_arm_l",
           "pivot": [
@@ -5157,7 +5157,7 @@
             }
           ],
           "parent": "monolith"
-        },
+        ,"locators":{"colossus_rune_core":{"offset":[0,0,4]}}},
         {
           "name": "doctrine_grave_sentinel",
           "parent": "monolith",
