@@ -50,3 +50,5 @@ Automated validation covers source tests, JavaScript syntax, resource-pack invar
 ## World crypt-ledger quarantine
 
 - A missing crypt registry still initializes a new world normally. A present but unreadable, malformed, oversized, wrong-version, or duplicate-site registry is quarantined instead of being silently replaced with an empty registry. Crypt generation, key drops, gate unlocks, exotic discoveries, completion rewards, and encounter updates stop while quarantined. Writes are read back and verified; ambiguous persistence failures quarantine further writes to prevent duplicate rewards or lost completion state.
+
+- Crypt gate unlocking now restores the physical gate if the world-ledger commit fails. The key is not refunded after an ambiguous save result, avoiding a possible free key. Crypt keybearer claims are committed before physical key delivery, so a failed registry write cannot create a repeatable key drop.
