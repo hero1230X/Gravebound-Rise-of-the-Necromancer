@@ -52,7 +52,7 @@ def test_owned_and_projectile_kills_credit_owner_and_check_profile_save_result()
     assert "for(const candidate of [source,projectile])" in resolver
     assert "component?.owner?.isValid" in resolver
     assert "const saved=addSoul(" in grant
-    assert "if(!saved)return false;" in grant
+    assert "if(!saved){credit.amount=rewardAmount;return false;}" in grant
     assert "killer?.hasTag?.(\"gb_owned\")" in record
     assert 'killer.getDynamicProperty("gravebound:owner")' in record
     assert "queueOfflineNecromancerKillCredit(ownerId,credit)" in record
@@ -74,7 +74,7 @@ def test_offline_multi_soul_queue_acknowledges_each_saved_kind_before_advancing(
     assert "return true;" in add_soul
     assert 'if(offlineReceipt&&offlineReceipt.kind===kind' in add_soul
     assert 'p.offlineKillCreditAck[kind]=Math.max(0,offlineReceipt.total);' in add_soul
-    assert apply_queue.index('if(!addSoul(player,kind,amount,"owned_undead:offline",null,null,{kind,total}))') < apply_queue.index("world.setDynamicProperty(id,JSON.stringify(profile.offlineKillCreditAck))")
+    assert apply_queue.index('if(!addSoul(player,kind,amount,"owned_undead:offline",null,null,{kind,total},true))') < apply_queue.index("world.setDynamicProperty(id,JSON.stringify(profile.offlineKillCreditAck))")
     assert "const amount=Math.max(0,total-acknowledged);" in apply_queue
     assert "return applied;" in apply_queue
 
