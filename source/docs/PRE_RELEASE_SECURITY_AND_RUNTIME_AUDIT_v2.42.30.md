@@ -34,3 +34,7 @@ Automated validation covers source tests, JavaScript syntax, resource-pack invar
 ## Additional profile integrity control
 
 - A malformed, non-object, or unreadable player profile is quarantined instead of silently replaced with a fresh profile. Profile writes are blocked while quarantined, preserving the original dynamic-property value. An explicit operator reset is the only path that clears quarantine, and the reset is reported as successful only after the new profile is saved.
+
+## Spell transaction boundary
+
+- Spell mana is durably debited before effects, and cooldown persistence is verified before the first effect. If cooldown commit fails, the cast is cancelled and the mana refund is saved before returning. Once world effects begin, later failures do not refund mana or clear the cooldown, because Bedrock damage/effects/teleports cannot be rolled back atomically; this prevents partial-effect free casts.
