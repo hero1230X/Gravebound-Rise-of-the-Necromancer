@@ -31,7 +31,10 @@
             19,
             0
           ],
-          "cubes": []
+          "cubes": [],
+          "locators": {
+            "feast_core": [0, 0, 0]
+          }
         },
         {
           "name": "crown_jaw",
@@ -41,7 +44,10 @@
             -2
           ],
           "parent": "hunger_orb",
-          "cubes": []
+          "cubes": [],
+          "locators": {
+            "feast_crown": [0, 0, 0]
+          }
         },
         {
           "name": "feeding_tendril_1",
@@ -51,7 +57,10 @@
             1
           ],
           "parent": "hunger_orb",
-          "cubes": []
+          "cubes": [],
+          "locators": {
+            "feast_tendril_left": [0, 0, 0]
+          }
         },
         {
           "name": "feeding_tendril_2",
@@ -81,7 +90,10 @@
             5
           ],
           "parent": "hunger_orb",
-          "cubes": []
+          "cubes": [],
+          "locators": {
+            "feast_tendril_right": [0, 0, 0]
+          }
         },
         {
           "name": "feeding_tendril_5",
@@ -705,7 +717,10 @@
             19,
             0
           ],
-          "cubes": []
+          "cubes": [],
+          "locators": {
+            "feast_core": [0, 0, 0]
+          }
         },
         {
           "name": "crown_jaw",
@@ -715,7 +730,10 @@
             -2
           ],
           "parent": "hunger_orb",
-          "cubes": []
+          "cubes": [],
+          "locators": {
+            "feast_crown": [0, 0, 0]
+          }
         },
         {
           "name": "feeding_tendril_1",
@@ -725,7 +743,10 @@
             1
           ],
           "parent": "hunger_orb",
-          "cubes": []
+          "cubes": [],
+          "locators": {
+            "feast_tendril_left": [0, 0, 0]
+          }
         },
         {
           "name": "feeding_tendril_2",
@@ -755,7 +776,10 @@
             5
           ],
           "parent": "hunger_orb",
-          "cubes": []
+          "cubes": [],
+          "locators": {
+            "feast_tendril_right": [0, 0, 0]
+          }
         },
         {
           "name": "feeding_tendril_5",
@@ -1433,7 +1457,10 @@
             19,
             0
           ],
-          "cubes": []
+          "cubes": [],
+          "locators": {
+            "feast_core": [0, 0, 0]
+          }
         },
         {
           "name": "crown_jaw",
@@ -1443,7 +1470,10 @@
             -2
           ],
           "parent": "hunger_orb",
-          "cubes": []
+          "cubes": [],
+          "locators": {
+            "feast_crown": [0, 0, 0]
+          }
         },
         {
           "name": "feeding_tendril_1",
@@ -1453,7 +1483,10 @@
             1
           ],
           "parent": "hunger_orb",
-          "cubes": []
+          "cubes": [],
+          "locators": {
+            "feast_tendril_left": [0, 0, 0]
+          }
         },
         {
           "name": "feeding_tendril_2",
@@ -1483,7 +1516,10 @@
             5
           ],
           "parent": "hunger_orb",
-          "cubes": []
+          "cubes": [],
+          "locators": {
+            "feast_tendril_right": [0, 0, 0]
+          }
         },
         {
           "name": "feeding_tendril_5",
@@ -2246,7 +2282,10 @@
             19,
             0
           ],
-          "cubes": []
+          "cubes": [],
+          "locators": {
+            "feast_core": [0, 0, 0]
+          }
         },
         {
           "name": "crown_jaw",
@@ -2256,7 +2295,10 @@
             -2
           ],
           "parent": "hunger_orb",
-          "cubes": []
+          "cubes": [],
+          "locators": {
+            "feast_crown": [0, 0, 0]
+          }
         },
         {
           "name": "feeding_tendril_1",
@@ -2266,7 +2308,10 @@
             1
           ],
           "parent": "hunger_orb",
-          "cubes": []
+          "cubes": [],
+          "locators": {
+            "feast_tendril_left": [0, 0, 0]
+          }
         },
         {
           "name": "feeding_tendril_2",
@@ -2296,7 +2341,10 @@
             5
           ],
           "parent": "hunger_orb",
-          "cubes": []
+          "cubes": [],
+          "locators": {
+            "feast_tendril_right": [0, 0, 0]
+          }
         },
         {
           "name": "feeding_tendril_5",
@@ -2974,7 +3022,10 @@
             19,
             0
           ],
-          "cubes": []
+          "cubes": [],
+          "locators": {
+            "feast_core": [0, 0, 0]
+          }
         },
         {
           "name": "crown_jaw",
@@ -2984,7 +3035,10 @@
             -2
           ],
           "parent": "hunger_orb",
-          "cubes": []
+          "cubes": [],
+          "locators": {
+            "feast_crown": [0, 0, 0]
+          }
         },
         {
           "name": "feeding_tendril_1",
@@ -2994,7 +3048,10 @@
             1
           ],
           "parent": "hunger_orb",
-          "cubes": []
+          "cubes": [],
+          "locators": {
+            "feast_tendril_left": [0, 0, 0]
+          }
         },
         {
           "name": "feeding_tendril_2",
@@ -3024,7 +3081,10 @@
             5
           ],
           "parent": "hunger_orb",
-          "cubes": []
+          "cubes": [],
+          "locators": {
+            "feast_tendril_right": [0, 0, 0]
+          }
         },
         {
           "name": "feeding_tendril_5",
@@ -3787,7 +3847,10 @@
             19,
             0
           ],
-          "cubes": []
+          "cubes": [],
+          "locators": {
+            "feast_core": [0, 0, 0]
+          }
         },
         {
           "name": "crown_jaw",
@@ -3797,7 +3860,10 @@
             -2
           ],
           "parent": "hunger_orb",
-          "cubes": []
+          "cubes": [],
+          "locators": {
+            "feast_crown": [0, 0, 0]
+          }
         },
         {
           "name": "feeding_tendril_1",
@@ -3807,7 +3873,10 @@
             1
           ],
           "parent": "hunger_orb",
-          "cubes": []
+          "cubes": [],
+          "locators": {
+            "feast_tendril_left": [0, 0, 0]
+          }
         },
         {
           "name": "feeding_tendril_2",
@@ -3837,7 +3906,10 @@
             5
           ],
           "parent": "hunger_orb",
-          "cubes": []
+          "cubes": [],
+          "locators": {
+            "feast_tendril_right": [0, 0, 0]
+          }
         },
         {
           "name": "feeding_tendril_5",
@@ -4535,7 +4607,10 @@
             19,
             0
           ],
-          "cubes": []
+          "cubes": [],
+          "locators": {
+            "feast_core": [0, 0, 0]
+          }
         },
         {
           "name": "crown_jaw",
@@ -4545,7 +4620,10 @@
             -2
           ],
           "parent": "hunger_orb",
-          "cubes": []
+          "cubes": [],
+          "locators": {
+            "feast_crown": [0, 0, 0]
+          }
         },
         {
           "name": "feeding_tendril_1",
@@ -4555,7 +4633,10 @@
             1
           ],
           "parent": "hunger_orb",
-          "cubes": []
+          "cubes": [],
+          "locators": {
+            "feast_tendril_left": [0, 0, 0]
+          }
         },
         {
           "name": "feeding_tendril_2",
@@ -4585,7 +4666,10 @@
             5
           ],
           "parent": "hunger_orb",
-          "cubes": []
+          "cubes": [],
+          "locators": {
+            "feast_tendril_right": [0, 0, 0]
+          }
         },
         {
           "name": "feeding_tendril_5",
