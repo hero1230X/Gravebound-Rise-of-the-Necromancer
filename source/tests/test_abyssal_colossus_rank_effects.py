@@ -7,8 +7,8 @@ BP=ROOT/"src"/"BP"
 def read(p): return json.loads(p.read_text())
 def test_rank_selectors_and_bindings():
  d=read(RP/"entity/abyssal_colossus.entity.json")["minecraft:client_entity"]["description"]
- assert {"abyssal_colossus_champion_depth":"query.is_variant(2) || query.is_variant(20) || query.is_variant(21)"} in d["scripts"]["animate"]
- assert {"abyssal_colossus_legendary_tide":"query.is_variant(3) || query.is_variant(40) || query.is_variant(41)"} in d["scripts"]["animate"]
+ assert {"abyssal_colossus_champion_depth":"query.variant == 2 || query.variant == 20 || query.variant == 21"} in d["scripts"]["animate"]
+ assert {"abyssal_colossus_legendary_tide":"query.variant == 3 || query.variant == 40 || query.variant == 41"} in d["scripts"]["animate"]
  assert d["animations"]["abyssal_colossus_champion_depth"]=="animation.gravebound.abyssal_colossus.champion_depth"
  assert d["animations"]["abyssal_colossus_legendary_tide"]=="animation.gravebound.abyssal_colossus.legendary_tide"
 def test_all_geometry_definitions_have_effect_anchors():
