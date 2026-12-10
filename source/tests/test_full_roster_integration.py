@@ -67,7 +67,8 @@ def test_offline_multi_soul_queue_acknowledges_each_saved_kind_before_advancing(
     update_rank = section("function updateRank(", "function qualityFor(")
     add_soul = section("function addSoul(", "function classifySoul(")
     apply_queue = section("function applyOfflineNecromancerKillCredits(", "function applyOfflineRosterRemovals(")
-    assert "return saveProfile(player,p);" in update_rank
+    assert "const saved=saveProfile(player,p);" in update_rank
+    assert "return saved;" in update_rank
     assert "const saved=updateRank(player,p);" in add_soul
     assert "return saved;" in add_soul
     assert apply_queue.index("if(!grantNecromancerKillProgress") < apply_queue.index("delete pending[kind]")
