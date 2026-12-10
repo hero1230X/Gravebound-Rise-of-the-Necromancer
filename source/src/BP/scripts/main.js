@@ -1821,9 +1821,32 @@ Lichdom: ${p.lichdom?"Attained":"Not yet attained"}
 }
 function soulCostText(costs){return Object.entries(costs||{}).map(([k,v])=>`${k} ${v}`).join(", ")||"none";}
 function openSummons(player){
-  const p=getProfile(player);const list=SUMMONS.filter(x=>x.rank<=p.rank&&x.ritual<=p.ritualTier&&(!EXOTIC_SUMMONS.has(x.id)||(p.exoticDiscoveries||[]).includes(x.id)));
-  const labels=list.map(x=>`${x.name}\n§7${x.desc}\n§d${x.mana} mana • ${soulCostText(x.souls)}${x.cores?` • ${x.cores} Soul Core`:``}${x.hearts?` • ${x.hearts} Eclipse Heart`:``}§r`);labels.push("Back to Grimoire");
-  openForm(player,"LEGION SUMMONING",`Rank ${RANKS[p.rank].name} • Mana ${Math.floor(p.mana)}/${p.maxMana}\nSouls are consumed from your persistent Soul Ledger.`,labels,i=>{if(i===list.length)return openGrimoire(player);spawnUnit(player,list[i].id);});
+  const p=getProfile(player),list=SUMMONS.filter(x=>x.rank<=p.rank&&x.ritual<=p.ritualTier&&(!EXOTIC_SUMMONS.has(x.id)||(p.exoticDiscoveries||[]).includes(x.id)));
+  const labels=list.map(x=>`${x.name}\n§7${x.desc}\n§d${x.mana} mana • ${soulCostText(x.souls)}${x.cores?` • ${x.cores} Soul Core`:``}${x.hearts?` • ${x.hearts} Eclipse Heart`:``}§r`);labels.push("Back to Legion");
+  openForm(player,"LEGION — SUMMON REGISTRY",`Choose an undead to review its exact cost and requirements. Nothing is spent until you confirm.\n\nRank ${RANKS[p.rank].name} • Mana ${Math.floor(p.mana)}/${p.maxMana} • Ritual Tier ${p.ritualTier}/4\nPermanent legion: ${p.units.filter(x=>!x.temp&&!x.boss).length}/20`,labels,i=>{if(i===list.length)return openLegionHub(player);openSummonReview(player,list[i]);});
+}
+function openSummonReview(player,def,opts={}){
+  if(!def){say(player,"That summon is no longer available.");return openLegionHub(player);}
+  const p=getProfile(player),temp=!!opts.temp,boss=!!opts.boss||BOSSES.some(x=>x.id===def.id),unique=UNIQUE.some(x=>x.id===def.id)||boss;
+  const mana=temp?Math.ceil(def.mana*1.6):def.mana,souls=temp?{}:(def.souls||{});
+  const missing=[];
+  if(p.rank<def.rank)missing.push(`Necromancer rank ${RANKS[def.rank].name}`);
+  if(p.ritualTier<def.ritual)missing.push(`Ritual Tier ${def.ritual}`);
+  if(EXOTIC_SUMMONS.has(def.id)&&!(p.exoticDiscoveries||[]).includes(def.id))missing.push("discover this exotic encounter first");
+  if(p.mana<mana)missing.push(`${mana} mana`);
+  for(const [k,v] of Object.entries(souls))if((Number(p.souls[k])||0)<v)missing.push(`${v} ${lineageName(k)} Souls`);
+  if(!temp&&def.cores&&countItem(player,"gravebound:soul_core")<def.cores)missing.push(`${def.cores} Soul Core catalyst(s)`);
+  if(!temp&&def.hearts&&countItem(player,"gravebound:eclipse_heart")<def.hearts)missing.push(`${def.hearts} Eclipse Heart catalyst(s)`);
+  if(unique&&!nearbyBlock(player,"gravebound:soul_altar",6))missing.push("Soul Altar within 6 blocks");
+  const loaded=ownedUnits(player);
+  if(temp&&loaded.filter(e=>e.hasTag("gb_temporary")).length>=4)missing.push("free temporary reinforcement slot");
+  if(boss&&loaded.some(e=>e.hasTag("gb_boss")))missing.push("free bound boss slot");
+  if(!temp&&!boss&&p.units.filter(x=>!x.temp&&!x.boss).length>=20)missing.push("free permanent legion slot");
+  const ready=missing.length===0;
+  const costLines=Object.entries(souls).map(([k,v])=>`${v} ${lineageName(k)} Soul(s)`).join("\n")||"No soul cost";
+  const catalysts=[def.cores?`${def.cores} Soul Core(s)`:null,def.hearts?`${def.hearts} Eclipse Heart(s)`:null].filter(Boolean).join("\n")||"None";
+  const body=`§fSUMMON REVIEW§r\n${def.name}\n${def.desc}\n\n§fREQUIREMENTS§r\nRank: ${RANKS[def.rank].name}\nRitual Tier: ${def.ritual}/4${unique?"\nStation: Soul Altar within 6 blocks":""}\n\n§fCOST ON CONFIRMATION§r\nMana: ${mana}${temp?" (temporary reinforcement)":""}\n${costLines}\nPhysical catalysts: ${catalysts}\n\n${ready?"§aAll requirements are met.§r":`§cStill required: ${missing.join(", ")}§r`}\n\n§8You can cancel safely. Costs are only attempted after confirmation and are rechecked by the summoning system.§r`;
+  openForm(player,"LEGION — CONFIRM SUMMON",body,[ready?"Confirm summon":"Requirements not met","Cancel — return to Legion"],i=>{if(i===1)return temp?openTemporary(player):unique?openRituals(player):openSummons(player);if(ready)spawnUnit(player,def.id,{...opts,temp,ritual:unique,boss});},["textures/items/warrior_soul",DOSSIER_ICONS.back]);
 }
 function openVault(player){
   const p=getProfile(player),total=SOUL_KEYS.reduce((n,k)=>n+(Number(p.souls[k])||0),0);
@@ -1930,6 +1953,15 @@ function openSchools(player){
     if(i===4)return openGrimoire(player);const key=names[i];const q=getProfile(player);if(q.schoolPoints<1){say(player,"You need a School Point from rank advancement.");return;}if(q.schools[key]>=5){say(player,"That school is already at level 5.");return;}q.schoolPoints--;q.schools[key]++;q.maxMana=RANKS[q.rank].mana+q.schools.soulweaving*22;q.mana=Math.min(q.maxMana,q.mana+10);saveProfile(player,q);say(player,`${SCHOOLS[key]} mastery is now ${q.schools[key]}.`);
   },["textures/items/bone_blade","textures/items/void_soul","textures/items/beast_soul","textures/items/arcane_soul",DOSSIER_ICONS.back]);
 }
+function openRitualUpgradeReview(player){
+  const p=getProfile(player);
+  if(p.ritualTier>=4){say(player,"Your rites are already at the fourth and final tier.");return openRitualHub(player);}
+  const costs=[{mana:80,souls:{raw:8,warrior:4}},{mana:150,souls:{arcane:8,ancient:5}},{mana:280,souls:{ancient:10,void:8,sovereign:3}}],c=costs[p.ritualTier-1];
+  const altar=nearbyBlock(player,"gravebound:soul_altar",6),ready=!!altar&&p.mana>=c.mana&&Object.entries(c.souls).every(([k,v])=>(Number(p.souls[k])||0)>=v);
+  const missing=[];if(!altar)missing.push("Soul Altar within 6 blocks");if(p.mana<c.mana)missing.push(`${c.mana} mana`);for(const [k,v] of Object.entries(c.souls))if((Number(p.souls[k])||0)<v)missing.push(`${v} ${lineageName(k)} Souls`);
+  const body=`Upgrade Ritual Tier ${p.ritualTier} → ${p.ritualTier+1}\n\n§fREQUIREMENTS§r\nSoul Altar within 6 blocks\n\n§fCOST ON CONFIRMATION§r\n${c.mana} Mana\n${soulCostText(c.souls)}\n\n${ready?"§aAll requirements are met.§r":`§cStill required: ${missing.join(", ")}§r`}\n\n§8This permanently unlocks higher-tier altar rites. Review the cost before proceeding.§r`;
+  openForm(player,"RITUAL CHAMBER — TIER UPGRADE REVIEW",body,[ready?"Confirm Ritual Tier Upgrade":"Requirements not met","Cancel"],i=>{if(i===1)return openRitualHub(player);if(ready)upgradeRitualTier(player);},["textures/items/soul_altar",DOSSIER_ICONS.back]);
+}
 function upgradeRitualTier(player){
   const p=getProfile(player);if(p.ritualTier>=4){say(player,"Your rites are already at the fourth and final tier.");return;}
   if(!nearbyBlock(player,"gravebound:soul_altar",6)){say(player,"Ritual Tier upgrades must be performed beside a Soul Altar.");return;}
@@ -1940,7 +1972,7 @@ function openRituals(player){
   const p=getProfile(player);const list=[...UNIQUE.filter(x=>x.rank<=p.rank&&x.ritual<=p.ritualTier),...BOSSES.filter(x=>x.rank<=p.rank&&x.ritual<=p.ritualTier)];
   const labels=list.map(x=>`${x.name}\n§7${x.desc}\n§d${x.mana} mana • ${soulCostText(x.souls)}${x.cores?` • ${x.cores} Soul Core`:``}${x.hearts?` • ${x.hearts} Eclipse Heart`:``}§r`);labels.unshift(`Upgrade Ritual Tier (${p.ritualTier}/4)`);labels.push("Back to Grimoire");
   openForm(player,"SOUL ALTAR — RITUAL CODEX",`Current ritual tier: ${p.ritualTier}/4\nStand within six blocks of a Soul Altar to upgrade tiers or bind unique undead/bosses.\nTier I: foundational binding\nTier II: advanced forms\nTier III: champion rites and Crypt King\nTier IV: unique soul fusions and sovereign rites.`,labels,i=>{
-    if(i===0)return upgradeRitualTier(player);if(i===labels.length-1)return openGrimoire(player);const def=list[i-1];spawnUnit(player,def.id,{ritual:true,boss:BOSSES.some(x=>x.id===def.id)});
+    if(i===0)return openRitualUpgradeReview(player);if(i===labels.length-1)return openRitualHub(player);const def=list[i-1];openSummonReview(player,def,{ritual:true,boss:BOSSES.some(x=>x.id===def.id)});
   });
 }
 const HUNT_PREY_PRESETS=[
@@ -2173,8 +2205,8 @@ function openGeneral(player,returnSquad=-1){
   });
 }
 function openTemporary(player){
-  const p=getProfile(player);const list=SUMMONS.filter(x=>x.rank<=p.rank&&x.id!=="soul_colossus"&&!EXOTIC_SUMMONS.has(x.id));const labels=list.map(x=>`${x.name} — ${Math.ceil(x.mana*1.6)} mana / 90 seconds`);labels.push("Back");
-  openForm(player,"TEMPORARY REINFORCEMENTS","Four temporary slots. These summons expire after 90 seconds, including after chunk reloads.",labels,i=>{if(i===list.length)return openCommands(player);spawnUnit(player,list[i].id,{temp:true});});
+  const p=getProfile(player),list=SUMMONS.filter(x=>x.rank<=p.rank&&x.id!=="soul_colossus"&&!EXOTIC_SUMMONS.has(x.id));const labels=list.map(x=>`${x.name} — ${Math.ceil(x.mana*1.6)} mana / 90 seconds`);labels.push("Back");
+  openForm(player,"TEMPORARY REINFORCEMENTS",`Four temporary slots. These summons expire after 90 seconds, including after chunk reloads. Select a unit to review its temporary cost before confirming.\n\nActive: ${ownedUnits(player).filter(e=>e.hasTag("gb_temporary")).length}/4`,labels,i=>{if(i===list.length)return openCommands(player);openSummonReview(player,list[i],{temp:true});});
 }
 function disbandNearest(player){const p=getProfile(player);const units=ownedUnits(player).filter(e=>!e.hasTag("gb_temporary")&&!e.hasTag("gb_boss"));units.sort((a,b)=>distance(a.location,player.location)-distance(b.location,player.location));const e=units[0];if(!e||distance(e.location,player.location)>12){say(player,"No legion unit is close enough.");return;}const key=e.getDynamicProperty("gravebound:unit_key");removeRoster(player,key);try{e.kill();}catch{try{e.remove();}catch{}}say(player,"Nearest undead dismissed. Soul costs are not refunded.");}
 function removeRosterFromProfile(p,key){
