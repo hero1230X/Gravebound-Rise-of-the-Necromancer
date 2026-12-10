@@ -7,8 +7,8 @@ BP=ROOT/"src"/"BP"
 def read(p): return json.loads(p.read_text())
 def test_rank_selectors_and_animation_bindings():
  d=read(RP/"entity/crypt_king.entity.json")["minecraft:client_entity"]["description"]
- assert {"crypt_king_champion_aura":"query.is_variant(2) || query.is_variant(12) || query.is_variant(13)"} in d["scripts"]["animate"]
- assert {"crypt_king_legendary_crown":"query.is_variant(3) || query.is_variant(32) || query.is_variant(33)"} in d["scripts"]["animate"]
+ assert {"crypt_king_champion_aura":"query.variant == 2 || query.variant == 12 || query.variant == 13"} in d["scripts"]["animate"]
+ assert {"crypt_king_legendary_crown":"query.variant == 3 || query.variant == 32 || query.variant == 33"} in d["scripts"]["animate"]
  assert d["animations"]["crypt_king_champion_aura"]=="animation.gravebound.crypt_king.champion_aura"
  assert d["animations"]["crypt_king_legendary_crown"]=="animation.gravebound.crypt_king.legendary_crown"
 def test_all_geometry_definitions_have_anchors():

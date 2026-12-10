@@ -11,8 +11,8 @@ def test_grave_lancer_rank_effects_are_variant_gated():
     client = json.loads((RP / "entity/grave_lancer.entity.json").read_text())
     desc = client["minecraft:client_entity"]["description"]
     scripts = desc["scripts"]["animate"]
-    assert {"champion_spark": "query.is_variant(2) || query.is_variant(14) || query.is_variant(15)"} in scripts
-    assert {"legendary_wake": "(query.is_variant(3) || query.is_variant(34) || query.is_variant(35)) && query.modified_move_speed > 0.02"} in scripts
+    assert {"champion_spark": "query.variant == 2 || query.variant == 14 || query.variant == 15"} in scripts
+    assert {"legendary_wake": "(query.variant == 3 || query.variant == 34 || query.variant == 35) && query.modified_move_speed > 0.02"} in scripts
     assert desc["particle_effects"]["grave_lancer_champion_spark"] == "gravebound:grave_lancer_champion_spark"
     assert desc["particle_effects"]["grave_lancer_legendary_wake"] == "gravebound:grave_lancer_legendary_wake"
 

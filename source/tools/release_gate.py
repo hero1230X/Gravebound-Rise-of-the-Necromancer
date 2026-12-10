@@ -129,8 +129,7 @@ SUPPORTED_QUERY_CONTEXTS = {
     "anim_time": "animations",
     "hurt_time": "entity",
     "modified_move_speed": "entity",
-    "is_variant": "entity",
-    "variant": "render_controllers",
+    "variant": ("entity", "render_controllers"),
     "mark_variant": "render_controllers",
 }
 QUERY_TOKEN = re.compile(r"\b(?:query|q)\.([A-Za-z_][A-Za-z0-9_]*)")
@@ -167,8 +166,9 @@ def audit_molang_contexts(jsons, rp):
                 expected_context = SUPPORTED_QUERY_CONTEXTS.get(query)
                 if expected_context is None:
                     fail(f"UNSUPPORTED MOLANG QUERY query.{query} ({name} {trail})")
-                if context != expected_context:
-                    fail(f"MOLANG QUERY IN WRONG CONTEXT query.{query}: expected {expected_context}, found {context} ({name} {trail})")
+                allowed_contexts = expected_context if isinstance(expected_context, (tuple, list, set)) else (expected_context,)
+                if context not in allowed_contexts:
+                    fail(f"MOLANG QUERY IN WRONG CONTEXT query.{query}: expected one of {allowed_contexts}, found {context} ({name} {trail})")
 
 
 def audit_bone_graphs(geometries, geometry_parents):
@@ -598,7 +598,7 @@ def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--root", type=Path)
     parser.add_argument("--archive", type=Path)
-    parser.add_argument("--version", default="2.42.28")
+    parser.add_argument("--version", default="2.42.30")
     args = parser.parse_args()
     expected = tuple(int(x) for x in args.version.split("."))
     if args.archive:

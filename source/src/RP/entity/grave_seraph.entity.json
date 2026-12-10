@@ -79,8 +79,8 @@
           {
             "hurt": "query.hurt_time > 0.0"
           },
-          {"seraph_champion_aura":"query.is_variant(2) || query.is_variant(18) || query.is_variant(19)"},
-          {"seraph_legendary_celestial":"query.is_variant(3) || query.is_variant(38) || query.is_variant(39)"}
+          {"seraph_champion_aura":"query.variant == 2 || query.variant == 18 || query.variant == 19"},
+          {"seraph_legendary_celestial":"query.variant == 3 || query.variant == 38 || query.variant == 39"}
         ]
       }
     }

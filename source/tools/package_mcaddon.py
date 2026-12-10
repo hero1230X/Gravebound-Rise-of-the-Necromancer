@@ -12,13 +12,14 @@ from prepare_v2_42_26 import apply as apply_v226_fixes
 from prepare_v2_42_27 import apply as apply_v227_fixes
 from prepare_v2_42_28 import apply as apply_v228_fixes
 from prepare_v2_42_29 import apply as apply_v229_fixes
+from prepare_v2_42_30 import apply as apply_v230_fixes
 from paint_thrall_texture_atlas import paint as paint_thrall_texture_atlases
 
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 BP = ROOT / "src" / "BP"
 RP = ROOT / "src" / "RP"
-OUT = ROOT / "dist" / "Gravebound_Rise_of_the_Necromancer_v2.42.29.mcaddon"
-EXPECTED = (2, 42, 29)
+OUT = ROOT / "dist" / "Gravebound_Rise_of_the_Necromancer_v2.42.30.mcaddon"
+EXPECTED = (2, 42, 30)
 
 def load(path):
     try:
@@ -54,6 +55,7 @@ PREPARERS = (
     apply_v227_fixes,
     apply_v228_fixes,
     apply_v229_fixes,
+    apply_v230_fixes,
 )
 
 

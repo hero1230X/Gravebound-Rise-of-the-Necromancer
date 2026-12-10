@@ -9,8 +9,8 @@ BP = ROOT / "src" / "BP"
 
 def test_rank_selectors_cover_specialist_variants():
     desc = json.loads((RP / "entity/archlich.entity.json").read_text())["minecraft:client_entity"]["description"]
-    assert {"archlich_champion_mote": "query.is_variant(2) || query.is_variant(20) || query.is_variant(21)"} in desc["scripts"]["animate"]
-    assert {"archlich_legendary_crown": "query.is_variant(3) || query.is_variant(40) || query.is_variant(41)"} in desc["scripts"]["animate"]
+    assert {"archlich_champion_mote": "query.variant == 2 || query.variant == 20 || query.variant == 21"} in desc["scripts"]["animate"]
+    assert {"archlich_legendary_crown": "query.variant == 3 || query.variant == 40 || query.variant == 41"} in desc["scripts"]["animate"]
     assert desc["particle_effects"]["archlich_champion_mote"] == "gravebound:archlich_champion_mote"
     assert desc["particle_effects"]["archlich_legendary_sigil"] == "gravebound:archlich_legendary_sigil"
 

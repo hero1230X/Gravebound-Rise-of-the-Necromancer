@@ -49,8 +49,8 @@ def test_ground_shattering_pulse_is_rank_scaled():
 def test_rank_particle_selectors_and_animations():
     desc = read(RP / "entity" / "soul_colossus.entity.json")["minecraft:client_entity"]["description"]
     selectors = desc["scripts"]["animate"]
-    assert {"champion_sigil": "query.is_variant(2) || query.is_variant(12) || query.is_variant(13)"} in selectors
-    assert {"legendary_gravity": "query.is_variant(3) || query.is_variant(32) || query.is_variant(33)"} in selectors
+    assert {"champion_sigil": "query.variant == 2 || query.variant == 12 || query.variant == 13"} in selectors
+    assert {"legendary_gravity": "query.variant == 3 || query.variant == 32 || query.variant == 33"} in selectors
     assert desc["animations"]["champion_sigil"] == "animation.gravebound.soul_colossus.champion_sigil"
     assert desc["animations"]["legendary_gravity"] == "animation.gravebound.soul_colossus.legendary_gravity"
     animations = read(RP / "animations" / "gravebound.animation.json")["animations"]

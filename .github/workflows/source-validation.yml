@@ -62,6 +62,9 @@ jobs:
       - name: Prepare v2.42.29 Wraith Soul Executioner redesign
         working-directory: source
         run: python tools/prepare_v2_42_29.py --root .
+      - name: Prepare v2.42.30 Android runtime resource fixes
+        working-directory: source
+        run: python tools/prepare_v2_42_30.py --root .
       - name: Validate with Mojang Minecraft Creator Tools
         working-directory: source
         run: |
@@ -85,7 +88,7 @@ jobs:
           retention-days: 7
       - name: Fail-closed source compatibility and integrity gate
         working-directory: source
-        run: python tools/release_gate.py --root . --version 2.42.29
+        run: python tools/release_gate.py --root . --version 2.42.30
       - name: Check Behavior Pack script syntax
         working-directory: source
         run: find src -type f -name '*.js' -print0 | xargs -0 -r -n1 node --check
