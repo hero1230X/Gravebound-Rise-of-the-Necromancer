@@ -177,6 +177,8 @@ function getProfile(player){
   if(!p) p=freshProfile();
   const base=freshProfile();
   p={...base,...p,souls:{...base.souls,...(p.souls||{})},schools:{...base.schools,...(p.schools||{})}};
+  for(const kind of SOUL_KEYS){const count=Number(p.souls[kind]);p.souls[kind]=Number.isFinite(count)?Math.max(0,Math.min(Number.MAX_SAFE_INTEGER,Math.floor(count))):0;}
+  for(const school of Object.keys(base.schools)){const level=Number(p.schools[school]);p.schools[school]=Number.isFinite(level)?Math.max(0,Math.min(Number.MAX_SAFE_INTEGER,Math.floor(level))):0;}
   if(!Array.isArray(p.soulRecords))p.soulRecords=[]; if(!Array.isArray(p.units))p.units=[]; if(!Array.isArray(p.unitChronicle))p.unitChronicle=[]; if(!Array.isArray(p.unitEvolutionChronicle))p.unitEvolutionChronicle=[]; if(!Array.isArray(p.mutationChronicle))p.mutationChronicle=[]; if(!Array.isArray(p.mutationLegacy))p.mutationLegacy=Array.from(new Set(p.mutationChronicle.map(x=>x.id).filter(Boolean)));
   p.unitChronicle=p.unitChronicle.filter(x=>x&&typeof x==="object"&&typeof x.key==="string").slice(-30);p.unitEvolutionChronicle=p.unitEvolutionChronicle.filter(x=>x&&typeof x==="object"&&typeof x.key==="string").slice(-40);p.fallenCount=Math.max(p.unitChronicle.length,Math.max(0,Number(p.fallenCount)||0));
   p.version=7;if(!Array.isArray(p.graveworks))p.graveworks=[];p.graveworks=p.graveworks.slice(-12);p.graveworkTrialsCleared=Math.max(0,Number(p.graveworkTrialsCleared)||0);
@@ -214,7 +216,7 @@ function getProfile(player){
   if(!Array.isArray(p.huntingLoot))p.huntingLoot=[];p.huntingLoot=p.huntingLoot.filter(x=>x&&typeof x.typeId==="string"&&x.typeId.startsWith("minecraft:")&&Number(x.count)>0).slice(0,80).map(x=>({typeId:x.typeId.slice(0,96),count:Math.max(1,Math.min(9999,Math.floor(Number(x.count)||1)))}));
   if(typeof p.epithet!=="string")p.epithet="gravebound"; if(!Number.isFinite(Number(p.profileCreatedAt)))p.profileCreatedAt=Date.now();
   p.ritualTier=Math.max(1,Math.min(4,Number(p.ritualTier)||1));
-  p.rank=Math.max(0,Math.min(6,Number(p.rank)||0)); p.xp=Math.max(0,Number(p.xp)||0);
+  p.rank=Math.max(0,Math.min(6,Number(p.rank)||0)); const xp=Number(p.xp);p.xp=Number.isFinite(xp)?Math.max(0,Math.min(Number.MAX_SAFE_INTEGER,xp)):0;
   return p;
 }
 function saveProfile(player,p){ try { while(p.soulRecords.length>120)p.soulRecords.shift();if(!Array.isArray(p.unitChronicle))p.unitChronicle=[];p.unitChronicle=p.unitChronicle.slice(-30);if(!Array.isArray(p.unitEvolutionChronicle))p.unitEvolutionChronicle=[];p.unitEvolutionChronicle=p.unitEvolutionChronicle.slice(-40);player.setDynamicProperty(PROFILE_KEY,JSON.stringify(p));return true; } catch(e){console.warn(`[Gravebound] profile save error: ${e}`);return false;} }
@@ -628,15 +630,28 @@ function canPay(p,mana,costs){if(p.mana<mana)return "Not enough mana.";for(const
 function transaction(p,mana,costs){const error=canPay(p,mana,costs);if(error)return {error};p.mana-=mana;const used=collectSoulRecords(p,costs);return {used,imprint:imprintFromRecords(used),mana,costs:{...costs}};}
 function refund(p,tx){p.mana+=tx.mana;for(const [k,v] of Object.entries(tx.costs))p.souls[k]=(p.souls[k]||0)+v;p.soulRecords.push(...tx.used);}
 function addSoul(player,kind,amount=1,source="unknown",origin=null,originDimension=null,offlineReceipt=null,skipSiphon=false){
+  const requestedAmount=Math.floor(Number(amount));
+  // Offline kill queues are capped at 100,000 per soul kind. Reject malformed
+  // or out-of-contract amounts before allocating journal entries or mutating a profile.
+  if(!SOUL_KEYS.includes(kind)||!Number.isSafeInteger(requestedAmount)||requestedAmount<1||requestedAmount>100000){
+    console.warn("[Gravebound] soul reward cancelled: invalid reward amount or soul kind.");
+    return false;
+  }
   const p=getProfile(player);let profileBefore;
   try{profileBefore=snapshotProfileState(p);}catch{console.warn("[Gravebound] soul reward cancelled: profile snapshot failed.");return false;}
-  const active=Number(player.getDynamicProperty("gravebound:siphon_until")||0)>Date.now();if(active&&!skipSiphon)amount*=2;
+  const active=Number(player.getDynamicProperty("gravebound:siphon_until")||0)>Date.now();
+  const rewardCount=requestedAmount*(active&&!skipSiphon?2:1);
   const traits=TRAITS[kind]||TRAITS.raw;const q=qualityFor(kind);
-  for(let i=0;i<amount;i++){
-    p.souls[kind]=(p.souls[kind]||0)+1;const potential=Math.min(5,Math.max(1,q[1]+(Math.random()<0.2?1:0)));
+  // The persisted journal is capped at 120. For a batch of 120+ new souls,
+  // the final journal contains only this batch, so do not allocate discarded history.
+  const recordCount=Math.min(120,rewardCount);
+  if(rewardCount>=120)p.soulRecords=[];
+  p.souls[kind]=(p.souls[kind]||0)+rewardCount;
+  p.xp+=rewardCount*(kind==="sovereign"?30:kind==="ancient"?16:kind==="void"?14:9);
+  for(let i=0;i<recordCount;i++){
+    const potential=Math.min(5,Math.max(1,q[1]+(Math.random()<0.2?1:0)));
     p.soulRecords.push({kind,quality:q[0],potential,trait:traits[Math.floor(Math.random()*traits.length)],source:String(source).slice(0,64),stamp:Date.now()});
   }
-  p.xp+=amount*(kind==="sovereign"?30:kind==="ancient"?16:kind==="void"?14:9);
   if(offlineReceipt&&offlineReceipt.kind===kind&&Number.isSafeInteger(offlineReceipt.total)&&offlineReceipt.total>=0){
     if(!p.offlineKillCreditAck||typeof p.offlineKillCreditAck!=="object"||Array.isArray(p.offlineKillCreditAck))p.offlineKillCreditAck={};
     p.offlineKillCreditAck[kind]=Math.max(0,offlineReceipt.total);
@@ -652,7 +667,7 @@ function addSoul(player,kind,amount=1,source="unknown",origin=null,originDimensi
     particle(effectDim,"soul_mote",{x:effectLoc.x,y:effectLoc.y+0.7,z:effectLoc.z});
     particle(effectDim,"grave_rune",{x:effectLoc.x+0.35,y:effectLoc.y+0.8,z:effectLoc.z});
     particle(effectDim,"necrotic_ash",{x:effectLoc.x,y:effectLoc.y+0.35,z:effectLoc.z});
-    say(player,`Captured ${amount} ${kind} soul${amount===1?"":"s"}.`);
+    say(player,`Captured ${rewardCount} ${kind} soul${rewardCount===1?"":"s"}.`);
   }catch(e){console.warn(`[Gravebound] soul reward effects failed after commit: ${e}`);}
   return true;
 }
@@ -5281,7 +5296,7 @@ function grantCryptCompletionReward(player,site){
   profile.cryptsSealed=(Number(profile.cryptsSealed)||0)+1;
   profile.cryptRewardClaims.push(site.id);
   // A pending site is retained in the world ledger until this receipt is saved
-  // and acknowledged. 256 receipts safely exceed the 64-site world-ledger cap.
+  // and acknowledged. 256 receipts safely exceed the 36-site world-ledger cap.
   profile.cryptRewardClaims=profile.cryptRewardClaims.slice(-256);
   if(!updateRank(player,profile)){
     restoreProfileState(profile,profileBefore);
