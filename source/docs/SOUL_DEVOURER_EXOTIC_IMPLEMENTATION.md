@@ -6,7 +6,7 @@ The Soul Devourer is an encounter-acquired exotic undead. Its natural encounter 
 
 The site contains a corrupted Soul Altar. Its two guards are present when the site is generated, but the named keybearer remains dormant. Interacting with the altar awakens the **Ashen Soulkeeper** (`gravebound:soul_devourer`) inside the site. The awakening is saved to the crypt ledger so the same site cannot repeatedly spawn the keybearer.
 
-Defeating the Ashen Soulkeeper records permanent discovery knowledge. Credit is awarded to either the player dealing the killing blow or the owner of an attacking entity tagged `gb_owned`; projectile ownership is resolved when Bedrock exposes it. Discovery unlocks Grimoire creation, not a free unit.
+Defeating the Ashen Soulkeeper records permanent discovery knowledge. Credit is awarded to either the player dealing the killing blow or the owner of an attacking entity tagged `gb_owned`; projectile ownership is resolved. If the owner is offline, the discovery is queued and restored to their profile when they next join. Discovery unlocks Grimoire creation, not a free unit.
 
 ## Grimoire binding
 
@@ -14,19 +14,42 @@ Defeating the Ashen Soulkeeper records permanent discovery knowledge. Credit is 
 - Ritual tier: **4**
 - Mana: **265**
 - Souls: **10 Beast, 8 Warrior, 8 Ancient, 5 Void**
+- Classification: **Beast / Heavy Infantry**
+- Role: **Vanguard**
 - Exotic encounter undead cannot be summoned as temporary reinforcements.
 
-The Soul Devourer retains its Elite, Champion and Legendary tiers. Heavy-infantry ascension appearances now support both Ravager and Oathbreaker doctrines. Its classification is Beast / Heavy Infantry, and its death contributes a Beast Soul.
+The Soul Devourer retains its Elite, Champion and Legendary tiers. Vanguard ascension uses **Grave Ravager** (Executioner) and **Oathbreaker** (Armour Breaker); both doctrine appearances preserve their parent rank's health, attack and movement values.
+
+| Rank / form | Health | Attack | Movement | Variant |
+|---|---:|---:|---:|---:|
+| Base | 86 | 13 | 0.270 | 0 |
+| Elite | 119 | 16 | 0.281 | 1 |
+| Champion | 157 | 19 | 0.292 | 2 |
+| Champion Ravager | 157 | 19 | 0.292 | 10 |
+| Champion Oathbreaker | 157 | 19 | 0.292 | 11 |
+| Legendary | 211 | 24 | 0.308 | 3 |
+| Legendary Ravager | 211 | 24 | 0.308 | 30 |
+| Legendary Oathbreaker | 211 | 24 | 0.308 | 31 |
+
+When recruited, the entity switches from its wild encounter targeting profile to the allied profile. It follows and targets hostile monsters without retaining player-targeting behavior or treating allied undead as enemies.
 
 ## Signature ability — Soul Feast
 
 The owned Soul Devourer siphons vitality from nearby hostile targets, prioritising the most wounded:
-- Each successful siphon deals rank-scaled magic damage and adds to a persistent soul reserve (capped at 100).
-- Once the reserve reaches its threshold (36 normally; 28 for Champion / Legendary), it consumes the reserve in a soul pulse.
-- The pulse restores the Devourer’s health, damages and slows nearby hostiles, and briefly empowers nearby owned undead with regeneration and strength.
-- Legendary Soul Feast also grants allies a brief absorption buffer.
-- The reserve survives between ability pulses, so a sparse encounter can still build toward the full release.
+
+- Each successful siphon deals rank-scaled magic damage and adds the siphoned amount to a persistent soul reserve capped at 100. Failed damage applications do not add reserve.
+- Base and Elite release at 36 reserve; Champion and Legendary release at 28.
+- The pulse consumes the reserve, restores the Devourer's health, damages and slows nearby hostiles, and briefly empowers nearby undead owned by the same necromancer with regeneration and strength.
+- Legendary Soul Feast also grants those allies a brief absorption buffer.
+- The reserve persists between ability pulses, allowing a sparse encounter to build toward the full release.
+- Hostile target selection excludes players and all owned undead. Allied empowerment is restricted to the same owner's units.
+
+## Rank visuals and Soul Feast anchors
+
+Four dedicated anchors are present on every active rank, doctrine and evolution mesh: `feast_core`, `feast_crown`, `feast_tendril_left`, and `feast_tendril_right`. Coverage is 15 geometry definitions and 60 locator placements. The six personal-evolution marks remain independent of rank and doctrine variants.
 
 ## Validation boundary
 
-The regression test covers rank and summon gating, Soulfall altar awakening, owner-aware discovery, soul reserve consumption, healing, pulse damage and allied empowerment. The test has been added but has not been executed in a local test runner. Minecraft Bedrock runtime and Android verification remain outstanding.
+Regression coverage includes rank and summon gating, Soulfall altar awakening, player / owned-undead discovery credit, offline discovery persistence, Beast Soul classification, owner target-profile switching, Soul Feast reserve accounting and thresholds, healing, pulse damage, allied empowerment, all 15 active meshes, 60 locator placements, doctrine registration and six personal-evolution marks.
+
+Source Validation and Android package CI are separate from live gameplay. Minecraft Bedrock runtime / Android gameplay remains outstanding until manually tested.
