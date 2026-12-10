@@ -10,10 +10,10 @@ GEO_SPECS={
  "wraith_elite.geo.json":("geometry.gravebound.wraith_elite",1,"elite"),
  "wraith_champion.geo.json":("geometry.gravebound.wraith_champion",3,"champion"),
  "wraith_legendary.geo.json":("geometry.gravebound.wraith_legendary",5,"legendary"),
- "wraith_champion_veil_stalker.geo.json":("geometry.gravebound.wraith_champion_veil_stalker",2,"veil"),
- "wraith_legendary_veil_stalker.geo.json":("geometry.gravebound.wraith_legendary_veil_stalker",4,"veil_legendary"),
- "wraith_champion_riftblade.geo.json":("geometry.gravebound.wraith_champion_riftblade",3,"rift"),
- "wraith_legendary_riftblade.geo.json":("geometry.gravebound.wraith_legendary_riftblade",5,"rift_legendary")
+ "wraith_champion_soul_sniper.geo.json":("geometry.gravebound.wraith_champion_soul_sniper",2,"soul_sniper"),
+ "wraith_legendary_soul_sniper.geo.json":("geometry.gravebound.wraith_legendary_soul_sniper",4,"soul_sniper_legendary"),
+ "wraith_champion_bone_ballista.geo.json":("geometry.gravebound.wraith_champion_bone_ballista",3,"bone_ballista"),
+ "wraith_legendary_bone_ballista.geo.json":("geometry.gravebound.wraith_legendary_bone_ballista",5,"bone_ballista_legendary")
 }
 EVOLUTIONS=[
  ("geometry.gravebound.wraith_evolution_standard",0,"standard"),
@@ -122,6 +122,24 @@ def decorate(geometry:dict,kind:str,row:int)->dict:
         add_cube(geometry,"caster_gauntlet",[8,10,-6],[2,11,2],3,row)
         add_cube(geometry,"caster_gauntlet",[5,18,-6],[7,2,2],6,row)
         add_cube(geometry,"executioner_pauldron",[-13,17,-2],[7,5,7],4,row)
+    elif kind=="soul_sniper":
+        add_cube(geometry,"caster_gauntlet",[7,9,-8],[2,12,2],6,row)
+        add_cube(geometry,"soul_core_cage",[-2,14,-9],[4,4,1],3,row)
+        add_cube(geometry,"mantle_spines",[5,22,2],[2,7,2],6,row)
+    elif kind=="soul_sniper_legendary":
+        add_cube(geometry,"caster_gauntlet",[7,8,-10],[2,15,2],6,row)
+        add_cube(geometry,"soul_core_cage",[-3,13,-10],[6,5,1],3,row)
+        add_cube(geometry,"mantle_spines",[5,21,2],[2,9,2],6,row)
+        add_cube(geometry,"executioner_pauldron",[-13,17,-2],[7,5,7],4,row)
+    elif kind=="bone_ballista":
+        add_cube(geometry,"caster_gauntlet",[-6,17,-7],[14,2,2],4,row)
+        add_cube(geometry,"caster_gauntlet",[-6,12,-7],[2,7,2],1,row)
+        add_cube(geometry,"caster_gauntlet",[6,12,-7],[2,7,2],1,row)
+    elif kind=="bone_ballista_legendary":
+        add_cube(geometry,"caster_gauntlet",[-8,18,-8],[18,2,2],4,row)
+        add_cube(geometry,"caster_gauntlet",[-8,11,-8],[2,9,2],1,row)
+        add_cube(geometry,"caster_gauntlet",[8,11,-8],[2,9,2],1,row)
+        add_cube(geometry,"soul_core_cage",[-3,14,-10],[6,4,1],6,row)
     return geometry
 
 def evolution_overlay(base:dict,row:int,identifier:str)->dict:
