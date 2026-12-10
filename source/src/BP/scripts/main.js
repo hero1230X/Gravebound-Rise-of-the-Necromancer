@@ -5207,7 +5207,7 @@ function completeCryptSite(dead,killer){
   const party=world.getAllPlayers().filter(p=>p.dimension.id===dead.dimension.id&&distance(p.location,dead.location)<=34);
   const recipientIds=new Set(party.map(p=>String(p.id)));
   if(killer?.typeId==="minecraft:player")recipientIds.add(String(killer.id));
-  else if(killer?.hasTag?.("gb_owned")){const owner=String(killer.getDynamicProperty("gravebound:owner")||"");if(owner)recipientIds.add(owner);}
+  else if(killer?.hasTag?.("gb_owned")){const owner=String(killer.getDynamicProperty("gravebound:owner")||"");if(owner){recipientIds.add(owner);const ownerPlayer=world.getAllPlayers().find(p=>String(p.id)===owner);if(ownerPlayer&&!party.some(p=>String(p.id)===owner))party.push(ownerPlayer);}}
   site.cleared=true;site.wardenSpawned=true;site.clearedAt=world.getAbsoluteTime();
   site.rewardPending=Array.from(new Set([...(Array.isArray(site.rewardPending)?site.rewardPending:[]),...recipientIds]));
   // The recipient queue and one-way completion flag are committed together,
