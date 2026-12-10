@@ -60,5 +60,76 @@ def test_existing_siege_role_and_rank_values_are_preserved():
     assert entity["components"]["minecraft:behavior.ranged_attack"]["priority"] == 3
     assert entity["components"]["minecraft:collision_box"]["width"] == 3.4
     groups = entity["component_groups"]
-    for key, variant in (("gravebound:elite",1),("gravebound:champion",2),("gravebound:legendary",3),("gravebound:champion_soul_sniper",10),("gravebound:legendary_soul_sniper",30),("gravebound:champion_bone_ballista",11),("gravebound:legendary_bone_ballista",31)):
+    for key, variant in (("gravebound:elite",1),("gravebound:champion",2),("gravebound:legendary",3),("gravebound:champion_soul_sniper",16),("gravebound:legendary_soul_sniper",36),("gravebound:champion_bone_ballista",17),("gravebound:legendary_bone_ballista",37)):
         assert groups[key]["minecraft:variant"]["value"] == variant
+
+
+
+def test_crypt_chariot_is_a_grimoire_native_owned_artillery_unit():
+    main = (BP / "scripts/main.js").read_text()
+    assert '{id:"crypt_chariot",name:"Crypt Chariot",mana:210,rank:4,ritual:4,souls:{warrior:9,ancient:8,beast:7,refined:2}' in main
+    assert '"gravebound:crypt_chariot"' in main.split("const GRAVEBOUND_OWNABLE_ENTITY_IDS", 1)[1].split("]);", 1)[0]
+    assert 'id==="crypt_chariot")return "artillery"' in main
+    assert 'id.includes("crypt_chariot"))return "warrior"' in main
+    entity = json.loads((BP / "entities/crypt_chariot.json").read_text())["minecraft:entity"]
+    assert "gravebound:follow_owner" in entity["component_groups"]
+    assert "gravebound:enable_follow_owner" in entity["events"]
+    assert "gravebound:disable_follow_owner" in entity["events"]
+    assert entity["components"]["minecraft:shooter"]["def"] == "minecraft:shulker_bullet"
+    assert entity["components"]["minecraft:behavior.ranged_attack"]["attack_radius"] == 25
+
+
+def test_crypt_chariot_native_and_doctrine_rank_stats_are_consistent():
+    entity = json.loads((BP / "entities/crypt_chariot.json").read_text())["minecraft:entity"]
+    expected = {
+        "base": (285, 18, 0.205, 0),
+        "gravebound:elite": (370, 21, 0.2132, 1),
+        "gravebound:champion": (484, 24, 0.2214, 2),
+        "gravebound:legendary": (627, 30, 0.2296, 3),
+        "gravebound:champion_soul_sniper": (484, 24, 0.2214, 16),
+        "gravebound:champion_bone_ballista": (484, 24, 0.2214, 17),
+        "gravebound:legendary_soul_sniper": (627, 30, 0.2296, 36),
+        "gravebound:legendary_bone_ballista": (627, 30, 0.2296, 37),
+    }
+    import math
+    for key, (hp, damage, speed, variant) in expected.items():
+        block = entity["components"] if key == "base" else entity["component_groups"][key]
+        assert block["minecraft:health"]["value"] == hp
+        assert block["minecraft:attack"]["damage"] == damage
+        assert math.isclose(block["minecraft:movement"]["value"], speed, rel_tol=1e-8)
+        assert block.get("minecraft:variant", block.get("minecraft:mark_variant"))["value"] == variant
+
+
+def test_crypt_chariot_uses_only_artillery_doctrine_appearances():
+    entity = json.loads((BP / "entities/crypt_chariot.json").read_text())["minecraft:entity"]
+    groups, events = entity["component_groups"], entity["events"]
+    names = (
+        "gravebound:champion_soul_sniper", "gravebound:champion_bone_ballista",
+        "gravebound:legendary_soul_sniper", "gravebound:legendary_bone_ballista",
+    )
+    assert not any("ravager" in key or "oathbreaker" in key for key in groups)
+    assert not any("ravager" in key or "oathbreaker" in key for key in events)
+    for name in names:
+        assert name in groups
+        stage, doctrine = name.removeprefix("gravebound:").split("_", 1)
+        event = events[f"gravebound:appearance_{stage}_{doctrine}"]
+        assert event["add"]["component_groups"] == [name]
+        assert set(names).issubset(event["remove"]["component_groups"])
+        assert f"gravebound:{stage}" in event["remove"]["component_groups"]
+    for key in ("gravebound:set_elite", "gravebound:set_champion", "gravebound:set_legendary"):
+        assert set(names).issubset(events[key]["remove"]["component_groups"])
+
+
+def test_crypt_chariot_ascended_pulse_and_owner_kill_credit_are_integrated():
+    main = (BP / "scripts/main.js").read_text()
+    pulse_start = main.index("function ascendedMissingSpeciesPulse")
+    pulse_end = main.find("\\nfunction ", pulse_start + 1)
+    pulse = main[pulse_start:] if pulse_end < 0 else main[pulse_start:pulse_end]
+    assert 'else if(id==="crypt_chariot")' in pulse
+    assert "hostileNear(entity,legendary?28:23).slice(0,legendary?10:7)" in pulse
+    assert 't.applyDamage(Math.round((legendary?18:14)*scale),{cause:"magic",damagingEntity:entity})' in pulse
+    assert 't.addEffect("slowness",140,{amplifier:1,showParticles:false})' in pulse
+    assert "function resolveDamageSourceEntity(source)" in main
+    assert "buildNecromancerKillCredit(dead)" in main
+    assert "grantNecromancerKillProgress(ownerPlayer,credit)" in main
+    assert "queueOfflineNecromancerKillCredit(ownerId,credit)" in main
