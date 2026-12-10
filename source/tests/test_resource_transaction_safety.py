@@ -57,6 +57,15 @@ def test_spell_effects_do_not_run_when_mana_debit_or_cooldown_commit_fails():
     assert "The spell cooldown could not be secured. The cast was cancelled." in source
 
 
+def test_corrupt_spell_timer_data_fails_closed_without_overwriting_it():
+    source = (ROOT / "src/BP/scripts/main.js").read_text(encoding="utf-8")
+    cooldown = _function_body(source, "function spellCooldownReady(", "function findSpellTarget(")
+    assert 'if(typeof raw!=="string")throw new Error("spell timer property is not a string")' in cooldown
+    assert "timers=JSON.parse(raw)" in cooldown
+    assert "Array.isArray(timers)" in cooldown
+    assert "The saved timer data was not overwritten." in cooldown
+    assert cooldown.index("spell timer data is invalid") < cooldown.index("if(commit)")
+
 def test_partial_spell_effect_failure_never_refunds_a_committed_cost():
     source = (ROOT / "src/BP/scripts/main.js").read_text(encoding="utf-8")
     body = _function_body(source, "function castSpell(", "function openSpellCodex(")
