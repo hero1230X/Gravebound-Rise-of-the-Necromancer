@@ -20,3 +20,13 @@
 ## Verification boundary
 
 Automated validation covers source tests, JavaScript syntax, resource-pack invariants, package/archive integrity, and Mojang Creator Tools validation. It does not prove live Bedrock behavior, Android rendering, touch UI behavior, multiplayer synchronization, or gameplay balance. Those remain the final acceptance tests after the repository and package gates pass.
+
+## Follow-up hardening from the final static audit
+
+- Offline kill-credit batches validate the soul kind and amount against the queue contract (maximum 100,000 per kind). Soul and XP totals are applied as a batch, while only the newest 120 journal records are generated, matching the persisted journal cap without discarding reward totals.
+- Loaded soul balances, school levels, and XP are normalized to finite, non-negative numeric values before profile use.
+- School mastery decrements its School Point only as part of a profile snapshot/commit/rollback flow; it reports success only after the save succeeds.
+- Hunting loot capture takes a pre-kill item snapshot before marking prey. The snapshot cache is bounded to 256 entities, hunt claims expire, and a claim is accepted only when the attacking owned hunting unit belongs to the recorded owner.
+- Hunting-drop credits are saved before physical item cleanup. Failed cleanup is detected and the corresponding stored credit is rolled back when the subsequent profile write succeeds; a failure of that rollback is logged and remains a reconciliation edge case rather than being described as atomic across world entities and player data.
+- Regression tests cover bounded batches, numeric normalization, School Point rollback, pre-kill snapshots, cache limits, owner matching, stale claims, and item-cleanup rollback.
+
