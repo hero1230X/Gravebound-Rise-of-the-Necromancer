@@ -2109,12 +2109,71 @@ function openArmyLootChest(player){
 function collectArmyLoot(player,index){
  const p=getProfile(player),inventory=player.getComponent("minecraft:inventory")?.container;
  if(!inventory){say(player,"Inventory unavailable; loot remains stored.");return openArmyLootChest(player);}
- const indices=index<0?p.huntingLoot.map((_,i)=>i):[index];
- for(const i of indices.sort((a,b)=>b-a)){const entry=p.huntingLoot[i];if(!entry)continue;let remaining=entry.count;
-  while(remaining>0){const stack=new ItemStack(entry.typeId,Math.min(64,remaining)),left=inventory.addItem(stack);if(left){remaining=left.amount+(remaining-stack.amount);break;}remaining-=stack.amount;}
-  if(remaining<=0)p.huntingLoot.splice(i,1);else p.huntingLoot[i].count=remaining;
+ let profileBefore;
+ try{profileBefore=snapshotProfileState(p);}catch{say(player,"The Soul Ledger could not be read safely; no loot was withdrawn.");return openArmyLootChest(player);}
+ const indices=(index<0?p.huntingLoot.map((_,i)=>i):[index]).sort((a,b)=>b-a);
+ const slots=[];
+ try{
+  for(let slot=0;slot<inventory.size;slot++){
+   const stack=inventory.getItem(slot);
+   slots.push(stack?{typeId:stack.typeId,amount:stack.amount,maxAmount:stack.maxAmount,stackable:stack.isStackable}:null);
+  }
+ }catch(e){say(player,"Inventory could not be checked safely; loot remains stored.");return openArmyLootChest(player);}
+ const planned=[];
+ for(const i of indices){
+  const entry=p.huntingLoot[i];if(!entry)continue;
+  const total=Math.max(0,Math.min(9999,Math.floor(Number(entry.count)||0)));
+  if(!total||typeof entry.typeId!=="string"||!entry.typeId.startsWith("minecraft:"))continue;
+  let maxAmount=64,stackable=true;
+  try{const sample=new ItemStack(entry.typeId,1);maxAmount=sample.maxAmount;stackable=sample.isStackable;}catch(e){console.warn("[Gravebound] skipped invalid stored hunting item "+entry.typeId+": "+e);continue;}
+  let remaining=total;
+  if(stackable){
+   for(const slot of slots){
+    if(!slot||!slot.stackable||slot.typeId!==entry.typeId||remaining<=0)continue;
+    const capacity=Math.max(0,slot.maxAmount-slot.amount),moved=Math.min(capacity,remaining);
+    slot.amount+=moved;remaining-=moved;
+   }
+  }
+  while(remaining>0){
+   const empty=slots.findIndex(slot=>slot===null);if(empty<0)break;
+   const moved=Math.min(maxAmount,remaining);slots[empty]={typeId:entry.typeId,amount:moved,maxAmount,stackable};remaining-=moved;
+  }
+  const accepted=total-remaining;
+  if(accepted>0){
+   entry.count=total-accepted;
+   planned.push({typeId:entry.typeId,amount:accepted});
+  }
  }
- saveProfile(player,p);say(player,"Army loot withdrawn. Any overflow remains in storage.");openArmyLootChest(player);
+ p.huntingLoot=p.huntingLoot.filter(x=>Number(x.count)>0);
+ if(!planned.length){say(player,"Your inventory has no suitable free space. All hunting loot remains stored.");return openArmyLootChest(player);}
+ // Commit the balance reduction before any item reaches the inventory. A failed
+ // profile write therefore leaves the original stored balance untouched.
+ if(!saveProfile(player,p)){
+  restoreProfileState(p,profileBefore);
+  say(player,"The Soul Ledger could not commit this withdrawal. No hunting loot was delivered.");
+  return openArmyLootChest(player);
+ }
+ let delivered=0;
+ for(const item of planned){
+  let remaining=item.amount;
+  while(remaining>0){
+   const amount=Math.min(255,remaining);
+   let overflow;
+   try{overflow=inventory.addItem(new ItemStack(item.typeId,amount));}
+   catch(e){console.warn("[Gravebound] committed loot inventory delivery failed: "+e);break;}
+   delivered+=amount-(overflow?.amount||0);
+   remaining=overflow?.amount||0;
+   if(overflow){
+    // The preflight planned exact capacity; if the inventory changed before
+    // delivery, drop the returned remainder rather than restoring stored value
+    // after already delivering part of the same withdrawal.
+    try{player.dimension.spawnItem(overflow,player.location);delivered+=overflow.amount;remaining=0;}
+    catch(e){console.warn("[Gravebound] committed loot overflow could not be dropped: "+e);remaining=0;}
+   }
+  }
+ }
+ say(player,"Army loot withdrawn. "+delivered+" item(s) delivered; any space-limited remainder remains stored.");
+ openArmyLootChest(player);
 }
 function updateHuntingSquads(){
  const now=world.getAbsoluteTime();
