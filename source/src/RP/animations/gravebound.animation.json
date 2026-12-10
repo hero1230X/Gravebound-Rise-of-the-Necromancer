@@ -15234,8 +15234,7 @@
           }
         }
       }
-    }
-  ,
+    },
     "animation.gravebound.soul_colossus.champion_sigil": {
       "loop": true,
       "animation_length": 1.4,
