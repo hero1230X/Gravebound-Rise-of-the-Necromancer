@@ -66,8 +66,8 @@ def test_only_valid_hexer_doctrines_can_be_applied():
 
 def test_rank_effect_selectors_match_hexer_variants_and_meshes():
     desc = json.loads((RP / "entity/plague_hierophant.entity.json").read_text())["minecraft:client_entity"]["description"]
-    assert {"champion_miasma": "query.is_variant(2) || query.is_variant(20) || query.is_variant(21)"} in desc["scripts"]["animate"]
-    assert {"legendary_pestilence": "query.is_variant(3) || query.is_variant(40) || query.is_variant(41)"} in desc["scripts"]["animate"]
+    assert {"champion_miasma": "query.variant == 2 || query.variant == 20 || query.variant == 21"} in desc["scripts"]["animate"]
+    assert {"legendary_pestilence": "query.variant == 3 || query.variant == 40 || query.variant == 41"} in desc["scripts"]["animate"]
     for filename, expected in (("plague_hierophant.geo.json", 4), ("plague_hierophant_evolution.geo.json", 7)):
         geometries = json.loads((RP / "models/entity" / filename).read_text())["minecraft:geometry"]
         assert len(geometries) == expected
