@@ -16,77 +16,10 @@
         "evolution_royal": "textures/entity/evolution/royal_armour",
         "evolution_corrupted": "textures/entity/evolution/corrupted_armour"
       },
-      "geometry": {
-        "default": "geometry.gravebound.hollow_king",
-        "elite": "geometry.gravebound.hollow_king_elite",
-        "champion": "geometry.gravebound.hollow_king_champion",
-        "legendary": "geometry.gravebound.hollow_king_legendary",
-        "champion_harbinger": "geometry.gravebound.hollow_king_champion_harbinger",
-        "legendary_harbinger": "geometry.gravebound.hollow_king_legendary_harbinger",
-        "champion_plague_oracle": "geometry.gravebound.hollow_king_champion_plague_oracle",
-        "legendary_plague_oracle": "geometry.gravebound.hollow_king_legendary_plague_oracle",
-        "champion_ravager": "geometry.gravebound.hollow_king_champion",
-        "legendary_ravager": "geometry.gravebound.hollow_king_legendary",
-        "champion_oathbreaker": "geometry.gravebound.hollow_king_champion",
-        "legendary_oathbreaker": "geometry.gravebound.hollow_king_legendary",
-        "champion_bastion": "geometry.gravebound.hollow_king_champion",
-        "legendary_bastion": "geometry.gravebound.hollow_king_legendary",
-        "champion_grave_sentinel": "geometry.gravebound.hollow_king_champion",
-        "legendary_grave_sentinel": "geometry.gravebound.hollow_king_legendary",
-        "champion_veil_stalker": "geometry.gravebound.hollow_king_champion",
-        "legendary_veil_stalker": "geometry.gravebound.hollow_king_legendary",
-        "champion_riftblade": "geometry.gravebound.hollow_king_champion",
-        "legendary_riftblade": "geometry.gravebound.hollow_king_legendary",
-        "champion_soul_sniper": "geometry.gravebound.hollow_king_champion",
-        "legendary_soul_sniper": "geometry.gravebound.hollow_king_legendary",
-        "champion_bone_ballista": "geometry.gravebound.hollow_king_champion",
-        "legendary_bone_ballista": "geometry.gravebound.hollow_king_legendary",
-        "champion_grave_cantor": "geometry.gravebound.hollow_king_champion",
-        "legendary_grave_cantor": "geometry.gravebound.hollow_king_legendary",
-        "champion_soul_shepherd": "geometry.gravebound.hollow_king_champion",
-        "legendary_soul_shepherd": "geometry.gravebound.hollow_king_legendary",
-        "evolution_standard": "geometry.gravebound.hollow_king_evolution_standard",
-        "evolution_spectral_ascendant": "geometry.gravebound.hollow_king_evolution_spectral_ascendant",
-        "evolution_royal_ascendant": "geometry.gravebound.hollow_king_evolution_royal_ascendant",
-        "evolution_corrupted_ascendant": "geometry.gravebound.hollow_king_evolution_corrupted_ascendant",
-        "evolution_spectral_exalted": "geometry.gravebound.hollow_king_evolution_spectral_exalted",
-        "evolution_royal_exalted": "geometry.gravebound.hollow_king_evolution_royal_exalted",
-        "evolution_corrupted_exalted": "geometry.gravebound.hollow_king_evolution_corrupted_exalted"
-      },
       "render_controllers": [
         "controller.render.gravebound",
         "controller.render.gravebound_evolution"
-      ],
-      "animations": {
-        "idle": "animation.gravebound.hollow_king.idle",
-        "move": "animation.gravebound.hollow_king.move",
-        "attack": "animation.gravebound.hollow_king.attack",
-        "hurt": "animation.gravebound.hollow_king.hurt",
-        "hollow_king_champion_void": "animation.gravebound.hollow_king.champion_void",
-        "hollow_king_legendary_rift": "animation.gravebound.hollow_king.legendary_rift"
-      },
-      "scripts": {
-        "animate": [
-          {
-            "idle": "query.modified_move_speed <= 0.02 && query.attack_time <= 0.0"
-          },
-          {
-            "move": "query.modified_move_speed > 0.02 && query.attack_time <= 0.0"
-          },
-          {
-            "attack": "query.attack_time > 0.0"
-          },
-          {
-            "hurt": "query.hurt_time > 0.0"
-          },
-          {
-            "hollow_king_champion_void": "query.variant == 2 || query.variant == 20 || query.variant == 21"
-          },
-          {
-            "hollow_king_legendary_rift": "query.variant == 3 || query.variant == 40 || query.variant == 41"
-          }
-        ]
-      }
+      ]
     }
   }
 }
