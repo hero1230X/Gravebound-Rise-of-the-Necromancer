@@ -27,7 +27,10 @@
     "/resource_packs/Gravebound_RP/textures/entity/variants/crypt_stalker_legendary.png",
     "/resource_packs/Gravebound_RP/textures/entity/variants/skeletal_thrall_champion.png",
     "/resource_packs/Gravebound_RP/textures/entity/variants/skeletal_thrall_elite.png",
-    "/resource_packs/Gravebound_RP/textures/entity/variants/skeletal_thrall_legendary.png"
+    "/resource_packs/Gravebound_RP/textures/entity/variants/skeletal_thrall_legendary.png",
+    "/resource_packs/Gravebound_RP/textures/entity/variants/wraith_champion.png",
+    "/resource_packs/Gravebound_RP/textures/entity/variants/wraith_elite.png",
+    "/resource_packs/Gravebound_RP/textures/entity/variants/wraith_legendary.png"
   ],
   "intentional_boss_damage_over_50": {
     "abyssal_colossus.json": [

@@ -1,0 +1,24 @@
+{
+  "version": "2.42.29",
+  "feature": "Wraith Soul Executioner / Soul Ray",
+  "source_checks_added": [
+    "15 Wraith geometry identifiers",
+    "128x128 atlas and UV bounds",
+    "client texture aliases",
+    "aim/charge/fire animation references",
+    "animation bone references",
+    "ranged attack implementation and no melee component"
+  ],
+  "combat": {
+    "role": "artillery",
+    "attack": "charged hitscan Soul Ray",
+    "block_occlusion": true,
+    "rank_scaled_damage": true
+  },
+  "compatibility": {
+    "entity_identifier": "gravebound:wraith",
+    "other_undead_changed": false
+  },
+  "runtime_status": "NOT_YET_TESTED_IN_MINECRAFT",
+  "note": "CI source validation and Android acceptance must be recorded separately."
+}

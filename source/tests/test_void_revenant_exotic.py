@@ -5,7 +5,7 @@ MAIN=(ROOT/"src/BP/scripts/main.js").read_text(encoding="utf-8")
 ENTITY=json.loads((ROOT/"src/BP/entities/void_revenant.json").read_text(encoding="utf-8"))["minecraft:entity"]
 def test_void_revenant_is_a_discovery_gated_permanent_summon():
     assert 'id:"void_revenant",name:"Void Revenant"' in MAIN
-    assert 'const EXOTIC_SUMMONS = new Set(["ashen_revenant","void_revenant"]);' in MAIN
+    assert 'const EXOTIC_SUMMONS = new Set(["ashen_revenant","void_revenant","soul_devourer"]);' in MAIN
     assert 'EXOTIC_SUMMONS.has(id)&&!(p.exoticDiscoveries||[]).includes(id)' in MAIN
     assert 'EXOTIC_SUMMONS.has(x.id)||(p.exoticDiscoveries||[]).includes(x.id)' in MAIN
 def test_veilbound_curator_discovery_credits_player_or_owned_undead():

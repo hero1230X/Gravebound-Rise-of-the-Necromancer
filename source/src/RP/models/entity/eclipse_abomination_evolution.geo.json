@@ -6,7 +6,7 @@
         "identifier": "geometry.gravebound.eclipse_abomination_evolution_standard",
         "texture_width": 128,
         "texture_height": 128,
-        "visible_bounds_width": 7.0,
+        "visible_bounds_width": 7,
         "visible_bounds_height": 5.8,
         "visible_bounds_offset": [
           0,
@@ -30,7 +30,14 @@
             0,
             15,
             0
-          ], "locators":{"eclipse_core":[0,15,0]},
+          ],
+          "locators": {
+            "eclipse_core": [
+              0,
+              15,
+              0
+            ]
+          },
           "cubes": []
         },
         {
@@ -39,9 +46,16 @@
             0,
             19,
             -10
-          ], "locators":{"eclipse_maw":[0,19,-10],
-          "parent": "eclipse_carapace"},
-          "cubes": []
+          ],
+          "locators": {
+            "eclipse_maw": [
+              0,
+              19,
+              -10
+            ]
+          },
+          "cubes": [],
+          "parent": "eclipse_carapace"
         },
         {
           "name": "side_skull_l",
@@ -129,9 +143,16 @@
             0,
             15,
             10
-          ], "locators":{"eclipse_tail":[0,15,10],
-          "parent": "eclipse_carapace"},
-          "cubes": []
+          ],
+          "locators": {
+            "eclipse_tail": [
+              0,
+              15,
+              10
+            ]
+          },
+          "cubes": [],
+          "parent": "eclipse_carapace"
         },
         {
           "name": "beast_central_carapace",
@@ -144,12 +165,12 @@
           "cubes": [
             {
               "origin": [
-                -10.0,
+                -10,
                 14.86,
-                -10.0
+                -10
               ],
               "size": [
-                20.0,
+                20,
                 8.16,
                 2.2
               ],
@@ -224,7 +245,7 @@
               ],
               "size": [
                 11.2,
-                2.0,
+                2,
                 0.8
               ],
               "uv": {
@@ -377,14 +398,14 @@
           "cubes": [
             {
               "origin": [
-                -13.0,
+                -13,
                 18.94,
                 2.5
               ],
               "size": [
                 2.2,
                 7.5,
-                3.0
+                3
               ],
               "uv": {
                 "north": {
@@ -449,14 +470,14 @@
                 }
               },
               "rotation": [
-                0.0,
-                0.0,
-                -14.0
+                0,
+                0,
+                -14
               ],
               "pivot": [
                 -11.9,
                 22.69,
-                4.0
+                4
               ]
             },
             {
@@ -467,7 +488,7 @@
               ],
               "size": [
                 1.4,
-                6.0,
+                6,
                 2.2
               ],
               "uv": {
@@ -533,9 +554,9 @@
                 }
               },
               "rotation": [
-                0.0,
-                0.0,
-                18.0
+                0,
+                0,
+                18
               ],
               "pivot": [
                 -11.5,
@@ -556,14 +577,14 @@
           "cubes": [
             {
               "origin": [
-                13.0,
+                13,
                 18.94,
                 2.5
               ],
               "size": [
                 2.2,
                 7.5,
-                3.0
+                3
               ],
               "uv": {
                 "north": {
@@ -628,14 +649,14 @@
                 }
               },
               "rotation": [
-                0.0,
-                0.0,
-                14.0
+                0,
+                0,
+                14
               ],
               "pivot": [
                 14.1,
                 22.69,
-                4.0
+                4
               ]
             },
             {
@@ -646,7 +667,7 @@
               ],
               "size": [
                 1.4,
-                6.0,
+                6,
                 2.2
               ],
               "uv": {
@@ -712,9 +733,9 @@
                 }
               },
               "rotation": [
-                0.0,
-                0.0,
-                -18.0
+                0,
+                0,
+                -18
               ],
               "pivot": [
                 12.9,
@@ -742,7 +763,7 @@
               "size": [
                 4.4,
                 4.8,
-                2.0
+                2
               ],
               "uv": {
                 "north": {
@@ -809,14 +830,14 @@
             },
             {
               "origin": [
-                -1.0,
+                -1,
                 24.75,
                 14.3
               ],
               "size": [
-                2.0,
+                2,
                 3.5,
-                2.0
+                2
               ],
               "uv": {
                 "north": {
@@ -890,7 +911,7 @@
         "identifier": "geometry.gravebound.eclipse_abomination_evolution_spectral_ascendant",
         "texture_width": 128,
         "texture_height": 128,
-        "visible_bounds_width": 7.0,
+        "visible_bounds_width": 7,
         "visible_bounds_height": 5.8,
         "visible_bounds_offset": [
           0,
@@ -914,7 +935,14 @@
             0,
             15,
             0
-          ], "locators":{"eclipse_core":[0,15,0]},
+          ],
+          "locators": {
+            "eclipse_core": [
+              0,
+              15,
+              0
+            ]
+          },
           "cubes": []
         },
         {
@@ -923,9 +951,16 @@
             0,
             19,
             -10
-          ], "locators":{"eclipse_maw":[0,19,-10],
-          "parent": "eclipse_carapace"},
-          "cubes": []
+          ],
+          "locators": {
+            "eclipse_maw": [
+              0,
+              19,
+              -10
+            ]
+          },
+          "cubes": [],
+          "parent": "eclipse_carapace"
         },
         {
           "name": "side_skull_l",
@@ -1013,9 +1048,16 @@
             0,
             15,
             10
-          ], "locators":{"eclipse_tail":[0,15,10],
-          "parent": "eclipse_carapace"},
-          "cubes": []
+          ],
+          "locators": {
+            "eclipse_tail": [
+              0,
+              15,
+              10
+            ]
+          },
+          "cubes": [],
+          "parent": "eclipse_carapace"
         },
         {
           "name": "beast_central_carapace",
@@ -1030,7 +1072,7 @@
               "origin": [
                 -11.2,
                 14.37,
-                -10.0
+                -10
               ],
               "size": [
                 22.4,
@@ -1108,7 +1150,7 @@
               ],
               "size": [
                 12.54,
-                2.0,
+                2,
                 0.8
               ],
               "uv": {
@@ -1263,12 +1305,12 @@
               "origin": [
                 -8.16,
                 20.94,
-                13.0
+                13
               ],
               "size": [
-                2.0,
-                10.0,
-                2.0
+                2,
+                10,
+                2
               ],
               "uv": {
                 "north": {
@@ -1333,26 +1375,26 @@
                 }
               },
               "rotation": [
-                0.0,
-                0.0,
-                -24.0
+                0,
+                0,
+                -24
               ],
               "pivot": [
                 -7.16,
                 25.94,
-                14.0
+                14
               ]
             },
             {
               "origin": [
                 -4.56,
                 21.94,
-                14.0
+                14
               ],
               "size": [
                 1.8,
-                9.0,
-                2.0
+                9,
+                2
               ],
               "uv": {
                 "north": {
@@ -1417,14 +1459,14 @@
                 }
               },
               "rotation": [
-                0.0,
-                0.0,
-                18.0
+                0,
+                0,
+                18
               ],
               "pivot": [
                 -3.66,
                 26.44,
-                15.0
+                15
               ]
             }
           ]
@@ -1442,12 +1484,12 @@
               "origin": [
                 8.16,
                 20.94,
-                13.0
+                13
               ],
               "size": [
-                2.0,
-                10.0,
-                2.0
+                2,
+                10,
+                2
               ],
               "uv": {
                 "north": {
@@ -1512,26 +1554,26 @@
                 }
               },
               "rotation": [
-                0.0,
-                0.0,
-                24.0
+                0,
+                0,
+                24
               ],
               "pivot": [
                 9.16,
                 25.94,
-                14.0
+                14
               ]
             },
             {
               "origin": [
                 4.56,
                 21.94,
-                14.0
+                14
               ],
               "size": [
                 1.8,
-                9.0,
-                2.0
+                9,
+                2
               ],
               "uv": {
                 "north": {
@@ -1596,14 +1638,14 @@
                 }
               },
               "rotation": [
-                0.0,
-                0.0,
-                -18.0
+                0,
+                0,
+                -18
               ],
               "pivot": [
                 5.46,
                 26.44,
-                15.0
+                15
               ]
             }
           ]
@@ -1619,14 +1661,14 @@
           "cubes": [
             {
               "origin": [
-                -4.0,
-                28.0,
-                14.0
+                -4,
+                28,
+                14
               ],
               "size": [
-                8.0,
+                8,
                 1.4,
-                2.0
+                2
               ],
               "uv": {
                 "north": {
@@ -1700,7 +1742,7 @@
         "identifier": "geometry.gravebound.eclipse_abomination_evolution_spectral_exalted",
         "texture_width": 128,
         "texture_height": 128,
-        "visible_bounds_width": 7.0,
+        "visible_bounds_width": 7,
         "visible_bounds_height": 5.8,
         "visible_bounds_offset": [
           0,
@@ -1724,7 +1766,14 @@
             0,
             15,
             0
-          ], "locators":{"eclipse_core":[0,15,0]},
+          ],
+          "locators": {
+            "eclipse_core": [
+              0,
+              15,
+              0
+            ]
+          },
           "cubes": []
         },
         {
@@ -1733,9 +1782,16 @@
             0,
             19,
             -10
-          ], "locators":{"eclipse_maw":[0,19,-10],
-          "parent": "eclipse_carapace"},
-          "cubes": []
+          ],
+          "locators": {
+            "eclipse_maw": [
+              0,
+              19,
+              -10
+            ]
+          },
+          "cubes": [],
+          "parent": "eclipse_carapace"
         },
         {
           "name": "side_skull_l",
@@ -1823,9 +1879,16 @@
             0,
             15,
             10
-          ], "locators":{"eclipse_tail":[0,15,10],
-          "parent": "eclipse_carapace"},
-          "cubes": []
+          ],
+          "locators": {
+            "eclipse_tail": [
+              0,
+              15,
+              10
+            ]
+          },
+          "cubes": [],
+          "parent": "eclipse_carapace"
         },
         {
           "name": "beast_central_carapace",
@@ -1840,7 +1903,7 @@
               "origin": [
                 -12.8,
                 13.72,
-                -10.0
+                -10
               ],
               "size": [
                 25.6,
@@ -1918,7 +1981,7 @@
               ],
               "size": [
                 14.34,
-                2.0,
+                2,
                 0.8
               ],
               "uv": {
@@ -2073,12 +2136,12 @@
               "origin": [
                 -8.16,
                 20.94,
-                13.0
+                13
               ],
               "size": [
-                2.0,
-                10.0,
-                2.0
+                2,
+                10,
+                2
               ],
               "uv": {
                 "north": {
@@ -2143,26 +2206,26 @@
                 }
               },
               "rotation": [
-                0.0,
-                0.0,
-                -24.0
+                0,
+                0,
+                -24
               ],
               "pivot": [
                 -7.16,
                 25.94,
-                14.0
+                14
               ]
             },
             {
               "origin": [
                 -4.56,
                 21.94,
-                14.0
+                14
               ],
               "size": [
                 1.8,
-                9.0,
-                2.0
+                9,
+                2
               ],
               "uv": {
                 "north": {
@@ -2227,14 +2290,14 @@
                 }
               },
               "rotation": [
-                0.0,
-                0.0,
-                18.0
+                0,
+                0,
+                18
               ],
               "pivot": [
                 -3.66,
                 26.44,
-                15.0
+                15
               ]
             }
           ]
@@ -2252,12 +2315,12 @@
               "origin": [
                 8.16,
                 20.94,
-                13.0
+                13
               ],
               "size": [
-                2.0,
-                10.0,
-                2.0
+                2,
+                10,
+                2
               ],
               "uv": {
                 "north": {
@@ -2322,26 +2385,26 @@
                 }
               },
               "rotation": [
-                0.0,
-                0.0,
-                24.0
+                0,
+                0,
+                24
               ],
               "pivot": [
                 9.16,
                 25.94,
-                14.0
+                14
               ]
             },
             {
               "origin": [
                 4.56,
                 21.94,
-                14.0
+                14
               ],
               "size": [
                 1.8,
-                9.0,
-                2.0
+                9,
+                2
               ],
               "uv": {
                 "north": {
@@ -2406,14 +2469,14 @@
                 }
               },
               "rotation": [
-                0.0,
-                0.0,
-                -18.0
+                0,
+                0,
+                -18
               ],
               "pivot": [
                 5.46,
                 26.44,
-                15.0
+                15
               ]
             }
           ]
@@ -2429,14 +2492,14 @@
           "cubes": [
             {
               "origin": [
-                -4.0,
-                28.0,
-                14.0
+                -4,
+                28,
+                14
               ],
               "size": [
-                8.0,
+                8,
                 1.4,
-                2.0
+                2
               ],
               "uv": {
                 "north": {
@@ -2515,13 +2578,13 @@
             {
               "origin": [
                 -17.92,
-                28.0,
-                15.0
+                28,
+                15
               ],
               "size": [
                 35.84,
                 1.3,
-                2.0
+                2
               ],
               "uv": {
                 "north": {
@@ -2595,7 +2658,7 @@
         "identifier": "geometry.gravebound.eclipse_abomination_evolution_royal_ascendant",
         "texture_width": 128,
         "texture_height": 128,
-        "visible_bounds_width": 7.0,
+        "visible_bounds_width": 7,
         "visible_bounds_height": 5.8,
         "visible_bounds_offset": [
           0,
@@ -2619,7 +2682,14 @@
             0,
             15,
             0
-          ], "locators":{"eclipse_core":[0,15,0]},
+          ],
+          "locators": {
+            "eclipse_core": [
+              0,
+              15,
+              0
+            ]
+          },
           "cubes": []
         },
         {
@@ -2628,9 +2698,16 @@
             0,
             19,
             -10
-          ], "locators":{"eclipse_maw":[0,19,-10],
-          "parent": "eclipse_carapace"},
-          "cubes": []
+          ],
+          "locators": {
+            "eclipse_maw": [
+              0,
+              19,
+              -10
+            ]
+          },
+          "cubes": [],
+          "parent": "eclipse_carapace"
         },
         {
           "name": "side_skull_l",
@@ -2718,9 +2795,16 @@
             0,
             15,
             10
-          ], "locators":{"eclipse_tail":[0,15,10],
-          "parent": "eclipse_carapace"},
-          "cubes": []
+          ],
+          "locators": {
+            "eclipse_tail": [
+              0,
+              15,
+              10
+            ]
+          },
+          "cubes": [],
+          "parent": "eclipse_carapace"
         },
         {
           "name": "beast_central_carapace",
@@ -2735,7 +2819,7 @@
               "origin": [
                 -11.2,
                 14.37,
-                -10.0
+                -10
               ],
               "size": [
                 22.4,
@@ -2813,7 +2897,7 @@
               ],
               "size": [
                 12.54,
-                2.0,
+                2,
                 0.8
               ],
               "uv": {
@@ -2968,7 +3052,7 @@
               "origin": [
                 -12.99,
                 15.65,
-                15.0
+                15
               ],
               "size": [
                 25.98,
@@ -3042,12 +3126,12 @@
               "origin": [
                 -11.2,
                 15.65,
-                17.0
+                17
               ],
               "size": [
                 22.4,
                 1.4,
-                1.0
+                1
               ],
               "uv": {
                 "north": {
@@ -3126,13 +3210,13 @@
             {
               "origin": [
                 -14.4,
-                24.0,
-                -11.0
+                24,
+                -11
               ],
               "size": [
                 1.8,
                 5.5,
-                2.0
+                2
               ],
               "uv": {
                 "north": {
@@ -3211,13 +3295,13 @@
             {
               "origin": [
                 12.6,
-                24.0,
-                -11.0
+                24,
+                -11
               ],
               "size": [
                 1.8,
                 5.5,
-                2.0
+                2
               ],
               "uv": {
                 "north": {
@@ -3291,7 +3375,7 @@
         "identifier": "geometry.gravebound.eclipse_abomination_evolution_royal_exalted",
         "texture_width": 128,
         "texture_height": 128,
-        "visible_bounds_width": 7.0,
+        "visible_bounds_width": 7,
         "visible_bounds_height": 5.8,
         "visible_bounds_offset": [
           0,
@@ -3315,7 +3399,14 @@
             0,
             15,
             0
-          ], "locators":{"eclipse_core":[0,15,0]},
+          ],
+          "locators": {
+            "eclipse_core": [
+              0,
+              15,
+              0
+            ]
+          },
           "cubes": []
         },
         {
@@ -3324,9 +3415,16 @@
             0,
             19,
             -10
-          ], "locators":{"eclipse_maw":[0,19,-10],
-          "parent": "eclipse_carapace"},
-          "cubes": []
+          ],
+          "locators": {
+            "eclipse_maw": [
+              0,
+              19,
+              -10
+            ]
+          },
+          "cubes": [],
+          "parent": "eclipse_carapace"
         },
         {
           "name": "side_skull_l",
@@ -3414,9 +3512,16 @@
             0,
             15,
             10
-          ], "locators":{"eclipse_tail":[0,15,10],
-          "parent": "eclipse_carapace"},
-          "cubes": []
+          ],
+          "locators": {
+            "eclipse_tail": [
+              0,
+              15,
+              10
+            ]
+          },
+          "cubes": [],
+          "parent": "eclipse_carapace"
         },
         {
           "name": "beast_central_carapace",
@@ -3431,7 +3536,7 @@
               "origin": [
                 -12.8,
                 13.72,
-                -10.0
+                -10
               ],
               "size": [
                 25.6,
@@ -3509,7 +3614,7 @@
               ],
               "size": [
                 14.34,
-                2.0,
+                2,
                 0.8
               ],
               "uv": {
@@ -3664,7 +3769,7 @@
               "origin": [
                 -14.85,
                 15.18,
-                15.0
+                15
               ],
               "size": [
                 29.7,
@@ -3738,12 +3843,12 @@
               "origin": [
                 -12.8,
                 15.18,
-                17.0
+                17
               ],
               "size": [
                 25.6,
                 1.4,
-                1.0
+                1
               ],
               "uv": {
                 "north": {
@@ -3822,13 +3927,13 @@
             {
               "origin": [
                 -14.4,
-                24.0,
-                -11.0
+                24,
+                -11
               ],
               "size": [
                 1.8,
                 5.5,
-                2.0
+                2
               ],
               "uv": {
                 "north": {
@@ -3907,13 +4012,13 @@
             {
               "origin": [
                 12.6,
-                24.0,
-                -11.0
+                24,
+                -11
               ],
               "size": [
                 1.8,
                 5.5,
-                2.0
+                2
               ],
               "uv": {
                 "north": {
@@ -3992,13 +4097,13 @@
             {
               "origin": [
                 -17.92,
-                28.0,
-                15.0
+                28,
+                15
               ],
               "size": [
                 35.84,
                 1.3,
-                2.0
+                2
               ],
               "uv": {
                 "north": {
@@ -4072,7 +4177,7 @@
         "identifier": "geometry.gravebound.eclipse_abomination_evolution_corrupted_ascendant",
         "texture_width": 128,
         "texture_height": 128,
-        "visible_bounds_width": 7.0,
+        "visible_bounds_width": 7,
         "visible_bounds_height": 5.8,
         "visible_bounds_offset": [
           0,
@@ -4096,7 +4201,14 @@
             0,
             15,
             0
-          ], "locators":{"eclipse_core":[0,15,0]},
+          ],
+          "locators": {
+            "eclipse_core": [
+              0,
+              15,
+              0
+            ]
+          },
           "cubes": []
         },
         {
@@ -4105,9 +4217,16 @@
             0,
             19,
             -10
-          ], "locators":{"eclipse_maw":[0,19,-10],
-          "parent": "eclipse_carapace"},
-          "cubes": []
+          ],
+          "locators": {
+            "eclipse_maw": [
+              0,
+              19,
+              -10
+            ]
+          },
+          "cubes": [],
+          "parent": "eclipse_carapace"
         },
         {
           "name": "side_skull_l",
@@ -4195,9 +4314,16 @@
             0,
             15,
             10
-          ], "locators":{"eclipse_tail":[0,15,10],
-          "parent": "eclipse_carapace"},
-          "cubes": []
+          ],
+          "locators": {
+            "eclipse_tail": [
+              0,
+              15,
+              10
+            ]
+          },
+          "cubes": [],
+          "parent": "eclipse_carapace"
         },
         {
           "name": "beast_central_carapace",
@@ -4212,7 +4338,7 @@
               "origin": [
                 -11.2,
                 14.37,
-                -10.0
+                -10
               ],
               "size": [
                 22.4,
@@ -4290,7 +4416,7 @@
               ],
               "size": [
                 12.54,
-                2.0,
+                2,
                 0.8
               ],
               "uv": {
@@ -4445,11 +4571,11 @@
               "origin": [
                 -7.8,
                 20.94,
-                15.0
+                15
               ],
               "size": [
-                2.0,
-                12.0,
+                2,
+                12,
                 2.3
               ],
               "uv": {
@@ -4515,9 +4641,9 @@
                 }
               },
               "rotation": [
-                0.0,
-                0.0,
-                -26.0
+                0,
+                0,
+                -26
               ],
               "pivot": [
                 -6.8,
@@ -4529,12 +4655,12 @@
               "origin": [
                 -2.4,
                 22.94,
-                16.0
+                16
               ],
               "size": [
                 1.6,
-                10.0,
-                2.0
+                10,
+                2
               ],
               "uv": {
                 "north": {
@@ -4599,14 +4725,14 @@
                 }
               },
               "rotation": [
-                0.0,
-                0.0,
-                22.0
+                0,
+                0,
+                22
               ],
               "pivot": [
                 -1.6,
                 27.94,
-                17.0
+                17
               ]
             }
           ]
@@ -4624,11 +4750,11 @@
               "origin": [
                 7.8,
                 20.94,
-                15.0
+                15
               ],
               "size": [
-                2.0,
-                12.0,
+                2,
+                12,
                 2.3
               ],
               "uv": {
@@ -4694,9 +4820,9 @@
                 }
               },
               "rotation": [
-                0.0,
-                0.0,
-                26.0
+                0,
+                0,
+                26
               ],
               "pivot": [
                 8.8,
@@ -4708,12 +4834,12 @@
               "origin": [
                 2.4,
                 22.94,
-                16.0
+                16
               ],
               "size": [
                 1.6,
-                10.0,
-                2.0
+                10,
+                2
               ],
               "uv": {
                 "north": {
@@ -4778,14 +4904,14 @@
                 }
               },
               "rotation": [
-                0.0,
-                0.0,
-                -22.0
+                0,
+                0,
+                -22
               ],
               "pivot": [
                 3.2,
                 27.94,
-                17.0
+                17
               ]
             }
           ]
@@ -4801,14 +4927,14 @@
           "cubes": [
             {
               "origin": [
-                -2.0,
-                28.0,
-                -11.0
+                -2,
+                28,
+                -11
               ],
               "size": [
-                4.0,
-                5.0,
-                2.0
+                4,
+                5,
+                2
               ],
               "uv": {
                 "north": {
@@ -4956,7 +5082,7 @@
         "identifier": "geometry.gravebound.eclipse_abomination_evolution_corrupted_exalted",
         "texture_width": 128,
         "texture_height": 128,
-        "visible_bounds_width": 7.0,
+        "visible_bounds_width": 7,
         "visible_bounds_height": 5.8,
         "visible_bounds_offset": [
           0,
@@ -4980,7 +5106,14 @@
             0,
             15,
             0
-          ], "locators":{"eclipse_core":[0,15,0]},
+          ],
+          "locators": {
+            "eclipse_core": [
+              0,
+              15,
+              0
+            ]
+          },
           "cubes": []
         },
         {
@@ -4989,9 +5122,16 @@
             0,
             19,
             -10
-          ], "locators":{"eclipse_maw":[0,19,-10],
-          "parent": "eclipse_carapace"},
-          "cubes": []
+          ],
+          "locators": {
+            "eclipse_maw": [
+              0,
+              19,
+              -10
+            ]
+          },
+          "cubes": [],
+          "parent": "eclipse_carapace"
         },
         {
           "name": "side_skull_l",
@@ -5079,9 +5219,16 @@
             0,
             15,
             10
-          ], "locators":{"eclipse_tail":[0,15,10],
-          "parent": "eclipse_carapace"},
-          "cubes": []
+          ],
+          "locators": {
+            "eclipse_tail": [
+              0,
+              15,
+              10
+            ]
+          },
+          "cubes": [],
+          "parent": "eclipse_carapace"
         },
         {
           "name": "beast_central_carapace",
@@ -5096,7 +5243,7 @@
               "origin": [
                 -12.8,
                 13.72,
-                -10.0
+                -10
               ],
               "size": [
                 25.6,
@@ -5174,7 +5321,7 @@
               ],
               "size": [
                 14.34,
-                2.0,
+                2,
                 0.8
               ],
               "uv": {
@@ -5329,11 +5476,11 @@
               "origin": [
                 -7.8,
                 20.94,
-                15.0
+                15
               ],
               "size": [
-                2.0,
-                12.0,
+                2,
+                12,
                 2.3
               ],
               "uv": {
@@ -5399,9 +5546,9 @@
                 }
               },
               "rotation": [
-                0.0,
-                0.0,
-                -26.0
+                0,
+                0,
+                -26
               ],
               "pivot": [
                 -6.8,
@@ -5413,12 +5560,12 @@
               "origin": [
                 -2.4,
                 22.94,
-                16.0
+                16
               ],
               "size": [
                 1.6,
-                10.0,
-                2.0
+                10,
+                2
               ],
               "uv": {
                 "north": {
@@ -5483,14 +5630,14 @@
                 }
               },
               "rotation": [
-                0.0,
-                0.0,
-                22.0
+                0,
+                0,
+                22
               ],
               "pivot": [
                 -1.6,
                 27.94,
-                17.0
+                17
               ]
             }
           ]
@@ -5508,11 +5655,11 @@
               "origin": [
                 7.8,
                 20.94,
-                15.0
+                15
               ],
               "size": [
-                2.0,
-                12.0,
+                2,
+                12,
                 2.3
               ],
               "uv": {
@@ -5578,9 +5725,9 @@
                 }
               },
               "rotation": [
-                0.0,
-                0.0,
-                26.0
+                0,
+                0,
+                26
               ],
               "pivot": [
                 8.8,
@@ -5592,12 +5739,12 @@
               "origin": [
                 2.4,
                 22.94,
-                16.0
+                16
               ],
               "size": [
                 1.6,
-                10.0,
-                2.0
+                10,
+                2
               ],
               "uv": {
                 "north": {
@@ -5662,14 +5809,14 @@
                 }
               },
               "rotation": [
-                0.0,
-                0.0,
-                -22.0
+                0,
+                0,
+                -22
               ],
               "pivot": [
                 3.2,
                 27.94,
-                17.0
+                17
               ]
             }
           ]
@@ -5685,14 +5832,14 @@
           "cubes": [
             {
               "origin": [
-                -2.0,
-                28.0,
-                -11.0
+                -2,
+                28,
+                -11
               ],
               "size": [
-                4.0,
-                5.0,
-                2.0
+                4,
+                5,
+                2
               ],
               "uv": {
                 "north": {
@@ -5845,13 +5992,13 @@
             {
               "origin": [
                 -17.92,
-                28.0,
-                15.0
+                28,
+                15
               ],
               "size": [
                 35.84,
                 1.3,
-                2.0
+                2
               ],
               "uv": {
                 "north": {
