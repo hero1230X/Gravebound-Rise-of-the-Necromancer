@@ -61,7 +61,9 @@
         "idle": "animation.gravebound.hollow_king.idle",
         "move": "animation.gravebound.hollow_king.move",
         "attack": "animation.gravebound.hollow_king.attack",
-        "hurt": "animation.gravebound.hollow_king.hurt"
+        "hurt": "animation.gravebound.hollow_king.hurt",
+        "hollow_king_champion_aura": "animation.gravebound.hollow_king.champion_aura",
+        "hollow_king_legendary_void": "animation.gravebound.hollow_king.legendary_void"
       },
       "scripts": {
         "animate": [
@@ -76,6 +78,12 @@
           },
           {
             "hurt": "query.hurt_time > 0.0"
+          },
+          {
+            "hollow_king_champion_aura": "query.is_variant(2) || query.is_variant(20) || query.is_variant(21)"
+          },
+          {
+            "hollow_king_legendary_void": "query.is_variant(3) || query.is_variant(40) || query.is_variant(41)"
           }
         ]
       }
