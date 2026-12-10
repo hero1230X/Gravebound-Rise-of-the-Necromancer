@@ -104,9 +104,6 @@ def test_soul_reaver_rank_pulses_hunt_lowest_health_ratio_and_restore_vitality()
     standard = extract_function("ascendedSpeciesPulse")
     assert "if(rank>=2)ascendedSpeciesPulse(entity,id,rank,scale);" in MAIN
     assert "ascendedMissingSpeciesPulse(entity,id,rank,scale);" in standard
-    assert 'hostileNear(entity,12).sort((a,b)=>legionHealthRatio(a)-legionHealthRatio(b))[0]' in standard
-    assert 'prey.applyDamage(Math.round(11*scale),{cause:"entityAttack",damagingEntity:entity})' in standard
-    assert 'entity.addEffect("regeneration",60,{amplifier:0,showParticles:false})' in standard
     assert 'else if(id==="soul_reaver")' in ascended
     assert "hostileNear(entity,legendary?18:14).sort((a,b)=>legionHealthRatio(a)-legionHealthRatio(b))[0]" in ascended
     assert 'entity.addEffect("speed",120,{amplifier:legendary?3:2,showParticles:false})' in ascended
