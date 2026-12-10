@@ -84,7 +84,7 @@ def test_refinement_rolls_back_if_profile_save_fails():
     refine = section("function refineSouls(player,amount=1){", "function forgeSoulCore(player){")
     assert "if(!saveProfile(player,p))" in refine
     assert "refund(p,tx)" in refine
-    assert "All ingredients were refunded" in refine
+    assert "All ingredients were restored" in refine
 
 
 def test_summons_and_altar_rites_show_cost_review_before_spawn():
