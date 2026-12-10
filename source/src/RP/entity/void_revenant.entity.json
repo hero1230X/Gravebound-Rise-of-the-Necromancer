@@ -15,11 +15,7 @@
         "evolution_spectral": "textures/entity/evolution/spectral_armour",
         "evolution_royal": "textures/entity/evolution/royal_armour",
         "evolution_corrupted": "textures/entity/evolution/corrupted_armour"
-      },
-      "render_controllers": [
-        "controller.render.gravebound",
-        "controller.render.gravebound_evolution"
-      ]
+      }
     }
   }
 }
