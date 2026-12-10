@@ -3058,6 +3058,9 @@
             24.0,
             -3.0
           ],
+          "locators": {
+            "plague_hierophant_staff": { "offset": [0, 0, 0] }
+          },
           "cubes": [
             {
               "origin": [
@@ -3638,6 +3641,9 @@
             13.0,
             0.0
           ],
+          "locators": {
+            "plague_hierophant_censer": { "offset": [0, 0, 0] }
+          },
           "cubes": [
             {
               "origin": [
@@ -4590,6 +4596,9 @@
             47.0,
             1.0
           ],
+          "locators": {
+            "plague_hierophant_halo": { "offset": [0, 0, 0] }
+          },
           "cubes": [
             {
               "origin": [
@@ -8326,6 +8335,9 @@
             24.0,
             -3.0
           ],
+          "locators": {
+            "plague_hierophant_staff": { "offset": [0, 0, 0] }
+          },
           "cubes": [
             {
               "origin": [
@@ -8906,6 +8918,9 @@
             13.0,
             0.0
           ],
+          "locators": {
+            "plague_hierophant_censer": { "offset": [0, 0, 0] }
+          },
           "cubes": [
             {
               "origin": [
@@ -9858,6 +9873,9 @@
             47.0,
             1.0
           ],
+          "locators": {
+            "plague_hierophant_halo": { "offset": [0, 0, 0] }
+          },
           "cubes": [
             {
               "origin": [
@@ -13762,6 +13780,9 @@
             24.0,
             -3.0
           ],
+          "locators": {
+            "plague_hierophant_staff": { "offset": [0, 0, 0] }
+          },
           "cubes": [
             {
               "origin": [
@@ -14342,6 +14363,9 @@
             13.0,
             0.0
           ],
+          "locators": {
+            "plague_hierophant_censer": { "offset": [0, 0, 0] }
+          },
           "cubes": [
             {
               "origin": [
@@ -15368,6 +15392,9 @@
             47.0,
             1.0
           ],
+          "locators": {
+            "plague_hierophant_halo": { "offset": [0, 0, 0] }
+          },
           "cubes": [
             {
               "origin": [
@@ -19272,6 +19299,9 @@
             24.0,
             -3.0
           ],
+          "locators": {
+            "plague_hierophant_staff": { "offset": [0, 0, 0] }
+          },
           "cubes": [
             {
               "origin": [
@@ -19852,6 +19882,9 @@
             13.0,
             0.0
           ],
+          "locators": {
+            "plague_hierophant_censer": { "offset": [0, 0, 0] }
+          },
           "cubes": [
             {
               "origin": [
@@ -20878,6 +20911,9 @@
             47.0,
             1.0
           ],
+          "locators": {
+            "plague_hierophant_halo": { "offset": [0, 0, 0] }
+          },
           "cubes": [
             {
               "origin": [
