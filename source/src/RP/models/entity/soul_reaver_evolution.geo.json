@@ -4980,7 +4980,7 @@
           ],
           "locators": {
             "soul_reaver_scythe": { "offset": [22,25,-5] }
-          }
+          },
           "cubes": [
             {
               "origin": [
@@ -5919,7 +5919,7 @@
           ],
           "locators": {
             "soul_reaver_reliquary": { "offset": [0,0,0] }
-          }
+          },
           "cubes": [
             {
               "origin": [
@@ -11473,7 +11473,7 @@
           ],
           "locators": {
             "soul_reaver_scythe": { "offset": [22,25,-5] }
-          }
+          },
           "cubes": [
             {
               "origin": [
@@ -12412,7 +12412,7 @@
           ],
           "locators": {
             "soul_reaver_reliquary": { "offset": [0,0,0] }
-          }
+          },
           "cubes": [
             {
               "origin": [
@@ -17946,7 +17946,7 @@
           ],
           "locators": {
             "soul_reaver_scythe": { "offset": [22,25,-5] }
-          }
+          },
           "cubes": [
             {
               "origin": [
@@ -18885,7 +18885,7 @@
           ],
           "locators": {
             "soul_reaver_reliquary": { "offset": [0,0,0] }
-          }
+          },
           "cubes": [
             {
               "origin": [
@@ -24345,7 +24345,7 @@
           ],
           "locators": {
             "soul_reaver_scythe": { "offset": [22,25,-5] }
-          }
+          },
           "cubes": [
             {
               "origin": [
@@ -25368,7 +25368,7 @@
           ],
           "locators": {
             "soul_reaver_reliquary": { "offset": [0,0,0] }
-          }
+          },
           "cubes": [
             {
               "origin": [
@@ -31238,7 +31238,7 @@
           ],
           "locators": {
             "soul_reaver_scythe": { "offset": [22,25,-5] }
-          }
+          },
           "cubes": [
             {
               "origin": [
@@ -32177,7 +32177,7 @@
           ],
           "locators": {
             "soul_reaver_reliquary": { "offset": [0,0,0] }
-          }
+          },
           "cubes": [
             {
               "origin": [
@@ -37953,7 +37953,7 @@
           ],
           "locators": {
             "soul_reaver_scythe": { "offset": [22,25,-5] }
-          }
+          },
           "cubes": [
             {
               "origin": [
@@ -38892,7 +38892,7 @@
           ],
           "locators": {
             "soul_reaver_reliquary": { "offset": [0,0,0] }
-          }
+          },
           "cubes": [
             {
               "origin": [
@@ -44594,7 +44594,7 @@
           ],
           "locators": {
             "soul_reaver_scythe": { "offset": [22,25,-5] }
-          }
+          },
           "cubes": [
             {
               "origin": [
@@ -45617,7 +45617,7 @@
           ],
           "locators": {
             "soul_reaver_reliquary": { "offset": [0,0,0] }
-          }
+          },
           "cubes": [
             {
               "origin": [
