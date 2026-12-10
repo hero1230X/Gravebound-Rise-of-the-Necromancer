@@ -2815,7 +2815,15 @@ function findSpellTarget(player,range=24){
   return null;
 }
 function spellCooldownReady(player,spell,commit=true){
-  let timers={};try{timers=JSON.parse(player.getDynamicProperty("gravebound:spell_timers")||"{}");}catch{}
+  let raw,timers={};
+  try{raw=player.getDynamicProperty("gravebound:spell_timers");}catch(e){say(player,"The spell ledger could not be read. No spell was cast.");return false;}
+  if(raw!==undefined){
+    try{
+      if(typeof raw!=="string")throw new Error("spell timer property is not a string");
+      timers=JSON.parse(raw);
+      if(!timers||typeof timers!=="object"||Array.isArray(timers))throw new Error("spell timer data must be an object");
+    }catch(e){console.warn("[Gravebound] spell timer data is invalid: "+e);say(player,"The spell ledger is damaged. No spell was cast, and the saved timer data was not overwritten.");return false;}
+  }
   const now=Date.now();if(Number(timers[spell.id]||0)>now){say(player,spell.name+" is recharging.");return false;}
   if(commit){
     timers[spell.id]=now+spell.cooldown;
