@@ -112,3 +112,12 @@ def test_six_personal_evolution_marks_and_render_meshes_are_registered():
     assert RP["geometry"]["legendary_veil_stalker"]=="geometry.gravebound.void_revenant_legendary_veil_stalker"
     assert RP["geometry"]["champion_riftblade"]=="geometry.gravebound.void_revenant_champion_riftblade"
     assert RP["geometry"]["legendary_riftblade"]=="geometry.gravebound.void_revenant_legendary_riftblade"
+
+
+def test_recruited_void_revenant_switches_to_ally_target_profile():
+    assert 'if(String(e.typeId||"")==="gravebound:void_revenant")e.triggerEvent("gravebound:make_boss_ally")' in MAIN
+    ally_group=ENTITY["component_groups"]["gravebound:boss_bound_minion"]
+    assert "gravebound_allied" in ally_group["minecraft:type_family"]["family"]
+    target=ally_group["minecraft:behavior.nearest_attackable_target"]["entity_types"]
+    assert all("player" not in str(entry["filters"]) for entry in target)
+    assert all("gravebound_allied" not in str(entry["filters"]) for entry in target)
