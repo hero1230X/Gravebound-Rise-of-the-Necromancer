@@ -68,15 +68,19 @@ def test_army_loot_withdrawal_commits_reduced_balance_before_item_delivery():
     assert body.index("if(!saveProfile(player,p)){") < body.index("let delivered=0;")
 
 
-def test_hunting_drop_deposit_saves_ledger_before_removing_physical_drops():
+def test_hunting_drop_deposit_commits_only_after_verified_physical_cleanup():
     source = (ROOT / "src/BP/scripts/main.js").read_text(encoding="utf-8")
     body = _function_body(source, "function depositHuntDrops(", "function openCommands(")
     assert "snapshotProfileState(p)" in body
+    cleanup = body.index("entry.item.remove()")
+    credit = body.index("stored.count=Math.min(9999")
     commit = body.index("if(!saveProfile(player,p)){")
-    assert body.index("restoreProfileState(p,profileBefore)", commit) < body.index("return;", commit)
-    assert body.index("if(!saveProfile(player,p)){") < body.index("entry.item.remove()")
-    assert body.index("if(!saveProfile(player,p)){") < body.index("entry.stack.amount=")
-    assert "The hunting drops were left on the ground." in body
+    assert cleanup < credit < commit
+    assert body.index("entry.stack.amount=remaining") < credit
+    failed = body.index("if(!saveProfile(player,p)){")
+    assert "restoreProfileState(p,profileBefore)" in body[failed:]
+    assert "restorePhysical(entry)" in body[failed:]
+    assert "The physical hunting drops were restored." in body
 
 
 def test_school_mastery_spends_points_only_after_a_successful_profile_commit():
