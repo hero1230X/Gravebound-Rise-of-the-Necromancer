@@ -29,6 +29,9 @@ def test_full_roster_has_24_unique_registered_undead_and_matching_assets():
     assert len(set(roster)) == 24
     assert {p.stem for p in (BP / "entities").glob("*.json")} == set(roster)
     assert {p.name.removesuffix(".entity.json") for p in (RP / "entity").glob("*.entity.json")} == set(roster)
+    owned = section("const GRAVEBOUND_OWNABLE_ENTITY_IDS=new Set([", "]);\\nfunction syncOwnedUnitFollowBehavior")
+    owned_ids = set(re.findall(r'"gravebound:([a-z_]+)"', owned))
+    assert owned_ids == set(roster)
 
 
 def test_grimemore_and_exotic_acquisition_contracts_remain_distinct():
