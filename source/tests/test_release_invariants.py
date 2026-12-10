@@ -142,8 +142,15 @@ def test_p0_death_recovery_and_safe_natural_hunts():
 def test_grimoire_native_screen_restored_and_clicks_preserved():
     assert not (RP/'ui'/'server_form.json').exists()
     section=JS[JS.index('function openGrimoire(player)'):JS.index('function soulCostText')]
-    for token in ('.title("✦ GRIMOIRE OF THE GRAVE ✦")','new ActionFormData()','form.show(player)','openForm(player','Close the Grimoire','openProfile(player)','openHandbook(player)','openSummons(player)','openCommands(player)','openVault(player)','openSchools(player)','openRituals(player)','openSpellCodex(player)','openLichdom(player)'):
+    for token in ('openForm(player,"✦ GRIMOIRE OF THE GRAVE ✦"','Close the Grimoire',
+                  'Getting Started & Handbook','Raise and Evolve Legion',
+                  'Legion Orders & Squads','Soulcraft, Refining & Fusion',
+                  'Rituals, Schools & Spells','Profile & Records',
+                  'openStartGuide(player)','openArmyHall(player)','openWarTable(player)',
+                  'openVault(player)','openKnowledgeHall(player)','openProfile(player)'):
         assert token in section
+    assert 'function openForm(player,title,body,buttons,handler,icons=null)' in JS
+    assert 'new ActionFormData()' in JS and 'f.show(player)' in JS
     assert 'isGraveboundOperator(player)' in section
 
 def test_all_custom_entities_have_localized_names():
