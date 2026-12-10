@@ -604,7 +604,7 @@ function takeItem(player,id,amount=1){
   for(let slot=0;slot<before.length&&left>0;slot++){
    const stack=before[slot];if(stack?.typeId!==id)continue;
    const take=Math.min(left,stack.amount);
-   container.setItem(slot,take<stack.amount?new ItemStack(id,stack.amount-take):undefined);
+   if(take<stack.amount){const remainder=stack.clone();remainder.amount=stack.amount-take;container.setItem(slot,remainder);}else container.setItem(slot,undefined);
    left-=take;
   }
   if(left!==0)throw new Error("inventory removal did not consume the requested amount");
