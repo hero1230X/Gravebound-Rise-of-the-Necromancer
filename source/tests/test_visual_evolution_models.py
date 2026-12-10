@@ -3,6 +3,8 @@ import json
 import struct
 from pathlib import Path
 
+from PIL import Image
+
 ROOT=Path(__file__).resolve().parents[1]
 RP=ROOT/"src"/"RP"
 TOOLS=ROOT/"tools"
@@ -50,6 +52,31 @@ def test_bone_guard_has_five_128_pixel_texture_atlases():
         raw=path.read_bytes()
         assert raw[:8]==bytes([137,80,78,71,13,10,26,10])
         assert struct.unpack(">II",raw[16:24])==(128,128)
+
+def test_bone_guard_uv_faces_are_unique_in_bounds_and_use_visible_stage_textures():
+    for stage in STAGES:
+        geometry=read_json(RP/"models"/"entity"/f"bone_guard_{stage}.geo.json")["minecraft:geometry"][0]
+        rectangles=[]
+        for bone in geometry["bones"]:
+            for cube in bone.get("cubes",[]):
+                assert set(cube["uv"])=={"north","south","east","west","up","down"}
+                for face,data in cube["uv"].items():
+                    x,y=data["uv"]
+                    width,height=data["uv_size"]
+                    assert x>=0 and y>=0 and width>0 and height>0,(stage,bone["name"],face)
+                    assert x+width<=128 and y+height<=128,(stage,bone["name"],face)
+                    rectangles.append((x,y,width,height))
+        assert len({(x,y) for x,y,_,_ in rectangles})==len(rectangles),stage
+        for i,(x,y,w,h) in enumerate(rectangles):
+            for ox,oy,ow,oh in rectangles[i+1:]:
+                assert x>=ox+ow or x+w<=ox or y>=oy+oh or y+h<=oy,stage
+
+        texture=RP/"textures"/"entity"/"bone_guard"/f"bone_guard_{stage}.png"
+        with Image.open(texture) as image:
+            rgba=image.convert("RGBA")
+            pixels=list(rgba.getdata())
+        assert sum(pixel[3]>0 for pixel in pixels)>1000,stage
+        assert len(set(pixels))>=8,stage
 
 def test_bone_guard_client_mapping_selects_five_models_textures_and_shared_animations():
     client=read_json(RP/"entity"/"skeletal_thrall.entity.json")["minecraft:client_entity"]["description"]
