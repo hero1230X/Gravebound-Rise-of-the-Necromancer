@@ -16,10 +16,6 @@
         "evolution_royal": "textures/entity/evolution/royal_armour",
         "evolution_corrupted": "textures/entity/evolution/corrupted_armour"
       },
-      "render_controllers": [
-        "controller.render.gravebound",
-        "controller.render.gravebound_evolution"
-      ],
       "particle_effects": {
         "soulweaver_champion_mote": "gravebound:soulweaver_champion_mote",
         "soulweaver_legendary_halo": "gravebound:soulweaver_legendary_halo"
