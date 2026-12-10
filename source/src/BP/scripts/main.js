@@ -561,7 +561,7 @@ function classifySoul(entity){
   if(id.includes("archlich")||id.includes("plague_hierophant")||id.includes("witch")||id.includes("evoker")||id.includes("blaze")||id.includes("ghast")||id.includes("grave_arcanist")||id.includes("soulweaver"))return "arcane";
   if(id.includes("ancient")||id.includes("guardian")||id.includes("ravager")||id.includes("golem")||id.includes("ashen_revenant")||id.includes("soul_colossus"))return "ancient";
   if(id.includes("skeleton")||id.includes("zombie")||id.includes("pillager")||id.includes("vindicator")||id.includes("crypt_king")||id.includes("grave_knight")||id.includes("death_knight")||id.includes("bone_archer")||id.includes("skeletal_thrall")||id.includes("soul_reaver")||id.includes("crypt_chariot"))return "warrior";
-  if(id.includes("crypt_stalker")||id.includes("dread_cavalier")||id.includes("grave_lancer")||id.startsWith("minecraft:")&&["cow","pig","sheep","wolf","fox","rabbit","horse","goat","camel","llama","bee","spider","creeper"].some(x=>id.includes(x)))return "beast";
+  if(id.includes("crypt_stalker")||id.includes("soul_devourer")||id.includes("dread_cavalier")||id.includes("grave_lancer")||id.startsWith("minecraft:")&&["cow","pig","sheep","wolf","fox","rabbit","horse","goat","camel","llama","bee","spider","creeper"].some(x=>id.includes(x)))return "beast";
   return "raw";
 }
 function isHostileEntity(e){
@@ -660,7 +660,7 @@ function addOwnerData(e,player,key,kind,temporary,boss,imprint){
 function spawnUnit(player,id,opts={}){
   const p=getProfile(player);const def=[...SUMMONS,...UNIQUE,...BOSSES].find(x=>x.id===id);if(!def)return false;
   const temp=!!opts.temp,boss=!!opts.boss;
-  if(EXOTIC_SUMMONS.has(id)&&!(p.exoticDiscoveries||[]).includes(id)){const encounter=id==="void_revenant"?"the Veilbound Reliquary Curator":id==="soul_devourer"?"the Ashen Soulkeeper at the Ashen Sepulchre":"the Ashen Sepulchre warden";say(player,def.name+" knowledge is sealed. Defeat "+encounter+" with your own strength or your owned legion to learn its binding.");return false;}
+  if(EXOTIC_SUMMONS.has(id)&&!(p.exoticDiscoveries||[]).includes(id)){const encounter=id==="void_revenant"?"the Veilbound Reliquary Curator":id==="soul_devourer"?"the Ashen Soulkeeper at the Soulfall Site":"the Ashen Sepulchre warden";say(player,def.name+" knowledge is sealed. Defeat "+encounter+" with your own strength or your owned legion to learn its binding.");return false;}
   if(temp&&EXOTIC_SUMMONS.has(id)){say(player,"Exotic encounter undead cannot be called as temporary reinforcements.");return false;}
   if(def.rank>p.rank){say(player,`Requires ${RANKS[def.rank].name} rank.`);return false;}
   if(def.ritual>p.ritualTier){say(player,`Requires Ritual Tier ${def.ritual}. Upgrade the Soul Altar.`);return false;}
@@ -3893,15 +3893,13 @@ function abilityPulse(entity,ownerProfile){
         const dim=entity.dimension,radius=rank>=3?11:rank>=2?9:7;
         const prey=hostileNear(entity,radius).filter(t=>t.getComponent("minecraft:health"))
           .sort((a,b)=>legionHealthRatio(a)-legionHealthRatio(b)).slice(0,rank>=3?5:rank>=2?4:3);
+        const point={x:entity.location.x,y:entity.location.y+1.1,z:entity.location.z};
+        let stolen=0,feeds=0;
         if(prey.length){
-          const point={x:entity.location.x,y:entity.location.y+1.1,z:entity.location.z};
-          let stolen=0,feeds=0;
           particle(dim,"soul_burst",point);particle(dim,"soul_mote",{x:point.x,y:point.y+0.45,z:point.z});
-          ringFX(dim,entity.location,rank>=3?5.2:4,rank>=3?24:18);
           for(const foe of prey){
             try{
-              const hp=foe.getComponent("minecraft:health");
-              if(!hp)continue;
+              if(!foe.getComponent("minecraft:health"))continue;
               const amount=rank>=3?14:rank>=2?11:8;
               foe.applyDamage(amount,{cause:"magic",damagingEntity:entity});
               stolen+=amount;feeds++;
@@ -3910,27 +3908,43 @@ function abilityPulse(entity,ownerProfile){
               lineFX(dim,{x:foe.location.x,y:foe.location.y+0.8,z:foe.location.z},point,8);
             }catch{}
           }
-          if(feeds>0){
+        }
+        const reserve=Math.min(100,Math.max(0,Number(entity.getDynamicProperty("gravebound:soul_feast_reserve")||0))+stolen);
+        entity.setDynamicProperty("gravebound:soul_feast_reserve",reserve);
+        const threshold=rank>=3?28:36;
+        if(reserve>=threshold){
+          entity.setDynamicProperty("gravebound:soul_feast_reserve",0);
+          const pulseDamage=Math.min(rank>=3?16:rank>=2?13:10,Math.max(4,Math.floor(reserve*0.18)));
+          try{
+            const hp=entity.getComponent("minecraft:health");
+            if(hp)hp.setCurrentValue(Math.min(hp.effectiveMax,hp.currentValue+Math.max(4,Math.floor(reserve*0.62))));
+          }catch{}
+          const pulseTargets=hostileNear(entity,rank>=3?10:8).slice(0,rank>=3?8:rank>=2?6:4);
+          for(const foe of pulseTargets){
             try{
-              const hp=entity.getComponent("minecraft:health");
-              if(hp)hp.setCurrentValue(Math.min(hp.effectiveMax,hp.currentValue+Math.max(4,Math.floor(stolen*0.55))));
+              foe.applyDamage(pulseDamage,{cause:"magic",damagingEntity:entity});
+              foe.addEffect("slowness",rank>=3?75:50,{amplifier:0,showParticles:false});
+              particle(dim,"soul_burst",{x:foe.location.x,y:foe.location.y+0.8,z:foe.location.z});
             }catch{}
-            const allies=alliesNear(entity,rank>=3?12:9).filter(a=>a.id!==entity.id);
-            for(const ally of allies){
-              try{
-                ally.addEffect("regeneration",rank>=3?120:85,{amplifier:rank>=3?1:0,showParticles:false});
-                ally.addEffect("strength",rank>=3?100:65,{amplifier:rank>=2?1:0,showParticles:false});
-                if(rank>=3)ally.addEffect("absorption",110,{amplifier:0,showParticles:false});
-              }catch{}
-            }
-            entity.addEffect("regeneration",rank>=3?100:75,{amplifier:rank>=3?1:0,showParticles:false});
-            particle(dim,"soul_burst",{x:entity.location.x,y:entity.location.y+1.3,z:entity.location.z});
-            particle(dim,"soul_arc",{x:entity.location.x,y:entity.location.y+1.8,z:entity.location.z});
-            soundFX(dim,"spell_impact",entity.location,rank>=3?0.9:0.65,rank>=3?0.48:0.62);
-            entity.setDynamicProperty("gravebound:soul_feast_last_targets",feeds);
-            entity.setDynamicProperty("gravebound:soul_feast_last_stolen",stolen);
           }
-        }else particle(dim,"soul_mote",point);
+          const allies=alliesNear(entity,rank>=3?13:10).filter(a=>a.id!==entity.id);
+          for(const ally of allies){
+            try{
+              ally.addEffect("regeneration",rank>=3?140:95,{amplifier:rank>=3?1:0,showParticles:false});
+              ally.addEffect("strength",rank>=3?120:80,{amplifier:rank>=2?1:0,showParticles:false});
+              if(rank>=3)ally.addEffect("absorption",120,{amplifier:0,showParticles:false});
+            }catch{}
+          }
+          entity.addEffect("regeneration",rank>=3?120:85,{amplifier:rank>=3?1:0,showParticles:false});
+          particle(dim,"soul_burst",{x:entity.location.x,y:entity.location.y+1.3,z:entity.location.z});
+          particle(dim,"soul_arc",{x:entity.location.x,y:entity.location.y+1.8,z:entity.location.z});
+          ringFX(dim,entity.location,rank>=3?5.2:4.1,rank>=3?26:20);
+          soundFX(dim,"spell_impact",entity.location,rank>=3?0.95:0.7,rank>=3?0.45:0.6);
+          entity.setDynamicProperty("gravebound:soul_feast_last_targets",feeds);
+          entity.setDynamicProperty("gravebound:soul_feast_last_stolen",reserve);
+        }else if(reserve>0){
+          particle(dim,"soul_mote",{x:entity.location.x,y:entity.location.y+1.5,z:entity.location.z});
+        }
       }
     }else if(id==="ashen_revenant"){
       const radius=rank>=3?8.5:rank>=2?7:5.8;
