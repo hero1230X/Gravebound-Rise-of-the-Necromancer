@@ -15,8 +15,9 @@ def test_failed_soul_reward_save_rolls_back_profile_before_retry_queueing():
     body = _body(source, "function addSoul(", "function classifySoul(")
     assert "snapshotProfileState(p)" in body
     assert "const saved=updateRank(player,p);" in body
-    assert body.index("if(!saved)") < body.index("restoreProfileState(p,profileBefore)")
-    assert body.index("restoreProfileState(p,profileBefore)") < body.index("return false;")
+    failed = body.index("if(!saved){")
+    rollback = body.index("restoreProfileState(p,profileBefore)", failed)
+    assert failed < rollback < body.index("return false;", rollback)
     assert body.index("if(!saved)") < body.index('particle(effectDim,"soul_mote"')
     assert "profile state rolled back for safe retry" in body
 
