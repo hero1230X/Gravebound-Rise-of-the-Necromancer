@@ -11,7 +11,7 @@
             0
           ]
         },
-        "vertebral_sled": {
+        "torso": {
           "position": [
             0,
             "math.sin(query.anim_time * 2) * 0.18",
@@ -23,35 +23,35 @@
             0
           ]
         },
-        "skull_maw": {
+        "skull": {
           "rotation": [
             "math.sin(query.anim_time * 1.1) * 1.2",
             "math.sin(query.anim_time * 0.8) * 2.4",
             0
           ]
         },
-        "spine_hooks": {
+        "helmet_crest": {
           "rotation": [
             0,
             0,
             "math.sin(query.anim_time * 1.4) * 1.0"
           ]
         },
-        "tail_spine": {
+        "back_cloth": {
           "rotation": [
             2,
             0,
             "math.sin(query.anim_time * 1.8) * 2.2"
           ]
         },
-        "forelimb_left": {
+        "wrapped_shoulder": {
           "rotation": [
             0,
             0,
             "math.sin(query.anim_time * 1.6) * 1.2"
           ]
         },
-        "forelimb_right": {
+        "cleaver": {
           "rotation": [
             0,
             0,
@@ -70,35 +70,35 @@
             0
           ]
         },
-        "forelimb_left": {
+        "arm_left": {
           "rotation": [
             "math.sin(query.anim_time * 9) * 22",
             0,
             0
           ]
         },
-        "forelimb_right": {
+        "arm_right": {
           "rotation": [
             0,
             0,
             "-8 + math.sin(query.anim_time * 9 + 3.14) * 8"
           ]
         },
-        "hindlimb_left": {
+        "leg_left": {
           "rotation": [
             "math.sin(query.anim_time * 9) * 27",
             0,
             0
           ]
         },
-        "hindlimb_right": {
+        "leg_right": {
           "rotation": [
             "math.sin(query.anim_time * 9 + 3.14) * 27",
             0,
             0
           ]
         },
-        "vertebral_sled": {
+        "torso": {
           "position": [
             0,
             "math.abs(math.sin(query.anim_time * 9)) * 0.32",
@@ -110,7 +110,7 @@
             "math.sin(query.anim_time * 9) * 2.5"
           ]
         },
-        "tail_spine": {
+        "back_cloth": {
           "rotation": [
             8,
             0,
@@ -130,7 +130,7 @@
             0
           ]
         },
-        "vertebral_sled": {
+        "torso": {
           "rotation": {
             "0": [
               0,
@@ -159,7 +159,7 @@
             ]
           }
         },
-        "forelimb_right": {
+        "arm_right": {
           "rotation": {
             "0": [
               0,
@@ -188,7 +188,7 @@
             ]
           }
         },
-        "skull_maw": {
+        "skull": {
           "rotation": {
             "0": [
               0,
@@ -207,7 +207,7 @@
             ]
           }
         },
-        "tail_spine": {
+        "back_cloth": {
           "rotation": {
             "0": [
               0,
@@ -239,7 +239,7 @@
             0
           ]
         },
-        "vertebral_sled": {
+        "torso": {
           "rotation": {
             "0": [
               0,
@@ -263,7 +263,7 @@
             ]
           }
         },
-        "skull_maw": {
+        "skull": {
           "rotation": {
             "0": [
               0,
@@ -287,7 +287,7 @@
             ]
           }
         },
-        "forelimb_left": {
+        "arm_left": {
           "rotation": {
             "0": [
               0,
@@ -306,7 +306,7 @@
             ]
           }
         },
-        "forelimb_right": {
+        "arm_right": {
           "rotation": {
             "0": [
               0,
