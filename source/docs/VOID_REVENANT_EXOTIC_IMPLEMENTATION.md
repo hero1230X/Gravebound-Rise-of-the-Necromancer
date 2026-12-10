@@ -12,7 +12,7 @@ Void Revenant requires Reaper rank (3), Ritual Tier 3, 195 mana, 7 Arcane Souls,
 
 ## Signature ability — Veil Rift
 
-The owned Void Revenant periodically tears open a rift toward the nearest hostile formation:
+The owned Void Revenant is explicitly switched to its allied target profile during owner binding; wild keybearer player-targeting is not retained after recruitment. It periodically tears open a rift toward the nearest hostile formation:
 - It safely relocates a small number of nearby owned allies to validated landing points around the priority enemy, using existing legion navigation clearance checks and block-safe teleport.
 - The number of allies and rift radius scale with rank.
 - Enemies around the rift are pulled toward its centre, slowed and weakened; Legendary rifts also deal modest magic damage.
