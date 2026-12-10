@@ -509,6 +509,8 @@ def audit_source_files(files, expected_version=None):
                 if body is None:
                     fail(f"MISSING {action.upper()} ANIMATION {aid} ({name})")
                 active = set(body.get("bones", {}))
+                if not active:
+                    fail(f"ANIMATION HAS NO BONES {aid} ({name}, action={action})")
                 all_entity_bones = set().union(*(geometry_bones[g] for g in desc.get("geometry", {}).values()))
                 if not (active & all_entity_bones):
                     fail(f"{action.upper()} ANIMATION DOES NOT TOUCH ANY ENTITY RIG BONE ({name})")
