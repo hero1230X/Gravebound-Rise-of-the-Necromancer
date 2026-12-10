@@ -47,6 +47,16 @@ def test_lichdom_and_gravework_roll_back_when_ledger_cannot_commit():
     assert "restoreProfileState(p,profileBefore)" in structure
 
 
+def test_raise_fallen_commits_cooldown_before_temporary_entity_spawn():
+    source = (ROOT / "src/BP/scripts/main.js").read_text(encoding="utf-8")
+    spawn = _function_body(source, "function spawnUnit(", "function applyImprint(")
+    cast = _function_body(source, "function castSpell(", "function openSpellCodex(")
+    assert spawn.index("if(!pos)throw") < spawn.index("if(opts.cooldownSpell&&!spellCooldownReady(player,opts.cooldownSpell,true))")
+    assert spawn.index("if(opts.cooldownSpell&&!spellCooldownReady(player,opts.cooldownSpell,true))") < spawn.index("spawnEntity(`gravebound:${id}`,pos)")
+    raise_branch = cast[cast.index('if(id==="raise_fallen")'):cast.index("const targeted=")]
+    assert "{temp:true,cooldownSpell:spell}" in raise_branch
+    assert "spellCooldownReady(player,spell,true)" not in raise_branch
+
 def test_spell_effects_do_not_run_when_mana_debit_or_cooldown_commit_fails():
     source = (ROOT / "src/BP/scripts/main.js").read_text(encoding="utf-8")
     body = _function_body(source, "function castSpell(", "function openSpellCodex(")
