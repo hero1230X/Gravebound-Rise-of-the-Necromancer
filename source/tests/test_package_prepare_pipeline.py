@@ -63,3 +63,27 @@ def test_package_builder_keeps_legacy_prepare_chain_for_older_source(tmp_path, m
     )
     assert package_mcaddon.prepare_source(tmp_path) is True
     assert called == expected
+
+
+def test_manifest_summary_reports_actual_bp_and_rp_versions():
+    bp = {"header": {"version": [2, 42, 30]}}
+    rp = {"header": {"version": [2, 42, 30]}}
+    assert package_mcaddon.manifest_summary(bp, rp) == (
+        "MANIFESTS: BP 2.42.30; RP 2.42.30; UUID dependency matched"
+    )
+
+
+def test_package_workflow_upload_path_matches_package_output():
+    workflow = (ROOT.parent / ".github" / "workflows" / "package-gravebound.yml").read_text(
+        encoding="utf-8"
+    )
+    marker = "- name: Upload installable add-on"
+    assert workflow.count(marker) == 1
+    upload_step = workflow.split(marker, 1)[1]
+    path_line = next(
+        line.strip() for line in upload_step.splitlines()
+        if line.strip().startswith("path:")
+    )
+    upload_path = path_line.split(":", 1)[1].strip()
+    expected_path = package_mcaddon.OUT.relative_to(ROOT.parent).as_posix()
+    assert upload_path == expected_path
