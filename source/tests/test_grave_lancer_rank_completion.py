@@ -14,10 +14,10 @@ def read(path):
     return json.loads(path.read_text(encoding="utf-8"))
 
 
-def extract_function(name, next_name):
+def extract_function(name):
     start = MAIN.index(f"function {name}(")
-    end = MAIN.index(f"function {next_name}(", start)
-    return MAIN[start:end]
+    end = MAIN.find("\\nfunction ", start + 1)
+    return MAIN[start:] if end < 0 else MAIN[start:end]
 
 
 def test_grave_lancer_is_a_grimoire_native_rank_three_summon():
@@ -36,7 +36,7 @@ def test_grave_lancer_has_owned_skirmisher_and_beast_soul_identity():
     assert '"gravebound:grave_lancer"' in MAIN.split(
         "const GRAVEBOUND_OWNABLE_ENTITY_IDS", 1
     )[1].split("]);", 1)[0]
-    soul_classifier = extract_function("classifySoul", "isHostileEntity")
+    soul_classifier = extract_function("classifySoul")
     assert 'id.includes("grave_lancer")' in soul_classifier
     assert 'return "beast";' in soul_classifier
 
@@ -82,8 +82,8 @@ def test_grave_lancer_keeps_owner_follow_and_six_personal_evolution_marks():
 
 
 def test_grave_lancer_signature_pulse_progresses_from_single_target_to_multi_target():
-    normal = extract_function("missingSpeciesPulse", "ascendedSpeciesPulse")
-    ascended = extract_function("ascendedSpeciesPulse", "ascendedMissingSpeciesPulse")
+    normal = extract_function("missingSpeciesPulse")
+    ascended = extract_function("ascendedSpeciesPulse")
     assert 'if(rank<2)missingSpeciesPulse(entity,id,rank,scale);' in MAIN
     assert 'if(rank>=2)ascendedSpeciesPulse(entity,id,rank,scale);' in MAIN
 
@@ -102,10 +102,10 @@ def test_grave_lancer_signature_pulse_progresses_from_single_target_to_multi_tar
 
 
 def test_owned_grave_lancer_kills_feed_the_same_necromancer_progression_path():
-    resolver = extract_function("resolveDamageSourceEntity", "buildNecromancerKillCredit")
-    credit = extract_function("buildNecromancerKillCredit", "grantNecromancerKillProgress")
-    grant = extract_function("grantNecromancerKillProgress", "recordUnitKill")
-    record = extract_function("recordUnitKill", "createUnitChronicleEntry")
+    resolver = extract_function("resolveDamageSourceEntity")
+    credit = extract_function("buildNecromancerKillCredit")
+    grant = extract_function("grantNecromancerKillProgress")
+    record = extract_function("recordUnitKill")
     assert 'projectile?.owner' in resolver
     assert 'const kind=classifySoul(dead)' in credit
     assert 'addSoul(player,credit.kind,credit.amount,credit.source,credit.origin,credit.dimension)' in grant
