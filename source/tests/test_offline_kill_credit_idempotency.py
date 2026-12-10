@@ -49,8 +49,9 @@ def test_large_offline_soul_batches_keep_reward_totals_but_bound_journal_work():
     assert "const rewardCount=requestedAmount*(active&&!skipSiphon?2:1);" in body
     assert "const recordCount=Math.min(120,rewardCount);" in body
     assert "if(rewardCount>=120)p.soulRecords=[];" in body
-    assert "p.souls[kind]=(p.souls[kind]||0)+rewardCount;" in body
-    assert "p.xp+=rewardCount*" in body
+    assert "p.souls[kind]=Math.min(Number.MAX_SAFE_INTEGER" in body
+    assert "p.xp=Math.min(Number.MAX_SAFE_INTEGER" in body
+    assert "while(p.soulRecords.length>120)p.soulRecords.shift();" in body
     assert "for(let i=0;i<recordCount;i++)" in body
 
 
@@ -63,3 +64,24 @@ def test_loaded_soul_and_school_balances_are_normalized_to_finite_integers():
     assert "for(const school of Object.keys(base.schools))" in body
     assert "Number.isFinite(level)" in body
     assert "Math.floor(level)" in body
+    assert "Math.min(5,Math.floor(level))" in body
+    assert "Math.min(6,Math.floor(schoolPoints))" in body
+    assert "p.soulRecords=p.soulRecords.filter" in body
+    assert ".slice(-120)" in body
+    assert "Math.floor(Number(p.rank)||0)" in body
+    assert "p.maxMana=RANKS[p.rank].mana+p.schools.soulweaving*22" in body
+    assert "Math.min(p.maxMana,Math.floor(mana))" in body
+
+
+def test_active_hunting_prey_claim_cannot_be_stolen_by_another_player():
+    source = (ROOT / "src/BP/scripts/main.js").read_text(encoding="utf-8")
+    update = _body(source, "function updateHuntingSquads(){", "function snapshotHuntDrops(")
+    guard = update.index('if(target.hasTag("gb_hunt_prey")&&claimOwner&&claimOwner!==String(player.id)&&claimUntil>now)continue;')
+    assert guard < update.index("snapshotHuntDrops(target)")
+    assert guard < update.index('target.setDynamicProperty("gravebound:hunt_owner",String(player.id))')
+
+
+def test_soul_history_is_bounded_even_when_existing_profile_already_has_120_records():
+    source = (ROOT / "src/BP/scripts/main.js").read_text(encoding="utf-8")
+    body = _body(source, "function addSoul(", "function classifySoul(")
+    assert "while(p.soulRecords.length>120)p.soulRecords.shift();" in body
