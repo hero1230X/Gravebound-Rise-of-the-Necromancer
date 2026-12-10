@@ -7,7 +7,7 @@
 
 ## Physical models
 
-Five independent Bedrock geometry files and five 128×128 texture atlases are registered to the same client entity. The shared animated rig keeps these core pivots identical: `root`, `body`, `head`, `right_arm`, `left_arm`, `right_leg`, `left_leg`, `sword`, and `shield`.
+Five independent Bedrock geometry files and five 128×128 texture atlases are registered to the same client entity. Every cube face now has its own packed UV rectangle with a one-pixel gutter; all face rectangles are in bounds and non-overlapping. Each stage atlas contains visible bone, iron, steel, brass and/or violet material pixels rather than reusing the atlas origin. The shared animated rig keeps these core pivots identical: `root`, `body`, `head`, `right_arm`, `left_arm`, `right_leg`, `left_leg`, `sword`, and `shield`.
 
 | Battle stage | Visual title | Distinct physical changes | Geometry cubes |
 |---|---|---|---:|
@@ -18,6 +18,10 @@ Five independent Bedrock geometry files and five 128×128 texture atlases are re
 | Legendary | Bone General | Three-part crown, command-grade mantle, compact spectral standard, grand shield and brightest sword/sigil treatment. | 67 |
 
 The same skeleton, skull lineage and sword-and-shield role are retained. Higher stages add real geometry and armour coverage; they are not texture recolours of one mesh. The Legendary model remains below the 90-cube review ceiling.
+
+### UV and texture repair
+
+The first geometry audit found that the original cube faces shared the atlas origin and the first texture exports were visually near-empty. All five geometry files have now been repacked face-by-face, with unique in-bounds UV rectangles and no rectangle intersections. All five 128×128 PNG atlases were regenerated with stage-specific material palettes and checked for PNG chunk CRCs and visible pixel content. The automated visual-model tests now assert UV bounds, UV non-overlap, and non-empty texture content. Runtime appearance still requires an in-game review.
 
 ## Signature abilities
 
