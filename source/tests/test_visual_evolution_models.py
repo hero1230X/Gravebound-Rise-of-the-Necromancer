@@ -109,3 +109,4 @@ def test_legacy_geometry_generators_and_source_archive_are_absent():
     for name in forbidden:
         assert not (TOOLS/name).exists(),name
     assert not list(ROOT.parent.glob("*_Source.zip"))
+    assert not (RP/"textures"/"entity"/"remodel_low_tier").exists()
