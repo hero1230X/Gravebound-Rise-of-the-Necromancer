@@ -111,11 +111,11 @@ def test_soul_reaver_rank_pulses_hunt_lowest_health_ratio_and_restore_vitality()
 
 
 def test_soul_reaver_kills_award_owner_warrior_souls_and_offline_credit():
-    assert "function resolveDamageSourceEntity(source)" in MAIN
+    assert "function resolveDamageSourceEntity(source,projectile)" in MAIN
     resolver = extract_function("resolveDamageSourceEntity")
     classifier = extract_function("classifySoul")
     record = extract_function("recordUnitKill")
-    assert "projectile?.owner" in resolver
+    assert "component?.owner?.isValid" in resolver
     assert 'id.includes("soul_reaver")' in classifier
     assert 'return "warrior";' in classifier
     assert "buildNecromancerKillCredit(dead)" in record
