@@ -76,7 +76,9 @@ def test_void_revenant_exotic_discovery_survives_offline_owner():
     assert "function queueOfflineExoticDiscovery(owner,id)" in MAIN
     assert "function applyOfflineExoticDiscoveries(player,profile)" in MAIN
     assert "if(!player)return queueOfflineExoticDiscovery(ownerId,id)" in MAIN
-    assert "if(!saveProfile(player,profile)){queueOfflineExoticDiscovery(ownerId,id);return false;}" in MAIN
+    assert "if(!saveProfile(player,profile)){" in MAIN
+    assert "restoreProfileState(profile,profileBefore);" in MAIN
+    assert "queueOfflineExoticDiscovery(ownerId,id);" in MAIN
     assert "applyOfflineExoticDiscoveries(player,p);" in MAIN
     assert "const source=resolveDamageSourceEntity(killer)" in MAIN
     assert 'source?.hasTag?.("gb_owned")' in MAIN
