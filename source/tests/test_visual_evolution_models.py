@@ -23,3 +23,11 @@ def test_legacy_geometry_generators_and_source_archive_are_absent():
 def test_legacy_animation_bone_tracks_are_cleared():
     data=json.loads((RP/"animations"/"gravebound.animation.json").read_text(encoding="utf-8"))
     assert data.get("animations")=={}
+
+def test_all_client_entities_are_unmapped_for_new_geometry_and_animations():
+    for path in (RP/"entity").glob("*.entity.json"):
+        desc=json.loads(path.read_text(encoding="utf-8"))["minecraft:client_entity"]["description"]
+        assert "geometry" not in desc, path.name
+        assert "animations" not in desc, path.name
+        assert "animation_controllers" not in desc, path.name
+        assert not desc.get("scripts",{}).get("animate"), path.name
