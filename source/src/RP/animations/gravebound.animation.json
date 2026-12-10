@@ -15273,8 +15273,8 @@
           }
         }
       }
-    }
-    ,"animation.gravebound.grave_arcanist.champion_mote": {
+    },
+    "animation.gravebound.grave_arcanist.champion_mote": {
       "loop": true,
       "animation_length": 1.2,
       "particle_effects": {
