@@ -85,7 +85,7 @@ def test_release_gate_accepts_entity_is_variant_query():
     files = source_files()
     path = "Gravebound_RP/entity/crypt_stalker.entity.json"
     data = json.loads(files[path])
-    data["minecraft:client_entity"]["description"]["scripts"]["animate"].append({"rank": "query.is_variant(2)"})
+    data["minecraft:client_entity"]["description"]["scripts"]["animate"].append({"idle": "query.is_variant(2)"})
     files[path] = json.dumps(data).encode()
     audit_source_files(files, (2, 42, 28))
 
