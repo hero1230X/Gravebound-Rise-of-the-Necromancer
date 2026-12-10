@@ -47,7 +47,7 @@ def test_category_hubs_keep_all_original_actions_reachable():
         assert action in guide
     for action in ("openSummons(player)", "openCommands(player)", "openEvolution(player)", "openDossierLegion(player)", "openTemporary(player)"):
         assert action in legion
-    for action in ("openRituals(player)", "upgradeRitualTier(player)", "openSoulFusion(player)"):
+    for action in ("openRituals(player)", "openRitualUpgradeReview(player)", "openSoulFusion(player)"):
         assert action in ritual
     for action in ("openProfile(player)", "openSchools(player)", "openSpellCodex(player)", "openLichdom(player)"):
         assert action in character
@@ -60,8 +60,11 @@ def test_soul_vault_explains_actions_and_routes_through_review_screens():
     assert "openSoulCoreReview(player)" in vault
     assert "openSoulFusion(player)" in vault
     refine = section("function openSoulRefining(player){", "function openSoulCoreReview(player){")
-    assert "Confirm: refine 1 Soul" in refine
-    assert "Raw Souls:" in refine and "Refined Souls:" in refine
+    assert "Refine 1 Soul" in refine and "Refine 5 Souls" in refine
+    assert "openSoulRefinementReview(player,choices[i].amount)" in refine
+    review = section("function openSoulRefinementReview(player,amount){", "function openSoulCoreReview(player){")
+    assert "Confirm: refine" in review
+    assert "Raw:" in review and "Refined Souls:" in review
     core = section("function openSoulCoreReview(player){", "function openMutationChronicle(player){")
     assert "Confirm: forge Soul Core" in core
     assert "60 Mana + 4 Beast + 4 Warrior + 2 Arcane Souls" in core
@@ -78,7 +81,7 @@ def test_resonance_fusion_requires_explicit_final_confirmation():
 
 
 def test_refinement_rolls_back_if_profile_save_fails():
-    refine = section("function refineSouls(player){", "function forgeSoulCore(player){")
+    refine = section("function refineSouls(player,amount=1){", "function forgeSoulCore(player){")
     assert "if(!saveProfile(player,p))" in refine
     assert "refund(p,tx)" in refine
     assert "All ingredients were refunded" in refine
