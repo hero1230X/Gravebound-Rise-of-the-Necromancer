@@ -354,7 +354,7 @@ function grantUnitExperience(entity,category,amount){
 }
 function recordUnitCombatContribution(event){
   try{
-    const hurt=event.hurtEntity,attacker=event.damageSource?.damagingEntity,damage=Math.max(0,Number(event.damage)||0),now=world.getAbsoluteTime();
+    const hurt=event.hurtEntity,attacker=resolveDamageSourceEntity(event.damageSource?.damagingEntity,event.damageSource?.damagingProjectile),damage=Math.max(0,Number(event.damage)||0),now=world.getAbsoluteTime();
     if(isPermanentLegionEntity(attacker)&&hurt&&isHostileEntity(hurt)){
       attacker.setDynamicProperty("gravebound:unit_last_combat_at",now);
       attacker.setDynamicProperty("gravebound:unit_damage_dealt",Math.max(0,Number(attacker.getDynamicProperty("gravebound:unit_damage_dealt")||0))+damage);
@@ -424,9 +424,15 @@ function recordExoticEncounterDiscovery(dead,killer){
     return true;
   }catch(e){console.warn("[Gravebound] exotic discovery: "+e);return false;}
 }
-function resolveDamageSourceEntity(source){
-  try{const projectile=source?.getComponent("minecraft:projectile");if(projectile?.owner)return projectile.owner;}catch{}
-  return source;
+function resolveDamageSourceEntity(source,projectile){
+  // Depending on the damage path, Bedrock may expose the shooter as
+  // damagingEntity, the projectile as damagingEntity, or only damagingProjectile.
+  for(const candidate of [source,projectile]){
+    try{const component=candidate?.getComponent("minecraft:projectile");if(component?.owner?.isValid)return component.owner;}catch{}
+  }
+  try{if(source?.isValid)return source;}catch{}
+  try{if(projectile?.isValid)return projectile;}catch{}
+  return null;
 }
 function buildNecromancerKillCredit(dead){
   if(!dead||dead.typeId==="minecraft:player"||dead.hasTag("gb_owned")||!isHostileEntity(dead))return null;
@@ -476,7 +482,7 @@ function createUnitChronicleEntry(entity,record,damageSource){
     temperament:String(read("legendary_temperament","")),traits:Array.isArray(imprint.traits)?imprint.traits.slice(0,4).map(x=>String(x).slice(0,36)):[],
     learnedTraits:readUnitTraits(entity),
     evolutionStage:unitEvolutionStage(entity),evolutionPath:unitEvolutionPath(entity)?.id||"",evolutionHistory:readUnitEvolutionHistory(entity),
-    deathCause:String(damageSource?.cause||"unknown").slice(0,40),killerType:String(damageSource?.damagingEntity?.typeId||"unknown").slice(0,96)
+    deathCause:String(damageSource?.cause||"unknown").slice(0,40),killerType:String(damageSource?.damagingEntity?.typeId||damageSource?.damagingProjectile?.typeId||"unknown").slice(0,96)
   };
 }
 function appendUnitChronicle(profile,entry){
@@ -2644,7 +2650,7 @@ world.afterEvents.playerInteractWithEntity.subscribe(handleOwnedUnitInteraction)
 world.afterEvents.entityDie.subscribe(event=>{
   try{
     const dead=event.deadEntity;if(!dead||dead.typeId==="minecraft:player")return;
-    const killer=resolveDamageSourceEntity(event.damageSource?.damagingEntity);recordUnitKill(killer,dead);recordExoticEncounterDiscovery(dead,killer);
+    const killer=resolveDamageSourceEntity(event.damageSource?.damagingEntity,event.damageSource?.damagingProjectile);recordUnitKill(killer,dead);recordExoticEncounterDiscovery(dead,killer);
     const huntOwner=String(dead.getDynamicProperty("gravebound:hunt_owner")||"");
     if(huntOwner&&killer?.hasTag?.("gb_hunting_member")){const snapshot=HUNT_DROP_SNAPSHOTS.get(String(dead.id))||new Map();HUNT_DROP_SNAPSHOTS.delete(String(dead.id));const dim=dead.dimension,loc={x:dead.location.x,y:dead.location.y,z:dead.location.z};system.runTimeout(()=>depositHuntDrops(dim,loc,huntOwner,snapshot),6);}
     if(dead.hasTag("gb_crypt_keybearer"))dropCryptKey(dead,killer);
@@ -3955,7 +3961,7 @@ function legionHurtReaction(event){
     const entity=event.hurtEntity;
     if(!entity||!entity.hasTag("gb_owned"))return;
     const now=world.getAbsoluteTime();
-    const attacker=event.damageSource?.damagingEntity;
+    const attacker=resolveDamageSourceEntity(event.damageSource?.damagingEntity,event.damageSource?.damagingProjectile);
     const hostileAttacker=attacker&&attacker.isValid&&!attacker.hasTag("gb_owned")&&isHostileEntity(attacker);
     eliteThreatResponse(entity,attacker,String(event.damageSource?.cause||""),now,event.damage);
     if(now<Number(entity.getDynamicProperty("gravebound:hurt_reaction_next")||0))return;
@@ -4006,7 +4012,7 @@ world.afterEvents.entityHurt.subscribe(recordUnitCombatContribution);
 // the owner into the same short-lived focus marks used by the Grimoire Target Decree.
 world.afterEvents.entityHurt.subscribe(event=>{
   try{
-    const owner=event.hurtEntity,attacker=event.damageSource?.damagingEntity;
+    const owner=event.hurtEntity,attacker=resolveDamageSourceEntity(event.damageSource?.damagingEntity,event.damageSource?.damagingProjectile);
     if(!owner||owner.typeId!=="minecraft:player"||!attacker||!attacker.isValid||!isHostileEntity(attacker)||attacker.hasTag("gb_owned"))return;
     const now=world.getAbsoluteTime(),until=now+160,ownerId=String(owner.id);
     attacker.setDynamicProperty(focusUntilProperty(ownerId),until);
@@ -4024,7 +4030,7 @@ world.afterEvents.entityHurt.subscribe(event=>{
 // Initiate-rank undead assist instead of waiting to be hit themselves.
 world.afterEvents.entityHurt.subscribe(event=>{
   try{
-    const target=event.hurtEntity,player=event.damageSource?.damagingEntity;
+    const target=event.hurtEntity,player=resolveDamageSourceEntity(event.damageSource?.damagingEntity,event.damageSource?.damagingProjectile);
     if(!player||player.typeId!=="minecraft:player"||!target||!target.isValid||!isHostileEntity(target)||target.hasTag("gb_owned"))return;
     const now=world.getAbsoluteTime(),ownerId=String(player.id),until=now+120;
     target.setDynamicProperty(focusUntilProperty(ownerId),until);
@@ -4035,7 +4041,7 @@ world.afterEvents.entityHurt.subscribe(event=>{
 // Any living target deliberately damaged by the player becomes a short-lived legion focus target.
 world.afterEvents.entityHurt.subscribe(event=>{
  try{
-  const target=event.hurtEntity,player=event.damageSource?.damagingEntity;
+  const target=event.hurtEntity,player=resolveDamageSourceEntity(event.damageSource?.damagingEntity,event.damageSource?.damagingProjectile);
   if(!player||player.typeId!=="minecraft:player"||!target?.isValid||target.typeId==="minecraft:player"||target.hasTag("gb_owned")||!target.getComponent("minecraft:health"))return;
   const now=world.getAbsoluteTime(),owner=String(player.id),until=now+120;
   target.setDynamicProperty(focusUntilProperty(owner),until);target.setDynamicProperty(focusManualProperty(owner),until);target.addTag("gb_player_marked_prey");
@@ -4043,7 +4049,7 @@ world.afterEvents.entityHurt.subscribe(event=>{
  }catch(e){console.warn(`[Gravebound] player attack focus: ${e}`);}
 });
 world.afterEvents.entityHurt.subscribe(event=>{
- try{const target=event.hurtEntity,attacker=event.damageSource?.damagingEntity;if(target?.isValid&&target.getDynamicProperty("gravebound:hunt_owner")&&attacker?.hasTag?.("gb_hunting_member"))snapshotHuntDrops(target);}catch{}
+ try{const target=event.hurtEntity,attacker=resolveDamageSourceEntity(event.damageSource?.damagingEntity,event.damageSource?.damagingProjectile);if(target?.isValid&&target.getDynamicProperty("gravebound:hunt_owner")&&attacker?.hasTag?.("gb_hunting_member"))snapshotHuntDrops(target);}catch{}
 });
 function doctrinePulse(entity,doctrine,rank,scale=1){
   const dim=entity.dimension,pos=entity.location,legendary=rank>=3;
