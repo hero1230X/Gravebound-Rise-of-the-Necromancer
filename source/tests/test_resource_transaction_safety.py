@@ -66,3 +66,14 @@ def test_army_loot_withdrawal_commits_reduced_balance_before_item_delivery():
     assert "if(!planned.length)" in body
     assert "player.dimension.spawnItem(overflow,player.location)" in body
     assert body.index("if(!saveProfile(player,p)){") < body.index("let delivered=0;")
+
+
+def test_hunting_drop_deposit_saves_ledger_before_removing_physical_drops():
+    source = (ROOT / "src/BP/scripts/main.js").read_text(encoding="utf-8")
+    body = _function_body(source, "function depositHuntDrops(", "function openCommands(")
+    assert "snapshotProfileState(p)" in body
+    commit = body.index("if(!saveProfile(player,p)){")
+    assert body.index("restoreProfileState(p,profileBefore)", commit) < body.index("return;", commit)
+    assert body.index("if(!saveProfile(player,p)){") < body.index("entry.item.remove()")
+    assert body.index("if(!saveProfile(player,p)){") < body.index("entry.stack.amount=")
+    assert "The hunting drops were left on the ground." in body
