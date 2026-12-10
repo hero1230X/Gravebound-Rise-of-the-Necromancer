@@ -32,7 +32,7 @@ The six personal evolution marks — Spectral, Royal and Corrupted at Ascendant 
 
 ## Signature support pulse
 
-The Soulweaver's Champion pulse affects owned allies within 13 blocks. It grants Regeneration I for 130 ticks, Resistance II for 100 ticks and Absorption II for 85 ticks.
+The Soulweaver's Champion pulse affects owned allies within 13 blocks. It grants Regeneration II for 130 ticks, Resistance II for 100 ticks and Absorption II for 85 ticks.
 
 At Legendary rank the support radius expands to 16 blocks. The pulse grants Regeneration III for 180 ticks, Resistance II for 130 ticks and Absorption II for 120 ticks. The pulse is an ally-support action; it does not incorrectly count as a player spell or replace the necromancer's own progression.
 
