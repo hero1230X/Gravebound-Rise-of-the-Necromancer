@@ -15,7 +15,7 @@ def test_summoning_aborts_and_refunds_when_profile_save_fails():
     body = _function_body(source, "function spawnUnit(", "function applyImprint(")
     assert 'if(!saveProfile(player,p))throw new Error("The Soul Ledger could not save the binding.")' in body
     assert "e?.remove()" in body
-    assert "refund(p,tx)" in body
+    assert "restoreProfileState(p,profileBefore)" in body
 
 
 def test_soul_core_is_not_created_before_ledger_commit():
@@ -24,3 +24,24 @@ def test_soul_core_is_not_created_before_ledger_commit():
     assert body.index("if(!saveProfile(player,p))") < body.index('give(player,"gravebound:soul_core",1)')
     assert body.count("refund(p,tx)") >= 2
     assert "Soul Core forging was cancelled because the Soul Ledger could not save." in body
+
+
+def test_evolution_and_resonance_abort_failed_profile_commits():
+    source = (ROOT / "src/BP/scripts/main.js").read_text(encoding="utf-8")
+    evolution = _function_body(source, "function evolveUnit(", "function evolveNearest(")
+    resonance = _function_body(source, "function forgeResonance(", "function openSchools(")
+    assert 'if(!saveProfile(player,p))throw new Error("The Soul Ledger could not save this ascension.")' in evolution
+    assert 'if(!saveProfile(player,p))throw new Error("The Soul Ledger could not save this resonance.")' in resonance
+    assert "restoreProfileState(p,profileBefore)" in evolution
+    assert "restoreProfileState(p,profileBefore)" in resonance
+
+
+def test_lichdom_and_gravework_roll_back_when_ledger_cannot_commit():
+    source = (ROOT / "src/BP/scripts/main.js").read_text(encoding="utf-8")
+    lichdom = _function_body(source, "function openLichdom(", "function buildStructure(")
+    structure = _function_body(source, "function buildStructure(", "function openStructures(")
+    assert "if(!saveProfile(player,p))" in lichdom
+    assert 'give(player,"gravebound:lich_crown",1)' in lichdom
+    assert 'if(!saveProfile(player,p))throw new Error("The Soul Ledger could not save this gravework.")' in structure
+    assert "for(const entity of spawned){try{entity.remove();}catch{}}" in structure
+    assert "restoreProfileState(p,profileBefore)" in structure
