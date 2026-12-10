@@ -37,6 +37,7 @@ def test_crypt_completion_persists_reward_recipients_before_chest_or_player_rewa
     assert body.index("if(!saveCryptLedger(ledger))") < body.index("fillCryptLootChest(dead.dimension,site)")
     assert "crypt completion cancelled because its reward queue could not be saved" in body
     assert "processPendingCryptCompletionRewards(player)" in body
+    assert "if(!site.lootFilled)give(player" not in source
 
 
 def test_crypt_rewards_are_profile_receipted_and_retryable_after_rejoin():
@@ -50,7 +51,7 @@ def test_crypt_rewards_are_profile_receipted_and_retryable_after_rejoin():
     assert "restoreProfileState(profile,profileBefore)" in grant
     assert pending.index("if(!grantCryptCompletionReward(player,site))continue;") < pending.index("site.rewardPending=site.rewardPending.filter")
     assert "processPendingCryptCompletionRewards(player)" in spawn
-    prune = _body(source, "function saveCryptLedger(", "function generateCryptSite(")
+    prune = _body(source, "function saveCryptLedger(", "function ensureCryptLedgerCapacity(")
     assert "x.cleared&&!(Array.isArray(x.rewardPending)&&x.rewardPending.length)" in prune
 
 
