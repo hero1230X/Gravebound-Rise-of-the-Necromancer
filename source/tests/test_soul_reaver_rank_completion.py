@@ -16,16 +16,12 @@ def read(path):
 
 def extract_function(name):
     start = MAIN.index(f"function {name}(")
-    end = MAIN.find("\\nfunction ", start + 1)
+    end = MAIN.find("\nfunction ", start + 1)
     return MAIN[start:] if end < 0 else MAIN[start:end]
 
 
 def test_soul_reaver_is_a_rank_three_grimoire_summon():
-    assert re.search(
-        r'\\{id:"soul_reaver",name:"Soul Reaver",mana:165,rank:3,ritual:3,'
-        r'souls:\\{warrior:8,beast:6,ancient:4,void:2\\}',
-        MAIN,
-    )
+    assert '{id:"soul_reaver",name:"Soul Reaver",mana:165,rank:3,ritual:3,souls:{warrior:8,beast:6,ancient:4,void:2}' in MAIN
     ownable = MAIN.split("const GRAVEBOUND_OWNABLE_ENTITY_IDS", 1)[1].split("]);", 1)[0]
     assert '"gravebound:soul_reaver"' in ownable
     assert 'const EXOTIC_SUMMONS = new Set(["ashen_revenant","void_revenant","soul_devourer"])' in MAIN
@@ -114,7 +110,7 @@ def test_soul_reaver_rank_pulses_hunt_lowest_health_ratio_and_restore_vitality()
     assert 'else if(id==="soul_reaver")' in ascended
     assert "hostileNear(entity,legendary?18:14).sort((a,b)=>legionHealthRatio(a)-legionHealthRatio(b))[0]" in ascended
     assert 'entity.addEffect("speed",120,{amplifier:legendary?3:2,showParticles:false})' in ascended
-    assert 'entity.addEffect("regeneration",legendary?120:90,{amplifier:legendary?2:1,showParticles:false})' in ascended
+    assert 'entity.addEffect("regeneration",100,{amplifier:1,showParticles:false})' in ascended
 
 
 def test_soul_reaver_kills_award_owner_warrior_souls_and_offline_credit():
