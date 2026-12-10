@@ -28,7 +28,7 @@ def test_hollow_king_is_owned_void_classified_and_hexer_role():
     assert '"gravebound:hollow_king"' in ownable
     classification = main.split("function classifySoul", 1)[1].split("function isHostileEntity", 1)[0]
     assert 'id.includes("hollow_king")||id.includes("eclipse_abomination"))return "void"' in classification
-    assert 'if(["ashen_revenant","eclipse_abomination","hollow_king","abyssal_colossus"].includes(id))return "hexer"' in main
+    assert 'if(["eclipse_abomination","hollow_king","abyssal_colossus"].includes(id))return "hexer"' in main
     assert '{id:"harbinger",name:"Soul Harbinger",role:"Hexer",roleKey:"hexer",primary:true' in main
     assert '{id:"plague_oracle",name:"Plague Oracle",role:"Area Controller",roleKey:"hexer"' in main
     assert 'function addOwnerData(e,player,key,kind,temporary,boss,imprint)' in main

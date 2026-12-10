@@ -28,9 +28,9 @@ def test_abyssal_colossus_is_owned_sovereign_and_hexer():
     assert '"gravebound:abyssal_colossus"' in ownable
     classification = main.split("function classifySoul", 1)[1].split("function isHostileEntity", 1)[0]
     assert 'id.includes("abyssal_colossus")' in classification
-    assert 'if(["ashen_revenant","eclipse_abomination","hollow_king","abyssal_colossus"].includes(id))return "hexer"' in main
+    assert 'if(["eclipse_abomination","hollow_king","abyssal_colossus"].includes(id))return "hexer"' in main
     role = main.split("function legionCombatRole", 1)[1].split("function legionHealthRatio", 1)[0]
-    assert '["ashen_revenant","eclipse_abomination","hollow_king","abyssal_colossus"].includes(id))return "hexer"' in role
+    assert '["eclipse_abomination","hollow_king","abyssal_colossus"].includes(id))return "hexer"' in role
     assert '{id:"harbinger",name:"Soul Harbinger",role:"Hexer",roleKey:"hexer",primary:true' in main
     assert '{id:"plague_oracle",name:"Plague Oracle",role:"Area Controller",roleKey:"hexer"' in main
     assert 'function addOwnerData(e,player,key,kind,temporary,boss,imprint)' in main

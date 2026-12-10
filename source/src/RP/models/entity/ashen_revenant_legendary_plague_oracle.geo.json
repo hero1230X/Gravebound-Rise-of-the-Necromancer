@@ -3,7 +3,7 @@
   "minecraft:geometry": [
     {
       "description": {
-        "identifier": "geometry.gravebound.ashen_revenant_legendary_plague_oracle",
+        "identifier": "geometry.gravebound.ashen_revenant_legendary_grave_sentinel",
         "texture_width": 1024,
         "texture_height": 1024,
         "visible_bounds_width": 4.1,
@@ -1404,7 +1404,10 @@
                 }
               }
             }
-          ]
+          ],
+          "locators": {
+            "cinder_core": [0, 0, 0]
+          }
         },
         {
           "name": "stag_skull",
@@ -2787,7 +2790,10 @@
               ]
             }
           ],
-          "parent": "charred_trunk"
+          "parent": "charred_trunk",
+          "locators": {
+            "cinder_crown": [0, 0, 0]
+          }
         },
         {
           "name": "branch_left",
@@ -3504,7 +3510,10 @@
               ]
             }
           ],
-          "parent": "stag_skull"
+          "parent": "stag_skull",
+          "locators": {
+            "ash_ward_left": [0, 0, 0]
+          }
         },
         {
           "name": "branch_right",
@@ -4147,7 +4156,10 @@
               ]
             }
           ],
-          "parent": "stag_skull"
+          "parent": "stag_skull",
+          "locators": {
+            "ash_ward_right": [0, 0, 0]
+          }
         },
         {
           "name": "root_arm_l",

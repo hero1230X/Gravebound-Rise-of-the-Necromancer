@@ -32,7 +32,7 @@ def test_crypt_king_is_owned_bulwark_and_warrior_soul():
     main = (BP / "scripts/main.js").read_text()
     ownable = main.split("const GRAVEBOUND_OWNABLE_ENTITY_IDS=new Set([", 1)[1].split("]);", 1)[0]
     assert '"gravebound:crypt_king"' in ownable
-    assert 'if(["crypt_guardian","soul_colossus","crypt_king"].includes(id))return "bulwark"' in main
+    assert 'if(["crypt_guardian","soul_colossus","crypt_king","ashen_revenant"].includes(id))return "bulwark"' in main
     assert 'if(id.includes("skeleton")||id.includes("zombie")||id.includes("pillager")||id.includes("vindicator")||id.includes("crypt_king")' in main
     assert 'function addOwnerData(e,player,key,kind,temporary,boss,imprint)' in main
     assert 'if(!syncOwnedUnitFollowBehavior(e,player,"follow"))throw new Error' in main

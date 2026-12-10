@@ -31,7 +31,10 @@
             16,
             0
           ],
-          "cubes": []
+          "cubes": [],
+          "locators": {
+            "cinder_core": [0, 0, 0]
+          }
         },
         {
           "name": "stag_skull",
@@ -41,7 +44,10 @@
             -2
           ],
           "parent": "charred_trunk",
-          "cubes": []
+          "cubes": [],
+          "locators": {
+            "cinder_crown": [0, 0, 0]
+          }
         },
         {
           "name": "branch_left",
@@ -51,7 +57,10 @@
             1
           ],
           "parent": "stag_skull",
-          "cubes": []
+          "cubes": [],
+          "locators": {
+            "ash_ward_left": [0, 0, 0]
+          }
         },
         {
           "name": "branch_right",
@@ -61,7 +70,10 @@
             1
           ],
           "parent": "stag_skull",
-          "cubes": []
+          "cubes": [],
+          "locators": {
+            "ash_ward_right": [0, 0, 0]
+          }
         },
         {
           "name": "root_arm_l",
@@ -566,7 +578,10 @@
             16,
             0
           ],
-          "cubes": []
+          "cubes": [],
+          "locators": {
+            "cinder_core": [0, 0, 0]
+          }
         },
         {
           "name": "stag_skull",
@@ -576,7 +591,10 @@
             -2
           ],
           "parent": "charred_trunk",
-          "cubes": []
+          "cubes": [],
+          "locators": {
+            "cinder_crown": [0, 0, 0]
+          }
         },
         {
           "name": "branch_left",
@@ -586,7 +604,10 @@
             1
           ],
           "parent": "stag_skull",
-          "cubes": []
+          "cubes": [],
+          "locators": {
+            "ash_ward_left": [0, 0, 0]
+          }
         },
         {
           "name": "branch_right",
@@ -596,7 +617,10 @@
             1
           ],
           "parent": "stag_skull",
-          "cubes": []
+          "cubes": [],
+          "locators": {
+            "ash_ward_right": [0, 0, 0]
+          }
         },
         {
           "name": "root_arm_l",
@@ -1269,7 +1293,10 @@
             16,
             0
           ],
-          "cubes": []
+          "cubes": [],
+          "locators": {
+            "cinder_core": [0, 0, 0]
+          }
         },
         {
           "name": "stag_skull",
@@ -1279,7 +1306,10 @@
             -2
           ],
           "parent": "charred_trunk",
-          "cubes": []
+          "cubes": [],
+          "locators": {
+            "cinder_crown": [0, 0, 0]
+          }
         },
         {
           "name": "branch_left",
@@ -1289,7 +1319,10 @@
             1
           ],
           "parent": "stag_skull",
-          "cubes": []
+          "cubes": [],
+          "locators": {
+            "ash_ward_left": [0, 0, 0]
+          }
         },
         {
           "name": "branch_right",
@@ -1299,7 +1332,10 @@
             1
           ],
           "parent": "stag_skull",
-          "cubes": []
+          "cubes": [],
+          "locators": {
+            "ash_ward_right": [0, 0, 0]
+          }
         },
         {
           "name": "root_arm_l",
@@ -2057,7 +2093,10 @@
             16,
             0
           ],
-          "cubes": []
+          "cubes": [],
+          "locators": {
+            "cinder_core": [0, 0, 0]
+          }
         },
         {
           "name": "stag_skull",
@@ -2067,7 +2106,10 @@
             -2
           ],
           "parent": "charred_trunk",
-          "cubes": []
+          "cubes": [],
+          "locators": {
+            "cinder_crown": [0, 0, 0]
+          }
         },
         {
           "name": "branch_left",
@@ -2077,7 +2119,10 @@
             1
           ],
           "parent": "stag_skull",
-          "cubes": []
+          "cubes": [],
+          "locators": {
+            "ash_ward_left": [0, 0, 0]
+          }
         },
         {
           "name": "branch_right",
@@ -2087,7 +2132,10 @@
             1
           ],
           "parent": "stag_skull",
-          "cubes": []
+          "cubes": [],
+          "locators": {
+            "ash_ward_right": [0, 0, 0]
+          }
         },
         {
           "name": "root_arm_l",
@@ -2635,7 +2683,10 @@
             16,
             0
           ],
-          "cubes": []
+          "cubes": [],
+          "locators": {
+            "cinder_core": [0, 0, 0]
+          }
         },
         {
           "name": "stag_skull",
@@ -2645,7 +2696,10 @@
             -2
           ],
           "parent": "charred_trunk",
-          "cubes": []
+          "cubes": [],
+          "locators": {
+            "cinder_crown": [0, 0, 0]
+          }
         },
         {
           "name": "branch_left",
@@ -2655,7 +2709,10 @@
             1
           ],
           "parent": "stag_skull",
-          "cubes": []
+          "cubes": [],
+          "locators": {
+            "ash_ward_left": [0, 0, 0]
+          }
         },
         {
           "name": "branch_right",
@@ -2665,7 +2722,10 @@
             1
           ],
           "parent": "stag_skull",
-          "cubes": []
+          "cubes": [],
+          "locators": {
+            "ash_ward_right": [0, 0, 0]
+          }
         },
         {
           "name": "root_arm_l",
@@ -3298,7 +3358,10 @@
             16,
             0
           ],
-          "cubes": []
+          "cubes": [],
+          "locators": {
+            "cinder_core": [0, 0, 0]
+          }
         },
         {
           "name": "stag_skull",
@@ -3308,7 +3371,10 @@
             -2
           ],
           "parent": "charred_trunk",
-          "cubes": []
+          "cubes": [],
+          "locators": {
+            "cinder_crown": [0, 0, 0]
+          }
         },
         {
           "name": "branch_left",
@@ -3318,7 +3384,10 @@
             1
           ],
           "parent": "stag_skull",
-          "cubes": []
+          "cubes": [],
+          "locators": {
+            "ash_ward_left": [0, 0, 0]
+          }
         },
         {
           "name": "branch_right",
@@ -3328,7 +3397,10 @@
             1
           ],
           "parent": "stag_skull",
-          "cubes": []
+          "cubes": [],
+          "locators": {
+            "ash_ward_right": [0, 0, 0]
+          }
         },
         {
           "name": "root_arm_l",
@@ -4001,7 +4073,10 @@
             16,
             0
           ],
-          "cubes": []
+          "cubes": [],
+          "locators": {
+            "cinder_core": [0, 0, 0]
+          }
         },
         {
           "name": "stag_skull",
@@ -4011,7 +4086,10 @@
             -2
           ],
           "parent": "charred_trunk",
-          "cubes": []
+          "cubes": [],
+          "locators": {
+            "cinder_crown": [0, 0, 0]
+          }
         },
         {
           "name": "branch_left",
@@ -4021,7 +4099,10 @@
             1
           ],
           "parent": "stag_skull",
-          "cubes": []
+          "cubes": [],
+          "locators": {
+            "ash_ward_left": [0, 0, 0]
+          }
         },
         {
           "name": "branch_right",
@@ -4031,7 +4112,10 @@
             1
           ],
           "parent": "stag_skull",
-          "cubes": []
+          "cubes": [],
+          "locators": {
+            "ash_ward_right": [0, 0, 0]
+          }
         },
         {
           "name": "root_arm_l",
