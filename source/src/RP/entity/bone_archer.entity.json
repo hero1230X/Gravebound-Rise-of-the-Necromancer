@@ -17,11 +17,7 @@
         "evolution_corrupted": "textures/entity/bone_archer_forms/corrupted",
         "standard_model": "textures/entity/bone_archer_forms/standard",
         "invisible": "textures/entity/bone_archer_forms/invisible"
-      },
-      "render_controllers": [
-        "controller.render.gravebound_bone_archer_base",
-        "controller.render.gravebound_bone_archer_evolution"
-      ]
+      }
     }
   }
 }
