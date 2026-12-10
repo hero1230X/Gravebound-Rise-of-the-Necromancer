@@ -1,0 +1,22 @@
+{
+  "format_version": "1.26.60",
+  "minecraft:item": {
+    "description": {
+      "identifier": "gravebound:ancient_soul",
+      "menu_category": {
+        "category": "items"
+      }
+    },
+    "components": {
+      "minecraft:icon": {
+        "textures": {
+          "default": "gravebound:ancient_soul"
+        }
+      },
+      "minecraft:display_name": {
+        "value": "item.gravebound:ancient_soul.name"
+      },
+      "minecraft:max_stack_size": 64
+    }
+  }
+}

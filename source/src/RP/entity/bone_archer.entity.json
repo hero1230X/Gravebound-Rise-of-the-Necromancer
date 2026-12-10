@@ -1,0 +1,86 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "gravebound:bone_archer",
+      "materials": {
+        "default": "entity_alphatest"
+      },
+      "textures": {
+        "default": "textures/entity/bone_archer",
+        "elite": "textures/entity/variants/bone_archer_elite",
+        "champion": "textures/entity/variants/bone_archer_champion",
+        "legendary": "textures/entity/variants/bone_archer_legendary",
+        "evolution_standard": "textures/entity/evolution/standard_armour",
+        "evolution_spectral": "textures/entity/bone_archer_forms/spectral",
+        "evolution_royal": "textures/entity/bone_archer_forms/royal",
+        "evolution_corrupted": "textures/entity/bone_archer_forms/corrupted",
+        "standard_model": "textures/entity/bone_archer_forms/standard",
+        "invisible": "textures/entity/bone_archer_forms/invisible"
+      },
+      "geometry": {
+        "default": "geometry.gravebound.bone_archer",
+        "elite": "geometry.gravebound.bone_archer_elite",
+        "champion": "geometry.gravebound.bone_archer_champion",
+        "legendary": "geometry.gravebound.bone_archer_legendary",
+        "champion_soul_sniper": "geometry.gravebound.bone_archer_champion_soul_sniper",
+        "legendary_soul_sniper": "geometry.gravebound.bone_archer_legendary_soul_sniper",
+        "champion_bone_ballista": "geometry.gravebound.bone_archer_champion_bone_ballista",
+        "legendary_bone_ballista": "geometry.gravebound.bone_archer_legendary_bone_ballista",
+        "champion_ravager": "geometry.gravebound.bone_archer_champion",
+        "legendary_ravager": "geometry.gravebound.bone_archer_legendary",
+        "champion_oathbreaker": "geometry.gravebound.bone_archer_champion",
+        "legendary_oathbreaker": "geometry.gravebound.bone_archer_legendary",
+        "champion_bastion": "geometry.gravebound.bone_archer_champion",
+        "legendary_bastion": "geometry.gravebound.bone_archer_legendary",
+        "champion_grave_sentinel": "geometry.gravebound.bone_archer_champion",
+        "legendary_grave_sentinel": "geometry.gravebound.bone_archer_legendary",
+        "champion_veil_stalker": "geometry.gravebound.bone_archer_champion",
+        "legendary_veil_stalker": "geometry.gravebound.bone_archer_legendary",
+        "champion_riftblade": "geometry.gravebound.bone_archer_champion",
+        "legendary_riftblade": "geometry.gravebound.bone_archer_legendary",
+        "champion_grave_cantor": "geometry.gravebound.bone_archer_champion",
+        "legendary_grave_cantor": "geometry.gravebound.bone_archer_legendary",
+        "champion_soul_shepherd": "geometry.gravebound.bone_archer_champion",
+        "legendary_soul_shepherd": "geometry.gravebound.bone_archer_legendary",
+        "champion_harbinger": "geometry.gravebound.bone_archer_champion",
+        "legendary_harbinger": "geometry.gravebound.bone_archer_legendary",
+        "champion_plague_oracle": "geometry.gravebound.bone_archer_champion",
+        "legendary_plague_oracle": "geometry.gravebound.bone_archer_legendary",
+        "evolution_standard": "geometry.gravebound.bone_archer_evolution_standard",
+        "evolution_spectral_ascendant": "geometry.gravebound.bone_archer_evolution_spectral_ascendant",
+        "evolution_royal_ascendant": "geometry.gravebound.bone_archer_evolution_royal_ascendant",
+        "evolution_corrupted_ascendant": "geometry.gravebound.bone_archer_evolution_corrupted_ascendant",
+        "evolution_spectral_exalted": "geometry.gravebound.bone_archer_evolution_spectral_exalted",
+        "evolution_royal_exalted": "geometry.gravebound.bone_archer_evolution_royal_exalted",
+        "evolution_corrupted_exalted": "geometry.gravebound.bone_archer_evolution_corrupted_exalted"
+      },
+      "render_controllers": [
+        "controller.render.gravebound_bone_archer_base",
+        "controller.render.gravebound_bone_archer_evolution"
+      ],
+      "animations": {
+        "idle": "animation.gravebound.bone_archer.idle",
+        "move": "animation.gravebound.bone_archer.move",
+        "attack": "animation.gravebound.bone_archer.attack",
+        "hurt": "animation.gravebound.bone_archer.hurt"
+      },
+      "scripts": {
+        "animate": [
+          {
+            "idle": "query.modified_move_speed <= 0.02 && query.attack_time <= 0.0"
+          },
+          {
+            "move": "query.modified_move_speed > 0.02 && query.attack_time <= 0.0"
+          },
+          {
+            "attack": "query.attack_time > 0.0"
+          },
+          {
+            "hurt": "query.hurt_time > 0.0"
+          }
+        ]
+      }
+    }
+  }
+}

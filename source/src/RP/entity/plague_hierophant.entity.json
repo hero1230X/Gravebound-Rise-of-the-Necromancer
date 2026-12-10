@@ -1,0 +1,84 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "gravebound:plague_hierophant",
+      "materials": {
+        "default": "entity_alphatest"
+      },
+      "textures": {
+        "default": "textures/entity/plague_hierophant_forms/standard",
+        "elite": "textures/entity/plague_hierophant_forms/standard",
+        "champion": "textures/entity/plague_hierophant_forms/royal",
+        "legendary": "textures/entity/plague_hierophant_forms/royal",
+        "evolution_standard": "textures/entity/evolution/standard_armour",
+        "evolution_spectral": "textures/entity/evolution/spectral_armour",
+        "evolution_royal": "textures/entity/evolution/royal_armour",
+        "evolution_corrupted": "textures/entity/evolution/corrupted_armour"
+      },
+      "geometry": {
+        "default": "geometry.gravebound.plague_hierophant",
+        "elite": "geometry.gravebound.plague_hierophant_elite",
+        "champion": "geometry.gravebound.plague_hierophant_champion",
+        "legendary": "geometry.gravebound.plague_hierophant_legendary",
+        "champion_ravager": "geometry.gravebound.plague_hierophant_champion",
+        "champion_oathbreaker": "geometry.gravebound.plague_hierophant_champion",
+        "champion_bastion": "geometry.gravebound.plague_hierophant_champion",
+        "champion_grave_sentinel": "geometry.gravebound.plague_hierophant_champion",
+        "champion_veil_stalker": "geometry.gravebound.plague_hierophant_champion",
+        "champion_riftblade": "geometry.gravebound.plague_hierophant_champion",
+        "champion_soul_sniper": "geometry.gravebound.plague_hierophant_champion",
+        "champion_bone_ballista": "geometry.gravebound.plague_hierophant_champion",
+        "champion_grave_cantor": "geometry.gravebound.plague_hierophant_champion",
+        "champion_soul_shepherd": "geometry.gravebound.plague_hierophant_champion",
+        "champion_harbinger": "geometry.gravebound.plague_hierophant_champion",
+        "champion_plague_oracle": "geometry.gravebound.plague_hierophant_champion",
+        "legendary_ravager": "geometry.gravebound.plague_hierophant_legendary",
+        "legendary_oathbreaker": "geometry.gravebound.plague_hierophant_legendary",
+        "legendary_bastion": "geometry.gravebound.plague_hierophant_legendary",
+        "legendary_grave_sentinel": "geometry.gravebound.plague_hierophant_legendary",
+        "legendary_veil_stalker": "geometry.gravebound.plague_hierophant_legendary",
+        "legendary_riftblade": "geometry.gravebound.plague_hierophant_legendary",
+        "legendary_soul_sniper": "geometry.gravebound.plague_hierophant_legendary",
+        "legendary_bone_ballista": "geometry.gravebound.plague_hierophant_legendary",
+        "legendary_grave_cantor": "geometry.gravebound.plague_hierophant_legendary",
+        "legendary_soul_shepherd": "geometry.gravebound.plague_hierophant_legendary",
+        "legendary_harbinger": "geometry.gravebound.plague_hierophant_legendary",
+        "legendary_plague_oracle": "geometry.gravebound.plague_hierophant_legendary",
+        "evolution_standard": "geometry.gravebound.plague_hierophant_evolution_standard",
+        "evolution_spectral_ascendant": "geometry.gravebound.plague_hierophant_evolution_spectral_ascendant",
+        "evolution_royal_ascendant": "geometry.gravebound.plague_hierophant_evolution_royal_ascendant",
+        "evolution_corrupted_ascendant": "geometry.gravebound.plague_hierophant_evolution_corrupted_ascendant",
+        "evolution_spectral_exalted": "geometry.gravebound.plague_hierophant_evolution_spectral_exalted",
+        "evolution_royal_exalted": "geometry.gravebound.plague_hierophant_evolution_royal_exalted",
+        "evolution_corrupted_exalted": "geometry.gravebound.plague_hierophant_evolution_corrupted_exalted"
+      },
+      "render_controllers": [
+        "controller.render.gravebound",
+        "controller.render.gravebound_evolution"
+      ],
+      "animations": {
+        "idle": "animation.gravebound.plague_hierophant.idle",
+        "move": "animation.gravebound.plague_hierophant.move",
+        "attack": "animation.gravebound.plague_hierophant.attack",
+        "hurt": "animation.gravebound.plague_hierophant.hurt"
+      },
+      "scripts": {
+        "animate": [
+          {
+            "idle": "query.modified_move_speed <= 0.02 && query.attack_time <= 0.0"
+          },
+          {
+            "move": "query.modified_move_speed > 0.02 && query.attack_time <= 0.0"
+          },
+          {
+            "attack": "query.attack_time > 0.0"
+          },
+          {
+            "hurt": "query.hurt_time > 0.0"
+          }
+        ]
+      }
+    }
+  }
+}

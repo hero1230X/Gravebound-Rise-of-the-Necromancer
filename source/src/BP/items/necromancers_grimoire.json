@@ -1,0 +1,24 @@
+{
+  "format_version": "1.26.60",
+  "minecraft:item": {
+    "description": {
+      "identifier": "gravebound:necromancers_grimoire",
+      "menu_category": {
+        "category": "items"
+      }
+    },
+    "components": {
+      "minecraft:icon": {
+        "textures": {
+          "default": "gravebound:necromancers_grimoire"
+        }
+      },
+      "minecraft:display_name": {
+        "value": "item.gravebound:necromancers_grimoire.name"
+      },
+      "minecraft:max_stack_size": 1,
+      "gravebound:interactive": {},
+      "minecraft:glint": true
+    }
+  }
+}

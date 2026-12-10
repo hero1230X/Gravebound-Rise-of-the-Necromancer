@@ -1,0 +1,30 @@
+{
+  "format_version": "1.21.100",
+  "minecraft:recipe_shaped": {
+    "description": {
+      "identifier": "gravebound:grave_cuirass"
+    },
+    "tags": [
+      "crafting_table"
+    ],
+    "pattern": [
+      "B B",
+      "BBB",
+      "BBB"
+    ],
+    "key": {
+      "B": {
+        "item": "gravebound:bound_bone"
+      }
+    },
+    "result": {
+      "item": "gravebound:grave_cuirass",
+      "count": 1
+    },
+    "unlock": [
+      {
+        "item": "gravebound:bound_bone"
+      }
+    ]
+  }
+}
