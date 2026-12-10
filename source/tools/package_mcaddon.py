@@ -134,6 +134,8 @@ def main():
         geometry_map = d.get("geometry", {})
         if not geometry_map:
             raise SystemExit(f"Missing rebuilt geometry mapping: {p.name}")
+        if not d.get("render_controllers"):
+            raise SystemExit(f"Missing rebuilt render-controller mapping: {p.name}")
         geo_ids = set()
         for gp in (RP / "models" / "entity").glob("*.json"):
             for g in load(gp).get("minecraft:geometry", []):
