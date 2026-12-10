@@ -9,8 +9,8 @@ BP = ROOT / "src" / "BP"
 
 def test_rank_selectors_and_particle_bindings_cover_doctrines():
     desc = json.loads((RP / "entity/crypt_chariot.entity.json").read_text())["minecraft:client_entity"]["description"]
-    assert {"champion_siege_charge": "query.is_variant(2) || query.is_variant(10) || query.is_variant(11)"} in desc["scripts"]["animate"]
-    assert {"legendary_gravewake": "query.is_variant(3) || query.is_variant(30) || query.is_variant(31)"} in desc["scripts"]["animate"]
+    assert {"champion_siege_charge": "query.is_variant(2) || query.is_variant(16) || query.is_variant(17)"} in desc["scripts"]["animate"]
+    assert {"legendary_gravewake": "query.is_variant(3) || query.is_variant(36) || query.is_variant(37)"} in desc["scripts"]["animate"]
     assert desc["particle_effects"]["crypt_chariot_champion_sigil"] == "gravebound:crypt_chariot_champion_sigil"
     assert desc["particle_effects"]["crypt_chariot_legendary_wake"] == "gravebound:crypt_chariot_legendary_wake"
 
@@ -60,5 +60,5 @@ def test_existing_siege_role_and_rank_values_are_preserved():
     assert entity["components"]["minecraft:behavior.ranged_attack"]["priority"] == 3
     assert entity["components"]["minecraft:collision_box"]["width"] == 3.4
     groups = entity["component_groups"]
-    for key, variant in (("gravebound:elite",1),("gravebound:champion",2),("gravebound:legendary",3),("gravebound:champion_ravager",10),("gravebound:legendary_ravager",30),("gravebound:champion_oathbreaker",11),("gravebound:legendary_oathbreaker",31)):
+    for key, variant in (("gravebound:elite",1),("gravebound:champion",2),("gravebound:legendary",3),("gravebound:champion_soul_sniper",10),("gravebound:legendary_soul_sniper",30),("gravebound:champion_bone_ballista",11),("gravebound:legendary_bone_ballista",31)):
         assert groups[key]["minecraft:variant"]["value"] == variant
