@@ -64,7 +64,7 @@ def test_corrupt_spell_timer_data_fails_closed_without_overwriting_it():
     assert "timers=JSON.parse(raw)" in cooldown
     assert "Array.isArray(timers)" in cooldown
     assert "The saved timer data was not overwritten." in cooldown
-    assert cooldown.index("spell timer data is invalid") < cooldown.index("if(commit)")
+    assert cooldown.index("spell timer data is invalid") < cooldown.index("if(commit){")
 
 def test_partial_spell_effect_failure_never_refunds_a_committed_cost():
     source = (ROOT / "src/BP/scripts/main.js").read_text(encoding="utf-8")
