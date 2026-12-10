@@ -14,6 +14,7 @@ PACKS = {"BP": "Gravebound_BP", "RP": "Gravebound_RP"}
 FORBIDDEN_MOLANG = ("query.attack_time", "query.is_attacking")
 REQUIRED_CLIENT_ACTIONS = ("idle", "move", "attack", "hurt")
 PNG_SIGNATURE = b"\x89PNG\r\n\x1a\n"
+TEXTURE_MEMORY_BUDGET = 140 * 1024 * 1024
 
 
 class GateError(RuntimeError):
@@ -393,6 +394,20 @@ def audit_source_files(files, expected_version=None):
     for name in pngs:
         png_check(files[name], name)
 
+    # Enforce a conservative Tier 1 texture-memory budget. Estimate is
+    # width * height * 4 bytes per texture, matching Creator Tools guidance.
+    texture_memory_bytes = 0
+    texture_prefix = f"{rp}/textures/"
+    for name in pngs:
+        if name.startswith(texture_prefix):
+            width, height = struct.unpack(">II", files[name][16:24])
+            texture_memory_bytes += width * height * 4
+    if texture_memory_bytes > TEXTURE_MEMORY_BUDGET:
+        fail(
+            "TEXTURE MEMORY BUDGET EXCEEDED: "
+            f"{texture_memory_bytes} > {TEXTURE_MEMORY_BUDGET} bytes"
+        )
+
     # Geometry identifiers and rigs must be unique and structurally sound.
     geometries = {}
     geometry_bones = {}
@@ -554,6 +569,7 @@ def audit_source_files(files, expected_version=None):
         "render_controllers": len(render_controllers),
         "animation_controllers": len(animation_controllers),
         "all_form_animation_checks": all_rig_animation_checks,
+        "texture_memory_bytes": texture_memory_bytes,
     }
 
 
