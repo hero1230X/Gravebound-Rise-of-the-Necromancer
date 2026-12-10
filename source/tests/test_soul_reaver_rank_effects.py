@@ -8,8 +8,8 @@ BP = ROOT / "src" / "BP"
 def test_rank_effect_selectors_match_behavior_variants():
     desc = json.loads((RP / "entity/soul_reaver.entity.json").read_text())["minecraft:client_entity"]["description"]
     scripts = desc["scripts"]["animate"]
-    assert {"champion_reaping": "query.is_variant(2) || query.is_variant(10) || query.is_variant(11)"} in scripts
-    assert {"legendary_harvest": "query.is_variant(3) || query.is_variant(30) || query.is_variant(31)"} in scripts
+    assert {"champion_reaping": "query.is_variant(2) || query.is_variant(14) || query.is_variant(15)"} in scripts
+    assert {"legendary_harvest": "query.is_variant(3) || query.is_variant(34) || query.is_variant(35)"} in scripts
     assert desc["particle_effects"]["soul_reaver_champion_mote"] == "gravebound:soul_reaver_champion_mote"
     assert desc["particle_effects"]["soul_reaver_legendary_flame"] == "gravebound:soul_reaver_legendary_flame"
 
