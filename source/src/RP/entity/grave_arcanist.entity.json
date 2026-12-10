@@ -61,7 +61,9 @@
         "idle": "animation.gravebound.grave_arcanist.idle",
         "move": "animation.gravebound.grave_arcanist.move",
         "attack": "animation.gravebound.grave_arcanist.attack",
-        "hurt": "animation.gravebound.grave_arcanist.hurt"
+        "hurt": "animation.gravebound.grave_arcanist.hurt",
+        "champion_mote": "animation.gravebound.grave_arcanist.champion_mote",
+        "legendary_sigil": "animation.gravebound.grave_arcanist.legendary_sigil"
       },
       "scripts": {
         "animate": [
@@ -76,8 +78,18 @@
           },
           {
             "hurt": "query.hurt_time > 0.0"
+          },
+          {
+            "champion_mote": "query.is_variant(2) || query.is_variant(16) || query.is_variant(17)"
+          },
+          {
+            "legendary_sigil": "query.is_variant(3) || query.is_variant(36) || query.is_variant(37)"
           }
         ]
+      },
+      "particle_effects": {
+        "grave_arcanist_champion_mote": "gravebound:grave_arcanist_champion_mote",
+        "grave_arcanist_legendary_sigil": "gravebound:grave_arcanist_legendary_sigil"
       }
     }
   }
