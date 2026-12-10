@@ -5877,6 +5877,9 @@
             12.0,
             8.0
           ],
+          "locators": {
+            "crypt_chariot_wheel_left": { "offset": [0,0,0] }
+          },
           "cubes": [
             {
               "origin": [
@@ -7622,6 +7625,9 @@
             12.0,
             8.0
           ],
+          "locators": {
+            "crypt_chariot_wheel_right": { "offset": [0,0,0] }
+          },
           "cubes": [
             {
               "origin": [
@@ -10740,6 +10746,9 @@
             30.0,
             4.0
           ],
+          "locators": {
+            "crypt_chariot_muzzle": { "offset": [0,10,-22] }
+          },
           "cubes": [
             {
               "origin": [
@@ -11880,6 +11889,9 @@
             38.0,
             7.0
           ],
+          "locators": {
+            "crypt_chariot_sigil": { "offset": [0,0,0] }
+          },
           "cubes": [
             {
               "origin": [
@@ -18004,6 +18016,9 @@
             12.0,
             8.0
           ],
+          "locators": {
+            "crypt_chariot_wheel_left": { "offset": [0,0,0] }
+          },
           "cubes": [
             {
               "origin": [
@@ -19749,6 +19764,9 @@
             12.0,
             8.0
           ],
+          "locators": {
+            "crypt_chariot_wheel_right": { "offset": [0,0,0] }
+          },
           "cubes": [
             {
               "origin": [
@@ -22867,6 +22885,9 @@
             30.0,
             4.0
           ],
+          "locators": {
+            "crypt_chariot_muzzle": { "offset": [0,10,-22] }
+          },
           "cubes": [
             {
               "origin": [
@@ -24007,6 +24028,9 @@
             38.0,
             7.0
           ],
+          "locators": {
+            "crypt_chariot_sigil": { "offset": [0,0,0] }
+          },
           "cubes": [
             {
               "origin": [
@@ -30131,6 +30155,9 @@
             12.0,
             8.0
           ],
+          "locators": {
+            "crypt_chariot_wheel_left": { "offset": [0,0,0] }
+          },
           "cubes": [
             {
               "origin": [
@@ -31876,6 +31903,9 @@
             12.0,
             8.0
           ],
+          "locators": {
+            "crypt_chariot_wheel_right": { "offset": [0,0,0] }
+          },
           "cubes": [
             {
               "origin": [
@@ -35162,6 +35192,9 @@
             30.0,
             4.0
           ],
+          "locators": {
+            "crypt_chariot_muzzle": { "offset": [0,10,-22] }
+          },
           "cubes": [
             {
               "origin": [
@@ -36302,6 +36335,9 @@
             38.0,
             7.0
           ],
+          "locators": {
+            "crypt_chariot_sigil": { "offset": [0,0,0] }
+          },
           "cubes": [
             {
               "origin": [
@@ -42426,6 +42462,9 @@
             12.0,
             8.0
           ],
+          "locators": {
+            "crypt_chariot_wheel_left": { "offset": [0,0,0] }
+          },
           "cubes": [
             {
               "origin": [
@@ -44171,6 +44210,9 @@
             12.0,
             8.0
           ],
+          "locators": {
+            "crypt_chariot_wheel_right": { "offset": [0,0,0] }
+          },
           "cubes": [
             {
               "origin": [
@@ -47457,6 +47499,9 @@
             30.0,
             4.0
           ],
+          "locators": {
+            "crypt_chariot_muzzle": { "offset": [0,10,-22] }
+          },
           "cubes": [
             {
               "origin": [
@@ -48671,6 +48716,9 @@
             38.0,
             7.0
           ],
+          "locators": {
+            "crypt_chariot_sigil": { "offset": [0,0,0] }
+          },
           "cubes": [
             {
               "origin": [

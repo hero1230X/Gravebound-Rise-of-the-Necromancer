@@ -15426,6 +15426,46 @@
           "locator": "soul_reaver_scythe"
         }
       }
+    },
+    "animation.gravebound.crypt_chariot.champion_siege_charge": {
+      "loop": true,
+      "animation_length": 1.6,
+      "particle_effects": {
+        "0.1": {
+          "effect": "crypt_chariot_champion_sigil",
+          "locator": "crypt_chariot_sigil"
+        },
+        "0.82": {
+          "effect": "crypt_chariot_champion_sigil",
+          "locator": "crypt_chariot_muzzle"
+        }
+      }
+    },
+    "animation.gravebound.crypt_chariot.legendary_gravewake": {
+      "loop": true,
+      "animation_length": 2,
+      "particle_effects": {
+        "0.1": {
+          "effect": "crypt_chariot_legendary_wake",
+          "locator": "crypt_chariot_sigil"
+        },
+        "0.48": {
+          "effect": "crypt_chariot_legendary_wake",
+          "locator": "crypt_chariot_muzzle"
+        },
+        "0.86": {
+          "effect": "crypt_chariot_legendary_wake",
+          "locator": "crypt_chariot_wheel_left"
+        },
+        "1.24": {
+          "effect": "crypt_chariot_legendary_wake",
+          "locator": "crypt_chariot_wheel_right"
+        },
+        "1.68": {
+          "effect": "crypt_chariot_legendary_wake",
+          "locator": "crypt_chariot_sigil"
+        }
+      }
     }
   }
 }
