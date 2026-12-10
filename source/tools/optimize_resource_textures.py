@@ -55,28 +55,30 @@ TEXT_EXTENSIONS = {
 }
 
 
-def _referenced(rp: Path, relative_texture: str) -> bool:
-    """Look for a complete texture path, with or without its .png suffix."""
-    stem = Path(relative_texture).with_suffix("").as_posix()
-    candidates = (stem, stem + ".png")
-    patterns = [
-        re.compile(
-            r"(?<![A-Za-z0-9_./-])"
-            + re.escape(candidate)
-            + r"(?![A-Za-z0-9_./-])"
-        )
-        for candidate in candidates
-    ]
+def _reference_corpus(rp: Path) -> str:
+    """Read pack text assets once; avoid thousands of repeated file opens."""
+    chunks = []
     for path in rp.rglob("*"):
         if not path.is_file() or path.suffix.lower() not in TEXT_EXTENSIONS:
             continue
         try:
-            content = path.read_text(encoding="utf-8")
+            chunks.append(path.read_text(encoding="utf-8"))
         except (OSError, UnicodeError):
             continue
-        if any(pattern.search(content) for pattern in patterns):
-            return True
-    return False
+    return "\\n".join(chunks)
+
+
+def _referenced(reference_corpus: str, relative_texture: str) -> bool:
+    """Look for a complete texture path, with or without its .png suffix."""
+    stem = Path(relative_texture).with_suffix("").as_posix()
+    candidates = (stem, stem + ".png")
+    return any(
+        re.search(
+            r"(?<![A-Za-z0-9_./-])" + re.escape(candidate) + r"(?![A-Za-z0-9_./-])",
+            reference_corpus,
+        )
+        for candidate in candidates
+    )
 
 
 def _memory_bytes(texture_root: Path) -> int:
@@ -103,13 +105,14 @@ def optimize_resource_textures(rp: Path) -> dict:
         raise FileNotFoundError(f"Resource-pack texture directory not found: {texture_root}")
 
     before = _memory_bytes(texture_root)
+    reference_corpus = _reference_corpus(rp)
     removed = []
     retained = []
     for relative in UNUSED_TEXTURES:
         path = texture_root / relative
         if not path.is_file():
             continue
-        if _referenced(rp, "textures/" + relative):
+        if _referenced(reference_corpus, "textures/" + relative):
             retained.append(relative)
             continue
         path.unlink()
@@ -120,7 +123,7 @@ def optimize_resource_textures(rp: Path) -> dict:
     if variants.is_dir():
         for path in sorted(variants.glob("*.png")):
             relative = path.relative_to(texture_root).as_posix()
-            if not _referenced(rp, "textures/" + relative):
+            if not _referenced(reference_corpus, "textures/" + relative):
                 continue
             with Image.open(path) as image:
                 if image.size != (1024, 1024):
