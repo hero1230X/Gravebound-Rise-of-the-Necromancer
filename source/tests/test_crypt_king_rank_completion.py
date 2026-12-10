@@ -84,14 +84,14 @@ def test_three_phase_boss_escalation_and_crypt_stalker_guard():
     assert 'function bossWaveSize(stage){return stage===2?2:stage>=3?3:0;}' in main
     assert 'const base={"crypt_king":1150,"hollow_king":1500,"abyssal_colossus":2200}' in main
     assert 'const minion=id==="abyssal_colossus"?"gravebound:soul_devourer":id==="hollow_king"?"gravebound:void_revenant":"gravebound:crypt_stalker"' in main
-    assert 'add.addTag("gb_boss_add")' in main
+    assert 'entity.addTag("gb_boss_add")' in main
     assert 'if(id==="crypt_king")entity.addEffect("resistance",700,{amplifier:phase,showParticles:true})' in main
     assert 'if(id==="crypt_king")' in main
     assert 'if(phase>=3&&pulse%2===0)' in main
     assert 'const radius=phase>=3?6.1:phase>=2?5.2:4.6' in main
     assert 't.applyDamage(10+phase*3,{cause:"entityAttack",damagingEntity:entity})' in main
     assert 't.applyDamage(20,{cause:"entityAttack",damagingEntity:entity})' in main
-    assert 'addOwnerData(add,ownerPlayer,keygen(),minion.split(":").pop(),true,false' in main
+    assert 'addBossReinforcementOwnerData(add,owner)' in main
 
 
 def test_boss_signatures_never_hit_players_or_owned_allies():

@@ -4242,6 +4242,27 @@ function bossSignaturePulse(entity,owner){
     }
   }catch(e){console.warn(`[Gravebound] boss telegraph ${id}: ${e}`);}
 }
+function addBossReinforcementOwnerData(entity,ownerId){
+  const owner=String(ownerId||"");
+  if(!entity||!owner)return false;
+  try{
+    const key=keygen(),kind=String(entity.typeId||"").split(":").pop();
+    entity.addTag(OWNER_PREFIX+safeTag(owner));
+    entity.addTag(unitTag(key));
+    entity.addTag("gb_temporary");
+    entity.addTag("gb_owned");
+    entity.addTag("gb_boss_add");
+    entity.setDynamicProperty("gravebound:owner",owner);
+    entity.setDynamicProperty("gravebound:unit_key",key);
+    entity.setDynamicProperty("gravebound:unit_type",kind);
+    entity.setDynamicProperty("gravebound:rank",0);
+    entity.setDynamicProperty("gravebound:command","follow");
+    entity.setDynamicProperty("gravebound:squad",0);
+    entity.setDynamicProperty("gravebound:imprint",JSON.stringify({quality:"Faint",potential:1,traits:[]}));
+    entity.setDynamicProperty("gravebound:temp_until",Date.now()+180000);
+    return true;
+  }catch(e){console.warn("[Gravebound] boss reinforcement owner data: "+e);return false;}
+}
 function bossPhase(entity){
   const h=entity.getComponent("minecraft:health");if(!h)return;
   const base={"crypt_king":1150,"hollow_king":1500,"abyssal_colossus":2200}[entity.typeId.split(":").pop()]||1000;
@@ -4257,13 +4278,16 @@ function bossPhase(entity){
   catch(e){console.warn(`[Gravebound] boss ascension visual ${id}: ${e}`);}
   entity.addEffect("strength",700,{amplifier:phase-1,showParticles:true});
   const count=bossWaveSize(phase);
-  const owner=entity.getDynamicProperty("gravebound:owner");
-  const ownerPlayer=world.getAllPlayers().find(p=>p.id===owner);
+  const owner=String(entity.getDynamicProperty("gravebound:owner")||"");
   const minion=id==="abyssal_colossus"?"gravebound:soul_devourer":id==="hollow_king"?"gravebound:void_revenant":"gravebound:crypt_stalker";
   for(let i=0;i<count;i++){
-    try{const a=i*Math.PI*2/count;const add=entity.dimension.spawnEntity(minion,{x:entity.location.x+Math.cos(a)*4,y:entity.location.y,z:entity.location.z+Math.sin(a)*4});
-      if(ownerPlayer){add.triggerEvent("gravebound:make_boss_ally");addOwnerData(add,ownerPlayer,keygen(),minion.split(":").pop(),true,false,{quality:"Faint",potential:1,traits:[]});add.setDynamicProperty("gravebound:temp_until",Date.now()+180000);add.addTag("gb_boss_add");}
-    }catch{}
+    try{
+      if(!owner)break;
+      const a=i*Math.PI*2/count;
+      const add=entity.dimension.spawnEntity(minion,{x:entity.location.x+Math.cos(a)*4,y:entity.location.y,z:entity.location.z+Math.sin(a)*4});
+      add.triggerEvent("gravebound:make_boss_ally");
+      addBossReinforcementOwnerData(add,owner);
+    }catch(e){console.warn("[Gravebound] boss reinforcement binding: "+e);}
   }
   if(id==="crypt_king")entity.addEffect("resistance",700,{amplifier:phase,showParticles:true});
   else if(id==="hollow_king"){entity.addEffect("speed",700,{amplifier:phase,showParticles:true});entity.addEffect("slow_falling",100,{amplifier:0,showParticles:false});}
