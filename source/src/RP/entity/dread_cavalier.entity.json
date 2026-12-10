@@ -16,10 +16,6 @@
         "evolution_royal": "textures/entity/evolution/royal_armour",
         "evolution_corrupted": "textures/entity/evolution/corrupted_armour"
       },
-      "render_controllers": [
-        "controller.render.gravebound",
-        "controller.render.gravebound_evolution"
-      ],
       "particle_effects": {
         "dread_cavalier_champion_mote": "gravebound:dread_cavalier_champion_mote",
         "dread_cavalier_legendary_wake": "gravebound:dread_cavalier_legendary_wake"
