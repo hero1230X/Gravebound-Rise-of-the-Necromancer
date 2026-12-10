@@ -61,7 +61,9 @@
         "idle": "animation.gravebound.death_knight.idle",
         "move": "animation.gravebound.death_knight.move",
         "attack": "animation.gravebound.death_knight.attack",
-        "hurt": "animation.gravebound.death_knight.hurt"
+        "hurt": "animation.gravebound.death_knight.hurt",
+        "champion_aura": "animation.gravebound.death_knight.champion_aura",
+        "legendary_aura": "animation.gravebound.death_knight.legendary_aura"
       },
       "scripts": {
         "animate": [
@@ -76,6 +78,12 @@
           },
           {
             "hurt": "query.hurt_time > 0.0"
+          },
+          {
+            "champion_aura": "query.is_variant(2) || query.is_variant(10) || query.is_variant(11)"
+          },
+          {
+            "legendary_aura": "query.is_variant(3) || query.is_variant(30) || query.is_variant(31)"
           }
         ]
       }

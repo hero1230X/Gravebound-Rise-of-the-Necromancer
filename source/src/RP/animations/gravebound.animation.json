@@ -15235,5 +15235,5 @@
         }
       }
     }
-  }
+  ,"animation.gravebound.death_knight.champion_aura":{"loop":true,"animation_length":1.2,"bones":{},"particle_effects":{"0.0":{"effect":"death_knight_champion_mote","locator":"death_knight_crown"},"0.4":{"effect":"death_knight_champion_mote","locator":"death_knight_crown"},"0.8":{"effect":"death_knight_champion_mote","locator":"death_knight_crown"}}},"animation.gravebound.death_knight.legendary_aura":{"loop":true,"animation_length":1.2,"bones":{},"particle_effects":{"0.0":{"effect":"death_knight_legendary_flame","locator":"death_knight_scythe"},"0.2":{"effect":"death_knight_legendary_flame","locator":"death_knight_scythe"},"0.4":{"effect":"death_knight_legendary_flame","locator":"death_knight_scythe"},"0.6":{"effect":"death_knight_legendary_flame","locator":"death_knight_scythe"},"0.8":{"effect":"death_knight_legendary_flame","locator":"death_knight_scythe"},"1.0":{"effect":"death_knight_legendary_flame","locator":"death_knight_scythe"}}}}
 }

@@ -3159,7 +3159,7 @@
             }
           ],
           "parent": "rider_ribcage"
-        },
+        ,"locators":{"death_knight_crown":[0,0,0]}},
         {
           "name": "scythe_arm",
           "pivot": [
@@ -3930,7 +3930,7 @@
             }
           ],
           "parent": "rider_ribcage"
-        },
+        ,"locators":{"death_knight_scythe":[0,0,0]}},
         {
           "name": "reins_arm",
           "pivot": [
