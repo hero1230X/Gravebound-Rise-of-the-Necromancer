@@ -84,6 +84,25 @@ def test_refinement_rolls_back_if_profile_save_fails():
     assert "All ingredients were refunded" in refine
 
 
+def test_summons_and_altar_rites_show_cost_review_before_spawn():
+    summons = section("function openSummons(player){", "function openSummonReview(player,def,opts={}){")
+    review = section("function openSummonReview(player,def,opts={}){", "function openSchools(player){")
+    assert "openSummonReview(player,list[i])" in summons
+    for item in ("COST ON CONFIRMATION", "Physical catalysts", "Soul Altar within 6 blocks",
+                 "Confirm summon", "spawnUnit(player,def.id"):
+        assert item in review
+    temp = section("function openTemporary(player){", "function disbandNearest(player){")
+    assert "openSummonReview(player,list[i],{temp:true})" in temp
+
+
+def test_ritual_tier_upgrade_has_a_review_step():
+    review = section("function openRitualUpgradeReview(player){", "function upgradeRitualTier(player){")
+    assert "TIER UPGRADE REVIEW" in review
+    assert "Confirm Ritual Tier Upgrade" in review
+    assert "COST ON CONFIRMATION" in review
+    assert "upgradeRitualTier(player)" in review
+
+
 if __name__ == "__main__":
     tests = [value for key, value in globals().items() if key.startswith("test_") and callable(value)]
     for test in tests:
