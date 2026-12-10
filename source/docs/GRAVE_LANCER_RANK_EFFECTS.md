@@ -1,6 +1,6 @@
 # Grave Lancer — rank effects
 
-This pass adds rank-specific visual effects to the existing mounted lancer without changing its entity identifier, attack behavior, damage, doctrine groups, four rank meshes, or seven evolution meshes.
+This pass adds rank-specific visual effects to the existing mounted lancer without changing its entity identifier, attack behavior, damage, four rank meshes, or seven evolution meshes. Its doctrine events now match its Skirmisher combat role: Veil Stalker and Riftblade.
 
 ## Rank presentation
 
@@ -9,7 +9,7 @@ This pass adds rank-specific visual effects to the existing mounted lancer witho
 - **Champion:** a narrow soul-violet spark at the lance tip, reinforcing the unit's focused charge weapon.
 - **Legendary:** a subtle violet afterimage trailing from the mount's rear while moving. The effect is movement-gated and uses a low particle count for mobile performance.
 
-Champion selectors cover variants 2, 10, and 11. Legendary selectors cover variants 3, 30, and 31.
+Champion selectors cover variants 2, 14, and 15 (base, Veil Stalker, Riftblade). Legendary selectors cover variants 3, 34, and 35 (base, Veil Stalker, Riftblade).
 
 ## Model attachment
 

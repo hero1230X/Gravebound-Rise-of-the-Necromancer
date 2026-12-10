@@ -53,66 +53,6 @@
           "value": 3
         }
       },
-      "gravebound:champion_veil_stalker": {
-        "minecraft:health": {
-          "value": 95,
-          "max": 95
-        },
-        "minecraft:attack": {
-          "damage": 15
-        },
-        "minecraft:movement": {
-          "value": 0.335
-        },
-        "minecraft:variant": {
-          "value": 14
-        }
-      },
-      "gravebound:legendary_veil_stalker": {
-        "minecraft:health": {
-          "value": 127,
-          "max": 127
-        },
-        "minecraft:attack": {
-          "damage": 18
-        },
-        "minecraft:movement": {
-          "value": 0.353
-        },
-        "minecraft:variant": {
-          "value": 34
-        }
-      },
-      "gravebound:champion_riftblade": {
-        "minecraft:health": {
-          "value": 95,
-          "max": 95
-        },
-        "minecraft:attack": {
-          "damage": 15
-        },
-        "minecraft:movement": {
-          "value": 0.335
-        },
-        "minecraft:variant": {
-          "value": 15
-        }
-      },
-      "gravebound:legendary_riftblade": {
-        "minecraft:health": {
-          "value": 127,
-          "max": 127
-        },
-        "minecraft:attack": {
-          "damage": 18
-        },
-        "minecraft:movement": {
-          "value": 0.353
-        },
-        "minecraft:variant": {
-          "value": 35
-        }
-      },
       "gravebound:follow_owner": {
         "minecraft:behavior.follow_owner": {
           "priority": 4,
@@ -183,6 +123,66 @@
               "max_dist": 36
             }
           ]
+        }
+      },
+      "gravebound:champion_soul_sniper": {
+        "minecraft:health": {
+          "value": 95,
+          "max": 95
+        },
+        "minecraft:attack": {
+          "damage": 15
+        },
+        "minecraft:movement": {
+          "value": 0.335
+        },
+        "minecraft:variant": {
+          "value": 16
+        }
+      },
+      "gravebound:legendary_soul_sniper": {
+        "minecraft:health": {
+          "value": 127,
+          "max": 127
+        },
+        "minecraft:attack": {
+          "damage": 18
+        },
+        "minecraft:movement": {
+          "value": 0.353
+        },
+        "minecraft:variant": {
+          "value": 36
+        }
+      },
+      "gravebound:champion_bone_ballista": {
+        "minecraft:health": {
+          "value": 95,
+          "max": 95
+        },
+        "minecraft:attack": {
+          "damage": 15
+        },
+        "minecraft:movement": {
+          "value": 0.335
+        },
+        "minecraft:variant": {
+          "value": 17
+        }
+      },
+      "gravebound:legendary_bone_ballista": {
+        "minecraft:health": {
+          "value": 127,
+          "max": 127
+        },
+        "minecraft:attack": {
+          "damage": 18
+        },
+        "minecraft:movement": {
+          "value": 0.353
+        },
+        "minecraft:variant": {
+          "value": 37
         }
       }
     },
@@ -282,10 +282,10 @@
           "component_groups": [
             "gravebound:champion",
             "gravebound:legendary",
-            "gravebound:champion_veil_stalker",
-            "gravebound:legendary_veil_stalker",
-            "gravebound:champion_riftblade",
-            "gravebound:legendary_riftblade"
+            "gravebound:champion_soul_sniper",
+            "gravebound:legendary_soul_sniper",
+            "gravebound:champion_bone_ballista",
+            "gravebound:legendary_bone_ballista"
           ]
         },
         "add": {
@@ -299,10 +299,10 @@
           "component_groups": [
             "gravebound:elite",
             "gravebound:legendary",
-            "gravebound:champion_veil_stalker",
-            "gravebound:legendary_veil_stalker",
-            "gravebound:champion_riftblade",
-            "gravebound:legendary_riftblade"
+            "gravebound:champion_soul_sniper",
+            "gravebound:legendary_soul_sniper",
+            "gravebound:champion_bone_ballista",
+            "gravebound:legendary_bone_ballista"
           ]
         },
         "add": {
@@ -316,87 +316,15 @@
           "component_groups": [
             "gravebound:elite",
             "gravebound:champion",
-            "gravebound:champion_veil_stalker",
-            "gravebound:legendary_veil_stalker",
-            "gravebound:champion_riftblade",
-            "gravebound:legendary_riftblade"
+            "gravebound:champion_soul_sniper",
+            "gravebound:legendary_soul_sniper",
+            "gravebound:champion_bone_ballista",
+            "gravebound:legendary_bone_ballista"
           ]
         },
         "add": {
           "component_groups": [
             "gravebound:legendary"
-          ]
-        }
-      },
-      "gravebound:appearance_champion_veil_stalker": {
-        "remove": {
-          "component_groups": [
-            "gravebound:elite",
-            "gravebound:champion",
-            "gravebound:legendary",
-            "gravebound:champion_veil_stalker",
-            "gravebound:legendary_veil_stalker",
-            "gravebound:champion_riftblade",
-            "gravebound:legendary_riftblade"
-          ]
-        },
-        "add": {
-          "component_groups": [
-            "gravebound:champion_veil_stalker"
-          ]
-        }
-      },
-      "gravebound:appearance_legendary_veil_stalker": {
-        "remove": {
-          "component_groups": [
-            "gravebound:elite",
-            "gravebound:champion",
-            "gravebound:legendary",
-            "gravebound:champion_veil_stalker",
-            "gravebound:legendary_veil_stalker",
-            "gravebound:champion_riftblade",
-            "gravebound:legendary_riftblade"
-          ]
-        },
-        "add": {
-          "component_groups": [
-            "gravebound:legendary_veil_stalker"
-          ]
-        }
-      },
-      "gravebound:appearance_champion_riftblade": {
-        "remove": {
-          "component_groups": [
-            "gravebound:elite",
-            "gravebound:champion",
-            "gravebound:legendary",
-            "gravebound:champion_veil_stalker",
-            "gravebound:legendary_veil_stalker",
-            "gravebound:champion_riftblade",
-            "gravebound:legendary_riftblade"
-          ]
-        },
-        "add": {
-          "component_groups": [
-            "gravebound:champion_riftblade"
-          ]
-        }
-      },
-      "gravebound:appearance_legendary_riftblade": {
-        "remove": {
-          "component_groups": [
-            "gravebound:elite",
-            "gravebound:champion",
-            "gravebound:legendary",
-            "gravebound:champion_veil_stalker",
-            "gravebound:legendary_veil_stalker",
-            "gravebound:champion_riftblade",
-            "gravebound:legendary_riftblade"
-          ]
-        },
-        "add": {
-          "component_groups": [
-            "gravebound:legendary_riftblade"
           ]
         }
       },
@@ -539,6 +467,78 @@
         "remove": {
           "component_groups": [
             "gravebound:hunting_mode"
+          ]
+        }
+      },
+      "gravebound:appearance_champion_soul_sniper": {
+        "remove": {
+          "component_groups": [
+            "gravebound:elite",
+            "gravebound:champion",
+            "gravebound:legendary",
+            "gravebound:champion_soul_sniper",
+            "gravebound:legendary_soul_sniper",
+            "gravebound:champion_bone_ballista",
+            "gravebound:legendary_bone_ballista"
+          ]
+        },
+        "add": {
+          "component_groups": [
+            "gravebound:champion_soul_sniper"
+          ]
+        }
+      },
+      "gravebound:appearance_legendary_soul_sniper": {
+        "remove": {
+          "component_groups": [
+            "gravebound:elite",
+            "gravebound:champion",
+            "gravebound:legendary",
+            "gravebound:champion_soul_sniper",
+            "gravebound:legendary_soul_sniper",
+            "gravebound:champion_bone_ballista",
+            "gravebound:legendary_bone_ballista"
+          ]
+        },
+        "add": {
+          "component_groups": [
+            "gravebound:legendary_soul_sniper"
+          ]
+        }
+      },
+      "gravebound:appearance_champion_bone_ballista": {
+        "remove": {
+          "component_groups": [
+            "gravebound:elite",
+            "gravebound:champion",
+            "gravebound:legendary",
+            "gravebound:champion_soul_sniper",
+            "gravebound:legendary_soul_sniper",
+            "gravebound:champion_bone_ballista",
+            "gravebound:legendary_bone_ballista"
+          ]
+        },
+        "add": {
+          "component_groups": [
+            "gravebound:champion_bone_ballista"
+          ]
+        }
+      },
+      "gravebound:appearance_legendary_bone_ballista": {
+        "remove": {
+          "component_groups": [
+            "gravebound:elite",
+            "gravebound:champion",
+            "gravebound:legendary",
+            "gravebound:champion_soul_sniper",
+            "gravebound:legendary_soul_sniper",
+            "gravebound:champion_bone_ballista",
+            "gravebound:legendary_bone_ballista"
+          ]
+        },
+        "add": {
+          "component_groups": [
+            "gravebound:legendary_bone_ballista"
           ]
         }
       }

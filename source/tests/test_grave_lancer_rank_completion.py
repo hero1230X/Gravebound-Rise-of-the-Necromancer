@@ -49,10 +49,10 @@ def test_grave_lancer_base_rank_and_doctrine_stats_are_consistent():
         "gravebound:elite": (169, 21, 0.3848, 1),
         "gravebound:champion": (218, 24, 0.3996, 2),
         "gravebound:legendary": (277, 28, 0.4144, 3),
-        "gravebound:champion_ravager": (324, 31, 0.259, 10),
-        "gravebound:champion_oathbreaker": (324, 31, 0.259, 11),
-        "gravebound:legendary_ravager": (436, 38, 0.274, 30),
-        "gravebound:legendary_oathbreaker": (436, 38, 0.274, 31),
+        "gravebound:champion_veil_stalker": (324, 31, 0.259, 14),
+        "gravebound:champion_riftblade": (324, 31, 0.259, 15),
+        "gravebound:legendary_veil_stalker": (436, 38, 0.274, 34),
+        "gravebound:legendary_riftblade": (436, 38, 0.274, 35),
     }
     for key, (health, attack, speed, variant) in expected.items():
         block = entity["components"] if key == "base" else groups[key]
@@ -126,8 +126,8 @@ def test_offline_owned_kill_credit_is_restored_on_owner_spawn():
 def test_grave_lancer_client_selector_and_particle_assets_are_resolvable():
     client = read(RP / "entity" / "grave_lancer.entity.json")["minecraft:client_entity"]["description"]
     selectors = client["scripts"]["animate"]
-    assert {"champion_spark": "query.is_variant(2) || query.is_variant(10) || query.is_variant(11)"} in selectors
-    assert {"legendary_wake": "(query.is_variant(3) || query.is_variant(30) || query.is_variant(31)) && query.modified_move_speed > 0.02"} in selectors
+    assert {"champion_spark": "query.is_variant(2) || query.is_variant(14) || query.is_variant(15)"} in selectors
+    assert {"legendary_wake": "(query.is_variant(3) || query.is_variant(34) || query.is_variant(35)) && query.modified_move_speed > 0.02"} in selectors
     assert "grave_lancer_champion_spark" in client["particle_effects"]
     assert "grave_lancer_legendary_wake" in client["particle_effects"]
     assert "controller.render.gravebound_evolution" in client["render_controllers"]

@@ -437,7 +437,8 @@ function buildNecromancerKillCredit(dead){
 function grantNecromancerKillProgress(player,credit){
   try{
     if(!player||!credit||!SOUL_KEYS.includes(credit.kind))return false;
-    addSoul(player,credit.kind,credit.amount,credit.source,credit.origin,credit.dimension);
+    const saved=addSoul(player,credit.kind,credit.amount,credit.source,credit.origin,credit.dimension);
+    if(!saved)return false;
     const profile=getProfile(player);
     if((profile.schools.bloodcraft||0)>0)player.addEffect("regeneration",60,{amplifier:Math.min(2,profile.schools.bloodcraft-1),showParticles:false});
     return true;
@@ -510,7 +511,7 @@ function updateRank(player,p){
   const next=currentRank(p);const gained=Math.max(0,next-old);p.rank=next;
   p.maxMana=RANKS[p.rank].mana+(p.schools.soulweaving||0)*22;p.mana=Math.min(p.maxMana,p.mana);
   if(gained>0){p.schoolPoints+=gained;say(player,`Rank advanced to §d${RANKS[p.rank].name}§r. You gained ${gained} School Point${gained===1?"":"s"}.`);}
-  saveProfile(player,p);
+  return saveProfile(player,p);
 }
 function qualityFor(kind){return QUALITY[kind]||QUALITY.raw;}
 function lineageFromWeights(weights,fallback="raw"){
@@ -604,7 +605,7 @@ function addSoul(player,kind,amount=1,source="unknown",origin=null,originDimensi
     p.soulRecords.push({kind,quality:q[0],potential,trait:traits[Math.floor(Math.random()*traits.length)],source:String(source).slice(0,64),stamp:Date.now()});
   }
   p.xp+=amount*(kind==="sovereign"?30:kind==="ancient"?16:kind==="void"?14:9);
-  updateRank(player,p);const effectDim=originDimension||player.dimension;const effectLoc=origin||player.location;particle(effectDim,"soul_mote",{x:effectLoc.x,y:effectLoc.y+0.7,z:effectLoc.z});particle(effectDim,"grave_rune",{x:effectLoc.x+0.35,y:effectLoc.y+0.8,z:effectLoc.z});particle(effectDim,"necrotic_ash",{x:effectLoc.x,y:effectLoc.y+0.35,z:effectLoc.z});say(player,`Captured ${amount} ${kind} soul${amount===1?"":"s"}.`);
+  const saved=updateRank(player,p);const effectDim=originDimension||player.dimension;const effectLoc=origin||player.location;particle(effectDim,"soul_mote",{x:effectLoc.x,y:effectLoc.y+0.7,z:effectLoc.z});particle(effectDim,"grave_rune",{x:effectLoc.x+0.35,y:effectLoc.y+0.8,z:effectLoc.z});particle(effectDim,"necrotic_ash",{x:effectLoc.x,y:effectLoc.y+0.35,z:effectLoc.z});say(player,`Captured ${amount} ${kind} soul${amount===1?"":"s"}.`);return saved;
 }
 function classifySoul(entity){
   const id=entity.typeId||"";
@@ -2125,8 +2126,14 @@ function applyOfflineNecromancerKillCredits(player){
       const amount=Math.max(0,Math.min(100000,Math.floor(Number(pending[kind])||0)));if(!amount)continue;
       if(!grantNecromancerKillProgress(player,{kind,amount,source:"owned_undead:offline"}))return applied;
       applied+=amount;
+      // Remove only the credit whose profile save has succeeded. If a later soul
+      // type fails, earlier rewards remain acknowledged and cannot be paid twice.
+      delete pending[kind];
+      const remaining=SOUL_KEYS.some(key=>Number(pending[key])>0);
+      world.setDynamicProperty(id,remaining?JSON.stringify(pending):undefined);
     }
-    world.setDynamicProperty(id,undefined);return applied;
+    if(!SOUL_KEYS.some(key=>Number(pending[key])>0))world.setDynamicProperty(id,undefined);
+    return applied;
   }catch(e){console.warn(`[Gravebound] offline necromancer kill credit restore failed: ${e}`);return 0;}
 }
 function applyOfflineRosterRemovals(player,p){
@@ -2495,7 +2502,8 @@ world.afterEvents.entityDie.subscribe(event=>{
       burstFX(dead.dimension,dead.location,2);particle(dead.dimension,"soul_burst",{x:dead.location.x,y:dead.location.y+0.5,z:dead.location.z});particle(dead.dimension,"necrotic_ash",{x:dead.location.x,y:dead.location.y+0.4,z:dead.location.z});return;
     }
     if(!killer||killer.typeId!=="minecraft:player")return;
-    const credit=buildNecromancerKillCredit(dead);grantNecromancerKillProgress(killer,credit);
+    const credit=buildNecromancerKillCredit(dead);
+    if(!grantNecromancerKillProgress(killer,credit))queueOfflineNecromancerKillCredit(killer.id,credit);
   }catch(e){console.warn(`[Gravebound] death event: ${e}`);}
 });
 
@@ -2595,7 +2603,8 @@ function legionCombatRole(entity){
   if(id==="crypt_chariot")return "artillery";
   if(id==="plague_hierophant"||id==="archlich")return "hexer";
   if(id==="grave_seraph")return "support";
-  if(["wraith","crypt_stalker","void_revenant"].includes(id))return "skirmisher";
+  if(id==="wraith")return "artillery";
+  if(["crypt_stalker","void_revenant"].includes(id))return "skirmisher";
   if(["eclipse_abomination","hollow_king","abyssal_colossus"].includes(id))return "hexer";
   return "vanguard";
 }
