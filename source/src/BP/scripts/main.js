@@ -36,7 +36,8 @@ const SUMMONS = [
  {id:"soul_reaver",name:"Soul Reaver",mana:165,rank:3,ritual:3,souls:{warrior:8,beast:6,ancient:4,void:2},desc:"Mounted executioner with a hooked soul-scythe. Hunts wounded enemies and returns stolen vitality to itself."},
  {id:"crypt_chariot",name:"Crypt Chariot",mana:210,rank:4,ritual:4,souls:{warrior:9,ancient:8,beast:7,refined:2},desc:"A coffin-armoured mobile siege platform pulled by two spectral steeds. Its necrotic ballista disrupts clustered enemies."},
  {id:"plague_hierophant",name:"Plague Hierophant",mana:175,rank:3,ritual:3,souls:{arcane:10,void:4,ancient:3},desc:"Masked plague priest whose censer and contagion rites weaken enemy formations from range."},
- {id:"archlich",name:"Archlich",mana:290,rank:5,ritual:4,souls:{arcane:15,sovereign:5,void:8,ancient:7},desc:"A floating sovereign archmage with four arms and a crown of orbiting soul-crystals. Commands devastating void rites."}
+ {id:"archlich",name:"Archlich",mana:290,rank:5,ritual:4,souls:{arcane:15,sovereign:5,void:8,ancient:7},desc:"A floating sovereign archmage with four arms and a crown of orbiting soul-crystals. Commands devastating void rites."},
+ {id:"ashen_revenant",name:"Ashen Revenant",mana:185,rank:3,ritual:3,souls:{warrior:8,ancient:7,void:3},desc:"The Cinder Bastion. A rare sepulchral guardian that anchors the frontline with an ash ward, hardening allied undead and smothering nearby enemies."}
 ];
 const UNIQUE = [
  {id:"eclipse_abomination",name:"Eclipse Abomination",mana:360,rank:4,ritual:4,cores:2,hearts:1,souls:{ancient:12,arcane:10,void:14,sovereign:8,refined:2},desc:"A six-limbed fusion beast. Ritual-bound."},
@@ -160,8 +161,9 @@ const PROFILE_EPITHETS = [
 ];
 const DIMENSIONS = ["minecraft:overworld","minecraft:nether","minecraft:the_end"];
 const HOSTILES = ["gravebound:crypt_stalker","gravebound:soul_devourer","gravebound:void_revenant","gravebound:ashen_revenant"];
+const EXOTIC_SUMMONS = new Set(["ashen_revenant"]);
 
-function freshProfile(){ return {version:7,unitChronicle:[],unitEvolutionChronicle:[],fallenCount:0,xp:0,rank:0,mana:100,maxMana:100,schoolPoints:0,schools:{bonecraft:0,wraithcraft:0,bloodcraft:0,soulweaving:0},souls:{raw:3,beast:0,warrior:0,arcane:0,ancient:0,sovereign:0,void:0,refined:0},soulRecords:[{kind:"raw",quality:"Faint",potential:1,trait:"Faint Echo",stamp:Date.now()},{kind:"raw",quality:"Faint",potential:1,trait:"Unshaped Memory",stamp:Date.now()}],units:[],squads:[[],[],[],[]],generals:[null,null,null,null],squadFormations:["wedge","wedge","wedge","wedge"],squadDoctrines:["balanced","balanced","balanced","balanced"],squadManeuvers:["adaptive","adaptive","adaptive","adaptive"],squadRecovery:[null,null,null,null],squadIntel:[null,null,null,null],ritualTier:1,lichdom:false,structureCount:0,craftedCores:0,epithet:"gravebound",profileCreatedAt:Date.now(),mutationChronicle:[],mutationLegacy:[],guide:{introSeen:false,read:[]},graveworks:[],graveworkTrialsCleared:0,cryptDiscoveries:[],cryptsSealed:0,hunting:{active:false,squadIndex:0,prey:["minecraft:pig","minecraft:cow","minecraft:sheep","minecraft:chicken","minecraft:goat"],dimension:"",origin:null},huntingLoot:[]}; }
+function freshProfile(){ return {version:7,unitChronicle:[],unitEvolutionChronicle:[],fallenCount:0,xp:0,rank:0,mana:100,maxMana:100,schoolPoints:0,schools:{bonecraft:0,wraithcraft:0,bloodcraft:0,soulweaving:0},souls:{raw:3,beast:0,warrior:0,arcane:0,ancient:0,sovereign:0,void:0,refined:0},soulRecords:[{kind:"raw",quality:"Faint",potential:1,trait:"Faint Echo",stamp:Date.now()},{kind:"raw",quality:"Faint",potential:1,trait:"Unshaped Memory",stamp:Date.now()}],units:[],squads:[[],[],[],[]],generals:[null,null,null,null],squadFormations:["wedge","wedge","wedge","wedge"],squadDoctrines:["balanced","balanced","balanced","balanced"],squadManeuvers:["adaptive","adaptive","adaptive","adaptive"],squadRecovery:[null,null,null,null],squadIntel:[null,null,null,null],ritualTier:1,lichdom:false,structureCount:0,craftedCores:0,epithet:"gravebound",profileCreatedAt:Date.now(),mutationChronicle:[],mutationLegacy:[],guide:{introSeen:false,read:[]},graveworks:[],graveworkTrialsCleared:0,cryptDiscoveries:[],exoticDiscoveries:[],cryptsSealed:0,hunting:{active:false,squadIndex:0,prey:["minecraft:pig","minecraft:cow","minecraft:sheep","minecraft:chicken","minecraft:goat"],dimension:"",origin:null},huntingLoot:[]}; }
 function getProfile(player){
   let p; try { const s=player.getDynamicProperty(PROFILE_KEY); if(typeof s==="string") p=JSON.parse(s); } catch {}
   if(!p) p=freshProfile();
@@ -170,7 +172,7 @@ function getProfile(player){
   if(!Array.isArray(p.soulRecords))p.soulRecords=[]; if(!Array.isArray(p.units))p.units=[]; if(!Array.isArray(p.unitChronicle))p.unitChronicle=[]; if(!Array.isArray(p.unitEvolutionChronicle))p.unitEvolutionChronicle=[]; if(!Array.isArray(p.mutationChronicle))p.mutationChronicle=[]; if(!Array.isArray(p.mutationLegacy))p.mutationLegacy=Array.from(new Set(p.mutationChronicle.map(x=>x.id).filter(Boolean)));
   p.unitChronicle=p.unitChronicle.filter(x=>x&&typeof x==="object"&&typeof x.key==="string").slice(-30);p.unitEvolutionChronicle=p.unitEvolutionChronicle.filter(x=>x&&typeof x==="object"&&typeof x.key==="string").slice(-40);p.fallenCount=Math.max(p.unitChronicle.length,Math.max(0,Number(p.fallenCount)||0));
   p.version=7;if(!Array.isArray(p.graveworks))p.graveworks=[];p.graveworks=p.graveworks.slice(-12);p.graveworkTrialsCleared=Math.max(0,Number(p.graveworkTrialsCleared)||0);
-  if(!Array.isArray(p.cryptDiscoveries))p.cryptDiscoveries=[];p.cryptDiscoveries=p.cryptDiscoveries.slice(-80);
+  if(!Array.isArray(p.cryptDiscoveries))p.cryptDiscoveries=[];p.cryptDiscoveries=p.cryptDiscoveries.slice(-80);if(!Array.isArray(p.exoticDiscoveries))p.exoticDiscoveries=[];p.exoticDiscoveries=Array.from(new Set(p.exoticDiscoveries.filter(x=>EXOTIC_SUMMONS.has(String(x)))));
   if(!p.guide||typeof p.guide!=="object")p.guide={introSeen:false,read:[]};if(!Array.isArray(p.guide.read))p.guide.read=[];p.guide.read=p.guide.read.filter(x=>HANDBOOK_CHAPTERS.some(c=>c.id===x)).slice(0,HANDBOOK_CHAPTERS.length);p.guide.introSeen=p.guide.introSeen===true;p.cryptsSealed=Math.max(0,Number(p.cryptsSealed)||0);
   if(!Array.isArray(p.squads)||p.squads.length!==4)p.squads=[[],[],[],[]];
   if(!Array.isArray(p.generals)||p.generals.length!==4)p.generals=[null,null,null,null];
@@ -367,6 +369,24 @@ function isUnitActivelyEngaged(entity,now,nearbyHostiles){
   if(!Array.isArray(nearbyHostiles)||nearbyHostiles.length===0)return false;
   const last=Number(entity.getDynamicProperty("gravebound:unit_last_combat_at")||-9999);
   return Number(now)-last<=160;
+}
+function recordExoticEncounterDiscovery(dead,killer){
+  try{
+    if(!dead||dead.typeId!=="gravebound:ashen_revenant"||(!dead.hasTag("gb_crypt_warden")&&!dead.hasTag("gb_site_warden")))return false;
+    let source=killer;
+    try{const projectile=source?.getComponent("minecraft:projectile");if(projectile?.owner)source=projectile.owner;}catch{}
+    let ownerId="";
+    if(source?.typeId==="minecraft:player")ownerId=String(source.id);
+    else if(source?.hasTag?.("gb_owned"))ownerId=String(source.getDynamicProperty("gravebound:owner")||"");
+    if(!ownerId)return false;
+    const player=world.getAllPlayers().find(p=>String(p.id)===ownerId);if(!player)return false;
+    const profile=getProfile(player);if(!Array.isArray(profile.exoticDiscoveries))profile.exoticDiscoveries=[];
+    if(profile.exoticDiscoveries.includes("ashen_revenant"))return false;
+    profile.exoticDiscoveries.push("ashen_revenant");saveProfile(player,profile);
+    say(player,"ASHEN REVENANT DISCOVERED — The Cinder Bastion binding is understood. Its form is now available in the Grimoire.");
+    try{ringFX(player.dimension,dead.location,5,26);burstFX(player.dimension,dead.location,4);particle(player.dimension,"necrotic_ash",{x:dead.location.x,y:dead.location.y+1,z:dead.location.z});particle(player.dimension,"bone_ward",{x:dead.location.x,y:dead.location.y+1.4,z:dead.location.z});soundFX(player.dimension,"ritual_bind",dead.location,0.9,0.58);}catch{}
+    return true;
+  }catch(e){console.warn(`[Gravebound] exotic discovery: ${e}`);return false;}
 }
 function recordUnitKill(killer,dead){
   try{
@@ -630,6 +650,8 @@ function addOwnerData(e,player,key,kind,temporary,boss,imprint){
 function spawnUnit(player,id,opts={}){
   const p=getProfile(player);const def=[...SUMMONS,...UNIQUE,...BOSSES].find(x=>x.id===id);if(!def)return false;
   const temp=!!opts.temp,boss=!!opts.boss;
+  if(EXOTIC_SUMMONS.has(id)&&!(p.exoticDiscoveries||[]).includes(id)){say(player,`${def.name} knowledge is sealed. Defeat the named Ashen Sepulchre warden with your own strength or your owned legion to learn its binding.`);return false;}
+  if(temp&&EXOTIC_SUMMONS.has(id)){say(player,"Exotic encounter undead cannot be called as temporary reinforcements.");return false;}
   if(def.rank>p.rank){say(player,`Requires ${RANKS[def.rank].name} rank.`);return false;}
   if(def.ritual>p.ritualTier){say(player,`Requires Ritual Tier ${def.ritual}. Upgrade the Soul Altar.`);return false;}
   const altarRite=UNIQUE.some(x=>x.id===id)||BOSSES.some(x=>x.id===id);
@@ -1648,7 +1670,7 @@ Legion ${loaded.filter(x=>!x.hasTag("gb_temporary")&&!x.hasTag("gb_boss")).lengt
 }
 function soulCostText(costs){return Object.entries(costs||{}).map(([k,v])=>`${k} ${v}`).join(", ")||"none";}
 function openSummons(player){
-  const p=getProfile(player);const list=SUMMONS.filter(x=>x.rank<=p.rank&&x.ritual<=p.ritualTier);
+  const p=getProfile(player);const list=SUMMONS.filter(x=>x.rank<=p.rank&&x.ritual<=p.ritualTier&&(!EXOTIC_SUMMONS.has(x.id)||(p.exoticDiscoveries||[]).includes(x.id)));
   const labels=list.map(x=>`${x.name}\n§7${x.desc}\n§d${x.mana} mana • ${soulCostText(x.souls)}${x.cores?` • ${x.cores} Soul Core`:``}${x.hearts?` • ${x.hearts} Eclipse Heart`:``}§r`);labels.push("Back to Grimoire");
   openForm(player,"LEGION SUMMONING",`Rank ${RANKS[p.rank].name} • Mana ${Math.floor(p.mana)}/${p.maxMana}\nSouls are consumed from your persistent Soul Ledger.`,labels,i=>{if(i===list.length)return openGrimoire(player);spawnUnit(player,list[i].id);});
 }
@@ -1970,7 +1992,7 @@ function openGeneral(player,returnSquad=-1){
   });
 }
 function openTemporary(player){
-  const p=getProfile(player);const list=SUMMONS.filter(x=>x.rank<=p.rank&&x.id!=="soul_colossus");const labels=list.map(x=>`${x.name} — ${Math.ceil(x.mana*1.6)} mana / 90 seconds`);labels.push("Back");
+  const p=getProfile(player);const list=SUMMONS.filter(x=>x.rank<=p.rank&&x.id!=="soul_colossus"&&!EXOTIC_SUMMONS.has(x.id));const labels=list.map(x=>`${x.name} — ${Math.ceil(x.mana*1.6)} mana / 90 seconds`);labels.push("Back");
   openForm(player,"TEMPORARY REINFORCEMENTS","Four temporary slots. These summons expire after 90 seconds, including after chunk reloads.",labels,i=>{if(i===list.length)return openCommands(player);spawnUnit(player,list[i].id,{temp:true});});
 }
 function disbandNearest(player){const p=getProfile(player);const units=ownedUnits(player).filter(e=>!e.hasTag("gb_temporary")&&!e.hasTag("gb_boss"));units.sort((a,b)=>distance(a.location,player.location)-distance(b.location,player.location));const e=units[0];if(!e||distance(e.location,player.location)>12){say(player,"No legion unit is close enough.");return;}const key=e.getDynamicProperty("gravebound:unit_key");removeRoster(player,key);try{e.kill();}catch{try{e.remove();}catch{}}say(player,"Nearest undead dismissed. Soul costs are not refunded.");}
@@ -2340,7 +2362,7 @@ world.afterEvents.playerInteractWithEntity.subscribe(handleOwnedUnitInteraction)
 world.afterEvents.entityDie.subscribe(event=>{
   try{
     const dead=event.deadEntity;if(!dead||dead.typeId==="minecraft:player")return;
-    const killer=event.damageSource?.damagingEntity;recordUnitKill(killer,dead);
+    const killer=event.damageSource?.damagingEntity;recordUnitKill(killer,dead);recordExoticEncounterDiscovery(dead,killer);
     const huntOwner=String(dead.getDynamicProperty("gravebound:hunt_owner")||"");
     if(huntOwner&&killer?.hasTag?.("gb_hunting_member")){const snapshot=HUNT_DROP_SNAPSHOTS.get(String(dead.id))||new Map();HUNT_DROP_SNAPSHOTS.delete(String(dead.id));const dim=dead.dimension,loc={x:dead.location.x,y:dead.location.y,z:dead.location.z};system.runTimeout(()=>depositHuntDrops(dim,loc,huntOwner,snapshot),6);}
     if(dead.hasTag("gb_crypt_keybearer"))dropCryptKey(dead,killer);
@@ -3807,7 +3829,19 @@ function abilityPulse(entity,ownerProfile){
       for(const ally of alliesNear(entity,10)){ally.addEffect("strength",75,{amplifier:0,showParticles:false});ally.addEffect("resistance",75,{amplifier:0,showParticles:false});}
       particle(entity.dimension,"void_rift",{x:entity.location.x,y:entity.location.y+1.2,z:entity.location.z});
     }
-    if(id==="skeletal_thrall"){
+    if(id==="ashen_revenant"){
+      const radius=rank>=3?8.5:rank>=2?7:5.8;
+      const allies=alliesNear(entity,radius);
+      const foes=hostileNear(entity,radius).slice(0,rank>=3?8:rank>=2?6:4);
+      const duration=rank>=3?125:rank>=2?105:85;
+      entity.addEffect("resistance",duration,{amplifier:rank>=3?2:1,showParticles:false});
+      for(const ally of allies){ally.addEffect("resistance",duration,{amplifier:rank>=3?1:0,showParticles:false});if(rank>=3)ally.addEffect("absorption",90,{amplifier:0,showParticles:false});}
+      for(const foe of foes){foe.addEffect("slowness",rank>=3?85:60,{amplifier:rank>=2?1:0,showParticles:false});foe.addEffect("weakness",rank>=3?75:50,{amplifier:0,showParticles:false});foe.applyDamage(rank>=3?5:rank>=2?3:2,{cause:"magic",damagingEntity:entity});try{foe.setOnFire(2,true);}catch{}particle(entity.dimension,"necrotic_ash",{x:foe.location.x,y:foe.location.y+0.8,z:foe.location.z});}
+      ringFX(entity.dimension,entity.location,radius*0.72,rank>=3?24:18);
+      particle(entity.dimension,"bone_ward",{x:entity.location.x,y:entity.location.y+1.1,z:entity.location.z});
+      particle(entity.dimension,"grave_rune",{x:entity.location.x,y:entity.location.y+0.2,z:entity.location.z});
+      if(rank>=2)particle(entity.dimension,"necrotic_ash",{x:entity.location.x,y:entity.location.y+1.5,z:entity.location.z});
+    }else if(id==="skeletal_thrall"){
       if(rank>=2){for(const a of alliesNear(entity,5)){a.addEffect("speed",70,{amplifier:1,showParticles:false});a.addEffect("strength",70,{amplifier:0,showParticles:false});}particle(entity.dimension,"soul_mote",{x:entity.location.x,y:entity.location.y+1,z:entity.location.z});}
     }else if(id==="bone_archer"){
       const targets=hostileNear(entity,24);const t=targets[0];
