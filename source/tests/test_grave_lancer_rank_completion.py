@@ -83,9 +83,11 @@ def test_grave_lancer_keeps_owner_follow_and_six_personal_evolution_marks():
 
 def test_grave_lancer_signature_pulse_progresses_from_single_target_to_multi_target():
     normal = extract_function("missingSpeciesPulse")
-    ascended = extract_function("ascendedSpeciesPulse")
+    ascended_dispatch = extract_function("ascendedSpeciesPulse")
+    ascended = extract_function("ascendedMissingSpeciesPulse")
     assert 'if(rank<2)missingSpeciesPulse(entity,id,rank,scale);' in MAIN
     assert 'if(rank>=2)ascendedSpeciesPulse(entity,id,rank,scale);' in MAIN
+    assert 'ascendedMissingSpeciesPulse(entity,id,rank,scale);' in ascended_dispatch
 
     assert 'else if(id==="grave_lancer"){' in normal
     assert 'hostileNear(entity,15)[0]' in normal
