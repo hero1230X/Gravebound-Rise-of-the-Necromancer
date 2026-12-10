@@ -172,9 +172,29 @@ const EXOTIC_ENCOUNTER_RULES = {
 };
 
 function freshProfile(){ return {version:7,unitChronicle:[],unitEvolutionChronicle:[],fallenCount:0,xp:0,rank:0,mana:100,maxMana:100,schoolPoints:0,schools:{bonecraft:0,wraithcraft:0,bloodcraft:0,soulweaving:0},souls:{raw:3,beast:0,warrior:0,arcane:0,ancient:0,sovereign:0,void:0,refined:0},soulRecords:[{kind:"raw",quality:"Faint",potential:1,trait:"Faint Echo",stamp:Date.now()},{kind:"raw",quality:"Faint",potential:1,trait:"Unshaped Memory",stamp:Date.now()}],units:[],squads:[[],[],[],[]],generals:[null,null,null,null],squadFormations:["wedge","wedge","wedge","wedge"],squadDoctrines:["balanced","balanced","balanced","balanced"],squadManeuvers:["adaptive","adaptive","adaptive","adaptive"],squadRecovery:[null,null,null,null],squadIntel:[null,null,null,null],ritualTier:1,lichdom:false,structureCount:0,craftedCores:0,epithet:"gravebound",profileCreatedAt:Date.now(),mutationChronicle:[],mutationLegacy:[],guide:{introSeen:false,read:[]},graveworks:[],graveworkTrialsCleared:0,cryptDiscoveries:[],exoticDiscoveries:[],cryptsSealed:0,hunting:{active:false,squadIndex:0,prey:["minecraft:pig","minecraft:cow","minecraft:sheep","minecraft:chicken","minecraft:goat"],dimension:"",origin:null},huntingLoot:[]}; }
+const PROFILE_LOAD_FAILURES=new Set();
+const PROFILE_LOAD_WARNED=new Set();
+function quarantineProfile(player,error){
+  const id=String(player?.id||"unknown");
+  PROFILE_LOAD_FAILURES.add(id);
+  if(!PROFILE_LOAD_WARNED.has(id)){
+    PROFILE_LOAD_WARNED.add(id);
+    console.warn("[Gravebound] profile quarantined for "+id+": "+error);
+    say(player,"Your saved Soul Ledger could not be read safely. It has been preserved and will not be overwritten. Ask the world owner to repair or explicitly reset this profile.");
+  }
+  return freshProfile();
+}
 function getProfile(player){
-  let p; try { const s=player.getDynamicProperty(PROFILE_KEY); if(typeof s==="string") p=JSON.parse(s); } catch {}
-  if(!p) p=freshProfile();
+  const id=String(player?.id||"unknown");let p,raw;
+  try{raw=player.getDynamicProperty(PROFILE_KEY);}catch(e){return quarantineProfile(player,e);}
+  if(raw===undefined){p=freshProfile();}
+  else if(typeof raw==="string"){
+    try{
+      p=JSON.parse(raw);
+      if(!p||typeof p!=="object"||Array.isArray(p))throw new Error("profile root must be a JSON object");
+    }catch(e){return quarantineProfile(player,e);}
+  }else return quarantineProfile(player,"profile dynamic property is not a string");
+  PROFILE_LOAD_FAILURES.delete(id);PROFILE_LOAD_WARNED.delete(id);
   const base=freshProfile();
   p={...base,...p,souls:{...base.souls,...(p.souls||{})},schools:{...base.schools,...(p.schools||{})}};
   for(const kind of SOUL_KEYS){const count=Number(p.souls[kind]);p.souls[kind]=Number.isFinite(count)?Math.max(0,Math.min(Number.MAX_SAFE_INTEGER,Math.floor(count))):0;}
@@ -224,6 +244,10 @@ function getProfile(player){
   return p;
 }
 function saveProfile(player,p){
+  if(PROFILE_LOAD_FAILURES.has(String(player?.id||"unknown"))){
+    console.warn("[Gravebound] profile save blocked because the stored profile is quarantined.");
+    return false;
+  }
   try{
     while(p.soulRecords.length>120)p.soulRecords.shift();
     if(!Array.isArray(p.unitChronicle))p.unitChronicle=[];
@@ -1564,7 +1588,7 @@ function confirmAdminProfileReset(admin,target){
     const purgeKeys=Array.from(new Set(oldProfile.units.map(x=>x.key).filter(key=>key&&!loadedKeys.has(key))));
     queueOwnerEntityPurge(target.id,purgeKeys);
     for(const e of loadedUnits){try{e.remove();}catch{}}
-    const fresh=freshProfile();saveProfile(target,fresh);say(admin,`${target.name}'s Gravebound profile was reset. Loaded undead were removed; unloaded bound units are marked for removal when their chunks load.`);say(target,"Your Gravebound profile was reset by a world operator.");openAdminPlayerTools(admin,target);
+    const fresh=freshProfile();const resetId=String(target.id),wasQuarantined=PROFILE_LOAD_FAILURES.has(resetId);PROFILE_LOAD_FAILURES.delete(resetId);if(!saveProfile(target,fresh)){if(wasQuarantined)PROFILE_LOAD_FAILURES.add(resetId);say(admin,`Could not save the reset profile for ${target.name}; the previous saved data was left untouched.`);return openAdminPlayerTools(admin,target);}PROFILE_LOAD_WARNED.delete(resetId);say(admin,`${target.name}'s Gravebound profile was reset. Loaded undead were removed; unloaded bound units are marked for removal when their chunks load.`);say(target,"Your Gravebound profile was reset by a world operator.");openAdminPlayerTools(admin,target);
   });
 }
 function openAdminLegionTarget(admin){
