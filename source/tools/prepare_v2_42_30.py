@@ -34,10 +34,10 @@ def apply(root:Path)->dict:
     write(bp/"manifest.json",bm)
 
     main=bp/"scripts"/"main.js";source=main.read_text(encoding="utf-8")
-    old="Rise of the Necromancer v2.42.29 initialized."
+    old="Rise of the Necromancer v2.42.28 initialized."
     new="Rise of the Necromancer v2.42.30 initialized."
     if old in source:source=source.replace(old,new,1)
-    elif new not in source:raise ValueError("Startup banner does not match v2.42.29 or v2.42.30")
+    elif new not in source:raise ValueError("Startup banner does not match v2.42.28 or v2.42.30")
     main.write_text(source,encoding="utf-8")
 
     version_test=root/"tests"/"test_visual_evolution_models.py"
