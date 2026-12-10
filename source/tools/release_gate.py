@@ -129,8 +129,8 @@ SUPPORTED_QUERY_CONTEXTS = {
     "anim_time": "animations",
     "hurt_time": "entity",
     "modified_move_speed": "entity",
-    "is_variant": "entity",
-    "variant": "render_controllers",
+    "variant": "entity",
+    "mark_variant": "entity",
     "mark_variant": "render_controllers",
 }
 QUERY_TOKEN = re.compile(r"\b(?:query|q)\.([A-Za-z_][A-Za-z0-9_]*)")
@@ -365,7 +365,7 @@ def audit_all_animation_rigs(clients, animations, geometry_bones):
                 continue
             animated_bones = set(animations[animation_id].get("bones", {}))
             if not animated_bones:
-                continue
+                fail(f"ANIMATION HAS NO BONES {animation_id} ({name}, alias={alias})")
             for geometry_id in geometry_ids:
                 rig = geometry_bones.get(geometry_id, set())
                 overlap = len(animated_bones.intersection(rig))
@@ -414,6 +414,8 @@ def audit_source_files(files, expected_version=None):
                 fail(f"MISSING/DUPLICATE BONE NAME: {gid}")
             bone_set = set(bone_names)
             for bone in bones:
+                if bone.get("locators") and ("rotation" not in bone or not isinstance(bone.get("rotation"), list) or len(bone["rotation"]) != 3):
+                    fail(f"LOCATOR BONE MISSING ROTATION {gid}/{bone.get('name')} ({name})")
                 parent = bone.get("parent")
                 if parent and parent not in bone_set:
                     fail(f"UNRESOLVED BONE PARENT {gid}/{bone.get('name')} -> {parent}")
