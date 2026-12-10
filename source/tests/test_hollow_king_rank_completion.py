@@ -27,7 +27,7 @@ def test_hollow_king_is_owned_void_classified_and_hexer_role():
     ownable = main.split("const GRAVEBOUND_OWNABLE_ENTITY_IDS=new Set([", 1)[1].split("]);", 1)[0]
     assert '"gravebound:hollow_king"' in ownable
     classification = main.split("function classifySoul", 1)[1].split("function isHostileEntity", 1)[0]
-    assert 'id.includes("hollow_king"))return "void"' in classification
+    assert 'id.includes("hollow_king")||id.includes("eclipse_abomination"))return "void"' in classification
     assert 'if(["ashen_revenant","eclipse_abomination","hollow_king","abyssal_colossus"].includes(id))return "hexer"' in main
     assert '{id:"harbinger",name:"Soul Harbinger",role:"Hexer",roleKey:"hexer",primary:true' in main
     assert '{id:"plague_oracle",name:"Plague Oracle",role:"Area Controller",roleKey:"hexer"' in main
@@ -80,7 +80,7 @@ def test_three_phase_rift_boss_and_void_revenant_reinforcements():
     assert 'hollow_king:["The Hollow King opens paired rifts.","Three cascading rifts now hunt the living."]' in main
     assert 'const count=phase>=3?3:phase>=2?2:1' in main
     assert 'const delay=20+i*9' in main
-    assert 'const mark={x:t.location.x+offset.x,y:t.location.y,z:t.location.z+offset.z}' in main
+    assert 'marks.push({x:t.location.x+offset.x,y:t.location.y,z:t.location.z+offset.z})' in main
     assert 'const mark=marks[i],radius=phase>=3?3.6:3.2;const delay=20+i*9' in main
     assert 't.applyDamage(11+phase*3,{cause:"magic",damagingEntity:entity})' in main
     assert 't.addEffect("slowness",phase>=3?110:85,{amplifier:phase>=2?1:0,showParticles:false})' in main
