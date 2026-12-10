@@ -79,6 +79,17 @@ def test_existing_features_remain_reachable_from_category_pages():
         assert f"{name}(player)" in JS
 
 
+def test_summoning_and_command_lists_are_split_into_focused_pages():
+    assert "function openSummonList(player,minRank,maxRank,title)" in JS
+    assert "EARLY RECRUITS" in JS and "ADVANCED RECRUITS" in JS
+    assert "Encounter-bound exotics appear only after discovery" in JS
+    assert "function openAdvancedCommandTools(player)" in JS
+    quick = JS[JS.index("function openCommands(player)") :
+               JS.index("function openAdvancedCommandTools(player)")]
+    assert "Follow Me" in quick and "Guard This Position" in quick and "Assault Hostiles" in quick
+    assert "Mark a Priority Target" in JS and "Organise Squads" in JS
+
+
 def test_soul_refining_and_core_forging_show_recipe_then_confirmation():
     assert "function openRefinementGuide(player)" in JS
     assert "3 Raw Souls + 1 Arcane Soul + 20 Mana" in JS
