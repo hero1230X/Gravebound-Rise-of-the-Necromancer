@@ -137,7 +137,7 @@ def test_player_and_owned_arcanist_kills_share_necromancer_soul_credit():
     resolver = extract_function("resolveDamageSourceEntity")
     grant = extract_function("grantNecromancerKillProgress")
     record = extract_function("recordUnitKill")
-    assert 'projectile?.owner' in resolver
+    assert "component?.owner?.isValid" in resolver
     assert "function buildNecromancerKillCredit(dead)" in MAIN
     assert "const kind=classifySoul(dead);" in extract_function("buildNecromancerKillCredit")
     assert 'addSoul(player,credit.kind,credit.amount,credit.source,credit.origin,credit.dimension)' in grant
