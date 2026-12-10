@@ -3,7 +3,7 @@ name: Package Gravebound Android Add-on
 
 on:
   pull_request:
-    branches: [main]
+    branches: [main, feature/soul-devourer-exotic-implementation]
   workflow_dispatch:
   push:
     branches: [main]
