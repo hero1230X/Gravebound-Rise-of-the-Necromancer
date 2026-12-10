@@ -16,10 +16,6 @@
         "evolution_royal": "textures/entity/evolution/royal_armour",
         "evolution_corrupted": "textures/entity/evolution/corrupted_armour"
       },
-      "render_controllers": [
-        "controller.render.gravebound",
-        "controller.render.gravebound_evolution"
-      ],
       "particle_effects": {
         "soul_reaver_champion_mote": "gravebound:soul_reaver_champion_mote",
         "soul_reaver_legendary_flame": "gravebound:soul_reaver_legendary_flame"
