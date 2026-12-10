@@ -53,66 +53,6 @@
           "value": 3
         }
       },
-      "gravebound:champion_ravager": {
-        "minecraft:health": {
-          "value": 324,
-          "max": 324
-        },
-        "minecraft:attack": {
-          "damage": 31
-        },
-        "minecraft:movement": {
-          "value": 0.259
-        },
-        "minecraft:variant": {
-          "value": 10
-        }
-      },
-      "gravebound:legendary_ravager": {
-        "minecraft:health": {
-          "value": 436,
-          "max": 436
-        },
-        "minecraft:attack": {
-          "damage": 38
-        },
-        "minecraft:movement": {
-          "value": 0.274
-        },
-        "minecraft:variant": {
-          "value": 30
-        }
-      },
-      "gravebound:champion_oathbreaker": {
-        "minecraft:health": {
-          "value": 324,
-          "max": 324
-        },
-        "minecraft:attack": {
-          "damage": 31
-        },
-        "minecraft:movement": {
-          "value": 0.259
-        },
-        "minecraft:variant": {
-          "value": 11
-        }
-      },
-      "gravebound:legendary_oathbreaker": {
-        "minecraft:health": {
-          "value": 436,
-          "max": 436
-        },
-        "minecraft:attack": {
-          "damage": 38
-        },
-        "minecraft:movement": {
-          "value": 0.274
-        },
-        "minecraft:variant": {
-          "value": 31
-        }
-      },
       "gravebound:follow_owner": {
         "minecraft:behavior.follow_owner": {
           "priority": 4,
@@ -183,6 +123,66 @@
               "max_dist": 36
             }
           ]
+        }
+      },
+      "gravebound:champion_soul_sniper": {
+        "minecraft:health": {
+          "value": 484,
+          "max": 484
+        },
+        "minecraft:attack": {
+          "damage": 24
+        },
+        "minecraft:movement": {
+          "value": 0.2214
+        },
+        "minecraft:variant": {
+          "value": 16
+        }
+      },
+      "gravebound:champion_bone_ballista": {
+        "minecraft:health": {
+          "value": 484,
+          "max": 484
+        },
+        "minecraft:attack": {
+          "damage": 24
+        },
+        "minecraft:movement": {
+          "value": 0.2214
+        },
+        "minecraft:variant": {
+          "value": 17
+        }
+      },
+      "gravebound:legendary_soul_sniper": {
+        "minecraft:health": {
+          "value": 627,
+          "max": 627
+        },
+        "minecraft:attack": {
+          "damage": 30
+        },
+        "minecraft:movement": {
+          "value": 0.2296
+        },
+        "minecraft:variant": {
+          "value": 36
+        }
+      },
+      "gravebound:legendary_bone_ballista": {
+        "minecraft:health": {
+          "value": 627,
+          "max": 627
+        },
+        "minecraft:attack": {
+          "damage": 30
+        },
+        "minecraft:movement": {
+          "value": 0.2296
+        },
+        "minecraft:variant": {
+          "value": 37
         }
       }
     },
@@ -292,10 +292,10 @@
           "component_groups": [
             "gravebound:champion",
             "gravebound:legendary",
-            "gravebound:champion_ravager",
-            "gravebound:legendary_ravager",
-            "gravebound:champion_oathbreaker",
-            "gravebound:legendary_oathbreaker"
+            "gravebound:champion_soul_sniper",
+            "gravebound:champion_bone_ballista",
+            "gravebound:legendary_soul_sniper",
+            "gravebound:legendary_bone_ballista"
           ]
         },
         "add": {
@@ -309,10 +309,10 @@
           "component_groups": [
             "gravebound:elite",
             "gravebound:legendary",
-            "gravebound:champion_ravager",
-            "gravebound:legendary_ravager",
-            "gravebound:champion_oathbreaker",
-            "gravebound:legendary_oathbreaker"
+            "gravebound:champion_soul_sniper",
+            "gravebound:champion_bone_ballista",
+            "gravebound:legendary_soul_sniper",
+            "gravebound:legendary_bone_ballista"
           ]
         },
         "add": {
@@ -326,87 +326,15 @@
           "component_groups": [
             "gravebound:elite",
             "gravebound:champion",
-            "gravebound:champion_ravager",
-            "gravebound:legendary_ravager",
-            "gravebound:champion_oathbreaker",
-            "gravebound:legendary_oathbreaker"
+            "gravebound:champion_soul_sniper",
+            "gravebound:champion_bone_ballista",
+            "gravebound:legendary_soul_sniper",
+            "gravebound:legendary_bone_ballista"
           ]
         },
         "add": {
           "component_groups": [
             "gravebound:legendary"
-          ]
-        }
-      },
-      "gravebound:appearance_champion_ravager": {
-        "remove": {
-          "component_groups": [
-            "gravebound:elite",
-            "gravebound:champion",
-            "gravebound:legendary",
-            "gravebound:champion_ravager",
-            "gravebound:legendary_ravager",
-            "gravebound:champion_oathbreaker",
-            "gravebound:legendary_oathbreaker"
-          ]
-        },
-        "add": {
-          "component_groups": [
-            "gravebound:champion_ravager"
-          ]
-        }
-      },
-      "gravebound:appearance_legendary_ravager": {
-        "remove": {
-          "component_groups": [
-            "gravebound:elite",
-            "gravebound:champion",
-            "gravebound:legendary",
-            "gravebound:champion_ravager",
-            "gravebound:legendary_ravager",
-            "gravebound:champion_oathbreaker",
-            "gravebound:legendary_oathbreaker"
-          ]
-        },
-        "add": {
-          "component_groups": [
-            "gravebound:legendary_ravager"
-          ]
-        }
-      },
-      "gravebound:appearance_champion_oathbreaker": {
-        "remove": {
-          "component_groups": [
-            "gravebound:elite",
-            "gravebound:champion",
-            "gravebound:legendary",
-            "gravebound:champion_ravager",
-            "gravebound:legendary_ravager",
-            "gravebound:champion_oathbreaker",
-            "gravebound:legendary_oathbreaker"
-          ]
-        },
-        "add": {
-          "component_groups": [
-            "gravebound:champion_oathbreaker"
-          ]
-        }
-      },
-      "gravebound:appearance_legendary_oathbreaker": {
-        "remove": {
-          "component_groups": [
-            "gravebound:elite",
-            "gravebound:champion",
-            "gravebound:legendary",
-            "gravebound:champion_ravager",
-            "gravebound:legendary_ravager",
-            "gravebound:champion_oathbreaker",
-            "gravebound:legendary_oathbreaker"
-          ]
-        },
-        "add": {
-          "component_groups": [
-            "gravebound:legendary_oathbreaker"
           ]
         }
       },
@@ -549,6 +477,78 @@
         "remove": {
           "component_groups": [
             "gravebound:hunting_mode"
+          ]
+        }
+      },
+      "gravebound:appearance_champion_soul_sniper": {
+        "remove": {
+          "component_groups": [
+            "gravebound:elite",
+            "gravebound:champion",
+            "gravebound:legendary",
+            "gravebound:champion_soul_sniper",
+            "gravebound:champion_bone_ballista",
+            "gravebound:legendary_soul_sniper",
+            "gravebound:legendary_bone_ballista"
+          ]
+        },
+        "add": {
+          "component_groups": [
+            "gravebound:champion_soul_sniper"
+          ]
+        }
+      },
+      "gravebound:appearance_champion_bone_ballista": {
+        "remove": {
+          "component_groups": [
+            "gravebound:elite",
+            "gravebound:champion",
+            "gravebound:legendary",
+            "gravebound:champion_soul_sniper",
+            "gravebound:champion_bone_ballista",
+            "gravebound:legendary_soul_sniper",
+            "gravebound:legendary_bone_ballista"
+          ]
+        },
+        "add": {
+          "component_groups": [
+            "gravebound:champion_bone_ballista"
+          ]
+        }
+      },
+      "gravebound:appearance_legendary_soul_sniper": {
+        "remove": {
+          "component_groups": [
+            "gravebound:elite",
+            "gravebound:champion",
+            "gravebound:legendary",
+            "gravebound:champion_soul_sniper",
+            "gravebound:champion_bone_ballista",
+            "gravebound:legendary_soul_sniper",
+            "gravebound:legendary_bone_ballista"
+          ]
+        },
+        "add": {
+          "component_groups": [
+            "gravebound:legendary_soul_sniper"
+          ]
+        }
+      },
+      "gravebound:appearance_legendary_bone_ballista": {
+        "remove": {
+          "component_groups": [
+            "gravebound:elite",
+            "gravebound:champion",
+            "gravebound:legendary",
+            "gravebound:champion_soul_sniper",
+            "gravebound:champion_bone_ballista",
+            "gravebound:legendary_soul_sniper",
+            "gravebound:legendary_bone_ballista"
+          ]
+        },
+        "add": {
+          "component_groups": [
+            "gravebound:legendary_bone_ballista"
           ]
         }
       }

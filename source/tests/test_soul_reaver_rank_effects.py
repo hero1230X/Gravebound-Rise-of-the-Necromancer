@@ -8,8 +8,8 @@ BP = ROOT / "src" / "BP"
 def test_rank_effect_selectors_match_behavior_variants():
     desc = json.loads((RP / "entity/soul_reaver.entity.json").read_text())["minecraft:client_entity"]["description"]
     scripts = desc["scripts"]["animate"]
-    assert {"champion_reaping": "query.is_variant(2) || query.is_variant(10) || query.is_variant(11)"} in scripts
-    assert {"legendary_harvest": "query.is_variant(3) || query.is_variant(30) || query.is_variant(31)"} in scripts
+    assert {"champion_reaping": "query.is_variant(2) || query.is_variant(14) || query.is_variant(15)"} in scripts
+    assert {"legendary_harvest": "query.is_variant(3) || query.is_variant(34) || query.is_variant(35)"} in scripts
     assert desc["particle_effects"]["soul_reaver_champion_mote"] == "gravebound:soul_reaver_champion_mote"
     assert desc["particle_effects"]["soul_reaver_legendary_flame"] == "gravebound:soul_reaver_legendary_flame"
 
@@ -50,5 +50,5 @@ def test_existing_combat_rank_stats_and_mounted_melee_role_are_preserved():
     assert entity["components"]["minecraft:behavior.melee_attack"]["priority"] == 3
     assert entity["components"]["minecraft:navigation.walk"]
     groups = entity["component_groups"]
-    for key, variant in (("gravebound:elite",1),("gravebound:champion",2),("gravebound:legendary",3),("gravebound:champion_ravager",10),("gravebound:legendary_ravager",30),("gravebound:champion_oathbreaker",11),("gravebound:legendary_oathbreaker",31)):
+    for key, variant in (("gravebound:elite",1),("gravebound:champion",2),("gravebound:legendary",3)):
         assert groups[key]["minecraft:variant"]["value"] == variant
