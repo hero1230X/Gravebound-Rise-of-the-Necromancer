@@ -56,6 +56,7 @@ PREPARERS = (
     apply_v227_fixes,
     apply_v228_fixes,
     apply_v229_fixes,
+    apply_v230_fixes,
 )
 
 
