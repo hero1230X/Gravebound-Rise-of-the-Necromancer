@@ -2603,7 +2603,8 @@ function legionCombatRole(entity){
   if(id==="crypt_chariot")return "artillery";
   if(id==="plague_hierophant"||id==="archlich")return "hexer";
   if(id==="grave_seraph")return "support";
-  if(["wraith","crypt_stalker","void_revenant"].includes(id))return "skirmisher";
+  if(id==="wraith")return "artillery";
+  if(["crypt_stalker","void_revenant"].includes(id))return "skirmisher";
   if(["eclipse_abomination","hollow_king","abyssal_colossus"].includes(id))return "hexer";
   return "vanguard";
 }
