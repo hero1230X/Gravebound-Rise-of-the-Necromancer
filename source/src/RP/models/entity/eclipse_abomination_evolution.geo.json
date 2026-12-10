@@ -30,7 +30,7 @@
             0,
             15,
             0
-          ],
+          ], "locators":{"eclipse_core":[0,15,0]},
           "cubes": []
         },
         {
@@ -39,8 +39,8 @@
             0,
             19,
             -10
-          ],
-          "parent": "eclipse_carapace",
+          ], "locators":{"eclipse_maw":[0,19,-10],
+          "parent": "eclipse_carapace"},
           "cubes": []
         },
         {
@@ -129,8 +129,8 @@
             0,
             15,
             10
-          ],
-          "parent": "eclipse_carapace",
+          ], "locators":{"eclipse_tail":[0,15,10],
+          "parent": "eclipse_carapace"},
           "cubes": []
         },
         {
@@ -914,7 +914,7 @@
             0,
             15,
             0
-          ],
+          ], "locators":{"eclipse_core":[0,15,0]},
           "cubes": []
         },
         {
@@ -923,8 +923,8 @@
             0,
             19,
             -10
-          ],
-          "parent": "eclipse_carapace",
+          ], "locators":{"eclipse_maw":[0,19,-10],
+          "parent": "eclipse_carapace"},
           "cubes": []
         },
         {
@@ -1013,8 +1013,8 @@
             0,
             15,
             10
-          ],
-          "parent": "eclipse_carapace",
+          ], "locators":{"eclipse_tail":[0,15,10],
+          "parent": "eclipse_carapace"},
           "cubes": []
         },
         {
@@ -1724,7 +1724,7 @@
             0,
             15,
             0
-          ],
+          ], "locators":{"eclipse_core":[0,15,0]},
           "cubes": []
         },
         {
@@ -1733,8 +1733,8 @@
             0,
             19,
             -10
-          ],
-          "parent": "eclipse_carapace",
+          ], "locators":{"eclipse_maw":[0,19,-10],
+          "parent": "eclipse_carapace"},
           "cubes": []
         },
         {
@@ -1823,8 +1823,8 @@
             0,
             15,
             10
-          ],
-          "parent": "eclipse_carapace",
+          ], "locators":{"eclipse_tail":[0,15,10],
+          "parent": "eclipse_carapace"},
           "cubes": []
         },
         {
@@ -2619,7 +2619,7 @@
             0,
             15,
             0
-          ],
+          ], "locators":{"eclipse_core":[0,15,0]},
           "cubes": []
         },
         {
@@ -2628,8 +2628,8 @@
             0,
             19,
             -10
-          ],
-          "parent": "eclipse_carapace",
+          ], "locators":{"eclipse_maw":[0,19,-10],
+          "parent": "eclipse_carapace"},
           "cubes": []
         },
         {
@@ -2718,8 +2718,8 @@
             0,
             15,
             10
-          ],
-          "parent": "eclipse_carapace",
+          ], "locators":{"eclipse_tail":[0,15,10],
+          "parent": "eclipse_carapace"},
           "cubes": []
         },
         {
@@ -3315,7 +3315,7 @@
             0,
             15,
             0
-          ],
+          ], "locators":{"eclipse_core":[0,15,0]},
           "cubes": []
         },
         {
@@ -3324,8 +3324,8 @@
             0,
             19,
             -10
-          ],
-          "parent": "eclipse_carapace",
+          ], "locators":{"eclipse_maw":[0,19,-10],
+          "parent": "eclipse_carapace"},
           "cubes": []
         },
         {
@@ -3414,8 +3414,8 @@
             0,
             15,
             10
-          ],
-          "parent": "eclipse_carapace",
+          ], "locators":{"eclipse_tail":[0,15,10],
+          "parent": "eclipse_carapace"},
           "cubes": []
         },
         {
@@ -4096,7 +4096,7 @@
             0,
             15,
             0
-          ],
+          ], "locators":{"eclipse_core":[0,15,0]},
           "cubes": []
         },
         {
@@ -4105,8 +4105,8 @@
             0,
             19,
             -10
-          ],
-          "parent": "eclipse_carapace",
+          ], "locators":{"eclipse_maw":[0,19,-10],
+          "parent": "eclipse_carapace"},
           "cubes": []
         },
         {
@@ -4195,8 +4195,8 @@
             0,
             15,
             10
-          ],
-          "parent": "eclipse_carapace",
+          ], "locators":{"eclipse_tail":[0,15,10],
+          "parent": "eclipse_carapace"},
           "cubes": []
         },
         {
@@ -4980,7 +4980,7 @@
             0,
             15,
             0
-          ],
+          ], "locators":{"eclipse_core":[0,15,0]},
           "cubes": []
         },
         {
@@ -4989,8 +4989,8 @@
             0,
             19,
             -10
-          ],
-          "parent": "eclipse_carapace",
+          ], "locators":{"eclipse_maw":[0,19,-10],
+          "parent": "eclipse_carapace"},
           "cubes": []
         },
         {
@@ -5079,8 +5079,8 @@
             0,
             15,
             10
-          ],
-          "parent": "eclipse_carapace",
+          ], "locators":{"eclipse_tail":[0,15,10],
+          "parent": "eclipse_carapace"},
           "cubes": []
         },
         {

@@ -61,7 +61,9 @@
         "idle": "animation.gravebound.eclipse_abomination.idle",
         "move": "animation.gravebound.eclipse_abomination.move",
         "attack": "animation.gravebound.eclipse_abomination.attack",
-        "hurt": "animation.gravebound.eclipse_abomination.hurt"
+        "hurt": "animation.gravebound.eclipse_abomination.hurt",
+        "eclipse_champion_soul": "animation.gravebound.eclipse_abomination.champion_soul",
+        "eclipse_legendary_rift": "animation.gravebound.eclipse_abomination.legendary_rift"
       },
       "scripts": {
         "animate": [
@@ -76,8 +78,18 @@
           },
           {
             "hurt": "query.hurt_time > 0.0"
+          },
+          {
+            "eclipse_champion_soul": "query.is_variant(2) || query.is_variant(20) || query.is_variant(21)"
+          },
+          {
+            "eclipse_legendary_rift": "query.is_variant(3) || query.is_variant(40) || query.is_variant(41)"
           }
         ]
+      },
+      "particle_effects": {
+        "eclipse_champion_soul": "gravebound:eclipse_champion_soul",
+        "eclipse_legendary_rift": "gravebound:eclipse_legendary_rift"
       }
     }
   }

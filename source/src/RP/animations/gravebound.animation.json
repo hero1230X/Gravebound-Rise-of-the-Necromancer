@@ -15542,6 +15542,46 @@
           "locator": "archlich_halo"
         }
       }
+    },
+    "animation.gravebound.eclipse_abomination.champion_soul": {
+      "loop": true,
+      "animation_length": 1.6,
+      "particle_effects": {
+        "0.12": {
+          "effect": "eclipse_champion_soul",
+          "locator": "eclipse_core"
+        },
+        "0.62": {
+          "effect": "eclipse_champion_soul",
+          "locator": "eclipse_maw"
+        },
+        "1.12": {
+          "effect": "eclipse_champion_soul",
+          "locator": "eclipse_core"
+        }
+      }
+    },
+    "animation.gravebound.eclipse_abomination.legendary_rift": {
+      "loop": true,
+      "animation_length": 2,
+      "particle_effects": {
+        "0.1": {
+          "effect": "eclipse_legendary_rift",
+          "locator": "eclipse_core"
+        },
+        "0.58": {
+          "effect": "eclipse_legendary_rift",
+          "locator": "eclipse_maw"
+        },
+        "1.08": {
+          "effect": "eclipse_legendary_rift",
+          "locator": "eclipse_tail"
+        },
+        "1.58": {
+          "effect": "eclipse_legendary_rift",
+          "locator": "eclipse_core"
+        }
+      }
     }
   }
 }
