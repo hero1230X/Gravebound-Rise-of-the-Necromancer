@@ -792,19 +792,25 @@ function applyImprint(e,imprint,p){
   if((p.schools.wraithcraft||0)>0&&["wraith","void_revenant","grave_seraph","hollow_king"].includes(e.typeId.split(":").pop()))e.addEffect("speed",duration,{amplifier:Math.min(3,p.schools.wraithcraft-1),showParticles:false});
   try{e.setDynamicProperty("gravebound:imprint_quality",String(imprint?.quality||"Faint"));e.setDynamicProperty("gravebound:imprint_refresh_at",world.getAbsoluteTime()+1200);}catch{}
 }
-function refineSouls(player){
-  const p=getProfile(player),tx=transaction(p,20,{raw:3,arcane:1});
+function maxRefinementBatch(p){
+  const raw=Math.max(0,Math.floor(Number(p?.souls?.raw)||0));
+  const arcane=Math.max(0,Math.floor(Number(p?.souls?.arcane)||0));
+  const mana=Math.max(0,Math.floor(Number(p?.mana)||0));
+  return Math.max(0,Math.min(64,Math.floor(raw/3),arcane,Math.floor(mana/20)));
+}
+function refineSouls(player,amount=1){
+  const batch=Math.max(1,Math.min(64,Math.floor(Number(amount)||1)));
+  const p=getProfile(player),costs={raw:3*batch,arcane:batch},tx=transaction(p,20*batch,costs);
   if(tx.error){say(player,tx.error);return false;}
-  const previous=(Number(p.souls.refined)||0),record={kind:"refined",quality:"Refined",potential:4,trait:"Transmuted",stamp:Date.now()};
-  p.souls.refined=previous+1;p.soulRecords.push(record);
+  const previous=Number(p.souls.refined)||0,oldRecords=p.soulRecords.slice();
+  p.souls.refined=previous+batch;
+  for(let i=0;i<batch;i++)p.soulRecords.push({kind:"refined",quality:"Refined",potential:4,trait:"Transmuted",stamp:Date.now()});
   if(!saveProfile(player,p)){
-    p.souls.refined=previous;
-    const at=p.soulRecords.lastIndexOf(record);if(at>=0)p.soulRecords.splice(at,1);
-    refund(p,tx);saveProfile(player,p);
-    say(player,"The Soul Ledger could not save the refinement. All ingredients were refunded; try again.");
+    p.souls.refined=previous;p.soulRecords=oldRecords;refund(p,tx);
+    say(player,"The Soul Ledger could not save the refinement. All ingredients were restored; try again.");
     return false;
   }
-  say(player,"Refined 3 Raw + 1 Arcane into 1 Refined Soul. Its quality is recorded in your ledger.");
+  say(player,`Refined ${3*batch} Raw + ${batch} Arcane into ${batch} Refined Soul${batch===1?"":"s"}. The results are recorded in your ledger.`);
   return true;
 }
 function forgeSoulCore(player){
@@ -1806,7 +1812,7 @@ Unique undead and ritual bosses require a nearby Soul Altar. Some also require p
 Resonance fusion and personal soulcraft use a Soul Crucible. Read each cost before confirming.
 
 §8The review screen explains required station, rank, ritual tier, mana, souls and catalysts before a rite is attempted.§r`;
-  openForm(player,"RITUAL CHAMBER — CHOOSE A RITE",body,["Unique undead & ritual bosses","Upgrade Ritual Tier","Soul Resonance fusion","Back to Grimoire"],i=>{if(i===0)openRituals(player);else if(i===1)upgradeRitualTier(player);else if(i===2)openSoulFusion(player);else openGrimoire(player);},[DOSSIER_ICONS.rituals,"textures/items/soul_altar","textures/items/sovereign_soul",DOSSIER_ICONS.back]);
+  openForm(player,"RITUAL CHAMBER — CHOOSE A RITE",body,["Unique undead & ritual bosses","Upgrade Ritual Tier","Soul Resonance fusion","Back to Grimoire"],i=>{if(i===0)openRituals(player);else if(i===1)openRitualUpgradeReview(player);else if(i===2)openSoulFusion(player);else openGrimoire(player);},[DOSSIER_ICONS.rituals,"textures/items/soul_altar","textures/items/sovereign_soul",DOSSIER_ICONS.back]);
 }
 function openCharacterHub(player){
   const p=getProfile(player);
@@ -1856,10 +1862,20 @@ function openVault(player){
   openForm(player,"SOUL VAULT — RESERVES & SOULCRAFT",body,["Refine Raw Souls","Forge a Soul Core","Soul Resonance — permanent fusion","Mutation Chronicle","Back to Grimoire"],i=>{if(i===0)openSoulRefining(player);else if(i===1)openSoulCoreReview(player);else if(i===2)openSoulFusion(player);else if(i===3)openMutationChronicle(player);else openGrimoire(player);},["textures/items/refined_soul",DOSSIER_ICONS.forge,"textures/items/sovereign_soul","textures/items/ancient_soul",DOSSIER_ICONS.back]);
 }
 function openSoulRefining(player){
-  const p=getProfile(player),raw=Number(p.souls.raw)||0,arcane=Number(p.souls.arcane)||0,mana=Math.floor(p.mana);
-  const ready=raw>=3&&arcane>=1&&mana>=20;
-  const body=`§fRECIPE§r\n3 Raw Souls + 1 Arcane Soul + 20 Mana\n\n§fOUTPUT§r\n1 Refined Soul (Transmuted imprint, potential 4/5)\n\n§fYOUR RESERVES§r\nRaw Souls: ${raw}/3\nArcane Souls: ${arcane}/1\nMana: ${mana}/20\n\n§fAFTER CRAFTING§r\nRaw: ${Math.max(0,raw-3)} • Arcane: ${Math.max(0,arcane-1)} • Mana: ${Math.max(0,mana-20)}\nRefined Souls: ${Number(p.souls.refined)||0} → ${(Number(p.souls.refined)||0)+1}\n\n${ready?"§aYou have the required resources.§r":"§cYou do not yet have all required resources. Nothing will be spent.§r"}\n§8Review carefully. Refining is not reversible.§r`;
-  openForm(player,"SOUL REFINERY — REVIEW RECIPE",body,[ready?"Confirm: refine 1 Soul":"Requirements not met","Back to Soul Vault"],i=>{if(i===1)return openVault(player);if(!ready)return openSoulRefining(player);refineSouls(player);openVault(player);},["textures/items/refined_soul",DOSSIER_ICONS.back]);
+  const p=getProfile(player),max=maxRefinementBatch(p),choices=[];
+  if(max>=1)choices.push({amount:1,label:"Refine 1 Soul"});
+  if(max>=5)choices.push({amount:5,label:"Refine 5 Souls"});
+  if(max>1&&max!==5)choices.push({amount:max,label:`Refine maximum (${max})`});
+  const labels=choices.map(x=>x.label);labels.push("Back to Soul Vault");
+  const body=`§fRECIPE PER SOUL§r\n3 Raw Souls + 1 Arcane Soul + 20 Mana → 1 Refined Soul\n\n§fAVAILABLE BATCH§r\nYou can currently refine up to ${max} soul${max===1?"":"s"}. Choose a small batch or refine the maximum affordable amount (up to 64 at once).\n\n§fYOUR RESERVES§r\nRaw: ${p.souls.raw||0} • Arcane: ${p.souls.arcane||0} • Mana: ${Math.floor(p.mana)} • Refined: ${p.souls.refined||0}\n\n§8Choosing a batch only opens a review. Nothing is spent until you confirm.§r`;
+  openForm(player,"SOUL REFINERY — CHOOSE BATCH",body,labels,i=>{if(i===choices.length)return openVault(player);openSoulRefinementReview(player,choices[i].amount);},choices.map(()=> "textures/items/refined_soul").concat([DOSSIER_ICONS.back]));
+}
+function openSoulRefinementReview(player,amount){
+  const p=getProfile(player),batch=Math.max(1,Math.min(64,Math.floor(Number(amount)||1)));
+  const max=maxRefinementBatch(p),ready=batch<=max;
+  const raw=Number(p.souls.raw)||0,arcane=Number(p.souls.arcane)||0,mana=Math.floor(p.mana),refined=Number(p.souls.refined)||0;
+  const body=`§cFINAL RECIPE REVIEW§r\nRefine ${batch} Refined Soul${batch===1?"":"s"}\n\n§fINPUTS TO CONSUME§r\nRaw Souls: ${batch*3}\nArcane Souls: ${batch}\nMana: ${batch*20}\n\n§fPROJECTED RESERVES§r\nRaw: ${raw-batch*3} • Arcane: ${arcane-batch} • Mana: ${mana-batch*20}\nRefined Souls: ${refined} → ${refined+batch}\n\n${ready?"§aAll requirements are met.§r":"§cYour reserves changed. Choose a smaller batch.§r"}\n§8The transaction is rechecked at confirmation. If the profile cannot save, the ingredients are restored.§r`;
+  openForm(player,"SOUL REFINERY — CONFIRM",body,[ready?`Confirm: refine ${batch}`:"Requirements not met","Cancel — keep my souls"],i=>{if(i===1)return openVault(player);if(!ready)return openSoulRefining(player);refineSouls(player,batch);openVault(player);},["textures/items/refined_soul",DOSSIER_ICONS.back]);
 }
 function openSoulCoreReview(player){
   const p=getProfile(player),cost={beast:4,warrior:4,arcane:2},ready=p.mana>=60&&Object.entries(cost).every(([k,v])=>(Number(p.souls[k])||0)>=v);
@@ -1966,7 +1982,9 @@ function upgradeRitualTier(player){
   const p=getProfile(player);if(p.ritualTier>=4){say(player,"Your rites are already at the fourth and final tier.");return;}
   if(!nearbyBlock(player,"gravebound:soul_altar",6)){say(player,"Ritual Tier upgrades must be performed beside a Soul Altar.");return;}
   const costs=[{mana:80,souls:{raw:8,warrior:4}},{mana:150,souls:{arcane:8,ancient:5}},{mana:280,souls:{ancient:10,void:8,sovereign:3}}];const c=costs[p.ritualTier-1];const tx=transaction(p,c.mana,c.souls);if(tx.error){say(player,tx.error);return;}
-  p.ritualTier++;saveProfile(player,p);say(player,`Ritual Tier ${p.ritualTier} unlocked. New rites are available at the Soul Altar.`);
+  const previousTier=p.ritualTier;p.ritualTier++;
+  if(!saveProfile(player,p)){p.ritualTier=previousTier;refund(p,tx);say(player,"The profile could not save the tier upgrade. All soul and mana costs were restored.");return false;}
+  say(player,`Ritual Tier ${p.ritualTier} unlocked. New rites are available at the Soul Altar.`);return true;
 }
 function openRituals(player){
   const p=getProfile(player);const list=[...UNIQUE.filter(x=>x.rank<=p.rank&&x.ritual<=p.ritualTier),...BOSSES.filter(x=>x.rank<=p.rank&&x.ritual<=p.ritualTier)];
