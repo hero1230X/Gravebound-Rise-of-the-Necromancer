@@ -35,7 +35,7 @@ def test_soulkeeper_discovery_credits_player_or_owned_legion_kills():
 def test_soul_feast_stores_souls_then_heals_and_pulses():
     assert 'if(id==="soul_devourer"){' in MAIN
     assert 'gravebound:soul_feast_reserve' in MAIN
-    assert 'const threshold=rank>=3?28:36;' in MAIN
+    assert 'const threshold=rank>=2?28:36;' in MAIN
     assert 'entity.setDynamicProperty("gravebound:soul_feast_reserve",0)' in MAIN
     assert 'foe.applyDamage(pulseDamage,{cause:"magic",damagingEntity:entity})' in MAIN
     assert 'ally.addEffect("strength"' in MAIN
