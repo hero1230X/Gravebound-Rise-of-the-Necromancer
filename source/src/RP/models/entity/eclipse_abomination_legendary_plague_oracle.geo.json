@@ -30,7 +30,7 @@
             0,
             15,
             0
-          ],
+          ], "locators":{"eclipse_core":[0,15,0],
           "cubes": [
             {
               "origin": [
@@ -1476,7 +1476,7 @@
             0,
             19,
             -10
-          ],
+          ], "locators":{"eclipse_maw":[0,19,-10],
           "cubes": [
             {
               "origin": [
@@ -5039,7 +5039,7 @@
             0,
             15,
             10
-          ],
+          ], "locators":{"eclipse_tail":[0,15,10],
           "cubes": [
             {
               "origin": [
