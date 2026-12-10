@@ -4,7 +4,14 @@
     "animation.gravebound.skeletal_thrall.idle": {
       "loop": true,
       "bones": {
-        "torso": {
+        "root": {
+          "position": [
+            0,
+            "math.sin(query.anim_time * 2) * 0.06",
+            0
+          ]
+        },
+        "vertebral_sled": {
           "position": [
             0,
             "math.sin(query.anim_time * 2) * 0.18",
@@ -16,53 +23,39 @@
             0
           ]
         },
-        "skull": {
+        "skull_maw": {
           "rotation": [
             "math.sin(query.anim_time * 1.1) * 1.2",
             "math.sin(query.anim_time * 0.8) * 2.4",
             0
           ]
         },
-        "helmet_crest": {
-          "rotation": [
-            0,
-            0,
-            "math.sin(query.anim_time * 1.5) * 1.2"
-          ]
-        },
-        "back_cloth": {
-          "rotation": [
-            2,
-            0,
-            "math.sin(query.anim_time * 1.8) * 2.2"
-          ]
-        },
-        "coffin_pauldron": {
+        "spine_hooks": {
           "rotation": [
             0,
             0,
             "math.sin(query.anim_time * 1.4) * 1.0"
           ]
         },
-        "wrapped_shoulder": {
+        "tail_spine": {
+          "rotation": [
+            2,
+            0,
+            "math.sin(query.anim_time * 1.8) * 2.2"
+          ]
+        },
+        "forelimb_left": {
           "rotation": [
             0,
             0,
             "math.sin(query.anim_time * 1.6) * 1.2"
           ]
         },
-        "cleaver": {
+        "forelimb_right": {
           "rotation": [
             0,
             0,
             "math.sin(query.anim_time * 1.5) * 2.0"
-          ]
-        },
-        "root": {
-          "position": [
-            0,
-            "math.sin(query.anim_time * 2) * 0.06",
-            0
           ]
         }
       }
@@ -70,35 +63,42 @@
     "animation.gravebound.skeletal_thrall.move": {
       "loop": true,
       "bones": {
-        "arm_left": {
+        "root": {
+          "position": [
+            0,
+            "math.sin(query.anim_time * 1.8) * 0.04",
+            0
+          ]
+        },
+        "forelimb_left": {
           "rotation": [
             "math.sin(query.anim_time * 9) * 22",
             0,
             0
           ]
         },
-        "arm_right": {
+        "forelimb_right": {
           "rotation": [
-            "math.sin(query.anim_time * 9 + 3.14) * 30",
             0,
-            0
+            0,
+            "-8 + math.sin(query.anim_time * 9 + 3.14) * 8"
           ]
         },
-        "leg_left": {
+        "hindlimb_left": {
           "rotation": [
             "math.sin(query.anim_time * 9) * 27",
             0,
             0
           ]
         },
-        "leg_right": {
+        "hindlimb_right": {
           "rotation": [
             "math.sin(query.anim_time * 9 + 3.14) * 27",
             0,
             0
           ]
         },
-        "torso": {
+        "vertebral_sled": {
           "position": [
             0,
             "math.abs(math.sin(query.anim_time * 9)) * 0.32",
@@ -110,25 +110,11 @@
             "math.sin(query.anim_time * 9) * 2.5"
           ]
         },
-        "back_cloth": {
+        "tail_spine": {
           "rotation": [
             8,
             0,
             "math.sin(query.anim_time * 9) * 7"
-          ]
-        },
-        "cleaver": {
-          "rotation": [
-            0,
-            0,
-            "-8 + math.sin(query.anim_time * 9 + 3.14) * 8"
-          ]
-        },
-        "root": {
-          "position": [
-            0,
-            "math.sin(query.anim_time * 1.8) * 0.04",
-            0
           ]
         }
       }
@@ -137,7 +123,14 @@
       "loop": false,
       "animation_length": 0.72,
       "bones": {
-        "torso": {
+        "root": {
+          "position": [
+            0,
+            "math.sin(query.anim_time * 1.8) * 0.04",
+            0
+          ]
+        },
+        "vertebral_sled": {
           "rotation": {
             "0": [
               0,
@@ -166,36 +159,7 @@
             ]
           }
         },
-        "arm_right": {
-          "rotation": {
-            "0": [
-              0,
-              0,
-              0
-            ],
-            "0.18": [
-              -38,
-              0,
-              -12
-            ],
-            "0.36": [
-              -112,
-              0,
-              -8
-            ],
-            "0.52": [
-              18,
-              0,
-              5
-            ],
-            "0.72": [
-              0,
-              0,
-              0
-            ]
-          }
-        },
-        "cleaver": {
+        "forelimb_right": {
           "rotation": {
             "0": [
               0,
@@ -224,7 +188,7 @@
             ]
           }
         },
-        "skull": {
+        "skull_maw": {
           "rotation": {
             "0": [
               0,
@@ -243,7 +207,7 @@
             ]
           }
         },
-        "back_cloth": {
+        "tail_spine": {
           "rotation": {
             "0": [
               0,
@@ -261,13 +225,6 @@
               0
             ]
           }
-        },
-        "root": {
-          "position": [
-            0,
-            "math.sin(query.anim_time * 1.8) * 0.04",
-            0
-          ]
         }
       }
     },
@@ -275,7 +232,14 @@
       "loop": false,
       "animation_length": 0.34,
       "bones": {
-        "torso": {
+        "root": {
+          "position": [
+            0,
+            "math.sin(query.anim_time * 1.8) * 0.04",
+            0
+          ]
+        },
+        "vertebral_sled": {
           "rotation": {
             "0": [
               0,
@@ -299,7 +263,7 @@
             ]
           }
         },
-        "skull": {
+        "skull_maw": {
           "rotation": {
             "0": [
               0,
@@ -323,7 +287,7 @@
             ]
           }
         },
-        "arm_left": {
+        "forelimb_left": {
           "rotation": {
             "0": [
               0,
@@ -342,7 +306,7 @@
             ]
           }
         },
-        "arm_right": {
+        "forelimb_right": {
           "rotation": {
             "0": [
               0,
@@ -360,13 +324,6 @@
               0
             ]
           }
-        },
-        "root": {
-          "position": [
-            0,
-            "math.sin(query.anim_time * 1.8) * 0.04",
-            0
-          ]
         }
       }
     },
@@ -388,7 +345,7 @@
             ],
             "1.5": [
               0,
-              1.2,
+              1.5,
               0
             ]
           },
@@ -424,7 +381,7 @@
             ],
             "1.5": [
               0,
-              -1.2,
+              2,
               0
             ]
           }
@@ -486,62 +443,7 @@
             ]
           }
         },
-        "spine_lattice": {
-          "rotation": {
-            "0": [
-              0,
-              0,
-              0
-            ],
-            "3": [
-              0,
-              0,
-              0
-            ],
-            "1.5": [
-              0,
-              1.5,
-              0
-            ]
-          },
-          "position": {
-            "0": [
-              0,
-              0,
-              0
-            ],
-            "3": [
-              0,
-              0,
-              0
-            ],
-            "1.5": [
-              0,
-              0.18,
-              0
-            ]
-          }
-        },
-        "beak_mask": {
-          "rotation": {
-            "0": [
-              0,
-              0,
-              0
-            ],
-            "3": [
-              0,
-              0,
-              0
-            ],
-            "1.5": [
-              0,
-              2,
-              0
-            ]
-          }
-        },
-        "bow_frame": {
+        "oathbow_stave": {
           "rotation": {
             "0": [
               0,
@@ -560,7 +462,7 @@
             ]
           }
         },
-        "shoulder_quill": {
+        "shoulder_right": {
           "rotation": {
             "0": [
               0,
@@ -588,38 +490,38 @@
         "leg_left": {
           "rotation": {
             "0": [
-              24,
+              32,
               0,
-              0
+              15
             ],
             "1": [
-              24,
+              32,
               0,
-              0
+              15
             ],
             "0.5": [
-              -24,
+              -32,
               0,
-              0
+              15
             ]
           }
         },
         "leg_right": {
           "rotation": {
             "0": [
-              -24,
+              -32,
               0,
-              0
+              -15
             ],
             "1": [
-              -24,
+              -32,
               0,
-              0
+              -15
             ],
             "0.5": [
-              24,
+              32,
               0,
-              0
+              -15
             ]
           }
         },
@@ -637,7 +539,7 @@
             ],
             "0.5": [
               0,
-              0.55,
+              0.5,
               0
             ]
           }
@@ -680,64 +582,7 @@
             ]
           }
         },
-        "stilt_leg_left": {
-          "rotation": {
-            "0": [
-              32,
-              0,
-              15
-            ],
-            "1": [
-              32,
-              0,
-              15
-            ],
-            "0.5": [
-              -32,
-              0,
-              15
-            ]
-          }
-        },
-        "stilt_leg_right": {
-          "rotation": {
-            "0": [
-              -32,
-              0,
-              -15
-            ],
-            "1": [
-              -32,
-              0,
-              -15
-            ],
-            "0.5": [
-              32,
-              0,
-              -15
-            ]
-          }
-        },
-        "spine_lattice": {
-          "position": {
-            "0": [
-              0,
-              0,
-              0
-            ],
-            "1": [
-              0,
-              0,
-              0
-            ],
-            "0.5": [
-              0,
-              0.5,
-              0
-            ]
-          }
-        },
-        "bow_frame": {
+        "oathbow_stave": {
           "rotation": {
             "0": [
               0,
@@ -756,7 +601,7 @@
             ]
           }
         },
-        "shoulder_quill": {
+        "shoulder_right": {
           "rotation": {
             "0": [
               0,
@@ -775,7 +620,7 @@
             ]
           }
         },
-        "hook_arm": {
+        "arm_bow": {
           "rotation": {
             "0": [
               0,
@@ -794,7 +639,7 @@
             ]
           }
         },
-        "draw_arm": {
+        "arm_draw": {
           "rotation": {
             "0": [
               0,
@@ -827,17 +672,17 @@
               0
             ],
             "0.18": [
-              -5,
+              -8,
               0,
               0
             ],
             "0.42": [
-              -18,
+              -22,
               0,
               0
             ],
             "0.62": [
-              7,
+              8,
               0,
               0
             ],
@@ -916,93 +761,6 @@
             "0.18": [
               0,
               0,
-              -1
-            ],
-            "0.42": [
-              0,
-              0,
-              2
-            ],
-            "0.62": [
-              0,
-              0,
-              -1
-            ],
-            "0.85": [
-              0,
-              0,
-              0
-            ]
-          }
-        },
-        "draw_arm": {
-          "rotation": {
-            "0": [
-              0,
-              0,
-              0
-            ],
-            "0.18": [
-              -8,
-              0,
-              0
-            ],
-            "0.42": [
-              -22,
-              0,
-              0
-            ],
-            "0.62": [
-              8,
-              0,
-              0
-            ],
-            "0.85": [
-              0,
-              0,
-              0
-            ]
-          }
-        },
-        "hook_arm": {
-          "rotation": {
-            "0": [
-              0,
-              0,
-              0
-            ],
-            "0.18": [
-              0,
-              0,
-              -8
-            ],
-            "0.42": [
-              0,
-              0,
-              -22
-            ],
-            "0.62": [
-              0,
-              0,
-              6
-            ],
-            "0.85": [
-              0,
-              0,
-              0
-            ]
-          }
-        },
-        "bow_frame": {
-          "rotation": {
-            "0": [
-              0,
-              0,
-              0
-            ],
-            "0.18": [
-              0,
-              0,
               -2
             ],
             "0.42": [
@@ -1022,7 +780,7 @@
             ]
           }
         },
-        "beak_mask": {
+        "helm": {
           "rotation": {
             "0": [
               0,
@@ -1050,6 +808,35 @@
               0
             ]
           }
+        },
+        "arm_bow": {
+          "rotation": {
+            "0": [
+              0,
+              0,
+              0
+            ],
+            "0.18": [
+              0,
+              0,
+              -8
+            ],
+            "0.42": [
+              0,
+              0,
+              -22
+            ],
+            "0.62": [
+              0,
+              0,
+              6
+            ],
+            "0.85": [
+              0,
+              0,
+              0
+            ]
+          }
         }
       }
     },
@@ -1066,35 +853,13 @@
             ],
             "0.08": [
               0,
-              -7,
-              0
+              -8,
+              6
             ],
             "0.22": [
               8,
               0,
-              0
-            ],
-            "0.5": [
-              0,
-              0,
-              0
-            ]
-          },
-          "position": {
-            "0": [
-              0,
-              0,
-              0
-            ],
-            "0.12": [
-              0,
-              -0.2,
-              0
-            ],
-            "0.28": [
-              0,
-              0.08,
-              0
+              -4
             ],
             "0.5": [
               0,
@@ -1135,12 +900,12 @@
               0
             ],
             "0.08": [
-              -7,
+              6,
               0,
-              5
+              8
             ],
             "0.22": [
-              4,
+              -4,
               0,
               -3
             ],
@@ -1175,55 +940,7 @@
             ]
           }
         },
-        "spine_lattice": {
-          "rotation": {
-            "0": [
-              0,
-              0,
-              0
-            ],
-            "0.08": [
-              0,
-              -8,
-              6
-            ],
-            "0.22": [
-              8,
-              0,
-              -4
-            ],
-            "0.5": [
-              0,
-              0,
-              0
-            ]
-          }
-        },
-        "beak_mask": {
-          "rotation": {
-            "0": [
-              0,
-              0,
-              0
-            ],
-            "0.08": [
-              8,
-              0,
-              0
-            ],
-            "0.22": [
-              -4,
-              0,
-              0
-            ],
-            "0.5": [
-              0,
-              0,
-              0
-            ]
-          }
-        },
-        "shoulder_quill": {
+        "shoulder_right": {
           "rotation": {
             "0": [
               0,
@@ -1239,30 +956,6 @@
               0,
               0,
               4
-            ],
-            "0.5": [
-              0,
-              0,
-              0
-            ]
-          }
-        },
-        "hook_arm": {
-          "rotation": {
-            "0": [
-              0,
-              0,
-              0
-            ],
-            "0.08": [
-              6,
-              0,
-              8
-            ],
-            "0.22": [
-              -4,
-              0,
-              -3
             ],
             "0.5": [
               0,
@@ -12982,7 +12675,20 @@
     "animation.gravebound.dread_cavalier.champion_aura": {
       "loop": true,
       "animation_length": 1.2,
-      "bones": {},
+      "bones": {
+        "root": {
+          "position": [
+            0,
+            "math.sin(query.anim_time * 2) * 0.03",
+            0
+          ],
+          "rotation": [
+            0,
+            "math.sin(query.anim_time * 1.2) * 1.5",
+            0
+          ]
+        }
+      },
       "particle_effects": {
         "0.0": {
           "effect": "dread_cavalier_champion_mote",
@@ -13001,7 +12707,20 @@
     "animation.gravebound.dread_cavalier.legendary_aura": {
       "loop": true,
       "animation_length": 1.2,
-      "bones": {},
+      "bones": {
+        "root": {
+          "position": [
+            0,
+            "math.sin(query.anim_time * 2) * 0.03",
+            0
+          ],
+          "rotation": [
+            0,
+            "math.sin(query.anim_time * 1.2) * 1.5",
+            0
+          ]
+        }
+      },
       "particle_effects": {
         "0.0": {
           "effect": "dread_cavalier_legendary_wake",
@@ -13020,7 +12739,20 @@
     "animation.gravebound.grave_lancer.champion_spark": {
       "loop": true,
       "animation_length": 0.96,
-      "bones": {},
+      "bones": {
+        "root": {
+          "position": [
+            0,
+            "math.sin(query.anim_time * 2) * 0.03",
+            0
+          ],
+          "rotation": [
+            0,
+            "math.sin(query.anim_time * 1.2) * 1.5",
+            0
+          ]
+        }
+      },
       "particle_effects": {
         "0.0": {
           "effect": "grave_lancer_champion_spark",
@@ -13039,7 +12771,20 @@
     "animation.gravebound.grave_lancer.legendary_wake": {
       "loop": true,
       "animation_length": 0.8,
-      "bones": {},
+      "bones": {
+        "root": {
+          "position": [
+            0,
+            "math.sin(query.anim_time * 2) * 0.03",
+            0
+          ],
+          "rotation": [
+            0,
+            "math.sin(query.anim_time * 1.2) * 1.5",
+            0
+          ]
+        }
+      },
       "particle_effects": {
         "0.0": {
           "effect": "grave_lancer_legendary_wake",
@@ -15586,7 +15331,20 @@
     "animation.gravebound.grave_seraph.champion_aura": {
       "loop": true,
       "animation_length": 0.96,
-      "bones": {},
+      "bones": {
+        "root": {
+          "position": [
+            0,
+            "math.sin(query.anim_time * 2) * 0.03",
+            0
+          ],
+          "rotation": [
+            0,
+            "math.sin(query.anim_time * 1.2) * 1.5",
+            0
+          ]
+        }
+      },
       "particle_effects": {
         "0.0": {
           "effect": "grave_seraph_champion_mote",
@@ -15605,7 +15363,20 @@
     "animation.gravebound.grave_seraph.legendary_celestial": {
       "loop": true,
       "animation_length": 0.8,
-      "bones": {},
+      "bones": {
+        "root": {
+          "position": [
+            0,
+            "math.sin(query.anim_time * 2) * 0.03",
+            0
+          ],
+          "rotation": [
+            0,
+            "math.sin(query.anim_time * 1.2) * 1.5",
+            0
+          ]
+        }
+      },
       "particle_effects": {
         "0.0": {
           "effect": "grave_seraph_legendary_halo",
@@ -15628,7 +15399,20 @@
     "animation.gravebound.crypt_king.champion_aura": {
       "loop": true,
       "animation_length": 1,
-      "bones": {},
+      "bones": {
+        "root": {
+          "position": [
+            0,
+            "math.sin(query.anim_time * 2) * 0.03",
+            0
+          ],
+          "rotation": [
+            0,
+            "math.sin(query.anim_time * 1.2) * 1.5",
+            0
+          ]
+        }
+      },
       "particle_effects": {
         "0.0": {
           "effect": "crypt_king_champion_soul",
@@ -15647,7 +15431,20 @@
     "animation.gravebound.crypt_king.legendary_crown": {
       "loop": true,
       "animation_length": 1.2,
-      "bones": {},
+      "bones": {
+        "root": {
+          "position": [
+            0,
+            "math.sin(query.anim_time * 2) * 0.03",
+            0
+          ],
+          "rotation": [
+            0,
+            "math.sin(query.anim_time * 1.2) * 1.5",
+            0
+          ]
+        }
+      },
       "particle_effects": {
         "0.0": {
           "effect": "crypt_king_legendary_crown",
@@ -15670,7 +15467,20 @@
     "animation.gravebound.abyssal_colossus.champion_depth": {
       "loop": true,
       "animation_length": 1.05,
-      "bones": {},
+      "bones": {
+        "root": {
+          "position": [
+            0,
+            "math.sin(query.anim_time * 2) * 0.03",
+            0
+          ],
+          "rotation": [
+            0,
+            "math.sin(query.anim_time * 1.2) * 1.5",
+            0
+          ]
+        }
+      },
       "particle_effects": {
         "0.0": {
           "effect": "abyssal_colossus_champion_mote",
@@ -15689,7 +15499,20 @@
     "animation.gravebound.abyssal_colossus.legendary_tide": {
       "loop": true,
       "animation_length": 1.2,
-      "bones": {},
+      "bones": {
+        "root": {
+          "position": [
+            0,
+            "math.sin(query.anim_time * 2) * 0.03",
+            0
+          ],
+          "rotation": [
+            0,
+            "math.sin(query.anim_time * 1.2) * 1.5",
+            0
+          ]
+        }
+      },
       "particle_effects": {
         "0.0": {
           "effect": "abyssal_colossus_legendary_abyss",
@@ -15712,7 +15535,20 @@
     "animation.gravebound.soul_colossus.champion_sigil": {
       "loop": true,
       "animation_length": 1.4,
-      "bones": {},
+      "bones": {
+        "root": {
+          "position": [
+            0,
+            "math.sin(query.anim_time * 2) * 0.03",
+            0
+          ],
+          "rotation": [
+            0,
+            "math.sin(query.anim_time * 1.2) * 1.5",
+            0
+          ]
+        }
+      },
       "particle_effects": {
         "0.0": {
           "effect": "soul_colossus_champion_sigil",
@@ -15731,7 +15567,20 @@
     "animation.gravebound.soul_colossus.legendary_gravity": {
       "loop": true,
       "animation_length": 1.2,
-      "bones": {},
+      "bones": {
+        "root": {
+          "position": [
+            0,
+            "math.sin(query.anim_time * 2) * 0.03",
+            0
+          ],
+          "rotation": [
+            0,
+            "math.sin(query.anim_time * 1.2) * 1.5",
+            0
+          ]
+        }
+      },
       "particle_effects": {
         "0.0": {
           "effect": "soul_colossus_legendary_gravity",
@@ -15754,7 +15603,20 @@
     "animation.gravebound.hollow_king.champion_void": {
       "loop": true,
       "animation_length": 1,
-      "bones": {},
+      "bones": {
+        "root": {
+          "position": [
+            0,
+            "math.sin(query.anim_time * 2) * 0.03",
+            0
+          ],
+          "rotation": [
+            0,
+            "math.sin(query.anim_time * 1.2) * 1.5",
+            0
+          ]
+        }
+      },
       "particle_effects": {
         "0.0": {
           "effect": "hollow_king_champion_void",
@@ -15777,7 +15639,20 @@
     "animation.gravebound.hollow_king.legendary_rift": {
       "loop": true,
       "animation_length": 1.2,
-      "bones": {},
+      "bones": {
+        "root": {
+          "position": [
+            0,
+            "math.sin(query.anim_time * 2) * 0.03",
+            0
+          ],
+          "rotation": [
+            0,
+            "math.sin(query.anim_time * 1.2) * 1.5",
+            0
+          ]
+        }
+      },
       "particle_effects": {
         "0.0": {
           "effect": "hollow_king_legendary_rift",
