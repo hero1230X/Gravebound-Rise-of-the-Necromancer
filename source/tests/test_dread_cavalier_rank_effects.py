@@ -13,8 +13,8 @@ def test_dread_cavalier_rank_effects_are_rank_gated_and_resolvable():
     assert desc["particle_effects"]["dread_cavalier_champion_mote"] == "gravebound:dread_cavalier_champion_mote"
     assert desc["particle_effects"]["dread_cavalier_legendary_wake"] == "gravebound:dread_cavalier_legendary_wake"
     scripts = desc["scripts"]["animate"]
-    assert {"champion_aura": "query.is_variant(2) || query.is_variant(10) || query.is_variant(11)"} in scripts
-    assert {"legendary_aura": "query.is_variant(3) || query.is_variant(30) || query.is_variant(31)"} in scripts
+    assert {"champion_aura": "query.variant == 2 || query.variant == 10 || query.variant == 11"} in scripts
+    assert {"legendary_aura": "query.variant == 3 || query.variant == 30 || query.variant == 31"} in scripts
     assert "champion_aura" in desc["animations"] and "legendary_aura" in desc["animations"]
 
 
