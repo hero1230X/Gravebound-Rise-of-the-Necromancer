@@ -9,8 +9,8 @@ BP = ROOT / "src" / "BP"
 
 def test_rank_selectors_and_particle_bindings_cover_doctrines():
     desc = json.loads((RP / "entity/crypt_chariot.entity.json").read_text())["minecraft:client_entity"]["description"]
-    assert {"champion_siege_charge": "query.is_variant(2) || query.is_variant(16) || query.is_variant(17)"} in desc["scripts"]["animate"]
-    assert {"legendary_gravewake": "query.is_variant(3) || query.is_variant(36) || query.is_variant(37)"} in desc["scripts"]["animate"]
+    assert {"champion_siege_charge": "query.variant == 2 || query.variant == 16 || query.variant == 17"} in desc["scripts"]["animate"]
+    assert {"legendary_gravewake": "query.variant == 3 || query.variant == 36 || query.variant == 37"} in desc["scripts"]["animate"]
     assert desc["particle_effects"]["crypt_chariot_champion_sigil"] == "gravebound:crypt_chariot_champion_sigil"
     assert desc["particle_effects"]["crypt_chariot_legendary_wake"] == "gravebound:crypt_chariot_legendary_wake"
 
@@ -129,7 +129,7 @@ def test_crypt_chariot_ascended_pulse_and_owner_kill_credit_are_integrated():
     assert "hostileNear(entity,legendary?28:23).slice(0,legendary?10:7)" in pulse
     assert 't.applyDamage(Math.round((legendary?18:14)*scale),{cause:"magic",damagingEntity:entity})' in pulse
     assert 't.addEffect("slowness",140,{amplifier:1,showParticles:false})' in pulse
-    assert "function resolveDamageSourceEntity(source)" in main
+    assert "function resolveDamageSourceEntity(source,projectile)" in main
     assert "buildNecromancerKillCredit(dead)" in main
     assert "grantNecromancerKillProgress(ownerPlayer,credit)" in main
     assert "queueOfflineNecromancerKillCredit(ownerId,credit)" in main

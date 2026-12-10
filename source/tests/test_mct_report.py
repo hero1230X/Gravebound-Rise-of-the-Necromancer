@@ -27,16 +27,22 @@ def test_mct_report_passes_with_no_errors_or_warnings(tmp_path, capsys):
 
 def test_mct_report_accepts_only_explicitly_reviewed_warning_baseline(tmp_path):
     path = tmp_path / "report.json"
-    write_report(path, warnings=3, items=[
+    write_report(path, warnings=1, items=[
         {"type": "warning", "generatorId": "JSONF", "path": "/behavior_packs/Gravebound_BP/entities/abyssal_colossus.json",
-         "message": "At minecraft:entity.components.minecraft:attack.damage, value 77 is above maximum value 50."},
-        {"type": "warning", "generatorId": "UNLINK", "path": "/resource_packs/Gravebound_RP/textures/entity/archlich_forms/corrupted.png",
-         "message": "Texture does not have any items in this pack that are using this."},
-        {"type": "warning", "generatorId": "TEXTUREIMAGE",
-         "message": "Total texture memory exceeds budget of 157,286,400 bytes for items of type Skin Pack at tier 0. Total texture memory used",
-         "data": 284083200},
+         "message": "At minecraft:entity.component_groups.gravebound:champion.minecraft:attack.damage, value 77 is above maximum value 50."},
     ])
     inspect_report(path)
+
+
+def test_mct_report_rejects_unlinked_texture_after_asset_cleanup(tmp_path):
+    path = tmp_path / "report.json"
+    write_report(path, warnings=1, items=[
+        {"type": "warning", "generatorId": "UNLINK",
+         "path": "/resource_packs/Gravebound_RP/textures/entity/archlich_forms/corrupted.png",
+         "message": "Texture does not have any items in this pack that are using this."},
+    ])
+    with pytest.raises(ValueError, match="unapproved warning"):
+        inspect_report(path)
 
 
 def test_mct_report_rejects_unreviewed_warning(tmp_path):
@@ -89,8 +95,29 @@ def test_mct_report_rejects_empty_project_list(tmp_path):
         inspect_report(path)
 
 
-def test_mct_report_rejects_recommendation_growth(tmp_path):
+def test_mct_report_rejects_unapproved_recommendation(tmp_path):
     path = tmp_path / "report.json"
-    write_report(path, recommendations=110)
-    with pytest.raises(ValueError, match="recommendation_growth=True"):
+    write_report(path, recommendations=1, items=[{
+        "type": "recommendation", "generatorId": "ENTITYTYPE",
+        "path": "/behavior_packs/Gravebound_BP/entities/new_boss.json",
+        "message": "Behavior pack entity type format version (1.20.0) has a lower minor version number compared to the current version or the previous current minor version",
+    }])
+    with pytest.raises(ValueError, match="unapproved recommendation"):
+        inspect_report(path)
+
+
+def test_mct_report_accepts_exactly_reviewed_recommendation(tmp_path):
+    path = tmp_path / "report.json"
+    write_report(path, recommendations=1, items=[{
+        "type": "recommendation", "generatorId": "ENTITYTYPE",
+        "path": "/behavior_packs/Gravebound_BP/entities/abyssal_colossus.json",
+        "message": "Behavior pack entity type format version (1.20.0) has a lower minor version number compared to the current version or the previous current minor version",
+    }])
+    inspect_report(path)
+
+
+def test_mct_report_rejects_recommendation_summary_mismatch(tmp_path):
+    path = tmp_path / "report.json"
+    write_report(path, recommendations=1)
+    with pytest.raises(ValueError, match="recommendation summary does not match"):
         inspect_report(path)

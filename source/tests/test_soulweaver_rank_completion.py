@@ -128,10 +128,10 @@ def test_owned_soulweaver_kills_share_necromancer_arcane_soul_credit():
     resolver = extract_function("resolveDamageSourceEntity")
     grant = extract_function("grantNecromancerKillProgress")
     record = extract_function("recordUnitKill")
-    assert "projectile?.owner" in resolver
+    assert "component?.owner?.isValid" in resolver
     assert 'id.includes("soulweaver")' in extract_function("classifySoul")
     assert 'return "arcane";' in extract_function("classifySoul")
-    assert 'addSoul(player,credit.kind,credit.amount,credit.source,credit.origin,credit.dimension)' in grant
+    assert 'addSoul(player,credit.kind,rewardAmount,credit.source,credit.origin,credit.dimension,null,true)' in grant
     assert 'killer.getDynamicProperty("gravebound:owner")' in record
     assert "grantNecromancerKillProgress(ownerPlayer,credit)" in record
     assert "queueOfflineNecromancerKillCredit(ownerId,credit)" in record
@@ -141,8 +141,8 @@ def test_owned_soulweaver_kills_share_necromancer_arcane_soul_credit():
 def test_soulweaver_rank_effect_selectors_cover_support_doctrine_variants():
     client = read(RP / "entity" / "soulweaver.entity.json")["minecraft:client_entity"]["description"]
     selectors = client["scripts"]["animate"]
-    assert {"champion_mote": "query.is_variant(2) || query.is_variant(18) || query.is_variant(19)"} in selectors
-    assert {"legendary_halo": "query.is_variant(3) || query.is_variant(38) || query.is_variant(39)"} in selectors
+    assert {"champion_mote": "query.variant == 2 || query.variant == 18 || query.variant == 19"} in selectors
+    assert {"legendary_halo": "query.variant == 3 || query.variant == 38 || query.variant == 39"} in selectors
     for name in (
         "champion_grave_cantor", "champion_soul_shepherd",
         "legendary_grave_cantor", "legendary_soul_shepherd",

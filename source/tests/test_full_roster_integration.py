@@ -49,10 +49,10 @@ def test_owned_and_projectile_kills_credit_owner_and_check_profile_save_result()
     resolver = section("function resolveDamageSourceEntity(", "function buildNecromancerKillCredit(")
     grant = section("function grantNecromancerKillProgress(", "function recordUnitKill(")
     record = section("function recordUnitKill(", "function createUnitChronicleEntry(")
-    assert 'source?.getComponent("minecraft:projectile")' in resolver
-    assert "projectile?.owner" in resolver
+    assert "for(const candidate of [source,projectile])" in resolver
+    assert "component?.owner?.isValid" in resolver
     assert "const saved=addSoul(" in grant
-    assert "if(!saved)return false;" in grant
+    assert "if(!saved){credit.amount=rewardAmount;return false;}" in grant
     assert "killer?.hasTag?.(\"gb_owned\")" in record
     assert 'killer.getDynamicProperty("gravebound:owner")' in record
     assert "queueOfflineNecromancerKillCredit(ownerId,credit)" in record
@@ -67,11 +67,15 @@ def test_offline_multi_soul_queue_acknowledges_each_saved_kind_before_advancing(
     update_rank = section("function updateRank(", "function qualityFor(")
     add_soul = section("function addSoul(", "function classifySoul(")
     apply_queue = section("function applyOfflineNecromancerKillCredits(", "function applyOfflineRosterRemovals(")
-    assert "return saveProfile(player,p);" in update_rank
+    assert "const saved=saveProfile(player,p);" in update_rank
+    assert "return saved;" in update_rank
     assert "const saved=updateRank(player,p);" in add_soul
-    assert "return saved;" in add_soul
-    assert apply_queue.index("if(!grantNecromancerKillProgress") < apply_queue.index("delete pending[kind]")
-    assert apply_queue.index("delete pending[kind]") < apply_queue.index("world.setDynamicProperty(id,remaining?")
+    assert "restoreProfileState(p,profileBefore);" in add_soul
+    assert "return true;" in add_soul
+    assert 'if(offlineReceipt&&offlineReceipt.kind===kind' in add_soul
+    assert 'p.offlineKillCreditAck[kind]=Math.max(0,offlineReceipt.total);' in add_soul
+    assert apply_queue.index('if(!addSoul(player,kind,amount,"owned_undead:offline",null,null,{kind,total},true))') < apply_queue.index("world.setDynamicProperty(id,JSON.stringify(profile.offlineKillCreditAck))")
+    assert "const amount=Math.max(0,total-acknowledged);" in apply_queue
     assert "return applied;" in apply_queue
 
 
@@ -148,3 +152,12 @@ def test_every_entity_has_doctrine_groups_matching_its_runtime_combat_role():
             "gravebound:champion_plague_oracle", "gravebound:legendary_plague_oracle",
         } if unit == "soul_devourer" else set()
         assert actual == expected | legacy, (unit, sorted(actual - expected))
+
+
+def test_grimoire_uses_current_approved_undead_display_names():
+    assert 'name:"Gravebound Warden"' in MAIN
+    assert 'name:"Ossuary Hunter"' in MAIN
+    assert 'name:"Tombbound Colossus"' in MAIN
+    assert 'name:"Skeletal Thrall"' not in MAIN
+    assert 'name:"Crypt Stalker"' not in MAIN
+    assert 'name:"Crypt Guardian"' not in MAIN

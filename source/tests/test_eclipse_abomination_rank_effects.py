@@ -4,8 +4,8 @@ from pathlib import Path
 ROOT=Path(__file__).resolve().parents[1]; RP=ROOT/"src"/"RP"; BP=ROOT/"src"/"BP"
 def test_rank_selectors():
  d=json.loads((RP/"entity/eclipse_abomination.entity.json").read_text())["minecraft:client_entity"]["description"]
- assert {"eclipse_champion_soul":"query.is_variant(2) || query.is_variant(20) || query.is_variant(21)"} in d["scripts"]["animate"]
- assert {"eclipse_legendary_rift":"query.is_variant(3) || query.is_variant(40) || query.is_variant(41)"} in d["scripts"]["animate"]
+ assert {"eclipse_champion_soul":"query.variant == 2 || query.variant == 20 || query.variant == 21"} in d["scripts"]["animate"]
+ assert {"eclipse_legendary_rift":"query.variant == 3 || query.variant == 40 || query.variant == 41"} in d["scripts"]["animate"]
 def test_locators():
  names=["eclipse_abomination.geo.json","eclipse_abomination_elite.geo.json","eclipse_abomination_champion.geo.json","eclipse_abomination_legendary.geo.json","eclipse_abomination_evolution.geo.json","eclipse_abomination_champion_harbinger.geo.json","eclipse_abomination_champion_plague_oracle.geo.json","eclipse_abomination_legendary_harbinger.geo.json","eclipse_abomination_legendary_plague_oracle.geo.json"]
  total=0

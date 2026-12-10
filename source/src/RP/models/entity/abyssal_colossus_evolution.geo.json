@@ -38,7 +38,12 @@
               0,
               0
             ]
-          }
+          },
+          "rotation": [
+            0,
+            0,
+            0
+          ]
         },
         {
           "name": "maw_ring",
@@ -55,7 +60,12 @@
               0,
               0
             ]
-          }
+          },
+          "rotation": [
+            0,
+            0,
+            0
+          ]
         },
         {
           "name": "crown_fins",
@@ -72,7 +82,12 @@
               0,
               0
             ]
-          }
+          },
+          "rotation": [
+            0,
+            0,
+            0
+          ]
         },
         {
           "name": "tentacle_front_l",
@@ -149,7 +164,12 @@
               0,
               0
             ]
-          }
+          },
+          "rotation": [
+            0,
+            0,
+            0
+          ]
         },
         {
           "name": "beast_central_carapace",
@@ -940,7 +960,12 @@
               0,
               0
             ]
-          }
+          },
+          "rotation": [
+            0,
+            0,
+            0
+          ]
         },
         {
           "name": "maw_ring",
@@ -957,7 +982,12 @@
               0,
               0
             ]
-          }
+          },
+          "rotation": [
+            0,
+            0,
+            0
+          ]
         },
         {
           "name": "crown_fins",
@@ -974,7 +1004,12 @@
               0,
               0
             ]
-          }
+          },
+          "rotation": [
+            0,
+            0,
+            0
+          ]
         },
         {
           "name": "tentacle_front_l",
@@ -1051,7 +1086,12 @@
               0,
               0
             ]
-          }
+          },
+          "rotation": [
+            0,
+            0,
+            0
+          ]
         },
         {
           "name": "beast_central_carapace",
@@ -1768,7 +1808,12 @@
               0,
               0
             ]
-          }
+          },
+          "rotation": [
+            0,
+            0,
+            0
+          ]
         },
         {
           "name": "maw_ring",
@@ -1785,7 +1830,12 @@
               0,
               0
             ]
-          }
+          },
+          "rotation": [
+            0,
+            0,
+            0
+          ]
         },
         {
           "name": "crown_fins",
@@ -1802,7 +1852,12 @@
               0,
               0
             ]
-          }
+          },
+          "rotation": [
+            0,
+            0,
+            0
+          ]
         },
         {
           "name": "tentacle_front_l",
@@ -1879,7 +1934,12 @@
               0,
               0
             ]
-          }
+          },
+          "rotation": [
+            0,
+            0,
+            0
+          ]
         },
         {
           "name": "beast_central_carapace",
@@ -2681,7 +2741,12 @@
               0,
               0
             ]
-          }
+          },
+          "rotation": [
+            0,
+            0,
+            0
+          ]
         },
         {
           "name": "maw_ring",
@@ -2698,7 +2763,12 @@
               0,
               0
             ]
-          }
+          },
+          "rotation": [
+            0,
+            0,
+            0
+          ]
         },
         {
           "name": "crown_fins",
@@ -2715,7 +2785,12 @@
               0,
               0
             ]
-          }
+          },
+          "rotation": [
+            0,
+            0,
+            0
+          ]
         },
         {
           "name": "tentacle_front_l",
@@ -2792,7 +2867,12 @@
               0,
               0
             ]
-          }
+          },
+          "rotation": [
+            0,
+            0,
+            0
+          ]
         },
         {
           "name": "beast_central_carapace",
@@ -3395,7 +3475,12 @@
               0,
               0
             ]
-          }
+          },
+          "rotation": [
+            0,
+            0,
+            0
+          ]
         },
         {
           "name": "maw_ring",
@@ -3412,7 +3497,12 @@
               0,
               0
             ]
-          }
+          },
+          "rotation": [
+            0,
+            0,
+            0
+          ]
         },
         {
           "name": "crown_fins",
@@ -3429,7 +3519,12 @@
               0,
               0
             ]
-          }
+          },
+          "rotation": [
+            0,
+            0,
+            0
+          ]
         },
         {
           "name": "tentacle_front_l",
@@ -3506,7 +3601,12 @@
               0,
               0
             ]
-          }
+          },
+          "rotation": [
+            0,
+            0,
+            0
+          ]
         },
         {
           "name": "beast_central_carapace",
@@ -4194,7 +4294,12 @@
               0,
               0
             ]
-          }
+          },
+          "rotation": [
+            0,
+            0,
+            0
+          ]
         },
         {
           "name": "maw_ring",
@@ -4211,7 +4316,12 @@
               0,
               0
             ]
-          }
+          },
+          "rotation": [
+            0,
+            0,
+            0
+          ]
         },
         {
           "name": "crown_fins",
@@ -4228,7 +4338,12 @@
               0,
               0
             ]
-          }
+          },
+          "rotation": [
+            0,
+            0,
+            0
+          ]
         },
         {
           "name": "tentacle_front_l",
@@ -4305,7 +4420,12 @@
               0,
               0
             ]
-          }
+          },
+          "rotation": [
+            0,
+            0,
+            0
+          ]
         },
         {
           "name": "beast_central_carapace",
@@ -5096,7 +5216,12 @@
               0,
               0
             ]
-          }
+          },
+          "rotation": [
+            0,
+            0,
+            0
+          ]
         },
         {
           "name": "maw_ring",
@@ -5113,7 +5238,12 @@
               0,
               0
             ]
-          }
+          },
+          "rotation": [
+            0,
+            0,
+            0
+          ]
         },
         {
           "name": "crown_fins",
@@ -5130,7 +5260,12 @@
               0,
               0
             ]
-          }
+          },
+          "rotation": [
+            0,
+            0,
+            0
+          ]
         },
         {
           "name": "tentacle_front_l",
@@ -5207,7 +5342,12 @@
               0,
               0
             ]
-          }
+          },
+          "rotation": [
+            0,
+            0,
+            0
+          ]
         },
         {
           "name": "beast_central_carapace",

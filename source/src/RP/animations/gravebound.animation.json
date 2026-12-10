@@ -388,7 +388,7 @@
             ],
             "1.5": [
               0,
-              1.2,
+              1.5,
               0
             ]
           },
@@ -424,7 +424,7 @@
             ],
             "1.5": [
               0,
-              -1.2,
+              2,
               0
             ]
           }
@@ -486,62 +486,7 @@
             ]
           }
         },
-        "spine_lattice": {
-          "rotation": {
-            "0": [
-              0,
-              0,
-              0
-            ],
-            "3": [
-              0,
-              0,
-              0
-            ],
-            "1.5": [
-              0,
-              1.5,
-              0
-            ]
-          },
-          "position": {
-            "0": [
-              0,
-              0,
-              0
-            ],
-            "3": [
-              0,
-              0,
-              0
-            ],
-            "1.5": [
-              0,
-              0.18,
-              0
-            ]
-          }
-        },
-        "beak_mask": {
-          "rotation": {
-            "0": [
-              0,
-              0,
-              0
-            ],
-            "3": [
-              0,
-              0,
-              0
-            ],
-            "1.5": [
-              0,
-              2,
-              0
-            ]
-          }
-        },
-        "bow_frame": {
+        "oathbow_stave": {
           "rotation": {
             "0": [
               0,
@@ -560,7 +505,7 @@
             ]
           }
         },
-        "shoulder_quill": {
+        "shoulder_right": {
           "rotation": {
             "0": [
               0,
@@ -588,38 +533,38 @@
         "leg_left": {
           "rotation": {
             "0": [
-              24,
+              32,
               0,
-              0
+              15
             ],
             "1": [
-              24,
+              32,
               0,
-              0
+              15
             ],
             "0.5": [
-              -24,
+              -32,
               0,
-              0
+              15
             ]
           }
         },
         "leg_right": {
           "rotation": {
             "0": [
-              -24,
+              -32,
               0,
-              0
+              -15
             ],
             "1": [
-              -24,
+              -32,
               0,
-              0
+              -15
             ],
             "0.5": [
-              24,
+              32,
               0,
-              0
+              -15
             ]
           }
         },
@@ -637,7 +582,7 @@
             ],
             "0.5": [
               0,
-              0.55,
+              0.5,
               0
             ]
           }
@@ -680,64 +625,7 @@
             ]
           }
         },
-        "stilt_leg_left": {
-          "rotation": {
-            "0": [
-              32,
-              0,
-              15
-            ],
-            "1": [
-              32,
-              0,
-              15
-            ],
-            "0.5": [
-              -32,
-              0,
-              15
-            ]
-          }
-        },
-        "stilt_leg_right": {
-          "rotation": {
-            "0": [
-              -32,
-              0,
-              -15
-            ],
-            "1": [
-              -32,
-              0,
-              -15
-            ],
-            "0.5": [
-              32,
-              0,
-              -15
-            ]
-          }
-        },
-        "spine_lattice": {
-          "position": {
-            "0": [
-              0,
-              0,
-              0
-            ],
-            "1": [
-              0,
-              0,
-              0
-            ],
-            "0.5": [
-              0,
-              0.5,
-              0
-            ]
-          }
-        },
-        "bow_frame": {
+        "oathbow_stave": {
           "rotation": {
             "0": [
               0,
@@ -756,7 +644,7 @@
             ]
           }
         },
-        "shoulder_quill": {
+        "shoulder_right": {
           "rotation": {
             "0": [
               0,
@@ -775,7 +663,7 @@
             ]
           }
         },
-        "hook_arm": {
+        "arm_bow": {
           "rotation": {
             "0": [
               0,
@@ -794,7 +682,7 @@
             ]
           }
         },
-        "draw_arm": {
+        "arm_draw": {
           "rotation": {
             "0": [
               0,
@@ -827,17 +715,17 @@
               0
             ],
             "0.18": [
-              -5,
+              -8,
               0,
               0
             ],
             "0.42": [
-              -18,
+              -22,
               0,
               0
             ],
             "0.62": [
-              7,
+              8,
               0,
               0
             ],
@@ -916,93 +804,6 @@
             "0.18": [
               0,
               0,
-              -1
-            ],
-            "0.42": [
-              0,
-              0,
-              2
-            ],
-            "0.62": [
-              0,
-              0,
-              -1
-            ],
-            "0.85": [
-              0,
-              0,
-              0
-            ]
-          }
-        },
-        "draw_arm": {
-          "rotation": {
-            "0": [
-              0,
-              0,
-              0
-            ],
-            "0.18": [
-              -8,
-              0,
-              0
-            ],
-            "0.42": [
-              -22,
-              0,
-              0
-            ],
-            "0.62": [
-              8,
-              0,
-              0
-            ],
-            "0.85": [
-              0,
-              0,
-              0
-            ]
-          }
-        },
-        "hook_arm": {
-          "rotation": {
-            "0": [
-              0,
-              0,
-              0
-            ],
-            "0.18": [
-              0,
-              0,
-              -8
-            ],
-            "0.42": [
-              0,
-              0,
-              -22
-            ],
-            "0.62": [
-              0,
-              0,
-              6
-            ],
-            "0.85": [
-              0,
-              0,
-              0
-            ]
-          }
-        },
-        "bow_frame": {
-          "rotation": {
-            "0": [
-              0,
-              0,
-              0
-            ],
-            "0.18": [
-              0,
-              0,
               -2
             ],
             "0.42": [
@@ -1022,7 +823,7 @@
             ]
           }
         },
-        "beak_mask": {
+        "helm": {
           "rotation": {
             "0": [
               0,
@@ -1050,6 +851,35 @@
               0
             ]
           }
+        },
+        "arm_bow": {
+          "rotation": {
+            "0": [
+              0,
+              0,
+              0
+            ],
+            "0.18": [
+              0,
+              0,
+              -8
+            ],
+            "0.42": [
+              0,
+              0,
+              -22
+            ],
+            "0.62": [
+              0,
+              0,
+              6
+            ],
+            "0.85": [
+              0,
+              0,
+              0
+            ]
+          }
         }
       }
     },
@@ -1066,35 +896,13 @@
             ],
             "0.08": [
               0,
-              -7,
-              0
+              -8,
+              6
             ],
             "0.22": [
               8,
               0,
-              0
-            ],
-            "0.5": [
-              0,
-              0,
-              0
-            ]
-          },
-          "position": {
-            "0": [
-              0,
-              0,
-              0
-            ],
-            "0.12": [
-              0,
-              -0.2,
-              0
-            ],
-            "0.28": [
-              0,
-              0.08,
-              0
+              -4
             ],
             "0.5": [
               0,
@@ -1135,12 +943,12 @@
               0
             ],
             "0.08": [
-              -7,
+              6,
               0,
-              5
+              8
             ],
             "0.22": [
-              4,
+              -4,
               0,
               -3
             ],
@@ -1175,55 +983,7 @@
             ]
           }
         },
-        "spine_lattice": {
-          "rotation": {
-            "0": [
-              0,
-              0,
-              0
-            ],
-            "0.08": [
-              0,
-              -8,
-              6
-            ],
-            "0.22": [
-              8,
-              0,
-              -4
-            ],
-            "0.5": [
-              0,
-              0,
-              0
-            ]
-          }
-        },
-        "beak_mask": {
-          "rotation": {
-            "0": [
-              0,
-              0,
-              0
-            ],
-            "0.08": [
-              8,
-              0,
-              0
-            ],
-            "0.22": [
-              -4,
-              0,
-              0
-            ],
-            "0.5": [
-              0,
-              0,
-              0
-            ]
-          }
-        },
-        "shoulder_quill": {
+        "shoulder_right": {
           "rotation": {
             "0": [
               0,
@@ -1239,30 +999,6 @@
               0,
               0,
               4
-            ],
-            "0.5": [
-              0,
-              0,
-              0
-            ]
-          }
-        },
-        "hook_arm": {
-          "rotation": {
-            "0": [
-              0,
-              0,
-              0
-            ],
-            "0.08": [
-              6,
-              0,
-              8
-            ],
-            "0.22": [
-              -4,
-              0,
-              -3
             ],
             "0.5": [
               0,
@@ -12982,7 +12718,20 @@
     "animation.gravebound.dread_cavalier.champion_aura": {
       "loop": true,
       "animation_length": 1.2,
-      "bones": {},
+      "bones": {
+        "root": {
+          "position": [
+            0,
+            "math.sin(query.anim_time * 2) * 0.03",
+            0
+          ],
+          "rotation": [
+            0,
+            "math.sin(query.anim_time * 1.2) * 1.5",
+            0
+          ]
+        }
+      },
       "particle_effects": {
         "0.0": {
           "effect": "dread_cavalier_champion_mote",
@@ -13001,7 +12750,20 @@
     "animation.gravebound.dread_cavalier.legendary_aura": {
       "loop": true,
       "animation_length": 1.2,
-      "bones": {},
+      "bones": {
+        "root": {
+          "position": [
+            0,
+            "math.sin(query.anim_time * 2) * 0.03",
+            0
+          ],
+          "rotation": [
+            0,
+            "math.sin(query.anim_time * 1.2) * 1.5",
+            0
+          ]
+        }
+      },
       "particle_effects": {
         "0.0": {
           "effect": "dread_cavalier_legendary_wake",
@@ -13020,7 +12782,20 @@
     "animation.gravebound.grave_lancer.champion_spark": {
       "loop": true,
       "animation_length": 0.96,
-      "bones": {},
+      "bones": {
+        "root": {
+          "position": [
+            0,
+            "math.sin(query.anim_time * 2) * 0.03",
+            0
+          ],
+          "rotation": [
+            0,
+            "math.sin(query.anim_time * 1.2) * 1.5",
+            0
+          ]
+        }
+      },
       "particle_effects": {
         "0.0": {
           "effect": "grave_lancer_champion_spark",
@@ -13039,7 +12814,20 @@
     "animation.gravebound.grave_lancer.legendary_wake": {
       "loop": true,
       "animation_length": 0.8,
-      "bones": {},
+      "bones": {
+        "root": {
+          "position": [
+            0,
+            "math.sin(query.anim_time * 2) * 0.03",
+            0
+          ],
+          "rotation": [
+            0,
+            "math.sin(query.anim_time * 1.2) * 1.5",
+            0
+          ]
+        }
+      },
       "particle_effects": {
         "0.0": {
           "effect": "grave_lancer_legendary_wake",
@@ -15323,6 +15111,20 @@
           "effect": "grave_arcanist_champion_mote",
           "locator": "grave_arcanist_core"
         }
+      },
+      "bones": {
+        "root": {
+          "position": [
+            0,
+            "math.sin(query.anim_time * 2) * 0.03",
+            0
+          ],
+          "rotation": [
+            0,
+            "math.sin(query.anim_time * 1.2) * 1.5",
+            0
+          ]
+        }
       }
     },
     "animation.gravebound.grave_arcanist.legendary_sigil": {
@@ -15345,6 +15147,20 @@
           "effect": "grave_arcanist_legendary_sigil",
           "locator": "grave_arcanist_sigil"
         }
+      },
+      "bones": {
+        "root": {
+          "position": [
+            0,
+            "math.sin(query.anim_time * 2) * 0.03",
+            0
+          ],
+          "rotation": [
+            0,
+            "math.sin(query.anim_time * 1.2) * 1.5",
+            0
+          ]
+        }
       }
     },
     "animation.gravebound.soulweaver.champion_mote": {
@@ -15362,6 +15178,20 @@
         "1.0": {
           "effect": "soulweaver_champion_mote",
           "locator": "soulweaver_core"
+        }
+      },
+      "bones": {
+        "root": {
+          "position": [
+            0,
+            "math.sin(query.anim_time * 2) * 0.03",
+            0
+          ],
+          "rotation": [
+            0,
+            "math.sin(query.anim_time * 1.2) * 1.5",
+            0
+          ]
         }
       }
     },
@@ -15385,6 +15215,20 @@
           "effect": "soulweaver_legendary_halo",
           "locator": "soulweaver_halo"
         }
+      },
+      "bones": {
+        "root": {
+          "position": [
+            0,
+            "math.sin(query.anim_time * 2) * 0.03",
+            0
+          ],
+          "rotation": [
+            0,
+            "math.sin(query.anim_time * 1.2) * 1.5",
+            0
+          ]
+        }
       }
     },
     "animation.gravebound.soul_reaver.champion_reaping": {
@@ -15402,6 +15246,20 @@
         "1.12": {
           "effect": "soul_reaver_champion_mote",
           "locator": "soul_reaver_reliquary"
+        }
+      },
+      "bones": {
+        "root": {
+          "position": [
+            0,
+            "math.sin(query.anim_time * 2) * 0.03",
+            0
+          ],
+          "rotation": [
+            0,
+            "math.sin(query.anim_time * 1.2) * 1.5",
+            0
+          ]
         }
       }
     },
@@ -15425,6 +15283,20 @@
           "effect": "soul_reaver_legendary_flame",
           "locator": "soul_reaver_scythe"
         }
+      },
+      "bones": {
+        "root": {
+          "position": [
+            0,
+            "math.sin(query.anim_time * 2) * 0.03",
+            0
+          ],
+          "rotation": [
+            0,
+            "math.sin(query.anim_time * 1.2) * 1.5",
+            0
+          ]
+        }
       }
     },
     "animation.gravebound.crypt_chariot.champion_siege_charge": {
@@ -15438,6 +15310,20 @@
         "0.82": {
           "effect": "crypt_chariot_champion_sigil",
           "locator": "crypt_chariot_muzzle"
+        }
+      },
+      "bones": {
+        "root": {
+          "position": [
+            0,
+            "math.sin(query.anim_time * 2) * 0.03",
+            0
+          ],
+          "rotation": [
+            0,
+            "math.sin(query.anim_time * 1.2) * 1.5",
+            0
+          ]
         }
       }
     },
@@ -15465,6 +15351,20 @@
           "effect": "crypt_chariot_legendary_wake",
           "locator": "crypt_chariot_sigil"
         }
+      },
+      "bones": {
+        "root": {
+          "position": [
+            0,
+            "math.sin(query.anim_time * 2) * 0.03",
+            0
+          ],
+          "rotation": [
+            0,
+            "math.sin(query.anim_time * 1.2) * 1.5",
+            0
+          ]
+        }
       }
     },
     "animation.gravebound.plague_hierophant.champion_miasma": {
@@ -15478,6 +15378,20 @@
         "0.78": {
           "effect": "plague_hierophant_champion_mote",
           "locator": "plague_hierophant_staff"
+        }
+      },
+      "bones": {
+        "root": {
+          "position": [
+            0,
+            "math.sin(query.anim_time * 2) * 0.03",
+            0
+          ],
+          "rotation": [
+            0,
+            "math.sin(query.anim_time * 1.2) * 1.5",
+            0
+          ]
         }
       }
     },
@@ -15501,6 +15415,20 @@
           "effect": "plague_hierophant_legendary_miasma",
           "locator": "plague_hierophant_halo"
         }
+      },
+      "bones": {
+        "root": {
+          "position": [
+            0,
+            "math.sin(query.anim_time * 2) * 0.03",
+            0
+          ],
+          "rotation": [
+            0,
+            "math.sin(query.anim_time * 1.2) * 1.5",
+            0
+          ]
+        }
       }
     },
     "animation.gravebound.archlich.champion_mote": {
@@ -15518,6 +15446,20 @@
         "1.05": {
           "effect": "archlich_champion_mote",
           "locator": "archlich_orb"
+        }
+      },
+      "bones": {
+        "root": {
+          "position": [
+            0,
+            "math.sin(query.anim_time * 2) * 0.03",
+            0
+          ],
+          "rotation": [
+            0,
+            "math.sin(query.anim_time * 1.2) * 1.5",
+            0
+          ]
         }
       }
     },
@@ -15541,6 +15483,20 @@
           "effect": "archlich_legendary_sigil",
           "locator": "archlich_halo"
         }
+      },
+      "bones": {
+        "root": {
+          "position": [
+            0,
+            "math.sin(query.anim_time * 2) * 0.03",
+            0
+          ],
+          "rotation": [
+            0,
+            "math.sin(query.anim_time * 1.2) * 1.5",
+            0
+          ]
+        }
       }
     },
     "animation.gravebound.eclipse_abomination.champion_soul": {
@@ -15558,6 +15514,20 @@
         "1.12": {
           "effect": "eclipse_champion_soul",
           "locator": "eclipse_core"
+        }
+      },
+      "bones": {
+        "root": {
+          "position": [
+            0,
+            "math.sin(query.anim_time * 2) * 0.03",
+            0
+          ],
+          "rotation": [
+            0,
+            "math.sin(query.anim_time * 1.2) * 1.5",
+            0
+          ]
         }
       }
     },
@@ -15581,12 +15551,39 @@
           "effect": "eclipse_legendary_rift",
           "locator": "eclipse_core"
         }
+      },
+      "bones": {
+        "root": {
+          "position": [
+            0,
+            "math.sin(query.anim_time * 2) * 0.03",
+            0
+          ],
+          "rotation": [
+            0,
+            "math.sin(query.anim_time * 1.2) * 1.5",
+            0
+          ]
+        }
       }
     },
     "animation.gravebound.grave_seraph.champion_aura": {
       "loop": true,
       "animation_length": 0.96,
-      "bones": {},
+      "bones": {
+        "root": {
+          "position": [
+            0,
+            "math.sin(query.anim_time * 2) * 0.03",
+            0
+          ],
+          "rotation": [
+            0,
+            "math.sin(query.anim_time * 1.2) * 1.5",
+            0
+          ]
+        }
+      },
       "particle_effects": {
         "0.0": {
           "effect": "grave_seraph_champion_mote",
@@ -15605,7 +15602,20 @@
     "animation.gravebound.grave_seraph.legendary_celestial": {
       "loop": true,
       "animation_length": 0.8,
-      "bones": {},
+      "bones": {
+        "root": {
+          "position": [
+            0,
+            "math.sin(query.anim_time * 2) * 0.03",
+            0
+          ],
+          "rotation": [
+            0,
+            "math.sin(query.anim_time * 1.2) * 1.5",
+            0
+          ]
+        }
+      },
       "particle_effects": {
         "0.0": {
           "effect": "grave_seraph_legendary_halo",
@@ -15628,7 +15638,20 @@
     "animation.gravebound.crypt_king.champion_aura": {
       "loop": true,
       "animation_length": 1,
-      "bones": {},
+      "bones": {
+        "root": {
+          "position": [
+            0,
+            "math.sin(query.anim_time * 2) * 0.03",
+            0
+          ],
+          "rotation": [
+            0,
+            "math.sin(query.anim_time * 1.2) * 1.5",
+            0
+          ]
+        }
+      },
       "particle_effects": {
         "0.0": {
           "effect": "crypt_king_champion_soul",
@@ -15647,7 +15670,20 @@
     "animation.gravebound.crypt_king.legendary_crown": {
       "loop": true,
       "animation_length": 1.2,
-      "bones": {},
+      "bones": {
+        "root": {
+          "position": [
+            0,
+            "math.sin(query.anim_time * 2) * 0.03",
+            0
+          ],
+          "rotation": [
+            0,
+            "math.sin(query.anim_time * 1.2) * 1.5",
+            0
+          ]
+        }
+      },
       "particle_effects": {
         "0.0": {
           "effect": "crypt_king_legendary_crown",
@@ -15670,7 +15706,20 @@
     "animation.gravebound.abyssal_colossus.champion_depth": {
       "loop": true,
       "animation_length": 1.05,
-      "bones": {},
+      "bones": {
+        "root": {
+          "position": [
+            0,
+            "math.sin(query.anim_time * 2) * 0.03",
+            0
+          ],
+          "rotation": [
+            0,
+            "math.sin(query.anim_time * 1.2) * 1.5",
+            0
+          ]
+        }
+      },
       "particle_effects": {
         "0.0": {
           "effect": "abyssal_colossus_champion_mote",
@@ -15689,7 +15738,20 @@
     "animation.gravebound.abyssal_colossus.legendary_tide": {
       "loop": true,
       "animation_length": 1.2,
-      "bones": {},
+      "bones": {
+        "root": {
+          "position": [
+            0,
+            "math.sin(query.anim_time * 2) * 0.03",
+            0
+          ],
+          "rotation": [
+            0,
+            "math.sin(query.anim_time * 1.2) * 1.5",
+            0
+          ]
+        }
+      },
       "particle_effects": {
         "0.0": {
           "effect": "abyssal_colossus_legendary_abyss",
@@ -15712,7 +15774,20 @@
     "animation.gravebound.soul_colossus.champion_sigil": {
       "loop": true,
       "animation_length": 1.4,
-      "bones": {},
+      "bones": {
+        "root": {
+          "position": [
+            0,
+            "math.sin(query.anim_time * 2) * 0.03",
+            0
+          ],
+          "rotation": [
+            0,
+            "math.sin(query.anim_time * 1.2) * 1.5",
+            0
+          ]
+        }
+      },
       "particle_effects": {
         "0.0": {
           "effect": "soul_colossus_champion_sigil",
@@ -15731,7 +15806,20 @@
     "animation.gravebound.soul_colossus.legendary_gravity": {
       "loop": true,
       "animation_length": 1.2,
-      "bones": {},
+      "bones": {
+        "root": {
+          "position": [
+            0,
+            "math.sin(query.anim_time * 2) * 0.03",
+            0
+          ],
+          "rotation": [
+            0,
+            "math.sin(query.anim_time * 1.2) * 1.5",
+            0
+          ]
+        }
+      },
       "particle_effects": {
         "0.0": {
           "effect": "soul_colossus_legendary_gravity",
@@ -15754,7 +15842,20 @@
     "animation.gravebound.hollow_king.champion_void": {
       "loop": true,
       "animation_length": 1,
-      "bones": {},
+      "bones": {
+        "root": {
+          "position": [
+            0,
+            "math.sin(query.anim_time * 2) * 0.03",
+            0
+          ],
+          "rotation": [
+            0,
+            "math.sin(query.anim_time * 1.2) * 1.5",
+            0
+          ]
+        }
+      },
       "particle_effects": {
         "0.0": {
           "effect": "hollow_king_champion_void",
@@ -15777,7 +15878,20 @@
     "animation.gravebound.hollow_king.legendary_rift": {
       "loop": true,
       "animation_length": 1.2,
-      "bones": {},
+      "bones": {
+        "root": {
+          "position": [
+            0,
+            "math.sin(query.anim_time * 2) * 0.03",
+            0
+          ],
+          "rotation": [
+            0,
+            "math.sin(query.anim_time * 1.2) * 1.5",
+            0
+          ]
+        }
+      },
       "particle_effects": {
         "0.0": {
           "effect": "hollow_king_legendary_rift",
@@ -15794,6 +15908,82 @@
         "0.9": {
           "effect": "hollow_king_legendary_rift",
           "locator": "hollow_king_rift_right"
+        }
+      }
+    },
+    "animation.gravebound.death_knight.champion_aura": {
+      "loop": true,
+      "animation_length": 1.2,
+      "bones": {
+        "root": {
+          "position": [
+            0,
+            0,
+            0
+          ],
+          "rotation": [
+            0,
+            0,
+            0
+          ]
+        }
+      },
+      "particle_effects": {
+        "0.0": {
+          "effect": "death_knight_champion_mote",
+          "locator": "death_knight_crown"
+        },
+        "0.4": {
+          "effect": "death_knight_champion_mote",
+          "locator": "death_knight_crown"
+        },
+        "0.8": {
+          "effect": "death_knight_champion_mote",
+          "locator": "death_knight_crown"
+        }
+      }
+    },
+    "animation.gravebound.death_knight.legendary_aura": {
+      "loop": true,
+      "animation_length": 1.2,
+      "bones": {
+        "root": {
+          "position": [
+            0,
+            0,
+            0
+          ],
+          "rotation": [
+            0,
+            0,
+            0
+          ]
+        }
+      },
+      "particle_effects": {
+        "0.0": {
+          "effect": "death_knight_legendary_flame",
+          "locator": "death_knight_scythe"
+        },
+        "0.2": {
+          "effect": "death_knight_legendary_flame",
+          "locator": "death_knight_scythe"
+        },
+        "0.4": {
+          "effect": "death_knight_legendary_flame",
+          "locator": "death_knight_scythe"
+        },
+        "0.6": {
+          "effect": "death_knight_legendary_flame",
+          "locator": "death_knight_scythe"
+        },
+        "0.8": {
+          "effect": "death_knight_legendary_flame",
+          "locator": "death_knight_scythe"
+        },
+        "1.0": {
+          "effect": "death_knight_legendary_flame",
+          "locator": "death_knight_scythe"
         }
       }
     }

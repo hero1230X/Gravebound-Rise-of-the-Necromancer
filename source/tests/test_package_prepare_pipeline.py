@@ -35,12 +35,12 @@ def make_source_tree(root: Path, version: list[int], banner_version: str) -> Non
 
 
 def test_package_builder_skips_repreparing_a_current_release(tmp_path, monkeypatch):
-    make_source_tree(tmp_path, [2, 42, 29], "2.42.29")
+    make_source_tree(tmp_path, [2, 42, 31], "2.42.31")
     called = []
     monkeypatch.setattr(
         package_mcaddon,
         "PREPARERS",
-        tuple(lambda root, index=index: called.append(index) for index in range(10)),
+        tuple(lambda root, index=index: called.append(index) for index in range(12)),
     )
     assert package_mcaddon.source_is_prepared(tmp_path)
     assert package_mcaddon.prepare_source(tmp_path) is False
@@ -54,7 +54,7 @@ def test_package_builder_keeps_legacy_prepare_chain_for_older_source(tmp_path, m
         "apply_v217_fixes", "apply_v218_fixes", "apply_v221_fixes",
         "apply_v223_fixes", "apply_v224_fixes", "apply_v225_fixes",
         "apply_v226_fixes", "apply_v227_fixes", "apply_v228_fixes",
-        "apply_v229_fixes",
+        "apply_v229_fixes", "apply_v230_fixes", "apply_v231_fixes",
     ]
     monkeypatch.setattr(
         package_mcaddon,
@@ -63,3 +63,27 @@ def test_package_builder_keeps_legacy_prepare_chain_for_older_source(tmp_path, m
     )
     assert package_mcaddon.prepare_source(tmp_path) is True
     assert called == expected
+
+
+def test_manifest_summary_reports_actual_bp_and_rp_versions():
+    bp = {"header": {"version": [2, 42, 31]}}
+    rp = {"header": {"version": [2, 42, 31]}}
+    assert package_mcaddon.manifest_summary(bp, rp) == (
+        "MANIFESTS: BP 2.42.31; RP 2.42.31; UUID dependency matched"
+    )
+
+
+def test_package_workflow_upload_path_matches_package_output():
+    workflow = (ROOT.parent / ".github" / "workflows" / "package-gravebound.yml").read_text(
+        encoding="utf-8"
+    )
+    marker = "- name: Upload installable add-on"
+    assert workflow.count(marker) == 1
+    upload_step = workflow.split(marker, 1)[1]
+    path_line = next(
+        line.strip() for line in upload_step.splitlines()
+        if line.strip().startswith("path:")
+    )
+    upload_path = path_line.split(":", 1)[1].strip()
+    expected_path = package_mcaddon.OUT.relative_to(ROOT.parent).as_posix()
+    assert upload_path == expected_path

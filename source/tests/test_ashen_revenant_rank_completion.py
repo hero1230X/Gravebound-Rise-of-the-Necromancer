@@ -28,7 +28,8 @@ def test_offline_exotic_discovery_is_queued_and_restored_to_owner():
     assert 'world.setDynamicProperty(property,JSON.stringify(pending.slice(-16)))' in queue
     assert 'function applyOfflineExoticDiscoveries(player,profile)' in queue
     assert 'profile.exoticDiscoveries.push(id)' in queue
-    assert 'if(added.length&&!saveProfile(player,profile))return 0;' in queue
+    assert 'if(added.length&&!saveProfile(player,profile)){' in queue
+    assert 'restoreProfileState(profile,profileBefore);' in queue
     assert 'world.setDynamicProperty(property,undefined)' in queue
     record = main.split("function recordExoticEncounterDiscovery", 1)[1].split("function resolveDamageSourceEntity", 1)[0]
     assert 'resolveDamageSourceEntity(killer)' in record

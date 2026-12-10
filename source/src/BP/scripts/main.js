@@ -22,12 +22,12 @@ const TRAITS = {
 };
 const QUALITY = {raw:["Faint",1],beast:["Common",2],warrior:["Common",2],arcane:["Uncommon",3],void:["Rare",4],ancient:["Epic",4],sovereign:["Legendary",5],refined:["Refined",4]};
 const SUMMONS = [
- {id:"skeletal_thrall",name:"Skeletal Thrall",mana:32,rank:0,ritual:1,souls:{warrior:2,raw:1},desc:"Fast, dependable frontline infantry."},
+ {id:"skeletal_thrall",name:"Gravebound Warden",mana:32,rank:0,ritual:1,souls:{warrior:2,raw:1},desc:"Fast, dependable frontline infantry."},
  {id:"bone_archer",name:"Bone Archer",mana:42,rank:1,ritual:1,souls:{warrior:1,arcane:2},desc:"Long-range skeletal marksman."},
  {id:"grave_knight",name:"Grave Knight",mana:78,rank:2,ritual:2,souls:{warrior:5,ancient:1},desc:"Armoured shock unit with a heavy cleaver."},
  {id:"wraith",name:"Wraith",mana:74,rank:2,ritual:2,souls:{arcane:4,void:2},desc:"Aerial spectral skirmisher."},
- {id:"crypt_guardian",name:"Crypt Guardian",mana:118,rank:3,ritual:3,souls:{warrior:7,ancient:4},desc:"Armoured quadruped guardian; excels at holding ground."},
- {id:"crypt_stalker",name:"Crypt Stalker",mana:96,rank:2,ritual:2,souls:{beast:5,warrior:3,void:2},desc:"Grimemore pursuit predator. Uses Grave Pounce to surge into prey, rend the target with venom and keep pressure on fleeing enemies."},
+ {id:"crypt_guardian",name:"Tombbound Colossus",mana:118,rank:3,ritual:3,souls:{warrior:7,ancient:4},desc:"Armoured quadruped guardian; excels at holding ground."},
+ {id:"crypt_stalker",name:"Ossuary Hunter",mana:96,rank:2,ritual:2,souls:{beast:5,warrior:3,void:2},desc:"Grimemore pursuit predator. Uses Grave Pounce to surge into prey, rend the target with venom and keep pressure on fleeing enemies."},
  {id:"death_knight",name:"Death Knight",mana:145,rank:3,ritual:3,souls:{warrior:10,ancient:5,void:2},desc:"Executioner with a signature reaping strike."},
  {id:"soul_colossus",name:"Soul Colossus",mana:225,rank:4,ritual:4,souls:{ancient:10,void:7,sovereign:3},desc:"Four-armed siege monolith with a ground-shattering pulse."},
  {id:"dread_cavalier",name:"Dread Cavalier",mana:110,rank:2,ritual:2,souls:{warrior:5,beast:4,ancient:2},desc:"Armoured shock cavalry. A barded warhorse and revenant rider break the enemy line with a crushing lance charge."},
@@ -172,12 +172,35 @@ const EXOTIC_ENCOUNTER_RULES = {
 };
 
 function freshProfile(){ return {version:7,unitChronicle:[],unitEvolutionChronicle:[],fallenCount:0,xp:0,rank:0,mana:100,maxMana:100,schoolPoints:0,schools:{bonecraft:0,wraithcraft:0,bloodcraft:0,soulweaving:0},souls:{raw:3,beast:0,warrior:0,arcane:0,ancient:0,sovereign:0,void:0,refined:0},soulRecords:[{kind:"raw",quality:"Faint",potential:1,trait:"Faint Echo",stamp:Date.now()},{kind:"raw",quality:"Faint",potential:1,trait:"Unshaped Memory",stamp:Date.now()}],units:[],squads:[[],[],[],[]],generals:[null,null,null,null],squadFormations:["wedge","wedge","wedge","wedge"],squadDoctrines:["balanced","balanced","balanced","balanced"],squadManeuvers:["adaptive","adaptive","adaptive","adaptive"],squadRecovery:[null,null,null,null],squadIntel:[null,null,null,null],ritualTier:1,lichdom:false,structureCount:0,craftedCores:0,epithet:"gravebound",profileCreatedAt:Date.now(),mutationChronicle:[],mutationLegacy:[],guide:{introSeen:false,read:[]},graveworks:[],graveworkTrialsCleared:0,cryptDiscoveries:[],exoticDiscoveries:[],cryptsSealed:0,hunting:{active:false,squadIndex:0,prey:["minecraft:pig","minecraft:cow","minecraft:sheep","minecraft:chicken","minecraft:goat"],dimension:"",origin:null},huntingLoot:[]}; }
+const PROFILE_LOAD_FAILURES=new Set();
+const PROFILE_LOAD_WARNED=new Set();
+function quarantineProfile(player,error){
+  const id=String(player?.id||"unknown");
+  PROFILE_LOAD_FAILURES.add(id);
+  if(!PROFILE_LOAD_WARNED.has(id)){
+    PROFILE_LOAD_WARNED.add(id);
+    console.warn("[Gravebound] profile quarantined for "+id+": "+error);
+    say(player,"Your saved Soul Ledger could not be read safely. It has been preserved and will not be overwritten. Ask the world owner to repair or explicitly reset this profile.");
+  }
+  return freshProfile();
+}
 function getProfile(player){
-  let p; try { const s=player.getDynamicProperty(PROFILE_KEY); if(typeof s==="string") p=JSON.parse(s); } catch {}
-  if(!p) p=freshProfile();
+  const id=String(player?.id||"unknown");let p,raw;
+  try{raw=player.getDynamicProperty(PROFILE_KEY);}catch(e){return quarantineProfile(player,e);}
+  if(raw===undefined){p=freshProfile();}
+  else if(typeof raw==="string"){
+    try{
+      p=JSON.parse(raw);
+      if(!p||typeof p!=="object"||Array.isArray(p))throw new Error("profile root must be a JSON object");
+    }catch(e){return quarantineProfile(player,e);}
+  }else return quarantineProfile(player,"profile dynamic property is not a string");
+  PROFILE_LOAD_FAILURES.delete(id);PROFILE_LOAD_WARNED.delete(id);
   const base=freshProfile();
   p={...base,...p,souls:{...base.souls,...(p.souls||{})},schools:{...base.schools,...(p.schools||{})}};
-  if(!Array.isArray(p.soulRecords))p.soulRecords=[]; if(!Array.isArray(p.units))p.units=[]; if(!Array.isArray(p.unitChronicle))p.unitChronicle=[]; if(!Array.isArray(p.unitEvolutionChronicle))p.unitEvolutionChronicle=[]; if(!Array.isArray(p.mutationChronicle))p.mutationChronicle=[]; if(!Array.isArray(p.mutationLegacy))p.mutationLegacy=Array.from(new Set(p.mutationChronicle.map(x=>x.id).filter(Boolean)));
+  for(const kind of SOUL_KEYS){const count=Number(p.souls[kind]);p.souls[kind]=Number.isFinite(count)?Math.max(0,Math.min(Number.MAX_SAFE_INTEGER,Math.floor(count))):0;}
+  for(const school of Object.keys(base.schools)){const level=Number(p.schools[school]);p.schools[school]=Number.isFinite(level)?Math.max(0,Math.min(5,Math.floor(level))):0;}
+  const schoolPoints=Number(p.schoolPoints);p.schoolPoints=Number.isFinite(schoolPoints)?Math.max(0,Math.min(6,Math.floor(schoolPoints))):0;
+  if(!Array.isArray(p.soulRecords))p.soulRecords=[];p.soulRecords=p.soulRecords.filter(x=>x&&typeof x==="object"&&SOUL_KEYS.includes(String(x.kind))).slice(-120); if(!Array.isArray(p.units))p.units=[]; if(!Array.isArray(p.unitChronicle))p.unitChronicle=[]; if(!Array.isArray(p.unitEvolutionChronicle))p.unitEvolutionChronicle=[]; if(!Array.isArray(p.mutationChronicle))p.mutationChronicle=[]; if(!Array.isArray(p.mutationLegacy))p.mutationLegacy=Array.from(new Set(p.mutationChronicle.map(x=>x.id).filter(Boolean)));
   p.unitChronicle=p.unitChronicle.filter(x=>x&&typeof x==="object"&&typeof x.key==="string").slice(-30);p.unitEvolutionChronicle=p.unitEvolutionChronicle.filter(x=>x&&typeof x==="object"&&typeof x.key==="string").slice(-40);p.fallenCount=Math.max(p.unitChronicle.length,Math.max(0,Number(p.fallenCount)||0));
   p.version=7;if(!Array.isArray(p.graveworks))p.graveworks=[];p.graveworks=p.graveworks.slice(-12);p.graveworkTrialsCleared=Math.max(0,Number(p.graveworkTrialsCleared)||0);
   if(!Array.isArray(p.cryptDiscoveries))p.cryptDiscoveries=[];p.cryptDiscoveries=p.cryptDiscoveries.slice(-80);if(!Array.isArray(p.exoticDiscoveries))p.exoticDiscoveries=[];p.exoticDiscoveries=Array.from(new Set(p.exoticDiscoveries.filter(x=>EXOTIC_SUMMONS.has(String(x)))));
@@ -214,10 +237,40 @@ function getProfile(player){
   if(!Array.isArray(p.huntingLoot))p.huntingLoot=[];p.huntingLoot=p.huntingLoot.filter(x=>x&&typeof x.typeId==="string"&&x.typeId.startsWith("minecraft:")&&Number(x.count)>0).slice(0,80).map(x=>({typeId:x.typeId.slice(0,96),count:Math.max(1,Math.min(9999,Math.floor(Number(x.count)||1)))}));
   if(typeof p.epithet!=="string")p.epithet="gravebound"; if(!Number.isFinite(Number(p.profileCreatedAt)))p.profileCreatedAt=Date.now();
   p.ritualTier=Math.max(1,Math.min(4,Number(p.ritualTier)||1));
-  p.rank=Math.max(0,Math.min(6,Number(p.rank)||0)); p.xp=Math.max(0,Number(p.xp)||0);
+  p.rank=Math.max(0,Math.min(6,Math.floor(Number(p.rank)||0))); const xp=Number(p.xp);p.xp=Number.isFinite(xp)?Math.max(0,Math.min(Number.MAX_SAFE_INTEGER,Math.floor(xp))):0;
+  p.maxMana=RANKS[p.rank].mana+p.schools.soulweaving*22;const mana=Number(p.mana);p.mana=Number.isFinite(mana)?Math.max(0,Math.min(p.maxMana,Math.floor(mana))):0;
+  const structureCount=Number(p.structureCount);p.structureCount=Number.isFinite(structureCount)?Math.max(0,Math.min(Number.MAX_SAFE_INTEGER,Math.floor(structureCount))):0;
+  const craftedCores=Number(p.craftedCores);p.craftedCores=Number.isFinite(craftedCores)?Math.max(0,Math.min(Number.MAX_SAFE_INTEGER,Math.floor(craftedCores))):0;
   return p;
 }
-function saveProfile(player,p){ try { while(p.soulRecords.length>120)p.soulRecords.shift();if(!Array.isArray(p.unitChronicle))p.unitChronicle=[];p.unitChronicle=p.unitChronicle.slice(-30);if(!Array.isArray(p.unitEvolutionChronicle))p.unitEvolutionChronicle=[];p.unitEvolutionChronicle=p.unitEvolutionChronicle.slice(-40);player.setDynamicProperty(PROFILE_KEY,JSON.stringify(p));return true; } catch(e){console.warn(`[Gravebound] profile save error: ${e}`);return false;} }
+function saveProfile(player,p){
+  if(PROFILE_LOAD_FAILURES.has(String(player?.id||"unknown"))){
+    console.warn("[Gravebound] profile save blocked because the stored profile is quarantined.");
+    return false;
+  }
+  try{
+    while(p.soulRecords.length>120)p.soulRecords.shift();
+    if(!Array.isArray(p.unitChronicle))p.unitChronicle=[];
+    p.unitChronicle=p.unitChronicle.slice(-30);
+    if(!Array.isArray(p.unitEvolutionChronicle))p.unitEvolutionChronicle=[];
+    p.unitEvolutionChronicle=p.unitEvolutionChronicle.slice(-40);
+    const encoded=JSON.stringify(p);
+    player.setDynamicProperty(PROFILE_KEY,encoded);
+    if(player.getDynamicProperty(PROFILE_KEY)!==encoded)throw new Error("profile read-back did not match the committed value");
+    return true;
+  }catch(e){
+    // A setter may report an error after the underlying write. Read back before
+    // declaring failure so callers never refund a reward that actually committed.
+    try{if(player.getDynamicProperty(PROFILE_KEY)===JSON.stringify(p))return true;}catch{}
+    console.warn(`[Gravebound] profile save error: ${e}`);
+    return false;
+  }
+}
+function snapshotProfileState(profile){return JSON.parse(JSON.stringify(profile));}
+function restoreProfileState(profile,snapshot){
+  for(const key of Object.keys(profile))delete profile[key];
+  Object.assign(profile,snapshot);
+}
 function safeTag(s){return String(s).replace(/[^A-Za-z0-9_]/g,"_").slice(0,45);}
 function ownerTag(player){return OWNER_PREFIX+safeTag(player.id);}
 function unitTag(key){return "gb_unit_"+key;}
@@ -354,7 +407,7 @@ function grantUnitExperience(entity,category,amount){
 }
 function recordUnitCombatContribution(event){
   try{
-    const hurt=event.hurtEntity,attacker=event.damageSource?.damagingEntity,damage=Math.max(0,Number(event.damage)||0),now=world.getAbsoluteTime();
+    const hurt=event.hurtEntity,attacker=resolveDamageSourceEntity(event.damageSource?.damagingEntity,event.damageSource?.damagingProjectile),damage=Math.max(0,Number(event.damage)||0),now=world.getAbsoluteTime();
     if(isPermanentLegionEntity(attacker)&&hurt&&isHostileEntity(hurt)){
       attacker.setDynamicProperty("gravebound:unit_last_combat_at",now);
       attacker.setDynamicProperty("gravebound:unit_damage_dealt",Math.max(0,Number(attacker.getDynamicProperty("gravebound:unit_damage_dealt")||0))+damage);
@@ -394,10 +447,14 @@ function applyOfflineExoticDiscoveries(player,profile){
     const property=pendingExoticDiscoveryProperty(player.id),raw=world.getDynamicProperty(property);
     if(typeof raw!=="string")return 0;
     const pending=JSON.parse(raw);if(!Array.isArray(pending))return 0;
+    const profileBefore=snapshotProfileState(profile);
     if(!Array.isArray(profile.exoticDiscoveries))profile.exoticDiscoveries=[];
     const added=[];
     for(const id of pending)if(EXOTIC_SUMMONS.has(id)&&!profile.exoticDiscoveries.includes(id)){profile.exoticDiscoveries.push(id);added.push(id);}
-    if(added.length&&!saveProfile(player,profile))return 0;
+    if(added.length&&!saveProfile(player,profile)){
+      restoreProfileState(profile,profileBefore);
+      return 0;
+    }
     world.setDynamicProperty(property,undefined);
     for(const id of added){const rule=EXOTIC_ENCOUNTER_RULES[id];if(rule)say(player,rule.message+" Its form is now available in the Grimoire.");}
     return added.length;
@@ -408,25 +465,37 @@ function recordExoticEncounterDiscovery(dead,killer){
     if(!dead)return false;
     const id=String(dead.typeId||"").split(":").pop();const rule=EXOTIC_ENCOUNTER_RULES[id];if(!rule||!dead.hasTag(rule.roleTag))return false;
     const siteId=String(dead.getDynamicProperty("gravebound:crypt_site_id")||"");if(!siteId)return false;
-    const site=getCryptLedger().sites.find(x=>x.id===siteId);if(!site||site.style!==rule.siteStyle)return false;
+    const ledger=getCryptLedger();if(!ledger)return false;const site=ledger.sites.find(x=>x.id===siteId);if(!site||site.style!==rule.siteStyle)return false;
     const source=resolveDamageSourceEntity(killer);let ownerId="";
     if(source?.typeId==="minecraft:player")ownerId=String(source.id);
     else if(source?.hasTag?.("gb_owned"))ownerId=String(source.getDynamicProperty("gravebound:owner")||"");
     if(!ownerId)return false;
     const player=world.getAllPlayers().find(p=>String(p.id)===ownerId);
     if(!player)return queueOfflineExoticDiscovery(ownerId,id);
-    const profile=getProfile(player);if(!Array.isArray(profile.exoticDiscoveries))profile.exoticDiscoveries=[];
+    const profile=getProfile(player);let profileBefore;
+    try{profileBefore=snapshotProfileState(profile);}catch{return queueOfflineExoticDiscovery(ownerId,id);}
+    if(!Array.isArray(profile.exoticDiscoveries))profile.exoticDiscoveries=[];
     if(profile.exoticDiscoveries.includes(id))return false;
     profile.exoticDiscoveries.push(id);
-    if(!saveProfile(player,profile)){queueOfflineExoticDiscovery(ownerId,id);return false;}
+    if(!saveProfile(player,profile)){
+      restoreProfileState(profile,profileBefore);
+      queueOfflineExoticDiscovery(ownerId,id);
+      return false;
+    }
     say(player,rule.message+" Its form is now available in the Grimoire.");
     try{ringFX(dead.dimension,dead.location,5,28);burstFX(dead.dimension,dead.location,4);particle(dead.dimension,id==="void_revenant"?"void_rift":id==="soul_devourer"?"soul_burst":"necrotic_ash",{x:dead.location.x,y:dead.location.y+1,z:dead.location.z});particle(dead.dimension,"soul_arc",{x:dead.location.x,y:dead.location.y+1.4,z:dead.location.z});soundFX(dead.dimension,"ritual_bind",dead.location,0.9,id==="void_revenant"?0.72:0.58);}catch{}
     return true;
   }catch(e){console.warn("[Gravebound] exotic discovery: "+e);return false;}
 }
-function resolveDamageSourceEntity(source){
-  try{const projectile=source?.getComponent("minecraft:projectile");if(projectile?.owner)return projectile.owner;}catch{}
-  return source;
+function resolveDamageSourceEntity(source,projectile){
+  // Depending on the damage path, Bedrock may expose the shooter as
+  // damagingEntity, the projectile as damagingEntity, or only damagingProjectile.
+  for(const candidate of [source,projectile]){
+    try{const component=candidate?.getComponent("minecraft:projectile");if(component?.owner?.isValid)return component.owner;}catch{}
+  }
+  try{if(source?.isValid)return source;}catch{}
+  try{if(projectile?.isValid)return projectile;}catch{}
+  return null;
 }
 function buildNecromancerKillCredit(dead){
   if(!dead||dead.typeId==="minecraft:player"||dead.hasTag("gb_owned")||!isHostileEntity(dead))return null;
@@ -437,12 +506,19 @@ function buildNecromancerKillCredit(dead){
 function grantNecromancerKillProgress(player,credit){
   try{
     if(!player||!credit||!SOUL_KEYS.includes(credit.kind))return false;
-    const saved=addSoul(player,credit.kind,credit.amount,credit.source,credit.origin,credit.dimension);
-    if(!saved)return false;
+    // Read profile-dependent follow-up state before committing the reward.
+    // A post-commit lookup failure must never queue the same reward a second time.
     const profile=getProfile(player);
-    if((profile.schools.bloodcraft||0)>0)player.addEffect("regeneration",60,{amplifier:Math.min(2,profile.schools.bloodcraft-1),showParticles:false});
+    const bloodcraftLevel=Math.max(0,Math.min(3,Number(profile.schools.bloodcraft)||0));
+    // Freeze Siphon's multiplier at the time of the kill so offline retries
+    // receive the same effective amount instead of reevaluating a temporary buff.
+    const siphonActive=Number(player.getDynamicProperty("gravebound:siphon_until")||0)>Date.now();
+    const rewardAmount=Math.max(1,Math.floor(Number(credit.amount)||1))*(siphonActive?2:1);
+    const saved=addSoul(player,credit.kind,rewardAmount,credit.source,credit.origin,credit.dimension,null,true);
+    if(!saved){credit.amount=rewardAmount;return false;}
+    if(bloodcraftLevel>0){try{player.addEffect("regeneration",60,{amplifier:Math.min(2,bloodcraftLevel-1),showParticles:false});}catch(e){console.warn("[Gravebound] bloodcraft reward effect failed after commit: "+e);}}
     return true;
-  }catch(e){console.warn(`[Gravebound] necromancer kill progress: ${e}`);return false;}
+  }catch(e){console.warn("[Gravebound] necromancer kill progress: "+e);return false;}
 }
 function recordUnitKill(killer,dead){
   try{
@@ -476,7 +552,7 @@ function createUnitChronicleEntry(entity,record,damageSource){
     temperament:String(read("legendary_temperament","")),traits:Array.isArray(imprint.traits)?imprint.traits.slice(0,4).map(x=>String(x).slice(0,36)):[],
     learnedTraits:readUnitTraits(entity),
     evolutionStage:unitEvolutionStage(entity),evolutionPath:unitEvolutionPath(entity)?.id||"",evolutionHistory:readUnitEvolutionHistory(entity),
-    deathCause:String(damageSource?.cause||"unknown").slice(0,40),killerType:String(damageSource?.damagingEntity?.typeId||"unknown").slice(0,96)
+    deathCause:String(damageSource?.cause||"unknown").slice(0,40),killerType:String(damageSource?.damagingEntity?.typeId||damageSource?.damagingProjectile?.typeId||"unknown").slice(0,96)
   };
 }
 function appendUnitChronicle(profile,entry){
@@ -486,9 +562,68 @@ function appendUnitChronicle(profile,entry){
 }
 function say(player,text){try{player.sendMessage(`§5[Gravebound]§r ${text}`);}catch{}}
 function inv(player){return player.getComponent("minecraft:inventory")?.container;}
-function give(player,id,count=1){try{const c=inv(player);if(!c)return false;const rest=c.addItem(new ItemStack(id,count));if(rest)player.dimension.spawnItem(rest,player.location);return true;}catch(e){say(player,"Inventory operation failed.");return false;}}
+function give(player,id,count=1){
+ const requested=Math.max(1,Math.floor(Number(count)||1));let before=0;
+ try{before=countItem(player,id);}catch{}
+ try{
+  const c=inv(player);if(!c)return false;
+  const rest=c.addItem(new ItemStack(id,requested));
+  if(rest){
+   try{
+    const dropped=player.dimension.spawnItem(rest,player.location);
+    if(!dropped)throw new Error("overflow drop was not created");
+   }catch(e){
+    let delivered=0;try{delivered=Math.max(0,countItem(player,id)-before);}catch{}
+    if(delivered>0){say(player,"Only "+delivered+"/"+requested+" item(s) could be delivered; the undelivered remainder was not charged back.");console.warn("[Gravebound] partial item delivery for "+id+": "+e);return true;}
+    console.warn("[Gravebound] item delivery failed for "+id+": "+e);return false;
+   }
+  }
+  return true;
+ }catch(e){
+  let delivered=0;try{delivered=Math.max(0,countItem(player,id)-before);}catch{}
+  if(delivered>0){say(player,"Only "+delivered+"/"+requested+" item(s) could be delivered; no resource refund was issued for an item already placed in your inventory.");console.warn("[Gravebound] partial item delivery for "+id+": "+e);return true;}
+  say(player,"Inventory operation failed.");console.warn("[Gravebound] item delivery failed for "+id+": "+e);return false;
+ }
+}
 function countItem(player,id){const c=inv(player);if(!c)return 0;let n=0;for(let i=0;i<c.size;i++){const s=c.getItem(i);if(s?.typeId===id)n+=s.amount;}return n;}
-function takeItem(player,id,amount=1){const c=inv(player);if(!c||countItem(player,id)<amount)return false;let left=amount;for(let i=0;i<c.size&&left>0;i++){const s=c.getItem(i);if(s?.typeId!==id)continue;const take=Math.min(left,s.amount);c.setItem(i,take<s.amount?new ItemStack(id,s.amount-take):undefined);left-=take;}return left===0;}
+function takeItem(player,id,amount=1){
+ const requested=Math.floor(Number(amount));
+ if(!Number.isFinite(requested)||requested<=0||typeof id!=="string"||!id)return false;
+ let container;try{container=inv(player);}catch{return false;}
+ if(!container)return false;
+ const before=[];let available=0;
+ try{
+  for(let slot=0;slot<container.size;slot++){
+   const stack=container.getItem(slot);before.push(stack);
+   if(stack?.typeId===id)available+=stack.amount;
+  }
+ }catch(e){console.warn("[Gravebound] inventory preflight failed for "+id+": "+e);return false;}
+ if(available<requested)return false;
+ let left=requested;
+ try{
+  for(let slot=0;slot<before.length&&left>0;slot++){
+   const stack=before[slot];if(stack?.typeId!==id)continue;
+   const take=Math.min(left,stack.amount);
+   if(take<stack.amount){const remainder=stack.clone();remainder.amount=stack.amount-take;container.setItem(slot,remainder);}else container.setItem(slot,undefined);
+   left-=take;
+  }
+  if(left!==0)throw new Error("inventory removal did not consume the requested amount");
+  let after=0;for(let slot=0;slot<container.size;slot++){const stack=container.getItem(slot);if(stack?.typeId===id)after+=stack.amount;}
+  if(after!==available-requested)throw new Error("inventory removal read-back mismatch");
+  return true;
+ }catch(e){
+  let restored=true;
+  for(let slot=0;slot<before.length;slot++)try{container.setItem(slot,before[slot]);}catch{restored=false;}
+  try{
+   for(let slot=0;slot<before.length;slot++){
+    const actual=container.getItem(slot),expected=before[slot];
+    if((actual?.typeId||null)!==(expected?.typeId||null)||(actual?.amount||0)!==(expected?.amount||0))restored=false;
+   }
+  }catch{restored=false;}
+  console.warn("[Gravebound] inventory removal failed for "+id+"; rollback "+(restored?"verified":"could not be verified")+": "+e);
+  return false;
+ }
+}
 function distance(a,b){const x=a.x-b.x,y=a.y-b.y,z=a.z-b.z;return Math.sqrt(x*x+y*y+z*z);}
 function findNearbyBlock(player,typeId,radius=6){
   const base=player.location,dim=player.dimension;let best=null,bestDistance=Infinity;
@@ -510,8 +645,10 @@ function updateRank(player,p){
   const old=Math.max(0,Math.min(6,Number(p.rank)||0));
   const next=currentRank(p);const gained=Math.max(0,next-old);p.rank=next;
   p.maxMana=RANKS[p.rank].mana+(p.schools.soulweaving||0)*22;p.mana=Math.min(p.maxMana,p.mana);
-  if(gained>0){p.schoolPoints+=gained;say(player,`Rank advanced to §d${RANKS[p.rank].name}§r. You gained ${gained} School Point${gained===1?"":"s"}.`);}
-  return saveProfile(player,p);
+  if(gained>0)p.schoolPoints=Math.min(6,Math.max(0,Number(p.schoolPoints)||0)+gained);
+  const saved=saveProfile(player,p);
+  if(saved&&gained>0){try{say(player,`Rank advanced to §d${RANKS[p.rank].name}§r. You gained ${gained} School Point${gained===1?"":"s"}.`);}catch(e){console.warn(`[Gravebound] rank-up notification failed after commit: ${e}`);}}
+  return saved;
 }
 function qualityFor(kind){return QUALITY[kind]||QUALITY.raw;}
 function lineageFromWeights(weights,fallback="raw"){
@@ -597,15 +734,48 @@ function collectSoulRecords(p,costs){
 function canPay(p,mana,costs){if(p.mana<mana)return "Not enough mana.";for(const [k,v] of Object.entries(costs||{}))if((p.souls[k]||0)<v)return `Insufficient ${k} souls: ${p.souls[k]||0}/${v}.`;return null;}
 function transaction(p,mana,costs){const error=canPay(p,mana,costs);if(error)return {error};p.mana-=mana;const used=collectSoulRecords(p,costs);return {used,imprint:imprintFromRecords(used),mana,costs:{...costs}};}
 function refund(p,tx){p.mana+=tx.mana;for(const [k,v] of Object.entries(tx.costs))p.souls[k]=(p.souls[k]||0)+v;p.soulRecords.push(...tx.used);}
-function addSoul(player,kind,amount=1,source="unknown",origin=null,originDimension=null){
-  const p=getProfile(player);const active=Number(player.getDynamicProperty("gravebound:siphon_until")||0)>Date.now();if(active)amount*=2;
+function addSoul(player,kind,amount=1,source="unknown",origin=null,originDimension=null,offlineReceipt=null,skipSiphon=false){
+  const requestedAmount=Math.floor(Number(amount));
+  // Offline kill queues are capped at 100,000 per soul kind. Reject malformed
+  // or out-of-contract amounts before allocating journal entries or mutating a profile.
+  if(!SOUL_KEYS.includes(kind)||!Number.isSafeInteger(requestedAmount)||requestedAmount<1||requestedAmount>100000){
+    console.warn("[Gravebound] soul reward cancelled: invalid reward amount or soul kind.");
+    return false;
+  }
+  const p=getProfile(player);let profileBefore;
+  try{profileBefore=snapshotProfileState(p);}catch{console.warn("[Gravebound] soul reward cancelled: profile snapshot failed.");return false;}
+  const active=Number(player.getDynamicProperty("gravebound:siphon_until")||0)>Date.now();
+  const rewardCount=requestedAmount*(active&&!skipSiphon?2:1);
   const traits=TRAITS[kind]||TRAITS.raw;const q=qualityFor(kind);
-  for(let i=0;i<amount;i++){
-    p.souls[kind]=(p.souls[kind]||0)+1;const potential=Math.min(5,Math.max(1,q[1]+(Math.random()<0.2?1:0)));
+  // The persisted journal is capped at 120. For a batch of 120+ new souls,
+  // the final journal contains only this batch, so do not allocate discarded history.
+  const recordCount=Math.min(120,rewardCount);
+  if(rewardCount>=120)p.soulRecords=[];
+  p.souls[kind]=Math.min(Number.MAX_SAFE_INTEGER,(Number(p.souls[kind])||0)+rewardCount);
+  p.xp=Math.min(Number.MAX_SAFE_INTEGER,(Number(p.xp)||0)+rewardCount*(kind==="sovereign"?30:kind==="ancient"?16:kind==="void"?14:9));
+  for(let i=0;i<recordCount;i++){
+    const potential=Math.min(5,Math.max(1,q[1]+(Math.random()<0.2?1:0)));
     p.soulRecords.push({kind,quality:q[0],potential,trait:traits[Math.floor(Math.random()*traits.length)],source:String(source).slice(0,64),stamp:Date.now()});
   }
-  p.xp+=amount*(kind==="sovereign"?30:kind==="ancient"?16:kind==="void"?14:9);
-  const saved=updateRank(player,p);const effectDim=originDimension||player.dimension;const effectLoc=origin||player.location;particle(effectDim,"soul_mote",{x:effectLoc.x,y:effectLoc.y+0.7,z:effectLoc.z});particle(effectDim,"grave_rune",{x:effectLoc.x+0.35,y:effectLoc.y+0.8,z:effectLoc.z});particle(effectDim,"necrotic_ash",{x:effectLoc.x,y:effectLoc.y+0.35,z:effectLoc.z});say(player,`Captured ${amount} ${kind} soul${amount===1?"":"s"}.`);return saved;
+  while(p.soulRecords.length>120)p.soulRecords.shift();
+  if(offlineReceipt&&offlineReceipt.kind===kind&&Number.isSafeInteger(offlineReceipt.total)&&offlineReceipt.total>=0){
+    if(!p.offlineKillCreditAck||typeof p.offlineKillCreditAck!=="object"||Array.isArray(p.offlineKillCreditAck))p.offlineKillCreditAck={};
+    p.offlineKillCreditAck[kind]=Math.max(0,offlineReceipt.total);
+  }
+  const saved=updateRank(player,p);
+  if(!saved){
+    restoreProfileState(p,profileBefore);
+    console.warn("[Gravebound] soul reward was not committed; profile state rolled back for safe retry.");
+    return false;
+  }
+  try{
+    const effectDim=originDimension||player.dimension;const effectLoc=origin||player.location;
+    particle(effectDim,"soul_mote",{x:effectLoc.x,y:effectLoc.y+0.7,z:effectLoc.z});
+    particle(effectDim,"grave_rune",{x:effectLoc.x+0.35,y:effectLoc.y+0.8,z:effectLoc.z});
+    particle(effectDim,"necrotic_ash",{x:effectLoc.x,y:effectLoc.y+0.35,z:effectLoc.z});
+    say(player,`Captured ${rewardCount} ${kind} soul${rewardCount===1?"":"s"}.`);
+  }catch(e){console.warn(`[Gravebound] soul reward effects failed after commit: ${e}`);}
+  return true;
 }
 function classifySoul(entity){
   const id=entity.typeId||"";
@@ -712,7 +882,9 @@ function addOwnerData(e,player,key,kind,temporary,boss,imprint){
   if(!syncOwnedUnitFollowBehavior(e,player,"follow"))throw new Error("Could not bind the undead to its summoner for follow navigation.");
 }
 function spawnUnit(player,id,opts={}){
-  const p=getProfile(player);const def=[...SUMMONS,...UNIQUE,...BOSSES].find(x=>x.id===id);if(!def)return false;
+  const p=getProfile(player);let profileBefore;
+  try{profileBefore=snapshotProfileState(p);}catch{say(player,"The Soul Ledger could not be read safely. Summoning was cancelled.");return false;}
+  const def=[...SUMMONS,...UNIQUE,...BOSSES].find(x=>x.id===id);if(!def)return false;
   const temp=!!opts.temp,boss=!!opts.boss;
   if(EXOTIC_SUMMONS.has(id)&&!(p.exoticDiscoveries||[]).includes(id)){const encounter=id==="void_revenant"?"the Veilbound Reliquary Curator":id==="soul_devourer"?"the Ashen Soulkeeper at the Soulfall Site":"the Ashen Sepulchre warden";say(player,def.name+" knowledge is sealed. Defeat "+encounter+" with your own strength or your owned legion to learn its binding.");return false;}
   if(temp&&EXOTIC_SUMMONS.has(id)){say(player,"Exotic encounter undead cannot be called as temporary reinforcements.");return false;}
@@ -739,17 +911,26 @@ function spawnUnit(player,id,opts={}){
   try{
     const pos=findLegionSpawnPosition(player,id);
     if(!pos)throw new Error("No safe, unoccupied space nearby. Move into a clearer area and summon again.");
+    // Spell-driven temporary summons commit their cooldown after all spawn
+    // preflight checks but before the entity can enter the world.
+    if(opts.cooldownSpell&&!spellCooldownReady(player,opts.cooldownSpell,true))throw new Error("The spell cooldown could not be secured; the summon was cancelled.");
     e=player.dimension.spawnEntity(`gravebound:${id}`,pos);
     addOwnerData(e,player,key,id,temp,boss,tx.imprint);
     const roster={key,id,boss,temp,rank:0,created:Date.now(),mutations:tx.imprint?.mutations||[]};if(!temp&&!boss)ensureUnitIdentity(e,p,roster);p.units.push(roster);
     if(!p.squads[0].includes(key))p.squads[0].push(key);
     applyImprint(e,tx.imprint,p);
     const awakened=recordSoulMutations(p,e,tx.imprint?.mutations,{});playMutationAwakening(e,awakened);
-    saveProfile(player,p);
+    if(!saveProfile(player,p))throw new Error("The Soul Ledger could not save the binding.");
     ringFX(player.dimension,pos,opts.ritual?3.0:1.8,opts.ritual?18:12);burstFX(player.dimension,pos,opts.ritual?3:2);soundFX(player.dimension,opts.ritual?"ritual_bind":"spell_impact",pos,opts.ritual?1:0.7,opts.ritual?0.72:1.0);
     say(player,`${def.name} bound. ${temp?`Temporary reinforcement: ${temps+1}/4.`:boss?"Ritual boss bound.":`Legion strength: ${regular+1}/20.`}`);
     return true;
-  }catch(err){try{e?.remove();}catch{}if(requiredCores)give(player,"gravebound:soul_core",requiredCores);if(requiredHearts)give(player,"gravebound:eclipse_heart",requiredHearts);refund(p,tx);saveProfile(player,p);say(player,`Summoning failed and its cost was refunded: ${String(err).slice(0,120)}`);return false;}
+  }catch(err){
+    try{e?.remove();}catch{}
+    if(requiredCores)give(player,"gravebound:soul_core",requiredCores);
+    if(requiredHearts)give(player,"gravebound:eclipse_heart",requiredHearts);
+    restoreProfileState(p,profileBefore);saveProfile(player,p);
+    say(player,`Summoning failed and its cost was refunded: ${String(err).slice(0,120)}`);return false;
+  }
 }
 function applyImprint(e,imprint,p){
   // Imprint effects use a long lease and are refreshed while the bound entity is loaded.
@@ -814,9 +995,23 @@ function refineSouls(player,amount=1){
   return true;
 }
 function forgeSoulCore(player){
-  const p=getProfile(player);const tx=transaction(p,60,{beast:4,warrior:4,arcane:2});if(tx.error){say(player,tx.error);return;}
-  if(!give(player,"gravebound:soul_core",1)){refund(p,tx);saveProfile(player,p);say(player,"The Soul Core could not be delivered; all costs were refunded.");return;}
-  p.craftedCores++;saveProfile(player,p);say(player,"Soul Core forged. This is a physical crafting catalyst; the Soul Ledger remains authoritative.");
+  const p=getProfile(player),tx=transaction(p,60,{beast:4,warrior:4,arcane:2});
+  if(tx.error){say(player,tx.error);return false;}
+  p.craftedCores=Math.max(0,Number(p.craftedCores)||0)+1;
+  // Commit the soul debit before creating the physical item. A failed ledger
+  // write must never mint a free Soul Core.
+  if(!saveProfile(player,p)){
+    p.craftedCores=Math.max(0,p.craftedCores-1);refund(p,tx);saveProfile(player,p);
+    say(player,"Soul Core forging was cancelled because the Soul Ledger could not save. All costs were restored.");
+    return false;
+  }
+  if(!give(player,"gravebound:soul_core",1)){
+    p.craftedCores=Math.max(0,p.craftedCores-1);refund(p,tx);saveProfile(player,p);
+    say(player,"The Soul Core could not be delivered; all costs were restored.");
+    return false;
+  }
+  say(player,"Soul Core forged. This is a physical crafting catalyst; the Soul Ledger remains authoritative.");
+  return true;
 }
 function unitEvolutionStage(entity){
   try{return Math.max(0,Math.min(3,Number(entity.getDynamicProperty("gravebound:unit_evolution_stage")||0)));}catch{return 0;}
@@ -1022,7 +1217,8 @@ function assignAscensionPath(player,e,pathId){
   }catch(err){try{e.setDynamicProperty("gravebound:ascension_path",undefined);e.setDynamicProperty("gravebound:imprint",prior);}catch{}say(player,`Doctrine assignment failed: ${String(err).slice(0,100)}`);}
 }
 function evolveUnit(player,e,chosenPathId=null){
-  const p=getProfile(player);
+  const p=getProfile(player);let profileBefore;
+  try{profileBefore=snapshotProfileState(p);}catch{say(player,"The Soul Ledger could not be read safely. Evolution was cancelled.");return false;}
   try{if(!e||!e.isValid)throw new Error("The selected undead is no longer loaded.");}catch(err){say(player,String(err).slice(0,100));return;}
   if(e.getDynamicProperty("gravebound:owner")!==player.id){say(player,"That undead is not bound to your legion.");return;}
   if(e.hasTag("gb_temporary")||e.hasTag("gb_boss")){say(player,"Temporary reinforcements and ritual bosses cannot be evolved through the Legion Forge.");return;}
@@ -1051,13 +1247,16 @@ function evolveUnit(player,e,chosenPathId=null){
     if(next>=2)applyDoctrineAppearance(e,String(e.getDynamicProperty("gravebound:ascension_path")||""),next);
     const rec=p.units.find(x=>x.key===e.getDynamicProperty("gravebound:unit_key"));if(rec){rec.rank=next;if(next===2)rec.ascensionPath=chosenPath.id;rec.mutations=combined.mutations||[];}
     const awakened=recordSoulMutations(p,e,combined.mutations,prior);
-    saveProfile(player,p);ringFX(e.dimension,e.location,2.3+next*0.35,14+next*2);burstFX(e.dimension,e.location,3);soundFX(e.dimension,"ritual_bind",e.location,1,0.78-next*0.06);playMutationAwakening(e,awakened);if(next>=2)playDoctrineAwakening(e,String(e.getDynamicProperty("gravebound:ascension_path")||""),next);
+    if(!saveProfile(player,p))throw new Error("The Soul Ledger could not save this ascension.");
+    ringFX(e.dimension,e.location,2.3+next*0.35,14+next*2);burstFX(e.dimension,e.location,3);soundFX(e.dimension,"ritual_bind",e.location,1,0.78-next*0.06);playMutationAwakening(e,awakened);if(next>=2)playDoctrineAwakening(e,String(e.getDynamicProperty("gravebound:ascension_path")||""),next);
     const names=["Base","Elite","Champion","Legendary"];const doctrine=next>=2?` Doctrine: ${ASCENSION_PATHS.find(x=>x.id===String(e.getDynamicProperty("gravebound:ascension_path")))?.name||"Unbound"}.`:"";
     const mutationText=awakened.length?` New soul mutation: ${mutationNames(awakened).join(", ")}.`:"";
     say(player,`${e.typeId.split(":").pop()} evolved to ${names[next]}. Its soul imprint was reforged from the sacrificed traits.${doctrine}${mutationText}`);
   }catch(err){
     try{e.setDynamicProperty("gravebound:imprint",oldImprint);e.setDynamicProperty("gravebound:rank",old);if(oldPath===undefined)e.setDynamicProperty("gravebound:ascension_path",undefined);else e.setDynamicProperty("gravebound:ascension_path",oldPath);}catch{}
-    refund(p,tx);saveProfile(player,p);say(player,`Evolution failed; resources refunded. ${String(err).slice(0,100)}`);
+    try{applyImprint(e,JSON.parse(oldImprint||"{}"),p);}catch{}
+    restoreProfileState(p,profileBefore);saveProfile(player,p);
+    say(player,`Evolution failed; resources refunded. ${String(err).slice(0,100)}`);
   }
 }
 function evolveNearest(player){
@@ -1300,6 +1499,7 @@ function openDossierDeeds(player){
 }
 function openCryptRecords(player){
   const p=getProfile(player),known=new Set(p.cryptDiscoveries||[]),ledger=getCryptLedger();
+  if(!ledger){say(player,"Crypt records are unavailable because the world ledger is quarantined. No crypt progress was changed.");return;}
   const sites=ledger.sites.filter(site=>known.has(site.id)).sort((a,b)=>(Number(b.createdAt)||0)-(Number(a.createdAt)||0));
   if(!sites.length){say(player,"No natural crypt has been entered into your personal discovery record yet. Explore the Overworld and approach a crypt entrance to record it.");return openDossierDeeds(player);}
   const labels=sites.slice(0,30).map((site,i)=>`${i+1}. ${site.name||CRYPT_STYLES[site.style]?.name||"Unknown Crypt"}\n§7${site.cleared?"§aWarden defeated / vault sealed":"§eUnsealed / threat remains"}§7 • ${site.dimension.replace("minecraft:","")}§r`);
@@ -1451,7 +1651,7 @@ function confirmAdminProfileReset(admin,target){
     const purgeKeys=Array.from(new Set(oldProfile.units.map(x=>x.key).filter(key=>key&&!loadedKeys.has(key))));
     queueOwnerEntityPurge(target.id,purgeKeys);
     for(const e of loadedUnits){try{e.remove();}catch{}}
-    const fresh=freshProfile();saveProfile(target,fresh);say(admin,`${target.name}'s Gravebound profile was reset. Loaded undead were removed; unloaded bound units are marked for removal when their chunks load.`);say(target,"Your Gravebound profile was reset by a world operator.");openAdminPlayerTools(admin,target);
+    const fresh=freshProfile();const resetId=String(target.id),wasQuarantined=PROFILE_LOAD_FAILURES.has(resetId);PROFILE_LOAD_FAILURES.delete(resetId);if(!saveProfile(target,fresh)){if(wasQuarantined)PROFILE_LOAD_FAILURES.add(resetId);say(admin,`Could not save the reset profile for ${target.name}; the previous saved data was left untouched.`);return openAdminPlayerTools(admin,target);}PROFILE_LOAD_WARNED.delete(resetId);say(admin,`${target.name}'s Gravebound profile was reset. Loaded undead were removed; unloaded bound units are marked for removal when their chunks load.`);say(target,"Your Gravebound profile was reset by a world operator.");openAdminPlayerTools(admin,target);
   });
 }
 function openAdminLegionTarget(admin){
@@ -1606,7 +1806,7 @@ function openAdminDiagnostics(admin){
     total+=entities.length;owned+=nOwned;bosses+=nBoss;wild+=nWild;trial+=nTrial;
     lines.push(`${d.id}: ${entities.length} Gravebound entities • ${nOwned} owned • ${nWild} wild • ${nTrial} trial guards`);
   }
-  const s=getAdminSettings();const cryptSites=getCryptLedger().sites;const cryptActive=cryptSites.filter(x=>!x.cleared).length;const cryptCleared=cryptSites.length-cryptActive;
+  const s=getAdminSettings();const cryptLedger=getCryptLedger();if(!cryptLedger){say(admin,"Crypt records are quarantined. World diagnostics cannot safely read them.");return openAdminConsole(admin);}const cryptSites=cryptLedger.sites;const cryptActive=cryptSites.filter(x=>!x.cleared).length;const cryptCleared=cryptSites.length-cryptActive;
   adminForm(admin,"ADMINISTRATION — WORLD DIAGNOSTICS",`§fLOADED ENTITY TOTALS§r\n${total} Gravebound entities\n${owned} owned legion entities • ${bosses} bound bosses\n${wild} wild hunting-party members • ${trial} gravework trial guards\n\n§fPERSISTENT WORLD SITES§r\n${cryptSites.length} natural crypt records • ${cryptActive} active • ${cryptCleared} sealed\n\n§fDIMENSION BREAKDOWN§r\n${lines.join("\n")}\n\n§fWORLD SETTINGS§r\nNatural parties ${s.naturalHunts?"ON":"OFF"} • Density ${s.naturalDensity}x\nNatural crypts ${s.naturalCrypts?"ON":"OFF"} • Density ${s.cryptDensity}x\nGravework trials ${s.graveworkTrials?"ON":"PAUSED"}\nBoss signatures ${s.bossSignatures?"ON":"OFF"}\n\n§8Entity counts include loaded entities only. Site records persist even when their chunks are unloaded.§r`,["Clear Wild Hunting Parties","Back to Administration"],i=>{
     if(i===0)confirmAdminClearWild(admin);else openAdminConsole(admin);
   });
@@ -1641,7 +1841,7 @@ Every summon has requirements. The menu displays its mana cost, required souls, 
 Your current rank, mana and Ritual Tier are shown in the Grimoire. If a unit is not listed, you have not met its unlock requirements yet.
 
 §7First available rite§r
-The Skeletal Thrall is the first standard summon. It requires 32 mana, Warrior Souls ×2 and Raw Soul ×1, with Rank Initiate and Ritual Tier 1.`},
+The Gravebound Warden is the first standard summon. It requires 32 mana, Warrior Souls ×2 and Raw Soul ×1, with Rank Initiate and Ritual Tier 1.`},
   {id:"souls",title:"III. Souls & the Ledger",icon:"textures/items/sovereign_soul",body:`§5SOULS & THE LEDGER§r
 
 Your Soul Lantern opens the Soul Vault & Ledger. It displays your persistent reserves and recorded soul imprints. The Grimoire also contains the same vault.
@@ -1930,7 +2130,8 @@ function openResonanceReview(player,path,e){
 }
 function forgeResonance(player,path,e){
   if(!path)return;
-  const p=getProfile(player);
+  const p=getProfile(player);let profileBefore;
+  try{profileBefore=snapshotProfileState(p);}catch{say(player,"The Soul Ledger could not be read safely. Soul Resonance was cancelled.");return false;}
   if(p.rank<path.rank){say(player,`${path.name} requires ${RANKS[path.rank].name} rank.`);return;}
   if(p.ritualTier<path.ritual){say(player,`${path.name} requires Ritual Tier ${path.ritual}.`);return;}
   const crucible=findNearbyBlock(player,"gravebound:soul_crucible",6);
@@ -1951,7 +2152,7 @@ function forgeResonance(player,path,e){
     const quality=potential>=4.7?"Legendary":potential>=4?"Epic":potential>=3?"Rare":"Common";
     const fused={...inherited,quality,potential,traits,resonance:path.id};
     e.setDynamicProperty("gravebound:imprint",JSON.stringify(fused));e.setDynamicProperty("gravebound:resonance",path.id);
-    applyImprint(e,fused,p);const rec=p.units.find(x=>x.key===e.getDynamicProperty("gravebound:unit_key"));if(rec)rec.mutations=fused.mutations||[];const awakened=recordSoulMutations(p,e,fused.mutations,prior);playMutationAwakening(e,awakened);saveProfile(player,p);
+    applyImprint(e,fused,p);const rec=p.units.find(x=>x.key===e.getDynamicProperty("gravebound:unit_key"));if(rec)rec.mutations=fused.mutations||[];const awakened=recordSoulMutations(p,e,fused.mutations,prior);playMutationAwakening(e,awakened);if(!saveProfile(player,p))throw new Error("The Soul Ledger could not save this resonance.");
     const pos=e.location;ringFX(e.dimension,pos,2.6,20);ringFX(e.dimension,pos,1.6,12);burstFX(e.dimension,{x:pos.x,y:pos.y+0.8,z:pos.z},3);
     const fx=path.id==="feral"?"wraith_flame":path.id==="bastion"?"bone_shard":path.id==="arcanist"?"soul_arc":"void_rift";
     particle(e.dimension,fx,{x:pos.x,y:pos.y+1.1,z:pos.z});particle(e.dimension,"lich_crown",{x:pos.x,y:pos.y+2,z:pos.z});
@@ -1960,15 +2161,23 @@ function forgeResonance(player,path,e){
     say(player,`${e.typeId.split(":").pop()} awakened with ${path.name}. Its fused imprint is permanent.${mutationText}`);
   }catch(err){
     try{e.setDynamicProperty("gravebound:imprint",previousImprint);e.setDynamicProperty("gravebound:resonance",previousResonance);}catch{}
-    refund(p,tx);saveProfile(player,p);say(player,`Soul fusion failed; resources were refunded. ${String(err).slice(0,100)}`);
+    try{applyImprint(e,JSON.parse(previousImprint||"{}"),p);}catch{}
+    restoreProfileState(p,profileBefore);saveProfile(player,p);
+    say(player,`Soul fusion failed; resources were refunded. ${String(err).slice(0,100)}`);
   }
 }
 function openSchools(player){
   const p=getProfile(player);const names=Object.keys(SCHOOLS);const labels=names.map(k=>`${SCHOOLS[k]} ${p.schools[k]}/5`);labels.push("Back");
-  openForm(player,"SCHOOL MASTERY",`School Points: ${p.schoolPoints}\nBonecraft: lower summon costs\nWraithcraft: spectral speed and mobility\nBloodcraft: recover vitality from captured souls\nSoulweaving: greater mana reserves and regeneration.`,labels,i=>{
-    if(i===4)return openGrimoire(player);const key=names[i];const q=getProfile(player);if(q.schoolPoints<1){say(player,"You need a School Point from rank advancement.");return;}if(q.schools[key]>=5){say(player,"That school is already at level 5.");return;}q.schoolPoints--;q.schools[key]++;q.maxMana=RANKS[q.rank].mana+q.schools.soulweaving*22;q.mana=Math.min(q.maxMana,q.mana+10);saveProfile(player,q);say(player,`${SCHOOLS[key]} mastery is now ${q.schools[key]}.`);
+  openForm(player,"SCHOOL MASTERY",`School Points: ${p.schoolPoints}\\nBonecraft: lower summon costs\\nWraithcraft: spectral speed and mobility\\nBloodcraft: recover vitality from captured souls\\nSoulweaving: greater mana reserves and regeneration.`,labels,i=>{
+    if(i===4)return openGrimoire(player);const key=names[i];const q=getProfile(player);let profileBefore;
+    try{profileBefore=snapshotProfileState(q);}catch{say(player,"The Soul Ledger could not be read safely. No School Point was spent.");return;}
+    if(q.schoolPoints<1){say(player,"You need a School Point from rank advancement.");return;}if(q.schools[key]>=5){say(player,"That school is already at level 5.");return;}
+    q.schoolPoints--;q.schools[key]++;q.maxMana=RANKS[q.rank].mana+q.schools.soulweaving*22;q.mana=Math.min(q.maxMana,q.mana+10);
+    if(!saveProfile(player,q)){restoreProfileState(q,profileBefore);say(player,"The Soul Ledger could not save this mastery. Your School Point was restored.");return;}
+    say(player,`${SCHOOLS[key]} mastery is now ${q.schools[key]}.`);
   },["textures/items/bone_blade","textures/items/void_soul","textures/items/beast_soul","textures/items/arcane_soul",DOSSIER_ICONS.back]);
 }
+
 function openRitualUpgradeReview(player){
   const p=getProfile(player);
   if(p.ritualTier>=4){say(player,"Your rites are already at the fourth and final tier.");return openRitualHub(player);}
@@ -2031,12 +2240,91 @@ function openArmyLootChest(player){
 function collectArmyLoot(player,index){
  const p=getProfile(player),inventory=player.getComponent("minecraft:inventory")?.container;
  if(!inventory){say(player,"Inventory unavailable; loot remains stored.");return openArmyLootChest(player);}
- const indices=index<0?p.huntingLoot.map((_,i)=>i):[index];
- for(const i of indices.sort((a,b)=>b-a)){const entry=p.huntingLoot[i];if(!entry)continue;let remaining=entry.count;
-  while(remaining>0){const stack=new ItemStack(entry.typeId,Math.min(64,remaining)),left=inventory.addItem(stack);if(left){remaining=left.amount+(remaining-stack.amount);break;}remaining-=stack.amount;}
-  if(remaining<=0)p.huntingLoot.splice(i,1);else p.huntingLoot[i].count=remaining;
+ let profileBefore;
+ try{profileBefore=snapshotProfileState(p);}catch{say(player,"The Soul Ledger could not be read safely; no loot was withdrawn.");return openArmyLootChest(player);}
+ const indices=(index<0?p.huntingLoot.map((_,i)=>i):[index]).sort((a,b)=>b-a);
+ const slots=[];
+ try{
+  for(let slot=0;slot<inventory.size;slot++){
+   const stack=inventory.getItem(slot);
+   slots.push(stack?{typeId:stack.typeId,amount:stack.amount,maxAmount:stack.maxAmount,stackable:stack.isStackable}:null);
+  }
+ }catch(e){say(player,"Inventory could not be checked safely; loot remains stored.");return openArmyLootChest(player);}
+ const planned=[];
+ for(const i of indices){
+  const entry=p.huntingLoot[i];if(!entry)continue;
+  const total=Math.max(0,Math.min(9999,Math.floor(Number(entry.count)||0)));
+  if(!total||typeof entry.typeId!=="string"||!entry.typeId.startsWith("minecraft:"))continue;
+  let maxAmount=64,stackable=true;
+  try{const sample=new ItemStack(entry.typeId,1);maxAmount=sample.maxAmount;stackable=sample.isStackable;}catch(e){console.warn("[Gravebound] skipped invalid stored hunting item "+entry.typeId+": "+e);continue;}
+  let remaining=total;
+  if(stackable){
+   for(const slot of slots){
+    if(!slot||!slot.stackable||slot.typeId!==entry.typeId||remaining<=0)continue;
+    const capacity=Math.max(0,slot.maxAmount-slot.amount),moved=Math.min(capacity,remaining);
+    slot.amount+=moved;remaining-=moved;
+   }
+  }
+  while(remaining>0){
+   const empty=slots.findIndex(slot=>slot===null);if(empty<0)break;
+   const moved=Math.min(maxAmount,remaining);slots[empty]={typeId:entry.typeId,amount:moved,maxAmount,stackable};remaining-=moved;
+  }
+  const accepted=total-remaining;
+  if(accepted>0){
+   entry.count=total-accepted;
+   planned.push({typeId:entry.typeId,amount:accepted});
+  }
  }
- saveProfile(player,p);say(player,"Army loot withdrawn. Any overflow remains in storage.");openArmyLootChest(player);
+ p.huntingLoot=p.huntingLoot.filter(x=>Number(x.count)>0);
+ if(!planned.length){say(player,"Your inventory has no suitable free space. All hunting loot remains stored.");return openArmyLootChest(player);}
+ // Commit the balance reduction before any item reaches the inventory. A failed
+ // profile write therefore leaves the original stored balance untouched.
+ if(!saveProfile(player,p)){
+  restoreProfileState(p,profileBefore);
+  say(player,"The Soul Ledger could not commit this withdrawal. No hunting loot was delivered.");
+  return openArmyLootChest(player);
+ }
+ let delivered=0;const undeliveredByType=new Map();
+ for(const item of planned){
+  let remaining=item.amount;
+  while(remaining>0){
+   const amount=Math.min(255,remaining);let beforeCount;
+   try{beforeCount=countItem(player,item.typeId);}catch(e){console.warn("[Gravebound] could not verify inventory before loot delivery: "+e);break;}
+   let overflow;
+   try{overflow=inventory.addItem(new ItemStack(item.typeId,amount));}
+   catch(e){
+    try{const afterCount=countItem(player,item.typeId);const inserted=Math.max(0,afterCount-beforeCount);delivered+=inserted;remaining=Math.max(0,remaining-inserted);}catch{remaining=0;console.warn("[Gravebound] inventory mutation after exception could not be measured; no duplicate chest credit was restored.");}
+    console.warn("[Gravebound] committed loot inventory delivery failed: "+e);break;
+   }
+   const overflowAmount=Math.max(0,Number(overflow?.amount)||0);
+   delivered+=Math.max(0,amount-overflowAmount);remaining=overflowAmount;
+   if(overflow){
+    try{
+     const dropped=player.dimension.spawnItem(overflow,player.location);
+     if(!dropped)throw new Error("overflow drop was not created");
+     delivered+=overflowAmount;remaining=0;
+    }catch(e){console.warn("[Gravebound] committed loot overflow could not be dropped: "+e);break;}
+   }
+  }
+  if(remaining>0)undeliveredByType.set(item.typeId,(undeliveredByType.get(item.typeId)||0)+remaining);
+ }
+ let restoredToChest=0,restoreFailed=0;
+ for(const [typeId,total] of undeliveredByType){
+  let remaining=total;
+  while(remaining>0){
+   let stored=p.huntingLoot.find(x=>x.typeId===typeId&&Number(x.count)<9999);
+   if(!stored){if(p.huntingLoot.length>=80)break;stored={typeId,count:0};p.huntingLoot.push(stored);}
+   const current=Math.max(0,Math.min(9999,Math.floor(Number(stored.count)||0)));
+   const moved=Math.min(9999-current,remaining);stored.count=current+moved;remaining-=moved;restoredToChest+=moved;
+  }
+  restoreFailed+=remaining;
+ }
+ if(restoredToChest>0&&!saveProfile(player,p)){
+  restoreFailed+=restoredToChest;restoredToChest=0;
+  console.warn("[Gravebound] undelivered loot could not be re-credited to the Army Loot Chest.");
+ }
+ say(player,"Army loot withdrawn. "+delivered+" item(s) delivered; "+restoredToChest+" undelivered item(s) returned to the chest."+(restoreFailed?" "+restoreFailed+" item(s) could not be safely returned; no duplicate credit was issued.":""));
+ openArmyLootChest(player);
 }
 function updateHuntingSquads(){
  const now=world.getAbsoluteTime();
@@ -2048,6 +2336,9 @@ function updateHuntingSquads(){
   let targets=[];try{targets=player.dimension.getEntities({location:player.location,maxDistance:56});}catch{continue;}
   const prey=new Set(hunt.prey||[]);
   for(const target of targets){try{if(!target.isValid||target.typeId==="minecraft:player"||target.hasTag("gb_owned")||!prey.has(target.typeId)||!target.getComponent("minecraft:health"))continue;
+   const claimOwner=String(target.getDynamicProperty("gravebound:hunt_owner")||""),claimUntil=Number(target.getDynamicProperty("gravebound:hunt_prey_until")||0);
+   if(target.hasTag("gb_hunt_prey")&&claimOwner&&claimOwner!==String(player.id)&&claimUntil>now)continue;
+   if(!snapshotHuntDrops(target)){try{target.removeTag("gb_hunt_prey");target.setDynamicProperty("gravebound:hunt_owner",undefined);}catch{}continue;}
    target.setDynamicProperty(focusUntilProperty(String(player.id)),now+100);target.setDynamicProperty(focusManualProperty(String(player.id)),now+100);
    target.setDynamicProperty("gravebound:hunt_owner",String(player.id));target.setDynamicProperty("gravebound:hunt_prey_until",now+100);target.addTag("gb_hunt_prey");
   }catch{}}
@@ -2058,17 +2349,92 @@ function updateHuntingSquads(){
  for(const dim of allDimensions()){let marked=[];try{marked=dim.getEntities({tags:["gb_hunt_prey"]});}catch{continue;}for(const target of marked){try{if(Number(target.getDynamicProperty("gravebound:hunt_prey_until")||0)<=now){target.removeTag("gb_hunt_prey");target.setDynamicProperty("gravebound:hunt_owner",undefined);}}catch{}}}
 }
 const HUNT_DROP_SNAPSHOTS=new Map();
-function snapshotHuntDrops(target){try{const items=target.dimension.getEntities({location:target.location,maxDistance:4}).filter(e=>e.typeId==="minecraft:item"),amounts=new Map();for(const item of items){const stack=item.getComponent("minecraft:item")?.itemStack;if(stack)amounts.set(String(item.id),Number(stack.amount)||0);}HUNT_DROP_SNAPSHOTS.set(String(target.id),amounts);}catch{HUNT_DROP_SNAPSHOTS.set(String(target.id),new Map());}}
+function snapshotHuntDrops(target){
+ const id=String(target.id);
+ try{
+  const items=target.dimension.getEntities({location:target.location,maxDistance:4}).filter(e=>e.typeId==="minecraft:item"),amounts=new Map();
+  for(const item of items){const stack=item.getComponent("minecraft:item")?.itemStack;if(stack)amounts.set(String(item.id),Number(stack.amount)||0);}
+  HUNT_DROP_SNAPSHOTS.delete(id);HUNT_DROP_SNAPSHOTS.set(id,amounts);
+  while(HUNT_DROP_SNAPSHOTS.size>256){const oldest=HUNT_DROP_SNAPSHOTS.keys().next().value;if(oldest===undefined)break;HUNT_DROP_SNAPSHOTS.delete(oldest);}
+  return true;
+ }catch{HUNT_DROP_SNAPSHOTS.delete(id);return false;}
+}
+
 function depositHuntDrops(dimension,location,ownerId,snapshot){
- const player=world.getAllPlayers().find(p=>String(p.id)===String(ownerId));if(!player)return;const p=getProfile(player);let added=0;
- try{for(const item of dimension.getEntities({location,maxDistance:4})){if(item.typeId!=="minecraft:item")continue;
-  const component=item.getComponent("minecraft:item"),stack=component?.itemStack;if(!stack||!String(stack.typeId).startsWith("minecraft:"))continue;
-  const amount=Math.max(1,Number(stack.amount)||1),delta=Math.max(0,amount-(snapshot.get(String(item.id))||0));if(delta<=0)continue;
-  let entry=p.huntingLoot.find(x=>x.typeId===stack.typeId);if(!entry){if(p.huntingLoot.length>=80)continue;entry={typeId:stack.typeId,count:0};p.huntingLoot.push(entry);}
-  const accepted=Math.min(delta,9999-entry.count);if(accepted<=0)continue;entry.count+=accepted;added+=accepted;
-  if(accepted===amount)item.remove();else{stack.amount=amount-accepted;component.itemStack=stack;}
- }}catch(e){console.warn(`[Gravebound] hunting loot transfer: ${e}`);}
- if(added){saveProfile(player,p);say(player,`Hunting party delivered ${added} item(s) to the Army Loot Chest.`);}
+ const player=world.getAllPlayers().find(p=>String(p.id)===String(ownerId));if(!player)return;
+ const p=getProfile(player),consumed=[];let added=0,profileBefore;
+ try{profileBefore=snapshotProfileState(p);}catch(e){console.warn("[Gravebound] hunting loot profile snapshot failed: "+e);return;}
+ // Build the transfer plan without crediting the ledger or mutating item entities.
+ try{
+  for(const item of dimension.getEntities({location,maxDistance:4})){
+   if(item.typeId!=="minecraft:item")continue;
+   const component=item.getComponent("minecraft:item"),stack=component?.itemStack;
+   if(!stack||!String(stack.typeId).startsWith("minecraft:"))continue;
+   const amount=Math.max(1,Number(stack.amount)||1);
+   const delta=Math.max(0,amount-(snapshot.get(String(item.id))||0));if(delta<=0)continue;
+   const entry=p.huntingLoot.find(x=>x.typeId===stack.typeId);
+   const stored=Number(entry?.count)||0;
+   const room=entry?Math.max(0,9999-stored):(p.huntingLoot.length<80?9999:0);
+   const accepted=Math.min(delta,room);if(accepted<=0)continue;
+   consumed.push({item,component,stack,typeId:stack.typeId,accepted,originalAmount:amount});
+  }
+ }catch(e){console.warn("[Gravebound] hunting loot transfer preflight: "+e);}
+ if(!consumed.length)return;
+ // Remove or reduce the physical drops first. The Army Loot Chest is credited
+ // only after every corresponding world-item change has been verified. This
+ // deliberately fails closed: a cleanup failure can never leave both copies.
+ const restorePhysical=entry=>{
+  try{
+   if(entry.item.isValid){
+    const component=entry.item.getComponent("minecraft:item"),stack=component?.itemStack;
+    if(!stack)throw new Error("item stack unavailable during rollback");
+    if(Number(stack.amount)!==entry.originalAmount){stack.amount=entry.originalAmount;component.itemStack=stack;}
+    const check=component.itemStack;
+    if(!check||Number(check.amount)!==entry.originalAmount)throw new Error("item stack rollback did not persist");
+    return true;
+   }
+  }catch(e){console.warn("[Gravebound] hunting item stack restore failed: "+e);}
+  try{
+   const restored=dimension.spawnItem(new ItemStack(entry.typeId,entry.originalAmount),location);
+   if(!restored)throw new Error("spawnItem returned no restored entity");
+   return true;
+  }catch(e){console.warn("[Gravebound] removed hunting drop could not be restored: "+e);return false;}
+ };
+ for(const entry of consumed){
+  try{
+   if(entry.accepted===entry.originalAmount){
+    entry.item.remove();
+    if(entry.item.isValid)throw new Error("item entity remained valid after removal");
+   }else{
+    const remaining=entry.originalAmount-entry.accepted;
+    entry.stack.amount=remaining;entry.component.itemStack=entry.stack;
+    const after=entry.component.itemStack;
+    if(!after||Number(after.amount)!==remaining)throw new Error("item stack reduction did not persist");
+   }
+   added+=entry.accepted;
+  }catch(e){
+   console.warn("[Gravebound] hunting drop cleanup failed for "+entry.typeId+": "+e);
+   for(const restore of consumed)restorePhysical(restore);
+   say(player,"The hunting drops could not be secured safely. No Army Loot Chest credit was created.");
+   return;
+  }
+ }
+ // Commit the chest balance only after all physical item changes succeeded.
+ for(const entry of consumed){
+  let stored=p.huntingLoot.find(x=>x.typeId===entry.typeId);
+  if(!stored){stored={typeId:entry.typeId,count:0};p.huntingLoot.push(stored);}
+  stored.count=Math.min(9999,Number(stored.count||0)+entry.accepted);
+ }
+ if(!saveProfile(player,p)){
+  restoreProfileState(p,profileBefore);
+  let restored=true;
+  for(const entry of consumed)if(!restorePhysical(entry))restored=false;
+  say(player,restored
+   ?"The Army Loot Chest could not save. The physical hunting drops were restored."
+   :"The Army Loot Chest could not save and some physical drops could not be restored. No chest credit was retained.");
+  return;
+ }
+ say(player,"Hunting party delivered "+added+" item(s) to the Army Loot Chest.");
 }
 function openCommands(player){
   const p=getProfile(player);const units=ownedUnits(player);const body=`Loaded legion nearby: ${units.length}\nRoster entries: ${p.units.length}\nPermanent cap 20 • Reinforcements 4 • Bound boss 1\nSquad commands apply to loaded units; use the Target Decree to focus signature attacks on one hostile. Soul bloodlines persist through evolution.`;
@@ -2288,18 +2654,23 @@ function applyOfflineNecromancerKillCredits(player){
   try{
     const id=pendingNecromancerKillCreditProperty(player.id),raw=world.getDynamicProperty(id);if(typeof raw!=="string")return 0;
     const pending=JSON.parse(raw);if(!pending||typeof pending!=="object"||Array.isArray(pending))return 0;
+    const profile=getProfile(player);
+    if(!profile.offlineKillCreditAck||typeof profile.offlineKillCreditAck!=="object"||Array.isArray(profile.offlineKillCreditAck))profile.offlineKillCreditAck={};
     let applied=0;
     for(const kind of SOUL_KEYS){
-      const amount=Math.max(0,Math.min(100000,Math.floor(Number(pending[kind])||0)));if(!amount)continue;
-      if(!grantNecromancerKillProgress(player,{kind,amount,source:"owned_undead:offline"}))return applied;
+      const total=Math.max(0,Math.min(100000,Math.floor(Number(pending[kind])||0)));
+      const acknowledged=Math.max(0,Math.min(100000,Math.floor(Number(profile.offlineKillCreditAck[kind])||0)));
+      const amount=Math.max(0,total-acknowledged);
+      if(!amount)continue;
+      // The profile reward and its monotonic acknowledgement are committed in
+      // the same dynamic-property write. A failed queue cleanup can never pay
+      // an already-committed reward twice on the next spawn.
+      if(!addSoul(player,kind,amount,"owned_undead:offline",null,null,{kind,total},true))return applied;
       applied+=amount;
-      // Remove only the credit whose profile save has succeeded. If a later soul
-      // type fails, earlier rewards remain acknowledged and cannot be paid twice.
-      delete pending[kind];
-      const remaining=SOUL_KEYS.some(key=>Number(pending[key])>0);
-      world.setDynamicProperty(id,remaining?JSON.stringify(pending):undefined);
     }
-    if(!SOUL_KEYS.some(key=>Number(pending[key])>0))world.setDynamicProperty(id,undefined);
+    // Keep a compact high-water mark instead of deleting the queue. If this
+    // write fails, the profile acknowledgement still prevents duplicate pay.
+    world.setDynamicProperty(id,JSON.stringify(profile.offlineKillCreditAck));
     return applied;
   }catch(e){console.warn(`[Gravebound] offline necromancer kill credit restore failed: ${e}`);return 0;}
 }
@@ -2320,20 +2691,29 @@ function applyOfflineRosterRemovals(player,p){
   }catch(e){console.warn(`[Gravebound] offline roster cleanup failed: ${e}`);}
 }
 function openLichdom(player){
-  const p=getProfile(player);if(p.lichdom){say(player,"You have already attained Lichdom. Your phylactery is bound.");return;}
+  const p=getProfile(player);let profileBefore;
+  try{profileBefore=snapshotProfileState(p);}catch{say(player,"The Soul Ledger could not be read safely. Lichdom was cancelled.");return false;}
+  if(p.lichdom){say(player,"You have already attained Lichdom. Your phylactery is bound.");return;}
   if(p.xp<5000||p.rank<5){say(player,`Lichdom requires at least ${RANKS[5].name} and 5,000 XP. Current XP: ${p.xp}.`);return;}
   if(countItem(player,"gravebound:lich_crown")<1){say(player,"Lichdom requires the Crown of the Undying, forged from an Eclipse Heart and Soul Core at a crafting table.");return;}
   const tx=transaction(p,500,{sovereign:12,void:16,ancient:12,refined:4});if(tx.error){say(player,tx.error);return;}
   if(!takeItem(player,"gravebound:lich_crown",1)){refund(p,tx);saveProfile(player,p);say(player,"The Crown could not be secured; all soul costs were refunded.");return;}
-  p.lichdom=true;p.rank=6;p.maxMana=RANKS[6].mana+p.schools.soulweaving*22;p.mana=p.maxMana;saveProfile(player,p);
+  p.lichdom=true;p.rank=6;p.maxMana=RANKS[6].mana+p.schools.soulweaving*22;p.mana=p.maxMana;
+  if(!saveProfile(player,p)){
+    restoreProfileState(p,profileBefore);give(player,"gravebound:lich_crown",1);saveProfile(player,p);
+    say(player,"Lichdom was cancelled because the Soul Ledger could not save. The Crown and all soul costs were restored.");
+    return false;
+  }
   player.addEffect("resistance",2400,{amplifier:0,showParticles:false});player.addEffect("night_vision",2400,{amplifier:0,showParticles:false});
   player.setDynamicProperty("gravebound:lich_aura_refresh_at",world.getAbsoluteTime()+1200);
   say(player,"§dLichdom achieved. Your phylactery now anchors a permanent necromantic ward.");
 }
 function buildStructure(player,index){
   if(!Number.isInteger(index)||index<0||index>=STRUCTURES.length){say(player,"Unknown gravework design.");return;}
-  const p=getProfile(player);if((p.graveworks||[]).length>=12){const archive=p.graveworks.findIndex(x=>x.cleared);if(archive>=0)p.graveworks.splice(archive,1);else{say(player,"Your Grave Ledger already holds twelve active trials. Complete a site before founding another.");return;}}
-  const d=player.dimension;const cx=Math.floor(player.location.x)+5,cy=Math.floor(player.location.y)-1,cz=Math.floor(player.location.z)+5;const placed=[];
+  const p=getProfile(player);let profileBefore;
+  try{profileBefore=snapshotProfileState(p);}catch{say(player,"The Soul Ledger could not be read safely. Construction was cancelled.");return false;}
+  if((p.graveworks||[]).length>=12){const archive=p.graveworks.findIndex(x=>x.cleared);if(archive>=0)p.graveworks.splice(archive,1);else{say(player,"Your Grave Ledger already holds twelve active trials. Complete a site before founding another.");return;}}
+  const d=player.dimension;const cx=Math.floor(player.location.x)+5,cy=Math.floor(player.location.y)-1,cz=Math.floor(player.location.z)+5;const placed=[],spawned=[];
   const set=(x,y,z,t)=>{const b=d.getBlock({x,y,z});if(!b)throw new Error("A required block position is not loaded.");placed.push({x,y,z,typeId:b.typeId});b.setType(t);};
   const ring=(r,y,t)=>{for(let x=-r;x<=r;x++)for(let z=-r;z<=r;z++)if(Math.max(Math.abs(x),Math.abs(z))===r)set(cx+x,cy+y,cz+z,t);};
   const radius=index===4?6:index===1?6:index===2?4:index===3?5:4;
@@ -2439,6 +2819,7 @@ function buildStructure(player,index){
       try{
         const angle=(Math.PI*2*i)/guardianCount;const rSpawn=index===4?8:radius+1;
         const e=d.spawnEntity(guardian,{x:cx+Math.cos(angle)*rSpawn,y:cy+1,z:cz+Math.sin(angle)*rSpawn});
+        spawned.push(e);
         e.addTag("gb_structure_guardian");e.addTag("gb_site_encounter");e.addTag(siteMark);e.addTag("gb_hunt_member");
         e.setDynamicProperty("gravebound:site_id",siteId);e.setDynamicProperty("gravebound:site_owner",player.id);
         e.setDynamicProperty("gravebound:hunt_pack",`site_${siteId}`);e.setDynamicProperty("gravebound:hunt_role",huntRoleForType(e.typeId));
@@ -2447,11 +2828,14 @@ function buildStructure(player,index){
       }catch{}
     }
     p.graveworks.push({id:siteId,structure:index,dimension:d.id,x:cx+0.5,y:cy+1,z:cz+0.5,wave:1,pendingAt:0,cleared:false,createdAt:world.getAbsoluteTime()});
-    p.structureCount++;saveProfile(player,p);
+    p.structureCount++;
+    if(!saveProfile(player,p))throw new Error("The Soul Ledger could not save this gravework.");
     say(player,`${STRUCTURES[index]} raised. Its first wardens have awakened. Three escalating trials now guard the site.`);
   }catch(e){
+    for(const entity of spawned){try{entity.remove();}catch{}}
     for(let i=placed.length-1;i>=0;i--){const old=placed[i];try{d.getBlock({x:old.x,y:old.y,z:old.z})?.setType(old.typeId);}catch{}}
-    refund(p,tx);saveProfile(player,p);say(player,`Construction failed; restoration was attempted and mana/souls were refunded. ${String(e).slice(0,100)}`);
+    restoreProfileState(p,profileBefore);saveProfile(player,p);
+    say(player,`Construction failed; placed blocks and guardians were removed and mana/souls were refunded. ${String(e).slice(0,100)}`);
   }
 }
 function openStructures(player){
@@ -2514,9 +2898,26 @@ function findSpellTarget(player,range=24){
   return null;
 }
 function spellCooldownReady(player,spell,commit=true){
-  let timers={};try{timers=JSON.parse(player.getDynamicProperty("gravebound:spell_timers")||"{}");}catch{}
-  const now=Date.now();if(Number(timers[spell.id]||0)>now){say(player,`${spell.name} is recharging.`);return false;}
-  if(commit){timers[spell.id]=now+spell.cooldown;try{player.setDynamicProperty("gravebound:spell_timers",JSON.stringify(timers));}catch{}}
+  let raw,timers={};
+  try{raw=player.getDynamicProperty("gravebound:spell_timers");}catch(e){say(player,"The spell ledger could not be read. No spell was cast.");return false;}
+  if(raw!==undefined){
+    try{
+      if(typeof raw!=="string")throw new Error("spell timer property is not a string");
+      timers=JSON.parse(raw);
+      if(!timers||typeof timers!=="object"||Array.isArray(timers))throw new Error("spell timer data must be an object");
+      for(const [key,value] of Object.entries(timers)){
+        if(!key||typeof value!=="number"||!Number.isFinite(value)||value<0)throw new Error("spell timer entry is invalid: "+key);
+      }
+    }catch(e){console.warn("[Gravebound] spell timer data is invalid: "+e);say(player,"The spell ledger is damaged. No spell was cast, and the saved timer data was not overwritten.");return false;}
+  }
+  const now=Date.now();if(Number(timers[spell.id]||0)>now){say(player,spell.name+" is recharging.");return false;}
+  if(commit){
+    timers[spell.id]=now+spell.cooldown;
+    try{
+      const encoded=JSON.stringify(timers);player.setDynamicProperty("gravebound:spell_timers",encoded);
+      if(player.getDynamicProperty("gravebound:spell_timers")!==encoded)throw new Error("spell cooldown read-back mismatch");
+    }catch(e){console.warn("[Gravebound] spell cooldown commit failed: "+e);say(player,"The spell cooldown could not be secured. The cast was cancelled.");return false;}
+  }
   return true;
 }
 function castSpell(player,id){
@@ -2524,7 +2925,7 @@ function castSpell(player,id){
   const p=getProfile(player);if(p.rank<spell.rank){say(player,`${spell.name} requires ${RANKS[spell.rank].name} rank.`);return;}
   if(id==="raise_fallen"){
     if(!spellCooldownReady(player,spell,false))return;
-    if(spawnUnit(player,"skeletal_thrall",{temp:true})){spellCooldownReady(player,spell,true);particle(player.dimension,"wraith_afterimage",{x:player.location.x,y:player.location.y+0.9,z:player.location.z});burstFX(player.dimension,player.location,2);ringFX(player.dimension,player.location,1.7,10);soundFX(player.dimension,"ritual_bind",player.location,0.75,0.9);}
+    if(spawnUnit(player,"skeletal_thrall",{temp:true,cooldownSpell:spell})){particle(player.dimension,"wraith_afterimage",{x:player.location.x,y:player.location.y+0.9,z:player.location.z});burstFX(player.dimension,player.location,2);ringFX(player.dimension,player.location,1.7,10);soundFX(player.dimension,"ritual_bind",player.location,0.75,0.9);}
     return;
   }
   const targeted=["veil_lance","grave_chains","soul_rend","soul_nova","soulstorm"].includes(id);
@@ -2543,7 +2944,21 @@ function castSpell(player,id){
   }
   if(!spellCooldownReady(player,spell,false))return;
   const manaBefore=p.mana;
-  p.mana-=spell.mana;saveProfile(player,p);
+  p.mana-=spell.mana;
+  // Do not apply spell effects unless the mana debit is durable. Otherwise a
+  // failed player-profile write would allow a free cast.
+  if(!saveProfile(player,p)){
+    p.mana=manaBefore;
+    say(player,"The Soul Ledger could not save the mana cost. The spell was cancelled.");
+    return;
+  }
+  // Secure the cooldown before any irreversible spell effect. If this commit
+  // fails, restore the already-debited mana and abort the cast.
+  if(!spellCooldownReady(player,spell,true)){
+    p.mana=manaBefore;
+    if(!saveProfile(player,p))say(player,"The cast was cancelled, but the mana refund could not be saved. No spell effects were applied.");
+    return;
+  }
   const dim=player.dimension,origin={x:player.location.x,y:player.location.y+1,z:player.location.z};
   try{
     soundFX(dim,"spell_cast",origin,0.75,1.0);
@@ -2579,14 +2994,11 @@ function castSpell(player,id){
       for(const victim of victims.slice(0,15)){try{victim.applyDamage(30,{cause:"magic",damagingEntity:player});victim.addEffect("slowness",90,{amplifier:1,showParticles:false});}catch{}}
       soundFX(dim,"spell_impact",center,1,0.48);say(player,`Soulstorm struck ${Math.min(victims.length+1,16)} hostiles.`);
     }
-    // Commit the cooldown only after the complete spell path resolves successfully.
-    spellCooldownReady(player,spell,true);saveProfile(player,p);
+    // Mana and cooldown are already durable. Bedrock world effects cannot be
+    // atomically rolled back if a later step throws, so the cost remains committed.
   }catch(e){
-    // A target can despawn or a dimension operation can fail between selection and impact.
-    // Do not charge the player for an effect that did not complete.
-    p.mana=Math.min(p.maxMana,manaBefore);saveProfile(player,p);
-    say(player,`The spell faltered and its mana was restored: ${String(e).slice(0,100)}.`);
-    console.warn(`[Gravebound] spell ${id}: ${e}`);
+    say(player,"The spell was interrupted after its cost and cooldown were committed. No refund was issued because partial effects may already have occurred: "+String(e).slice(0,100)+".");
+    console.warn("[Gravebound] spell "+id+": "+e);
   }
 }
 function openSpellCodex(player){
@@ -2606,15 +3018,28 @@ system.beforeEvents.startup.subscribe(({itemComponentRegistry})=>{itemComponentR
 function handleSoulfallAltarInteraction(player,block){
   try{
     if(!player||!block||block.typeId!=="gravebound:soul_altar")return false;
-    const ledger=getCryptLedger();
+    const ledger=getCryptLedger();if(!ledger){say(player,"The Soulfall site ledger is unavailable. The altar was not activated.");return true;}
     const site=ledger.sites.find(x=>x.style===3&&!x.cleared&&!x.soulkeeperSummoned&&
       x.dimension===player.dimension.id&&block.location.x===x.x&&block.location.y===x.floorY+1&&block.location.z===x.z-1);
     if(!site)return false;
     const dimension=player.dimension;
+    // The spawn can succeed even if the world-ledger write fails. Detect that
+    // existing site-bound keybearer before creating another one on a later tap.
+    let existing=null;
+    try{
+      existing=dimension.getEntities({tags:["gb_crypt_keybearer"],location:{x:site.x+0.5,y:site.floorY+1,z:site.z+2.5},maxDistance:16})
+        .find(entity=>entity.typeId==="gravebound:soul_devourer"&&String(entity.getDynamicProperty("gravebound:crypt_site_id")||"")===site.id);
+    }catch{}
+    if(existing){
+      site.soulkeeperSummoned=true;
+      if(!saveCryptLedger(ledger))say(player,"The Soulkeeper is already awake, but its site record could not be saved. It will not be summoned twice.");
+      return true;
+    }
     const soulkeeper=spawnCryptEntity(dimension,site,"gravebound:soul_devourer",
       {x:site.x+0.5,y:site.floorY+1,z:site.z+2.5},"keybearer",2,"bruiser");
     if(!soulkeeper){say(player,"The corrupted altar shudders, but the soulkeeper does not answer. Try again.");return true;}
-    site.soulkeeperSummoned=true;saveCryptLedger(ledger);
+    site.soulkeeperSummoned=true;
+    if(!saveCryptLedger(ledger))say(player,"The Soulkeeper has awakened, but the site record could not be saved. The existing guardian is protected against duplicate summoning.");
     ringFX(dimension,soulkeeper.location,5,24);burstFX(dimension,soulkeeper.location,3);
     particle(dimension,"soul_burst",{x:soulkeeper.location.x,y:soulkeeper.location.y+1,z:soulkeeper.location.z});
     soundFX(dimension,"ritual_bind",soulkeeper.location,0.9,0.48);
@@ -2644,9 +3069,15 @@ world.afterEvents.playerInteractWithEntity.subscribe(handleOwnedUnitInteraction)
 world.afterEvents.entityDie.subscribe(event=>{
   try{
     const dead=event.deadEntity;if(!dead||dead.typeId==="minecraft:player")return;
-    const killer=resolveDamageSourceEntity(event.damageSource?.damagingEntity);recordUnitKill(killer,dead);recordExoticEncounterDiscovery(dead,killer);
+    const killer=resolveDamageSourceEntity(event.damageSource?.damagingEntity,event.damageSource?.damagingProjectile);recordUnitKill(killer,dead);recordExoticEncounterDiscovery(dead,killer);
     const huntOwner=String(dead.getDynamicProperty("gravebound:hunt_owner")||"");
-    if(huntOwner&&killer?.hasTag?.("gb_hunting_member")){const snapshot=HUNT_DROP_SNAPSHOTS.get(String(dead.id))||new Map();HUNT_DROP_SNAPSHOTS.delete(String(dead.id));const dim=dead.dimension,loc={x:dead.location.x,y:dead.location.y,z:dead.location.z};system.runTimeout(()=>depositHuntDrops(dim,loc,huntOwner,snapshot),6);}
+    const huntUntil=Number(dead.getDynamicProperty("gravebound:hunt_prey_until")||0),huntSnapshot=HUNT_DROP_SNAPSHOTS.get(String(dead.id));
+    const killerOwner=String(killer?.getDynamicProperty?.("gravebound:owner")||"");
+    HUNT_DROP_SNAPSHOTS.delete(String(dead.id));
+    if(huntOwner&&killerOwner===huntOwner&&huntUntil>world.getAbsoluteTime()&&dead.hasTag("gb_hunt_prey")&&killer?.hasTag?.("gb_hunting_member")&&huntSnapshot){
+      const dim=dead.dimension,loc={x:dead.location.x,y:dead.location.y,z:dead.location.z};
+      system.runTimeout(()=>depositHuntDrops(dim,loc,huntOwner,huntSnapshot),6);
+    }
     if(dead.hasTag("gb_crypt_keybearer"))dropCryptKey(dead,killer);
     if(dead.hasTag("gb_crypt_warden"))completeCryptSite(dead,killer);
     const owner=dead.getDynamicProperty("gravebound:owner");const key=dead.getDynamicProperty("gravebound:unit_key");
@@ -2661,10 +3092,19 @@ world.afterEvents.entityDie.subscribe(event=>{
       if(permanent)ensureUnitIdentity(dead,profile,rosterRecord);
       const archive=permanent?createUnitChronicleEntry(dead,rosterRecord,event.damageSource):null;
       if(player){
-        if(archive)appendUnitChronicle(profile,archive);removeRosterFromProfile(profile,key);saveProfile(player,profile);
-        if(archive)say(player,`${archive.name} has fallen. Its service and soul imprint are preserved in the Unit Chronicle.`);
+        if(archive)appendUnitChronicle(profile,archive);
+        removeRosterFromProfile(profile,key);
+        if(!saveProfile(player,profile)){
+          // The entity has already died. Persist a retry for both roster cleanup
+          // and the idempotent fallen-unit archive instead of leaving a stale unit.
+          queueOfflineRosterRemoval(owner,key);
+          if(archive)queueOfflineFallenArchive(owner,archive);
+        }else if(archive){
+          say(player,archive.name+" has fallen. Its service and soul imprint are preserved in the Unit Chronicle.");
+        }
       }else{
-        queueOfflineRosterRemoval(owner,key);if(archive)queueOfflineFallenArchive(owner,archive);
+        queueOfflineRosterRemoval(owner,key);
+        if(archive)queueOfflineFallenArchive(owner,archive);
       }
       burstFX(dead.dimension,dead.location,2);particle(dead.dimension,"soul_burst",{x:dead.location.x,y:dead.location.y+0.5,z:dead.location.z});particle(dead.dimension,"necrotic_ash",{x:dead.location.x,y:dead.location.y+0.4,z:dead.location.z});return;
     }
@@ -2679,7 +3119,7 @@ world.afterEvents.playerSpawn.subscribe(event=>{
   // Every fresh spawn receives a short recovery window; natural hunts never appear at the spawn point.
   try{player.setDynamicProperty("gravebound:spawn_grace_until",Date.now()+300000);}catch{}
   system.runTimeout(()=>{try{
-    const p=getProfile(player);applyOfflineRosterRemovals(player,p);
+    const p=getProfile(player);applyOfflineRosterRemovals(player,p);processPendingCryptCompletionRewards(player);
     if(!player.getDynamicProperty("gravebound:starter_kit_v2")){
       give(player,"gravebound:necromancers_grimoire");give(player,"gravebound:soul_lantern");give(player,"gravebound:bound_bone",8);give(player,"gravebound:raw_soul",3);
       player.setDynamicProperty("gravebound:starter_kit_v2",true);saveProfile(player,p);
@@ -3955,7 +4395,7 @@ function legionHurtReaction(event){
     const entity=event.hurtEntity;
     if(!entity||!entity.hasTag("gb_owned"))return;
     const now=world.getAbsoluteTime();
-    const attacker=event.damageSource?.damagingEntity;
+    const attacker=resolveDamageSourceEntity(event.damageSource?.damagingEntity,event.damageSource?.damagingProjectile);
     const hostileAttacker=attacker&&attacker.isValid&&!attacker.hasTag("gb_owned")&&isHostileEntity(attacker);
     eliteThreatResponse(entity,attacker,String(event.damageSource?.cause||""),now,event.damage);
     if(now<Number(entity.getDynamicProperty("gravebound:hurt_reaction_next")||0))return;
@@ -4006,7 +4446,7 @@ world.afterEvents.entityHurt.subscribe(recordUnitCombatContribution);
 // the owner into the same short-lived focus marks used by the Grimoire Target Decree.
 world.afterEvents.entityHurt.subscribe(event=>{
   try{
-    const owner=event.hurtEntity,attacker=event.damageSource?.damagingEntity;
+    const owner=event.hurtEntity,attacker=resolveDamageSourceEntity(event.damageSource?.damagingEntity,event.damageSource?.damagingProjectile);
     if(!owner||owner.typeId!=="minecraft:player"||!attacker||!attacker.isValid||!isHostileEntity(attacker)||attacker.hasTag("gb_owned"))return;
     const now=world.getAbsoluteTime(),until=now+160,ownerId=String(owner.id);
     attacker.setDynamicProperty(focusUntilProperty(ownerId),until);
@@ -4024,7 +4464,7 @@ world.afterEvents.entityHurt.subscribe(event=>{
 // Initiate-rank undead assist instead of waiting to be hit themselves.
 world.afterEvents.entityHurt.subscribe(event=>{
   try{
-    const target=event.hurtEntity,player=event.damageSource?.damagingEntity;
+    const target=event.hurtEntity,player=resolveDamageSourceEntity(event.damageSource?.damagingEntity,event.damageSource?.damagingProjectile);
     if(!player||player.typeId!=="minecraft:player"||!target||!target.isValid||!isHostileEntity(target)||target.hasTag("gb_owned"))return;
     const now=world.getAbsoluteTime(),ownerId=String(player.id),until=now+120;
     target.setDynamicProperty(focusUntilProperty(ownerId),until);
@@ -4035,7 +4475,7 @@ world.afterEvents.entityHurt.subscribe(event=>{
 // Any living target deliberately damaged by the player becomes a short-lived legion focus target.
 world.afterEvents.entityHurt.subscribe(event=>{
  try{
-  const target=event.hurtEntity,player=event.damageSource?.damagingEntity;
+  const target=event.hurtEntity,player=resolveDamageSourceEntity(event.damageSource?.damagingEntity,event.damageSource?.damagingProjectile);
   if(!player||player.typeId!=="minecraft:player"||!target?.isValid||target.typeId==="minecraft:player"||target.hasTag("gb_owned")||!target.getComponent("minecraft:health"))return;
   const now=world.getAbsoluteTime(),owner=String(player.id),until=now+120;
   target.setDynamicProperty(focusUntilProperty(owner),until);target.setDynamicProperty(focusManualProperty(owner),until);target.addTag("gb_player_marked_prey");
@@ -4043,7 +4483,7 @@ world.afterEvents.entityHurt.subscribe(event=>{
  }catch(e){console.warn(`[Gravebound] player attack focus: ${e}`);}
 });
 world.afterEvents.entityHurt.subscribe(event=>{
- try{const target=event.hurtEntity,attacker=event.damageSource?.damagingEntity;if(target?.isValid&&target.getDynamicProperty("gravebound:hunt_owner")&&attacker?.hasTag?.("gb_hunting_member"))snapshotHuntDrops(target);}catch{}
+ try{const target=event.hurtEntity,attacker=resolveDamageSourceEntity(event.damageSource?.damagingEntity,event.damageSource?.damagingProjectile);if(target?.isValid&&target.getDynamicProperty("gravebound:hunt_owner")&&attacker?.hasTag?.("gb_hunting_member"))snapshotHuntDrops(target);}catch{}
 });
 function doctrinePulse(entity,doctrine,rank,scale=1){
   const dim=entity.dimension,pos=entity.location,legendary=rank>=3;
@@ -4679,6 +5119,7 @@ function updateGraveworkTrials(player,profile){
 // They are not claimed to be engine-level chunk-feature generation.
 // ─────────────────────────────────────────────────────────────────────────────
 const CRYPT_LEDGER_KEY = "gravebound:crypt_registry_v1";
+let CRYPT_LEDGER_QUARANTINED=false;
 const CRYPT_MAX_SITES = 36;
 const CRYPT_MAX_LEDGER_CHARS = 30000;
 const CRYPT_STYLES = [
@@ -4700,33 +5141,53 @@ const CRYPT_SURFACE_BLOCKS = new Set([
   "minecraft:clay","minecraft:moss_block"
 ]);
 function getCryptLedger(){
+  if(CRYPT_LEDGER_QUARANTINED)return null;
   try{
     const raw=world.getDynamicProperty(CRYPT_LEDGER_KEY);
-    if(typeof raw==="string"){
-      const data=JSON.parse(raw);
-      if(data&&Array.isArray(data.sites))return {version:1,sites:data.sites.filter(x=>x&&typeof x.id==="string").slice(-64)};
+    if(raw===undefined)return {version:1,sites:[]};
+    if(typeof raw!=="string"||raw.length>CRYPT_MAX_LEDGER_CHARS)throw new Error("crypt ledger property has an invalid type or exceeds the safe size");
+    const data=JSON.parse(raw);
+    if(!data||typeof data!=="object"||Array.isArray(data)||data.version!==1||!Array.isArray(data.sites))throw new Error("crypt ledger root/schema is invalid");
+    if(data.sites.length>CRYPT_MAX_SITES)throw new Error("crypt ledger contains more sites than the supported cap");
+    const ids=new Set();
+    for(const site of data.sites){
+      if(!site||typeof site!=="object"||Array.isArray(site)||typeof site.id!=="string"||!site.id.trim()||ids.has(site.id))throw new Error("crypt ledger contains an invalid or duplicate site record");
+      ids.add(site.id);
     }
-  }catch(e){console.warn(`[Gravebound] crypt ledger read: ${e}`);}
-  return {version:1,sites:[]};
+    return {version:1,sites:data.sites};
+  }catch(e){
+    CRYPT_LEDGER_QUARANTINED=true;
+    console.warn(`[Gravebound] crypt ledger quarantined; existing world data will not be replaced: ${e}`);
+    return null;
+  }
 }
 function saveCryptLedger(ledger){
+  if(CRYPT_LEDGER_QUARANTINED||!ledger||!Array.isArray(ledger.sites))return false;
   try{
-    // World dynamic-property strings are capped at 32,767 bytes. Keep headroom for
-    // schema growth and preserve every active dungeon; only sealed records may be pruned.
-    let encoded=JSON.stringify({version:1,sites:ledger.sites});
-    while(ledger.sites.length>CRYPT_MAX_SITES||encoded.length>CRYPT_MAX_LEDGER_CHARS){
-      const oldest=ledger.sites.filter(x=>x.cleared).sort((a,b)=>(Number(a.clearedAt)||Number(a.createdAt)||0)-(Number(b.clearedAt)||Number(b.createdAt)||0))[0];
+    // Prune a candidate copy so a failed commit cannot discard records in memory.
+    // Only sealed sites without pending recipients may be removed.
+    const candidate=ledger.sites.slice();
+    let encoded=JSON.stringify({version:1,sites:candidate});
+    while(candidate.length>CRYPT_MAX_SITES||encoded.length>CRYPT_MAX_LEDGER_CHARS){
+      const oldest=candidate.filter(x=>x.cleared&&!(Array.isArray(x.rewardPending)&&x.rewardPending.length)).sort((a,b)=>(Number(a.clearedAt)||Number(a.createdAt)||0)-(Number(b.clearedAt)||Number(b.createdAt)||0))[0];
       if(!oldest)return false;
-      ledger.sites.splice(ledger.sites.indexOf(oldest),1);
-      encoded=JSON.stringify({version:1,sites:ledger.sites});
+      candidate.splice(candidate.indexOf(oldest),1);
+      encoded=JSON.stringify({version:1,sites:candidate});
     }
     if(encoded.length>CRYPT_MAX_LEDGER_CHARS)return false;
-    world.setDynamicProperty(CRYPT_LEDGER_KEY,encoded);return true;
-  }catch(e){console.warn(`[Gravebound] crypt ledger save: ${e}`);return false;}
+    world.setDynamicProperty(CRYPT_LEDGER_KEY,encoded);
+    if(world.getDynamicProperty(CRYPT_LEDGER_KEY)!==encoded)throw new Error("crypt ledger read-back did not match the committed value");
+    ledger.sites=candidate;
+    return true;
+  }catch(e){
+    CRYPT_LEDGER_QUARANTINED=true;
+    console.warn(`[Gravebound] crypt ledger save quarantined further world-ledger writes: ${e}`);
+    return false;
+  }
 }
 function ensureCryptLedgerCapacity(ledger){
   while(ledger.sites.length>=CRYPT_MAX_SITES){
-    const oldest=ledger.sites.filter(x=>x.cleared).sort((a,b)=>(Number(a.clearedAt)||Number(a.createdAt)||0)-(Number(b.clearedAt)||Number(b.createdAt)||0))[0];
+    const oldest=ledger.sites.filter(x=>x.cleared&&!(Array.isArray(x.rewardPending)&&x.rewardPending.length)).sort((a,b)=>(Number(a.clearedAt)||Number(a.createdAt)||0)-(Number(b.clearedAt)||Number(b.createdAt)||0))[0];
     if(!oldest)return false;
     ledger.sites.splice(ledger.sites.indexOf(oldest),1);
   }
@@ -4903,8 +5364,9 @@ function buildNaturalCrypt(dimension,cx,cz,surfaceY,styleIndex){
   }
 }
 function spawnCryptEntity(dimension,site,typeId,location,role,tier=0,doctrine=null){
+  let entity=null;
   try{
-    const entity=dimension.spawnEntity(typeId,location,{initialPersistence:true});entity.addTag("gb_crypt_entity");entity.addTag(`gb_crypt_${safeTag(site.id)}`);
+    entity=dimension.spawnEntity(typeId,location,{initialPersistence:true});entity.addTag("gb_crypt_entity");entity.addTag(`gb_crypt_${safeTag(site.id)}`);
     entity.setDynamicProperty("gravebound:crypt_site_id",site.id);entity.setDynamicProperty("gravebound:crypt_role",role);entity.setDynamicProperty("gravebound:crypt_doctrine",String(doctrine||role));
     entity.setDynamicProperty("gravebound:crypt_attack_next",0);entity.setDynamicProperty("gravebound:crypt_special_next",0);
     const style=CRYPT_STYLES[site.style]||CRYPT_STYLES[0];
@@ -4920,7 +5382,11 @@ function spawnCryptEntity(dimension,site,typeId,location,role,tier=0,doctrine=nu
     if(tier>0){const event=tier===1?"gravebound:set_elite":tier===2?"gravebound:set_champion":"gravebound:set_legendary";try{entity.triggerEvent(event);entity.setDynamicProperty("gravebound:rank",tier);}catch{}}
     if(role==="warden")entity.addEffect("resistance",2400,{amplifier:0,showParticles:false});
     return entity;
-  }catch(e){console.warn(`[Gravebound] crypt entity spawn ${typeId}: ${e}`);return null;}
+  }catch(e){
+    try{entity?.remove();}catch{}
+    console.warn(`[Gravebound] crypt entity spawn ${typeId}: ${e}`);
+    return null;
+  }
 }
 function spawnCryptDefenders(dimension,site){
   const style=CRYPT_STYLES[site.style]||CRYPT_STYLES[0];const positions=[
@@ -4934,19 +5400,31 @@ function spawnCryptDefenders(dimension,site){
   spawnCryptEntity(dimension,site,style.guards[1],positions[2],style.guardRoles[1],0);
 }
 function spawnCryptWarden(site){
-  const ledger=getCryptLedger();const stored=ledger.sites.find(x=>x.id===site.id)||site;
+  const ledger=getCryptLedger();if(!ledger)return false;const stored=ledger.sites.find(x=>x.id===site.id)||site;
   if(stored.cleared||!stored.vaultUnlocked||stored.wardenSpawned)return false;
   let dimension;try{dimension=world.getDimension(stored.dimension);}catch{return false;}
   const style=CRYPT_STYLES[stored.style]||CRYPT_STYLES[0];const tier=stored.style===2?3:2;
+  // A warden may exist even when the previous attempt to persist
+  // wardenSpawned failed. Reconcile by site ID instead of spawning duplicates.
+  try{
+    const existing=dimension.getEntities({tags:["gb_crypt_warden"],location:stored.warden,maxDistance:18})
+      .find(entity=>String(entity.getDynamicProperty("gravebound:crypt_site_id")||"")===stored.id);
+    if(existing){
+      stored.wardenSpawned=true;
+      if(!saveCryptLedger(ledger))console.warn("[Gravebound] existing crypt warden found but its ledger flag could not be saved.");
+      return false;
+    }
+  }catch{}
   const entity=spawnCryptEntity(dimension,stored,style.warden,stored.warden,"warden",tier,style.wardenPattern);
   if(!entity)return false;
-  stored.wardenSpawned=true;saveCryptLedger(ledger);
+  stored.wardenSpawned=true;
+  if(!saveCryptLedger(ledger))console.warn("[Gravebound] crypt warden spawned but its ledger flag could not be saved; site-bound entity detection prevents duplicate spawns.");
   // The warden's awakening is visible and audible from inside the reliquary.
   try{ringFX(dimension,stored.warden,5,24);burstFX(dimension,stored.warden,4);particle(dimension,"void_rift",{x:stored.x,y:stored.floorY+2,z:stored.z+6});soundFX(dimension,"ritual_bind",stored.warden,1,0.58);}catch{}
   return true;
 }
 function generateNaturalCryptAt(dimension,cx,cz,surfaceY,styleIndex){
-  const ledger=getCryptLedger();const settings=getAdminSettings();
+  const ledger=getCryptLedger();if(!ledger)return null;const settings=getAdminSettings();
   if(dimension.id!=="minecraft:overworld")return null;
   const spacing= Math.round(270/Math.max(0.5,settings.cryptDensity));
   if(cryptNear(ledger,dimension.id,cx,cz,spacing)||!ensureCryptLedgerCapacity(ledger))return null;
@@ -4999,24 +5477,61 @@ function naturalCryptSpawn(){
 }
 function handleCryptGateInteraction(player,block){
   if(!block||block.typeId!=="minecraft:iron_bars")return false;
-  const loc=block.location;const ledger=getCryptLedger();
-  const site=ledger.sites.find(x=>!x.cleared&&!x.vaultUnlocked&&x.dimension===player.dimension.id&&x.lock&&x.lock.x===loc.x&&x.lock.y===loc.y&&x.lock.z===loc.z);
+  const loc=block.location;const ledger=getCryptLedger();if(!ledger){say(player,"Crypt records are unavailable. The gate remains sealed.");return true;}
+  const site=ledger.sites.find(x=>!x.cleared&&x.dimension===player.dimension.id&&x.lock&&x.lock.x===loc.x&&x.lock.y===loc.y&&x.lock.z===loc.z);
   if(!site)return false;
+  // Recover the physical gate if the unlock record committed but the earlier
+  // attempt had to restore blocks after an ambiguous read-back failure.
+  if(site.vaultUnlocked){
+    try{
+      for(let x=-2;x<=2;x++)for(let y=1;y<=3;y++)player.dimension.getBlock({x:site.x+x,y:site.floorY+y,z:site.z+3})?.setType("minecraft:air");
+    }catch(e){say(player,"The saved vault is unlocked, but its gate could not be reopened: "+String(e).slice(0,80));return true;}
+    if(!site.wardenSpawned&&!spawnCryptWarden(site))say(player,"The vault is open, but its warden has not awakened yet.");
+    return true;
+  }
   if(countItem(player,"gravebound:grave_key")<1){say(player,"The reliquary gate is sealed. Find and defeat the keybearer in the outer nave.");return true;}
   if(!takeItem(player,"gravebound:grave_key",1)){say(player,"The crypt key could not be used.");return true;}
+  const opened=[];
   try{
-    for(let x=-2;x<=2;x++)for(let y=1;y<=3;y++)player.dimension.getBlock({x:site.x+x,y:site.floorY+y,z:site.z+3})?.setType("minecraft:air");
-    site.vaultUnlocked=true;saveCryptLedger(ledger);
-    say(player,`${site.name}: the reliquary seal breaks. Something ancient stirs beyond the bars.`);
-    if(!spawnCryptWarden(site))say(player,"The vault opened, but its warden could not awaken yet. Step away and return; the seal remains broken.");
-  }catch(e){say(player,`The seal resisted the key: ${String(e).slice(0,100)}`);}
+    for(let x=-2;x<=2;x++)for(let y=1;y<=3;y++){
+      const block=player.dimension.getBlock({x:site.x+x,y:site.floorY+y,z:site.z+3});
+      if(!block)throw new Error("gate block is unavailable");
+      opened.push({block,typeId:block.typeId});
+      block.setType("minecraft:air");
+    }
+  }catch(e){
+    for(const entry of opened.reverse())try{entry.block.setType(entry.typeId);}catch{}
+    give(player,"gravebound:grave_key",1);
+    say(player,"The gate could not be opened safely; its blocks were restored and the key was returned.");
+    console.warn("[Gravebound] crypt gate block transaction failed: "+e);
+    return true;
+  }
+  site.vaultUnlocked=true;
+  if(!saveCryptLedger(ledger)){
+    site.vaultUnlocked=false;
+    for(const entry of opened.reverse())try{entry.block.setType(entry.typeId);}catch{}
+    say(player,"The world ledger could not confirm the gate unlock. The gate was restored; the key was consumed to avoid a possible duplicate if the save actually committed.");
+    return true;
+  }
+  say(player,site.name+": the reliquary seal breaks. Something ancient stirs beyond the bars.");
+  if(!spawnCryptWarden(site))say(player,"The vault opened, but its warden could not awaken yet. Step away and return; the seal remains broken.");
   return true;
 }
 function dropCryptKey(dead,killer){
-  const siteId=String(dead.getDynamicProperty("gravebound:crypt_site_id")||"");const ledger=getCryptLedger();const site=ledger.sites.find(x=>x.id===siteId);
+  const siteId=String(dead.getDynamicProperty("gravebound:crypt_site_id")||"");const ledger=getCryptLedger();if(!ledger)return;const site=ledger.sites.find(x=>x.id===siteId);
   if(!site||site.cleared||site.keyDropped)return;
-  let recipient=killer&&killer.typeId==="minecraft:player"?killer:nearestPlayerInDimension(dead.dimension,dead.location,28);
-  if(recipient){give(recipient,"gravebound:grave_key",1);say(recipient,`The crypt keybearer falls. A Grave Key has been recovered for ${site.name}'s sealed vault.`);site.keyDropped=true;saveCryptLedger(ledger);}
+  const recipient=killer&&killer.typeId==="minecraft:player"?killer:nearestPlayerInDimension(dead.dimension,dead.location,28);
+  if(!recipient)return;
+  // Persist the one-way key claim before physical delivery. A failed write
+  // must never leave a free key in the recipient's inventory.
+  site.keyDropped=true;
+  if(!saveCryptLedger(ledger)){site.keyDropped=false;console.warn("[Gravebound] crypt key delivery cancelled because the site claim could not be committed.");return;}
+  if(!give(recipient,"gravebound:grave_key",1)){
+    site.keyDropped=false;
+    if(!saveCryptLedger(ledger))console.warn("[Gravebound] Grave Key delivery failed and its retry flag could not be restored.");
+    return;
+  }
+  say(recipient,`The crypt keybearer falls. A Grave Key has been recovered for ${site.name}'s sealed vault.`);
 }
 function fillCryptLootChest(dimension,site){
   let mainFilled=false;
@@ -5032,24 +5547,80 @@ function fillCryptLootChest(dimension,site){
   for(const cache of site.cacheChests||[])fill(cache,[["gravebound:ancient_soul",1],["gravebound:raw_soul",3],["minecraft:gold_ingot",3],["minecraft:iron_ingot",4]]);
   return mainFilled;
 }
+function grantCryptCompletionReward(player,site){
+  const profile=getProfile(player);let profileBefore;
+  try{profileBefore=snapshotProfileState(profile);}catch{return false;}
+  if(!Array.isArray(profile.cryptRewardClaims))profile.cryptRewardClaims=[];
+  if(profile.cryptRewardClaims.includes(site.id))return true;
+  const siphon=Number(player.getDynamicProperty("gravebound:siphon_until")||0)>Date.now();
+  const rewards=[["ancient",3],["void",2]];
+  for(const [kind,baseAmount] of rewards){
+    const amount=baseAmount*(siphon?2:1),traits=TRAITS[kind]||TRAITS.raw,q=qualityFor(kind);
+    for(let i=0;i<amount;i++){
+      profile.souls[kind]=(profile.souls[kind]||0)+1;
+      const potential=Math.min(5,Math.max(1,q[1]+(Math.random()<0.2?1:0)));
+      profile.soulRecords.push({kind,quality:q[0],potential,trait:traits[Math.floor(Math.random()*traits.length)],source:`crypt:${site.name}`.slice(0,64),stamp:Date.now()});
+    }
+    profile.xp+=amount*(kind==="ancient"?16:14);
+  }
+  profile.cryptsSealed=(Number(profile.cryptsSealed)||0)+1;
+  profile.cryptRewardClaims.push(site.id);
+  // A pending site is retained in the world ledger until this receipt is saved
+  // and acknowledged. 256 receipts safely exceed the 36-site world-ledger cap.
+  profile.cryptRewardClaims=profile.cryptRewardClaims.slice(-256);
+  if(!updateRank(player,profile)){
+    restoreProfileState(profile,profileBefore);
+    console.warn(`[Gravebound] crypt reward for ${site.id} was not committed; it remains queued.`);
+    return false;
+  }
+  say(player,`${site.name} sealed. The vault's treasury is now yours; crypt completion recorded in your Dossier.`);
+  try{
+    const dimension=world.getDimension(site.dimension),pos={x:Number(site.x)+0.5,y:Number(site.floorY)+1,z:Number(site.z)+0.5};
+    particle(dimension,"soul_mote",{x:pos.x,y:pos.y+0.7,z:pos.z});
+    particle(dimension,"grave_rune",{x:pos.x+0.35,y:pos.y+0.8,z:pos.z});
+  }catch{}
+  return true;
+}
+function processPendingCryptCompletionRewards(player){
+  try{
+    const ledger=getCryptLedger();if(!ledger)return 0;let changed=false,processed=0;
+    for(const site of ledger.sites){
+      if(!Array.isArray(site.rewardPending)||!site.rewardPending.includes(String(player.id)))continue;
+      if(!grantCryptCompletionReward(player,site))continue;
+      site.rewardPending=site.rewardPending.filter(id=>id!==String(player.id));
+      changed=true;processed++;
+    }
+    if(changed&&!saveCryptLedger(ledger))console.warn("[Gravebound] crypt reward receipt saved, but world-ledger acknowledgement failed; duplicate payment is blocked by the player receipt.");
+    return processed;
+  }catch(e){console.warn(`[Gravebound] pending crypt rewards failed: ${e}`);return 0;}
+}
 function completeCryptSite(dead,killer){
-  const siteId=String(dead.getDynamicProperty("gravebound:crypt_site_id")||"");const ledger=getCryptLedger();const site=ledger.sites.find(x=>x.id===siteId);
-  if(!site||site.cleared)return;
-  site.cleared=true;site.wardenSpawned=true;site.clearedAt=world.getAbsoluteTime();site.lootFilled=fillCryptLootChest(dead.dimension,site);
-  saveCryptLedger(ledger);
-  // Once the seal is broken, surviving defenders are consumed by the binding and cannot idle forever.
+  const siteId=String(dead.getDynamicProperty("gravebound:crypt_site_id")||"");const ledger=getCryptLedger();if(!ledger)return false;const site=ledger.sites.find(x=>x.id===siteId);
+  if(!site||site.cleared)return false;
+  let prior;
+  try{prior=JSON.parse(JSON.stringify(site));}catch{return false;}
+  const party=world.getAllPlayers().filter(p=>p.dimension.id===dead.dimension.id&&distance(p.location,dead.location)<=34);
+  const recipientIds=new Set(party.map(p=>String(p.id)));
+  if(killer?.typeId==="minecraft:player")recipientIds.add(String(killer.id));
+  else if(killer?.hasTag?.("gb_owned")){const owner=String(killer.getDynamicProperty("gravebound:owner")||"");if(owner){recipientIds.add(owner);const ownerPlayer=world.getAllPlayers().find(p=>String(p.id)===owner);if(ownerPlayer&&!party.some(p=>String(p.id)===owner))party.push(ownerPlayer);}}
+  site.cleared=true;site.wardenSpawned=true;site.clearedAt=world.getAbsoluteTime();
+  site.rewardPending=Array.from(new Set([...(Array.isArray(site.rewardPending)?site.rewardPending:[]),...recipientIds]));
+  // The recipient queue and one-way completion flag are committed together,
+  // before chest changes or any player reward is delivered.
+  if(!saveCryptLedger(ledger)){
+    for(const key of Object.keys(site))delete site[key];
+    Object.assign(site,prior);
+    console.warn("[Gravebound] crypt completion cancelled because its reward queue could not be saved.");
+    return false;
+  }
+  site.lootFilled=fillCryptLootChest(dead.dimension,site);
+  if(!saveCryptLedger(ledger))console.warn("[Gravebound] crypt completion was saved, but chest-fill status could not be persisted.");
   try{for(const entity of dead.dimension.getEntities({tags:["gb_crypt_entity"]}))if(entity.id!==dead.id&&String(entity.getDynamicProperty("gravebound:crypt_site_id")||"")===siteId)entity.kill();}catch{}
   CRYPT_RUNTIME.delete(siteId);
-  const party=world.getAllPlayers().filter(p=>p.dimension.id===dead.dimension.id&&distance(p.location,dead.location)<=34);
-  if(killer?.typeId==="minecraft:player"&&!party.some(p=>p.id===killer.id))party.push(killer);
-  for(const player of party){
-    const profile=getProfile(player);profile.cryptsSealed=(Number(profile.cryptsSealed)||0)+1;saveProfile(player,profile);
-    addSoul(player,"ancient",3,`crypt:${site.name}`,dead.location,dead.dimension);
-    addSoul(player,"void",2,`crypt:${site.name}`,dead.location,dead.dimension);
-    if(!site.lootFilled)give(player,"gravebound:soul_core",1);
-    say(player,`${site.name} sealed. The vault's treasury is now yours; crypt completion recorded in your Dossier.`);
-  }
+  for(const player of party)processPendingCryptCompletionRewards(player);
+  if(killer?.typeId==="minecraft:player"&&!party.some(p=>p.id===killer.id))processPendingCryptCompletionRewards(killer);
   try{ringFX(dead.dimension,dead.location,7,34);burstFX(dead.dimension,dead.location,5);particle(dead.dimension,"soulstorm_vortex",{x:dead.location.x,y:dead.location.y+1,z:dead.location.z});soundFX(dead.dimension,"ritual_bind",dead.location,1,0.5);}catch{}
+  return true;
 }
 function nearestPlayerInDimensionSafe(dimensionId,location,radius){
   try{return nearestPlayerInDimension(world.getDimension(dimensionId),location,radius);}catch{return null;}
@@ -5161,7 +5732,7 @@ function updateCryptHazards(ledger,now){
 }
 function updateCryptEncounters(){
   const now=world.getAbsoluteTime();
-  const ledger=getCryptLedger();
+  const ledger=getCryptLedger();if(!ledger)return;
   const sitesById=new Map(ledger.sites.map(site=>[site.id,site]));
   for(const site of ledger.sites){
     if(site.cleared||!site.vaultUnlocked||site.wardenSpawned)continue;
@@ -5234,7 +5805,7 @@ function updateCryptEncounters(){
 }
 
 function updateCryptDiscoveries(){
-  const ledger=getCryptLedger();if(!ledger.sites.length)return;
+  const ledger=getCryptLedger();if(!ledger||!ledger.sites.length)return;
   for(const player of world.getAllPlayers()){
     if(player.dimension.id!=="minecraft:overworld")continue;
     const profile=getProfile(player);let dirty=false;

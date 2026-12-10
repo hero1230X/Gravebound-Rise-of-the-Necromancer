@@ -7,7 +7,7 @@
         "texture_width": 128,
         "texture_height": 128,
         "visible_bounds_width": 6.1,
-        "visible_bounds_height": 6.0,
+        "visible_bounds_height": 6,
         "visible_bounds_offset": [
           0,
           1.4,
@@ -33,8 +33,17 @@
           ],
           "cubes": [],
           "locators": {
-            "feast_core": [0, 0, 0]
-          }
+            "feast_core": [
+              0,
+              0,
+              0
+            ]
+          },
+          "rotation": [
+            0,
+            0,
+            0
+          ]
         },
         {
           "name": "crown_jaw",
@@ -46,8 +55,17 @@
           "parent": "hunger_orb",
           "cubes": [],
           "locators": {
-            "feast_crown": [0, 0, 0]
-          }
+            "feast_crown": [
+              0,
+              0,
+              0
+            ]
+          },
+          "rotation": [
+            0,
+            0,
+            0
+          ]
         },
         {
           "name": "feeding_tendril_1",
@@ -59,8 +77,17 @@
           "parent": "hunger_orb",
           "cubes": [],
           "locators": {
-            "feast_tendril_left": [0, 0, 0]
-          }
+            "feast_tendril_left": [
+              0,
+              0,
+              0
+            ]
+          },
+          "rotation": [
+            0,
+            0,
+            0
+          ]
         },
         {
           "name": "feeding_tendril_2",
@@ -92,8 +119,17 @@
           "parent": "hunger_orb",
           "cubes": [],
           "locators": {
-            "feast_tendril_right": [0, 0, 0]
-          }
+            "feast_tendril_right": [
+              0,
+              0,
+              0
+            ]
+          },
+          "rotation": [
+            0,
+            0,
+            0
+          ]
         },
         {
           "name": "feeding_tendril_5",
@@ -136,14 +172,14 @@
           "cubes": [
             {
               "origin": [
-                -10.0,
-                11.0,
-                -13.0
+                -10,
+                11,
+                -13
               ],
               "size": [
-                20.0,
-                2.0,
-                2.0
+                20,
+                2,
+                2
               ],
               "uv": {
                 "north": {
@@ -210,14 +246,14 @@
             },
             {
               "origin": [
-                -10.0,
-                27.0,
-                -13.0
+                -10,
+                27,
+                -13
               ],
               "size": [
-                20.0,
-                2.0,
-                2.0
+                20,
+                2,
+                2
               ],
               "uv": {
                 "north": {
@@ -284,14 +320,14 @@
             },
             {
               "origin": [
-                -11.0,
-                13.0,
-                -13.0
+                -11,
+                13,
+                -13
               ],
               "size": [
-                2.0,
-                14.0,
-                2.0
+                2,
+                14,
+                2
               ],
               "uv": {
                 "north": {
@@ -358,14 +394,14 @@
             },
             {
               "origin": [
-                9.0,
-                13.0,
-                -13.0
+                9,
+                13,
+                -13
               ],
               "size": [
-                2.0,
-                14.0,
-                2.0
+                2,
+                14,
+                2
               ],
               "uv": {
                 "north": {
@@ -432,13 +468,13 @@
             },
             {
               "origin": [
-                -2.0,
-                18.0,
-                -15.0
+                -2,
+                18,
+                -15
               ],
               "size": [
-                4.0,
-                4.0,
+                4,
+                4,
                 1.12
               ],
               "uv": {
@@ -517,14 +553,14 @@
           "cubes": [
             {
               "origin": [
-                -6.0,
-                29.0,
-                -15.0
+                -6,
+                29,
+                -15
               ],
               "size": [
-                2.0,
-                6.0,
-                2.0
+                2,
+                6,
+                2
               ],
               "uv": {
                 "north": {
@@ -589,26 +625,26 @@
                 }
               },
               "rotation": [
-                0.0,
-                0.0,
-                20.0
+                0,
+                0,
+                20
               ],
               "pivot": [
-                -5.0,
-                32.0,
-                -14.0
+                -5,
+                32,
+                -14
               ]
             },
             {
               "origin": [
-                4.0,
-                29.0,
-                -15.0
+                4,
+                29,
+                -15
               ],
               "size": [
-                2.0,
-                6.0,
-                2.0
+                2,
+                6,
+                2
               ],
               "uv": {
                 "north": {
@@ -673,14 +709,14 @@
                 }
               },
               "rotation": [
-                0.0,
-                0.0,
-                -20.0
+                0,
+                0,
+                -20
               ],
               "pivot": [
-                5.0,
-                32.0,
-                -14.0
+                5,
+                32,
+                -14
               ]
             }
           ]
@@ -693,7 +729,7 @@
         "texture_width": 128,
         "texture_height": 128,
         "visible_bounds_width": 6.1,
-        "visible_bounds_height": 6.0,
+        "visible_bounds_height": 6,
         "visible_bounds_offset": [
           0,
           1.4,
@@ -719,8 +755,17 @@
           ],
           "cubes": [],
           "locators": {
-            "feast_core": [0, 0, 0]
-          }
+            "feast_core": [
+              0,
+              0,
+              0
+            ]
+          },
+          "rotation": [
+            0,
+            0,
+            0
+          ]
         },
         {
           "name": "crown_jaw",
@@ -732,8 +777,17 @@
           "parent": "hunger_orb",
           "cubes": [],
           "locators": {
-            "feast_crown": [0, 0, 0]
-          }
+            "feast_crown": [
+              0,
+              0,
+              0
+            ]
+          },
+          "rotation": [
+            0,
+            0,
+            0
+          ]
         },
         {
           "name": "feeding_tendril_1",
@@ -745,8 +799,17 @@
           "parent": "hunger_orb",
           "cubes": [],
           "locators": {
-            "feast_tendril_left": [0, 0, 0]
-          }
+            "feast_tendril_left": [
+              0,
+              0,
+              0
+            ]
+          },
+          "rotation": [
+            0,
+            0,
+            0
+          ]
         },
         {
           "name": "feeding_tendril_2",
@@ -778,8 +841,17 @@
           "parent": "hunger_orb",
           "cubes": [],
           "locators": {
-            "feast_tendril_right": [0, 0, 0]
-          }
+            "feast_tendril_right": [
+              0,
+              0,
+              0
+            ]
+          },
+          "rotation": [
+            0,
+            0,
+            0
+          ]
         },
         {
           "name": "feeding_tendril_5",
@@ -822,14 +894,14 @@
           "cubes": [
             {
               "origin": [
-                -10.0,
-                11.0,
-                -13.0
+                -10,
+                11,
+                -13
               ],
               "size": [
-                20.0,
-                2.0,
-                2.0
+                20,
+                2,
+                2
               ],
               "uv": {
                 "north": {
@@ -896,14 +968,14 @@
             },
             {
               "origin": [
-                -10.0,
-                27.0,
-                -13.0
+                -10,
+                27,
+                -13
               ],
               "size": [
-                20.0,
-                2.0,
-                2.0
+                20,
+                2,
+                2
               ],
               "uv": {
                 "north": {
@@ -970,14 +1042,14 @@
             },
             {
               "origin": [
-                -11.0,
-                13.0,
-                -13.0
+                -11,
+                13,
+                -13
               ],
               "size": [
-                2.0,
-                14.0,
-                2.0
+                2,
+                14,
+                2
               ],
               "uv": {
                 "north": {
@@ -1044,14 +1116,14 @@
             },
             {
               "origin": [
-                9.0,
-                13.0,
-                -13.0
+                9,
+                13,
+                -13
               ],
               "size": [
-                2.0,
-                14.0,
-                2.0
+                2,
+                14,
+                2
               ],
               "uv": {
                 "north": {
@@ -1120,7 +1192,7 @@
               "origin": [
                 -2.24,
                 17.76,
-                -15.0
+                -15
               ],
               "size": [
                 4.48,
@@ -1203,14 +1275,14 @@
           "cubes": [
             {
               "origin": [
-                -14.0,
-                19.0,
-                8.0
+                -14,
+                19,
+                8
               ],
               "size": [
-                2.0,
-                9.0,
-                2.0
+                2,
+                9,
+                2
               ],
               "uv": {
                 "north": {
@@ -1277,14 +1349,14 @@
             },
             {
               "origin": [
-                12.0,
-                19.0,
-                8.0
+                12,
+                19,
+                8
               ],
               "size": [
-                2.0,
-                9.0,
-                2.0
+                2,
+                9,
+                2
               ],
               "uv": {
                 "north": {
@@ -1351,14 +1423,14 @@
             },
             {
               "origin": [
-                -1.0,
-                34.0,
-                8.0
+                -1,
+                34,
+                8
               ],
               "size": [
-                2.0,
-                5.0,
-                2.0
+                2,
+                5,
+                2
               ],
               "uv": {
                 "north": {
@@ -1433,7 +1505,7 @@
         "texture_width": 128,
         "texture_height": 128,
         "visible_bounds_width": 6.1,
-        "visible_bounds_height": 6.0,
+        "visible_bounds_height": 6,
         "visible_bounds_offset": [
           0,
           1.4,
@@ -1459,8 +1531,17 @@
           ],
           "cubes": [],
           "locators": {
-            "feast_core": [0, 0, 0]
-          }
+            "feast_core": [
+              0,
+              0,
+              0
+            ]
+          },
+          "rotation": [
+            0,
+            0,
+            0
+          ]
         },
         {
           "name": "crown_jaw",
@@ -1472,8 +1553,17 @@
           "parent": "hunger_orb",
           "cubes": [],
           "locators": {
-            "feast_crown": [0, 0, 0]
-          }
+            "feast_crown": [
+              0,
+              0,
+              0
+            ]
+          },
+          "rotation": [
+            0,
+            0,
+            0
+          ]
         },
         {
           "name": "feeding_tendril_1",
@@ -1485,8 +1575,17 @@
           "parent": "hunger_orb",
           "cubes": [],
           "locators": {
-            "feast_tendril_left": [0, 0, 0]
-          }
+            "feast_tendril_left": [
+              0,
+              0,
+              0
+            ]
+          },
+          "rotation": [
+            0,
+            0,
+            0
+          ]
         },
         {
           "name": "feeding_tendril_2",
@@ -1518,8 +1617,17 @@
           "parent": "hunger_orb",
           "cubes": [],
           "locators": {
-            "feast_tendril_right": [0, 0, 0]
-          }
+            "feast_tendril_right": [
+              0,
+              0,
+              0
+            ]
+          },
+          "rotation": [
+            0,
+            0,
+            0
+          ]
         },
         {
           "name": "feeding_tendril_5",
@@ -1562,14 +1670,14 @@
           "cubes": [
             {
               "origin": [
-                -10.0,
-                11.0,
-                -13.0
+                -10,
+                11,
+                -13
               ],
               "size": [
-                20.0,
-                2.0,
-                2.0
+                20,
+                2,
+                2
               ],
               "uv": {
                 "north": {
@@ -1636,14 +1744,14 @@
             },
             {
               "origin": [
-                -10.0,
-                27.0,
-                -13.0
+                -10,
+                27,
+                -13
               ],
               "size": [
-                20.0,
-                2.0,
-                2.0
+                20,
+                2,
+                2
               ],
               "uv": {
                 "north": {
@@ -1710,14 +1818,14 @@
             },
             {
               "origin": [
-                -11.0,
-                13.0,
-                -13.0
+                -11,
+                13,
+                -13
               ],
               "size": [
-                2.0,
-                14.0,
-                2.0
+                2,
+                14,
+                2
               ],
               "uv": {
                 "north": {
@@ -1784,14 +1892,14 @@
             },
             {
               "origin": [
-                9.0,
-                13.0,
-                -13.0
+                9,
+                13,
+                -13
               ],
               "size": [
-                2.0,
-                14.0,
-                2.0
+                2,
+                14,
+                2
               ],
               "uv": {
                 "north": {
@@ -1860,7 +1968,7 @@
               "origin": [
                 -2.56,
                 17.44,
-                -15.0
+                -15
               ],
               "size": [
                 5.12,
@@ -1943,14 +2051,14 @@
           "cubes": [
             {
               "origin": [
-                -14.0,
-                19.0,
-                8.0
+                -14,
+                19,
+                8
               ],
               "size": [
-                2.0,
-                9.0,
-                2.0
+                2,
+                9,
+                2
               ],
               "uv": {
                 "north": {
@@ -2017,14 +2125,14 @@
             },
             {
               "origin": [
-                12.0,
-                19.0,
-                8.0
+                12,
+                19,
+                8
               ],
               "size": [
-                2.0,
-                9.0,
-                2.0
+                2,
+                9,
+                2
               ],
               "uv": {
                 "north": {
@@ -2091,14 +2199,14 @@
             },
             {
               "origin": [
-                -1.0,
-                34.0,
-                8.0
+                -1,
+                34,
+                8
               ],
               "size": [
-                2.0,
-                5.0,
-                2.0
+                2,
+                5,
+                2
               ],
               "uv": {
                 "north": {
@@ -2176,14 +2284,14 @@
           "cubes": [
             {
               "origin": [
-                -16.0,
-                34.0,
-                6.0
+                -16,
+                34,
+                6
               ],
               "size": [
-                32.0,
+                32,
                 1.4,
-                2.0
+                2
               ],
               "uv": {
                 "north": {
@@ -2258,7 +2366,7 @@
         "texture_width": 128,
         "texture_height": 128,
         "visible_bounds_width": 6.1,
-        "visible_bounds_height": 6.0,
+        "visible_bounds_height": 6,
         "visible_bounds_offset": [
           0,
           1.4,
@@ -2284,8 +2392,17 @@
           ],
           "cubes": [],
           "locators": {
-            "feast_core": [0, 0, 0]
-          }
+            "feast_core": [
+              0,
+              0,
+              0
+            ]
+          },
+          "rotation": [
+            0,
+            0,
+            0
+          ]
         },
         {
           "name": "crown_jaw",
@@ -2297,8 +2414,17 @@
           "parent": "hunger_orb",
           "cubes": [],
           "locators": {
-            "feast_crown": [0, 0, 0]
-          }
+            "feast_crown": [
+              0,
+              0,
+              0
+            ]
+          },
+          "rotation": [
+            0,
+            0,
+            0
+          ]
         },
         {
           "name": "feeding_tendril_1",
@@ -2310,8 +2436,17 @@
           "parent": "hunger_orb",
           "cubes": [],
           "locators": {
-            "feast_tendril_left": [0, 0, 0]
-          }
+            "feast_tendril_left": [
+              0,
+              0,
+              0
+            ]
+          },
+          "rotation": [
+            0,
+            0,
+            0
+          ]
         },
         {
           "name": "feeding_tendril_2",
@@ -2343,8 +2478,17 @@
           "parent": "hunger_orb",
           "cubes": [],
           "locators": {
-            "feast_tendril_right": [0, 0, 0]
-          }
+            "feast_tendril_right": [
+              0,
+              0,
+              0
+            ]
+          },
+          "rotation": [
+            0,
+            0,
+            0
+          ]
         },
         {
           "name": "feeding_tendril_5",
@@ -2387,14 +2531,14 @@
           "cubes": [
             {
               "origin": [
-                -10.0,
-                11.0,
-                -13.0
+                -10,
+                11,
+                -13
               ],
               "size": [
-                20.0,
-                2.0,
-                2.0
+                20,
+                2,
+                2
               ],
               "uv": {
                 "north": {
@@ -2461,14 +2605,14 @@
             },
             {
               "origin": [
-                -10.0,
-                27.0,
-                -13.0
+                -10,
+                27,
+                -13
               ],
               "size": [
-                20.0,
-                2.0,
-                2.0
+                20,
+                2,
+                2
               ],
               "uv": {
                 "north": {
@@ -2535,14 +2679,14 @@
             },
             {
               "origin": [
-                -11.0,
-                13.0,
-                -13.0
+                -11,
+                13,
+                -13
               ],
               "size": [
-                2.0,
-                14.0,
-                2.0
+                2,
+                14,
+                2
               ],
               "uv": {
                 "north": {
@@ -2609,14 +2753,14 @@
             },
             {
               "origin": [
-                9.0,
-                13.0,
-                -13.0
+                9,
+                13,
+                -13
               ],
               "size": [
-                2.0,
-                14.0,
-                2.0
+                2,
+                14,
+                2
               ],
               "uv": {
                 "north": {
@@ -2685,7 +2829,7 @@
               "origin": [
                 -2.24,
                 17.76,
-                -15.0
+                -15
               ],
               "size": [
                 4.48,
@@ -2768,14 +2912,14 @@
           "cubes": [
             {
               "origin": [
-                -12.0,
-                10.0,
-                8.0
+                -12,
+                10,
+                8
               ],
               "size": [
-                24.0,
-                2.0,
-                2.0
+                24,
+                2,
+                2
               ],
               "uv": {
                 "north": {
@@ -2842,14 +2986,14 @@
             },
             {
               "origin": [
-                -12.0,
-                29.0,
-                8.0
+                -12,
+                29,
+                8
               ],
               "size": [
-                24.0,
-                2.0,
-                2.0
+                24,
+                2,
+                2
               ],
               "uv": {
                 "north": {
@@ -2916,14 +3060,14 @@
             },
             {
               "origin": [
-                -1.0,
-                30.0,
-                7.0
+                -1,
+                30,
+                7
               ],
               "size": [
-                2.0,
-                5.0,
-                2.0
+                2,
+                5,
+                2
               ],
               "uv": {
                 "north": {
@@ -2998,7 +3142,7 @@
         "texture_width": 128,
         "texture_height": 128,
         "visible_bounds_width": 6.1,
-        "visible_bounds_height": 6.0,
+        "visible_bounds_height": 6,
         "visible_bounds_offset": [
           0,
           1.4,
@@ -3024,8 +3168,17 @@
           ],
           "cubes": [],
           "locators": {
-            "feast_core": [0, 0, 0]
-          }
+            "feast_core": [
+              0,
+              0,
+              0
+            ]
+          },
+          "rotation": [
+            0,
+            0,
+            0
+          ]
         },
         {
           "name": "crown_jaw",
@@ -3037,8 +3190,17 @@
           "parent": "hunger_orb",
           "cubes": [],
           "locators": {
-            "feast_crown": [0, 0, 0]
-          }
+            "feast_crown": [
+              0,
+              0,
+              0
+            ]
+          },
+          "rotation": [
+            0,
+            0,
+            0
+          ]
         },
         {
           "name": "feeding_tendril_1",
@@ -3050,8 +3212,17 @@
           "parent": "hunger_orb",
           "cubes": [],
           "locators": {
-            "feast_tendril_left": [0, 0, 0]
-          }
+            "feast_tendril_left": [
+              0,
+              0,
+              0
+            ]
+          },
+          "rotation": [
+            0,
+            0,
+            0
+          ]
         },
         {
           "name": "feeding_tendril_2",
@@ -3083,8 +3254,17 @@
           "parent": "hunger_orb",
           "cubes": [],
           "locators": {
-            "feast_tendril_right": [0, 0, 0]
-          }
+            "feast_tendril_right": [
+              0,
+              0,
+              0
+            ]
+          },
+          "rotation": [
+            0,
+            0,
+            0
+          ]
         },
         {
           "name": "feeding_tendril_5",
@@ -3127,14 +3307,14 @@
           "cubes": [
             {
               "origin": [
-                -10.0,
-                11.0,
-                -13.0
+                -10,
+                11,
+                -13
               ],
               "size": [
-                20.0,
-                2.0,
-                2.0
+                20,
+                2,
+                2
               ],
               "uv": {
                 "north": {
@@ -3201,14 +3381,14 @@
             },
             {
               "origin": [
-                -10.0,
-                27.0,
-                -13.0
+                -10,
+                27,
+                -13
               ],
               "size": [
-                20.0,
-                2.0,
-                2.0
+                20,
+                2,
+                2
               ],
               "uv": {
                 "north": {
@@ -3275,14 +3455,14 @@
             },
             {
               "origin": [
-                -11.0,
-                13.0,
-                -13.0
+                -11,
+                13,
+                -13
               ],
               "size": [
-                2.0,
-                14.0,
-                2.0
+                2,
+                14,
+                2
               ],
               "uv": {
                 "north": {
@@ -3349,14 +3529,14 @@
             },
             {
               "origin": [
-                9.0,
-                13.0,
-                -13.0
+                9,
+                13,
+                -13
               ],
               "size": [
-                2.0,
-                14.0,
-                2.0
+                2,
+                14,
+                2
               ],
               "uv": {
                 "north": {
@@ -3425,7 +3605,7 @@
               "origin": [
                 -2.56,
                 17.44,
-                -15.0
+                -15
               ],
               "size": [
                 5.12,
@@ -3508,14 +3688,14 @@
           "cubes": [
             {
               "origin": [
-                -12.0,
-                10.0,
-                8.0
+                -12,
+                10,
+                8
               ],
               "size": [
-                24.0,
-                2.0,
-                2.0
+                24,
+                2,
+                2
               ],
               "uv": {
                 "north": {
@@ -3582,14 +3762,14 @@
             },
             {
               "origin": [
-                -12.0,
-                29.0,
-                8.0
+                -12,
+                29,
+                8
               ],
               "size": [
-                24.0,
-                2.0,
-                2.0
+                24,
+                2,
+                2
               ],
               "uv": {
                 "north": {
@@ -3656,14 +3836,14 @@
             },
             {
               "origin": [
-                -1.0,
-                30.0,
-                7.0
+                -1,
+                30,
+                7
               ],
               "size": [
-                2.0,
-                5.0,
-                2.0
+                2,
+                5,
+                2
               ],
               "uv": {
                 "north": {
@@ -3741,14 +3921,14 @@
           "cubes": [
             {
               "origin": [
-                -16.0,
-                34.0,
-                6.0
+                -16,
+                34,
+                6
               ],
               "size": [
-                32.0,
+                32,
                 1.4,
-                2.0
+                2
               ],
               "uv": {
                 "north": {
@@ -3823,7 +4003,7 @@
         "texture_width": 128,
         "texture_height": 128,
         "visible_bounds_width": 6.1,
-        "visible_bounds_height": 6.0,
+        "visible_bounds_height": 6,
         "visible_bounds_offset": [
           0,
           1.4,
@@ -3849,8 +4029,17 @@
           ],
           "cubes": [],
           "locators": {
-            "feast_core": [0, 0, 0]
-          }
+            "feast_core": [
+              0,
+              0,
+              0
+            ]
+          },
+          "rotation": [
+            0,
+            0,
+            0
+          ]
         },
         {
           "name": "crown_jaw",
@@ -3862,8 +4051,17 @@
           "parent": "hunger_orb",
           "cubes": [],
           "locators": {
-            "feast_crown": [0, 0, 0]
-          }
+            "feast_crown": [
+              0,
+              0,
+              0
+            ]
+          },
+          "rotation": [
+            0,
+            0,
+            0
+          ]
         },
         {
           "name": "feeding_tendril_1",
@@ -3875,8 +4073,17 @@
           "parent": "hunger_orb",
           "cubes": [],
           "locators": {
-            "feast_tendril_left": [0, 0, 0]
-          }
+            "feast_tendril_left": [
+              0,
+              0,
+              0
+            ]
+          },
+          "rotation": [
+            0,
+            0,
+            0
+          ]
         },
         {
           "name": "feeding_tendril_2",
@@ -3908,8 +4115,17 @@
           "parent": "hunger_orb",
           "cubes": [],
           "locators": {
-            "feast_tendril_right": [0, 0, 0]
-          }
+            "feast_tendril_right": [
+              0,
+              0,
+              0
+            ]
+          },
+          "rotation": [
+            0,
+            0,
+            0
+          ]
         },
         {
           "name": "feeding_tendril_5",
@@ -3952,14 +4168,14 @@
           "cubes": [
             {
               "origin": [
-                -10.0,
-                11.0,
-                -13.0
+                -10,
+                11,
+                -13
               ],
               "size": [
-                20.0,
-                2.0,
-                2.0
+                20,
+                2,
+                2
               ],
               "uv": {
                 "north": {
@@ -4026,14 +4242,14 @@
             },
             {
               "origin": [
-                -10.0,
-                27.0,
-                -13.0
+                -10,
+                27,
+                -13
               ],
               "size": [
-                20.0,
-                2.0,
-                2.0
+                20,
+                2,
+                2
               ],
               "uv": {
                 "north": {
@@ -4100,14 +4316,14 @@
             },
             {
               "origin": [
-                -11.0,
-                13.0,
-                -13.0
+                -11,
+                13,
+                -13
               ],
               "size": [
-                2.0,
-                14.0,
-                2.0
+                2,
+                14,
+                2
               ],
               "uv": {
                 "north": {
@@ -4174,14 +4390,14 @@
             },
             {
               "origin": [
-                9.0,
-                13.0,
-                -13.0
+                9,
+                13,
+                -13
               ],
               "size": [
-                2.0,
-                14.0,
-                2.0
+                2,
+                14,
+                2
               ],
               "uv": {
                 "north": {
@@ -4250,7 +4466,7 @@
               "origin": [
                 -2.24,
                 17.76,
-                -15.0
+                -15
               ],
               "size": [
                 4.48,
@@ -4333,14 +4549,14 @@
           "cubes": [
             {
               "origin": [
-                -9.0,
-                26.0,
-                -18.0
+                -9,
+                26,
+                -18
               ],
               "size": [
                 2.5,
-                10.0,
-                2.0
+                10,
+                2
               ],
               "uv": {
                 "north": {
@@ -4405,26 +4621,26 @@
                 }
               },
               "rotation": [
-                0.0,
-                0.0,
-                25.0
+                0,
+                0,
+                25
               ],
               "pivot": [
                 -7.75,
-                31.0,
-                -17.0
+                31,
+                -17
               ]
             },
             {
               "origin": [
-                6.0,
-                26.0,
-                -18.0
+                6,
+                26,
+                -18
               ],
               "size": [
                 2.5,
-                10.0,
-                2.0
+                10,
+                2
               ],
               "uv": {
                 "north": {
@@ -4489,26 +4705,26 @@
                 }
               },
               "rotation": [
-                0.0,
-                0.0,
-                -25.0
+                0,
+                0,
+                -25
               ],
               "pivot": [
                 7.25,
-                31.0,
-                -17.0
+                31,
+                -17
               ]
             },
             {
               "origin": [
-                -1.0,
-                34.0,
-                8.0
+                -1,
+                34,
+                8
               ],
               "size": [
-                2.0,
-                6.0,
-                2.0
+                2,
+                6,
+                2
               ],
               "uv": {
                 "north": {
@@ -4583,7 +4799,7 @@
         "texture_width": 128,
         "texture_height": 128,
         "visible_bounds_width": 6.1,
-        "visible_bounds_height": 6.0,
+        "visible_bounds_height": 6,
         "visible_bounds_offset": [
           0,
           1.4,
@@ -4609,8 +4825,17 @@
           ],
           "cubes": [],
           "locators": {
-            "feast_core": [0, 0, 0]
-          }
+            "feast_core": [
+              0,
+              0,
+              0
+            ]
+          },
+          "rotation": [
+            0,
+            0,
+            0
+          ]
         },
         {
           "name": "crown_jaw",
@@ -4622,8 +4847,17 @@
           "parent": "hunger_orb",
           "cubes": [],
           "locators": {
-            "feast_crown": [0, 0, 0]
-          }
+            "feast_crown": [
+              0,
+              0,
+              0
+            ]
+          },
+          "rotation": [
+            0,
+            0,
+            0
+          ]
         },
         {
           "name": "feeding_tendril_1",
@@ -4635,8 +4869,17 @@
           "parent": "hunger_orb",
           "cubes": [],
           "locators": {
-            "feast_tendril_left": [0, 0, 0]
-          }
+            "feast_tendril_left": [
+              0,
+              0,
+              0
+            ]
+          },
+          "rotation": [
+            0,
+            0,
+            0
+          ]
         },
         {
           "name": "feeding_tendril_2",
@@ -4668,8 +4911,17 @@
           "parent": "hunger_orb",
           "cubes": [],
           "locators": {
-            "feast_tendril_right": [0, 0, 0]
-          }
+            "feast_tendril_right": [
+              0,
+              0,
+              0
+            ]
+          },
+          "rotation": [
+            0,
+            0,
+            0
+          ]
         },
         {
           "name": "feeding_tendril_5",
@@ -4712,14 +4964,14 @@
           "cubes": [
             {
               "origin": [
-                -10.0,
-                11.0,
-                -13.0
+                -10,
+                11,
+                -13
               ],
               "size": [
-                20.0,
-                2.0,
-                2.0
+                20,
+                2,
+                2
               ],
               "uv": {
                 "north": {
@@ -4786,14 +5038,14 @@
             },
             {
               "origin": [
-                -10.0,
-                27.0,
-                -13.0
+                -10,
+                27,
+                -13
               ],
               "size": [
-                20.0,
-                2.0,
-                2.0
+                20,
+                2,
+                2
               ],
               "uv": {
                 "north": {
@@ -4860,14 +5112,14 @@
             },
             {
               "origin": [
-                -11.0,
-                13.0,
-                -13.0
+                -11,
+                13,
+                -13
               ],
               "size": [
-                2.0,
-                14.0,
-                2.0
+                2,
+                14,
+                2
               ],
               "uv": {
                 "north": {
@@ -4934,14 +5186,14 @@
             },
             {
               "origin": [
-                9.0,
-                13.0,
-                -13.0
+                9,
+                13,
+                -13
               ],
               "size": [
-                2.0,
-                14.0,
-                2.0
+                2,
+                14,
+                2
               ],
               "uv": {
                 "north": {
@@ -5010,7 +5262,7 @@
               "origin": [
                 -2.56,
                 17.44,
-                -15.0
+                -15
               ],
               "size": [
                 5.12,
@@ -5093,14 +5345,14 @@
           "cubes": [
             {
               "origin": [
-                -9.0,
-                26.0,
-                -18.0
+                -9,
+                26,
+                -18
               ],
               "size": [
                 2.5,
-                10.0,
-                2.0
+                10,
+                2
               ],
               "uv": {
                 "north": {
@@ -5165,26 +5417,26 @@
                 }
               },
               "rotation": [
-                0.0,
-                0.0,
-                25.0
+                0,
+                0,
+                25
               ],
               "pivot": [
                 -7.75,
-                31.0,
-                -17.0
+                31,
+                -17
               ]
             },
             {
               "origin": [
-                6.0,
-                26.0,
-                -18.0
+                6,
+                26,
+                -18
               ],
               "size": [
                 2.5,
-                10.0,
-                2.0
+                10,
+                2
               ],
               "uv": {
                 "north": {
@@ -5249,26 +5501,26 @@
                 }
               },
               "rotation": [
-                0.0,
-                0.0,
-                -25.0
+                0,
+                0,
+                -25
               ],
               "pivot": [
                 7.25,
-                31.0,
-                -17.0
+                31,
+                -17
               ]
             },
             {
               "origin": [
-                -1.0,
-                34.0,
-                8.0
+                -1,
+                34,
+                8
               ],
               "size": [
-                2.0,
-                6.0,
-                2.0
+                2,
+                6,
+                2
               ],
               "uv": {
                 "north": {
@@ -5346,14 +5598,14 @@
           "cubes": [
             {
               "origin": [
-                -16.0,
-                34.0,
-                6.0
+                -16,
+                34,
+                6
               ],
               "size": [
-                32.0,
+                32,
                 1.4,
-                2.0
+                2
               ],
               "uv": {
                 "north": {

@@ -15,3 +15,18 @@ def test_thrall_atlases_are_uv_aligned_detailed_material_textures():
     standard=Image.open(RP/'textures'/'entity'/'remodel_low_tier'/'skeletal_thrall_standard.png').convert('RGB')
     spectral=Image.open(RP/'textures'/'entity'/'remodel_low_tier'/'skeletal_thrall_spectral.png').convert('RGB')
     assert standard.tobytes()!=spectral.tobytes(), 'evolution atlases must have distinct accents'
+
+
+def test_thrall_animations_match_the_approved_runtime_geometry():
+    import json
+    approved=json.loads((RP/'models'/'entity'/'skeletal_thrall_approved.geo.json').read_text(encoding='utf-8'))
+    client=json.loads((RP/'entity'/'skeletal_thrall.entity.json').read_text(encoding='utf-8'))['minecraft:client_entity']['description']
+    animations=json.loads((RP/'animations'/'gravebound.animation.json').read_text(encoding='utf-8'))['animations']
+    geometry_ids={g['description']['identifier'] for g in approved['minecraft:geometry']}
+    assert set(client['geometry'].values()) <= geometry_ids
+    available=set.intersection(*(set(b['name'] for b in g['bones']) for g in approved['minecraft:geometry']))
+    for key in ('idle','move','attack','hurt'):
+        animation_id=client['animations'][key]
+        animated=set(animations[animation_id]['bones'])
+        assert animated, f'{animation_id} has no bone tracks'
+        assert animated <= available, f'{animation_id} references missing Thrall bones: {sorted(animated-available)}'

@@ -12,13 +12,16 @@ from prepare_v2_42_26 import apply as apply_v226_fixes
 from prepare_v2_42_27 import apply as apply_v227_fixes
 from prepare_v2_42_28 import apply as apply_v228_fixes
 from prepare_v2_42_29 import apply as apply_v229_fixes
+from prepare_v2_42_30 import apply as apply_v230_fixes
+from prepare_v2_42_31 import apply as apply_v231_fixes
 from paint_thrall_texture_atlas import paint as paint_thrall_texture_atlases
+from optimize_resource_textures import optimize_resource_textures
 
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 BP = ROOT / "src" / "BP"
 RP = ROOT / "src" / "RP"
-OUT = ROOT / "dist" / "Gravebound_Rise_of_the_Necromancer_v2.42.29.mcaddon"
-EXPECTED = (2, 42, 29)
+OUT = ROOT / "dist" / "Gravebound_Rise_of_the_Necromancer_v2.42.31.mcaddon"
+EXPECTED = (2, 42, 31)
 
 def load(path):
     try:
@@ -54,6 +57,8 @@ PREPARERS = (
     apply_v227_fixes,
     apply_v228_fixes,
     apply_v229_fixes,
+    apply_v230_fixes,
+    apply_v231_fixes,
 )
 
 
@@ -84,17 +89,25 @@ def source_is_prepared(root: pathlib.Path) -> bool:
 def prepare_source(root: pathlib.Path) -> bool:
     """Prepare older source trees; avoid rerunning version mutators on a finished tree."""
     if source_is_prepared(root):
-        print("Source already prepared for v2.42.29; skipping chained preparers.")
+        print("Source already prepared for v2.42.31; skipping chained preparers.")
         return False
     for prepare in PREPARERS:
         prepare(root)
     return True
 
 
+def manifest_summary(bp_manifest, rp_manifest):
+    """Report the manifest versions actually packaged, never a stale hard-coded value."""
+    bp_version = ".".join(str(part) for part in bp_manifest["header"]["version"])
+    rp_version = ".".join(str(part) for part in rp_manifest["header"]["version"])
+    return f"MANIFESTS: BP {bp_version}; RP {rp_version}; UUID dependency matched"
+
+
 def main():
     prepare_source(ROOT)
     from release_gate import audit_archive
     paint_thrall_texture_atlases(RP)
+    optimize_resource_textures(RP)
     if not BP.is_dir() or not RP.is_dir():
         raise SystemExit("Expected source/src/BP and source/src/RP")
     bm, rm = check_pack(BP, "BP"), check_pack(RP, "RP")
@@ -153,12 +166,12 @@ def main():
     gate = audit_archive(OUT, EXPECTED)
     print("FINAL ARTIFACT RELEASE GATE: PASSED", gate)
     digest = hashlib.sha256(OUT.read_bytes()).hexdigest()
-    print("PACKAGE VERSION: 2.42.29")
+    print("PACKAGE VERSION: 2.42.31")
     print(f"PACKAGED: {OUT}")
     print(f"SIZE: {OUT.stat().st_size} bytes")
     print(f"SHA256: {digest}")
     print(f"FILES: {len(files)} | JSON: {json_count} | CLIENT ENTITIES: {client_count}")
-    print("MANIFESTS: BP/RP 2.42.29; UUID dependency matched")
+    print(manifest_summary(bm, rm))
     print("ZIP: readable; both pack roots and unique paths verified")
 
 if __name__ == "__main__":

@@ -14,6 +14,7 @@ PACKS = {"BP": "Gravebound_BP", "RP": "Gravebound_RP"}
 FORBIDDEN_MOLANG = ("query.attack_time", "query.is_attacking")
 REQUIRED_CLIENT_ACTIONS = ("idle", "move", "attack", "hurt")
 PNG_SIGNATURE = b"\x89PNG\r\n\x1a\n"
+TEXTURE_MEMORY_BUDGET = 140 * 1024 * 1024
 
 
 class GateError(RuntimeError):
@@ -129,8 +130,7 @@ SUPPORTED_QUERY_CONTEXTS = {
     "anim_time": "animations",
     "hurt_time": "entity",
     "modified_move_speed": "entity",
-    "is_variant": "entity",
-    "variant": "render_controllers",
+    "variant": ("entity", "render_controllers"),
     "mark_variant": "render_controllers",
 }
 QUERY_TOKEN = re.compile(r"\b(?:query|q)\.([A-Za-z_][A-Za-z0-9_]*)")
@@ -167,8 +167,9 @@ def audit_molang_contexts(jsons, rp):
                 expected_context = SUPPORTED_QUERY_CONTEXTS.get(query)
                 if expected_context is None:
                     fail(f"UNSUPPORTED MOLANG QUERY query.{query} ({name} {trail})")
-                if context != expected_context:
-                    fail(f"MOLANG QUERY IN WRONG CONTEXT query.{query}: expected {expected_context}, found {context} ({name} {trail})")
+                allowed_contexts = expected_context if isinstance(expected_context, (tuple, list, set)) else (expected_context,)
+                if context not in allowed_contexts:
+                    fail(f"MOLANG QUERY IN WRONG CONTEXT query.{query}: expected one of {allowed_contexts}, found {context} ({name} {trail})")
 
 
 def audit_bone_graphs(geometries, geometry_parents):
@@ -365,13 +366,12 @@ def audit_all_animation_rigs(clients, animations, geometry_bones):
                 continue
             animated_bones = set(animations[animation_id].get("bones", {}))
             if not animated_bones:
-                continue
+                fail(f"ANIMATION HAS NO BONES {animation_id} ({name}, alias={alias})")
             for geometry_id in geometry_ids:
                 rig = geometry_bones.get(geometry_id, set())
-                overlap = len(animated_bones.intersection(rig))
-                required = min(len(animated_bones), max(2, math.ceil(len(animated_bones) * 0.4)))
-                if overlap < required:
-                    fail(f"ANIMATION BONE COVERAGE TOO LOW {animation_id} / {geometry_id}: {overlap}/{len(animated_bones)}; requires {required} ({name}, alias={alias})")
+                missing_bones = sorted(animated_bones - rig)
+                if missing_bones:
+                    fail(f"ANIMATION BONE MISSING {animation_id} / {geometry_id}: {missing_bones} ({name}, alias={alias})")
                 checked += 1
     return checked
 
@@ -394,6 +394,20 @@ def audit_source_files(files, expected_version=None):
     for name in pngs:
         png_check(files[name], name)
 
+    # Enforce a conservative Tier 1 texture-memory budget. Estimate is
+    # width * height * 4 bytes per texture, matching Creator Tools guidance.
+    texture_memory_bytes = 0
+    texture_prefix = f"{rp}/textures/"
+    for name in pngs:
+        if name.startswith(texture_prefix):
+            width, height = struct.unpack(">II", files[name][16:24])
+            texture_memory_bytes += width * height * 4
+    if texture_memory_bytes > TEXTURE_MEMORY_BUDGET:
+        fail(
+            "TEXTURE MEMORY BUDGET EXCEEDED: "
+            f"{texture_memory_bytes} > {TEXTURE_MEMORY_BUDGET} bytes"
+        )
+
     # Geometry identifiers and rigs must be unique and structurally sound.
     geometries = {}
     geometry_bones = {}
@@ -414,6 +428,8 @@ def audit_source_files(files, expected_version=None):
                 fail(f"MISSING/DUPLICATE BONE NAME: {gid}")
             bone_set = set(bone_names)
             for bone in bones:
+                if bone.get("locators") and ("rotation" not in bone or not isinstance(bone.get("rotation"), list) or len(bone["rotation"]) != 3):
+                    fail(f"LOCATOR BONE MISSING ROTATION {gid}/{bone.get('name')} ({name})")
                 parent = bone.get("parent")
                 if parent and parent not in bone_set:
                     fail(f"UNRESOLVED BONE PARENT {gid}/{bone.get('name')} -> {parent}")
@@ -508,6 +524,8 @@ def audit_source_files(files, expected_version=None):
                 if body is None:
                     fail(f"MISSING {action.upper()} ANIMATION {aid} ({name})")
                 active = set(body.get("bones", {}))
+                if not active:
+                    fail(f"ANIMATION HAS NO BONES {aid} ({name}, action={action})")
                 all_entity_bones = set().union(*(geometry_bones[g] for g in desc.get("geometry", {}).values()))
                 if not (active & all_entity_bones):
                     fail(f"{action.upper()} ANIMATION DOES NOT TOUCH ANY ENTITY RIG BONE ({name})")
@@ -551,6 +569,7 @@ def audit_source_files(files, expected_version=None):
         "render_controllers": len(render_controllers),
         "animation_controllers": len(animation_controllers),
         "all_form_animation_checks": all_rig_animation_checks,
+        "texture_memory_bytes": texture_memory_bytes,
     }
 
 

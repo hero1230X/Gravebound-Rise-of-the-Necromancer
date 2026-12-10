@@ -87,4 +87,4 @@ def test_owned_undead_kills_share_necromancer_progression_and_offline_queue():
     assert "buildNecromancerKillCredit(dead)" in main
     assert "grantNecromancerKillProgress(ownerPlayer,credit)" in main
     assert "queueOfflineNecromancerKillCredit(ownerId,credit)" in main
-    assert 'source:"owned_undead:offline"' in main
+    assert 'addSoul(player,kind,amount,"owned_undead:offline",null,null,{kind,total},true)' in main

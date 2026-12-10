@@ -108,9 +108,9 @@ def test_owned_grave_lancer_kills_feed_the_same_necromancer_progression_path():
     credit = extract_function("buildNecromancerKillCredit")
     grant = extract_function("grantNecromancerKillProgress")
     record = extract_function("recordUnitKill")
-    assert 'projectile?.owner' in resolver
+    assert "component?.owner?.isValid" in resolver
     assert 'const kind=classifySoul(dead)' in credit
-    assert 'addSoul(player,credit.kind,credit.amount,credit.source,credit.origin,credit.dimension)' in grant
+    assert 'addSoul(player,credit.kind,rewardAmount,credit.source,credit.origin,credit.dimension,null,true)' in grant
     assert 'killer.getDynamicProperty("gravebound:owner")' in record
     assert 'grantNecromancerKillProgress(ownerPlayer,credit)' in record
     assert 'queueOfflineNecromancerKillCredit(ownerId,credit)' in record
@@ -126,8 +126,8 @@ def test_offline_owned_kill_credit_is_restored_on_owner_spawn():
 def test_grave_lancer_client_selector_and_particle_assets_are_resolvable():
     client = read(RP / "entity" / "grave_lancer.entity.json")["minecraft:client_entity"]["description"]
     selectors = client["scripts"]["animate"]
-    assert {"champion_spark": "query.is_variant(2) || query.is_variant(14) || query.is_variant(15)"} in selectors
-    assert {"legendary_wake": "(query.is_variant(3) || query.is_variant(34) || query.is_variant(35)) && query.modified_move_speed > 0.02"} in selectors
+    assert {"champion_spark": "query.variant == 2 || query.variant == 14 || query.variant == 15"} in selectors
+    assert {"legendary_wake": "(query.variant == 3 || query.variant == 34 || query.variant == 35) && query.modified_move_speed > 0.02"} in selectors
     assert "grave_lancer_champion_spark" in client["particle_effects"]
     assert "grave_lancer_legendary_wake" in client["particle_effects"]
     assert "controller.render.gravebound_evolution" in client["render_controllers"]
