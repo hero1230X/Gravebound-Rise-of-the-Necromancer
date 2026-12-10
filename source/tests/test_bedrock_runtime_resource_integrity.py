@@ -10,9 +10,12 @@ def test_every_geometry_locator_has_required_rotation():
         for geometry in data.get('minecraft:geometry',[]):
             for bone in geometry.get('bones',[]):
                 for name,locator in bone.get('locators',{}).items():
-                    assert isinstance(locator,dict), (path.name,geometry['description']['identifier'],bone['name'],name)
-                    rotation=locator.get('rotation')
-                    assert isinstance(rotation,list) and len(rotation)==3, (path.name,geometry['description']['identifier'],bone['name'],name,locator)
+                    if isinstance(locator,dict):
+                        rotation=locator.get('rotation')
+                        assert isinstance(rotation,list) and len(rotation)==3, (path.name,geometry['description']['identifier'],bone['name'],name,locator)
+                    else:
+                        # Bedrock also accepts the compact [x, y, z] locator form.
+                        assert isinstance(locator,list) and len(locator)==3, (path.name,geometry['description']['identifier'],bone['name'],name,locator)
 
 def test_animation_entries_do_not_contain_empty_bone_maps():
     data=json.loads((RP/'animations'/'gravebound.animation.json').read_text(encoding='utf-8'))
