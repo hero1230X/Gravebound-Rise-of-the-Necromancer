@@ -562,7 +562,29 @@ function appendUnitChronicle(profile,entry){
 }
 function say(player,text){try{player.sendMessage(`§5[Gravebound]§r ${text}`);}catch{}}
 function inv(player){return player.getComponent("minecraft:inventory")?.container;}
-function give(player,id,count=1){try{const c=inv(player);if(!c)return false;const rest=c.addItem(new ItemStack(id,count));if(rest)player.dimension.spawnItem(rest,player.location);return true;}catch(e){say(player,"Inventory operation failed.");return false;}}
+function give(player,id,count=1){
+ const requested=Math.max(1,Math.floor(Number(count)||1));let before=0;
+ try{before=countItem(player,id);}catch{}
+ try{
+  const c=inv(player);if(!c)return false;
+  const rest=c.addItem(new ItemStack(id,requested));
+  if(rest){
+   try{
+    const dropped=player.dimension.spawnItem(rest,player.location);
+    if(!dropped)throw new Error("overflow drop was not created");
+   }catch(e){
+    let delivered=0;try{delivered=Math.max(0,countItem(player,id)-before);}catch{}
+    if(delivered>0){say(player,"Only "+delivered+"/"+requested+" item(s) could be delivered; the undelivered remainder was not charged back.");console.warn("[Gravebound] partial item delivery for "+id+": "+e);return true;}
+    console.warn("[Gravebound] item delivery failed for "+id+": "+e);return false;
+   }
+  }
+  return true;
+ }catch(e){
+  let delivered=0;try{delivered=Math.max(0,countItem(player,id)-before);}catch{}
+  if(delivered>0){say(player,"Only "+delivered+"/"+requested+" item(s) could be delivered; no resource refund was issued for an item already placed in your inventory.");console.warn("[Gravebound] partial item delivery for "+id+": "+e);return true;}
+  say(player,"Inventory operation failed.");console.warn("[Gravebound] item delivery failed for "+id+": "+e);return false;
+ }
+}
 function countItem(player,id){const c=inv(player);if(!c)return 0;let n=0;for(let i=0;i<c.size;i++){const s=c.getItem(i);if(s?.typeId===id)n+=s.amount;}return n;}
 function takeItem(player,id,amount=1){const c=inv(player);if(!c||countItem(player,id)<amount)return false;let left=amount;for(let i=0;i<c.size&&left>0;i++){const s=c.getItem(i);if(s?.typeId!==id)continue;const take=Math.min(left,s.amount);c.setItem(i,take<s.amount?new ItemStack(id,s.amount-take):undefined);left-=take;}return left===0;}
 function distance(a,b){const x=a.x-b.x,y=a.y-b.y,z=a.z-b.z;return Math.sqrt(x*x+y*y+z*z);}
