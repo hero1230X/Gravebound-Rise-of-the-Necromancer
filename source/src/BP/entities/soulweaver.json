@@ -53,66 +53,6 @@
           "value": 3
         }
       },
-      "gravebound:champion_ravager": {
-        "minecraft:health": {
-          "value": 324,
-          "max": 324
-        },
-        "minecraft:attack": {
-          "damage": 31
-        },
-        "minecraft:movement": {
-          "value": 0.259
-        },
-        "minecraft:variant": {
-          "value": 10
-        }
-      },
-      "gravebound:legendary_ravager": {
-        "minecraft:health": {
-          "value": 436,
-          "max": 436
-        },
-        "minecraft:attack": {
-          "damage": 38
-        },
-        "minecraft:movement": {
-          "value": 0.274
-        },
-        "minecraft:variant": {
-          "value": 30
-        }
-      },
-      "gravebound:champion_oathbreaker": {
-        "minecraft:health": {
-          "value": 324,
-          "max": 324
-        },
-        "minecraft:attack": {
-          "damage": 31
-        },
-        "minecraft:movement": {
-          "value": 0.259
-        },
-        "minecraft:variant": {
-          "value": 11
-        }
-      },
-      "gravebound:legendary_oathbreaker": {
-        "minecraft:health": {
-          "value": 436,
-          "max": 436
-        },
-        "minecraft:attack": {
-          "damage": 38
-        },
-        "minecraft:movement": {
-          "value": 0.274
-        },
-        "minecraft:variant": {
-          "value": 31
-        }
-      },
       "gravebound:follow_owner": {
         "minecraft:behavior.follow_owner": {
           "priority": 4,
@@ -151,6 +91,66 @@
       "gravebound:visual_corrupted_exalted": {
         "minecraft:mark_variant": {
           "value": 6
+        }
+      },
+      "gravebound:champion_grave_cantor": {
+        "minecraft:health": {
+          "value": 158,
+          "max": 158
+        },
+        "minecraft:attack": {
+          "damage": 4
+        },
+        "minecraft:movement": {
+          "value": 0.27
+        },
+        "minecraft:variant": {
+          "value": 18
+        }
+      },
+      "gravebound:champion_soul_shepherd": {
+        "minecraft:health": {
+          "value": 158,
+          "max": 158
+        },
+        "minecraft:attack": {
+          "damage": 4
+        },
+        "minecraft:movement": {
+          "value": 0.27
+        },
+        "minecraft:variant": {
+          "value": 19
+        }
+      },
+      "gravebound:legendary_grave_cantor": {
+        "minecraft:health": {
+          "value": 202,
+          "max": 202
+        },
+        "minecraft:attack": {
+          "damage": 5
+        },
+        "minecraft:movement": {
+          "value": 0.28
+        },
+        "minecraft:variant": {
+          "value": 38
+        }
+      },
+      "gravebound:legendary_soul_shepherd": {
+        "minecraft:health": {
+          "value": 202,
+          "max": 202
+        },
+        "minecraft:attack": {
+          "damage": 5
+        },
+        "minecraft:movement": {
+          "value": 0.28
+        },
+        "minecraft:variant": {
+          "value": 39
         }
       }
     },
@@ -220,10 +220,10 @@
           "component_groups": [
             "gravebound:champion",
             "gravebound:legendary",
-            "gravebound:champion_ravager",
-            "gravebound:legendary_ravager",
-            "gravebound:champion_oathbreaker",
-            "gravebound:legendary_oathbreaker"
+            "gravebound:champion_grave_cantor",
+            "gravebound:champion_soul_shepherd",
+            "gravebound:legendary_grave_cantor",
+            "gravebound:legendary_soul_shepherd"
           ]
         },
         "add": {
@@ -237,10 +237,10 @@
           "component_groups": [
             "gravebound:elite",
             "gravebound:legendary",
-            "gravebound:champion_ravager",
-            "gravebound:legendary_ravager",
-            "gravebound:champion_oathbreaker",
-            "gravebound:legendary_oathbreaker"
+            "gravebound:champion_grave_cantor",
+            "gravebound:champion_soul_shepherd",
+            "gravebound:legendary_grave_cantor",
+            "gravebound:legendary_soul_shepherd"
           ]
         },
         "add": {
@@ -254,87 +254,15 @@
           "component_groups": [
             "gravebound:elite",
             "gravebound:champion",
-            "gravebound:champion_ravager",
-            "gravebound:legendary_ravager",
-            "gravebound:champion_oathbreaker",
-            "gravebound:legendary_oathbreaker"
+            "gravebound:champion_grave_cantor",
+            "gravebound:champion_soul_shepherd",
+            "gravebound:legendary_grave_cantor",
+            "gravebound:legendary_soul_shepherd"
           ]
         },
         "add": {
           "component_groups": [
             "gravebound:legendary"
-          ]
-        }
-      },
-      "gravebound:appearance_champion_ravager": {
-        "remove": {
-          "component_groups": [
-            "gravebound:elite",
-            "gravebound:champion",
-            "gravebound:legendary",
-            "gravebound:champion_ravager",
-            "gravebound:legendary_ravager",
-            "gravebound:champion_oathbreaker",
-            "gravebound:legendary_oathbreaker"
-          ]
-        },
-        "add": {
-          "component_groups": [
-            "gravebound:champion_ravager"
-          ]
-        }
-      },
-      "gravebound:appearance_legendary_ravager": {
-        "remove": {
-          "component_groups": [
-            "gravebound:elite",
-            "gravebound:champion",
-            "gravebound:legendary",
-            "gravebound:champion_ravager",
-            "gravebound:legendary_ravager",
-            "gravebound:champion_oathbreaker",
-            "gravebound:legendary_oathbreaker"
-          ]
-        },
-        "add": {
-          "component_groups": [
-            "gravebound:legendary_ravager"
-          ]
-        }
-      },
-      "gravebound:appearance_champion_oathbreaker": {
-        "remove": {
-          "component_groups": [
-            "gravebound:elite",
-            "gravebound:champion",
-            "gravebound:legendary",
-            "gravebound:champion_ravager",
-            "gravebound:legendary_ravager",
-            "gravebound:champion_oathbreaker",
-            "gravebound:legendary_oathbreaker"
-          ]
-        },
-        "add": {
-          "component_groups": [
-            "gravebound:champion_oathbreaker"
-          ]
-        }
-      },
-      "gravebound:appearance_legendary_oathbreaker": {
-        "remove": {
-          "component_groups": [
-            "gravebound:elite",
-            "gravebound:champion",
-            "gravebound:legendary",
-            "gravebound:champion_ravager",
-            "gravebound:legendary_ravager",
-            "gravebound:champion_oathbreaker",
-            "gravebound:legendary_oathbreaker"
-          ]
-        },
-        "add": {
-          "component_groups": [
-            "gravebound:legendary_oathbreaker"
           ]
         }
       },
@@ -463,6 +391,78 @@
             "gravebound:visual_spectral_exalted",
             "gravebound:visual_royal_exalted",
             "gravebound:visual_corrupted_exalted"
+          ]
+        }
+      },
+      "gravebound:appearance_champion_grave_cantor": {
+        "remove": {
+          "component_groups": [
+            "gravebound:elite",
+            "gravebound:champion",
+            "gravebound:legendary",
+            "gravebound:champion_grave_cantor",
+            "gravebound:champion_soul_shepherd",
+            "gravebound:legendary_grave_cantor",
+            "gravebound:legendary_soul_shepherd"
+          ]
+        },
+        "add": {
+          "component_groups": [
+            "gravebound:champion_grave_cantor"
+          ]
+        }
+      },
+      "gravebound:appearance_champion_soul_shepherd": {
+        "remove": {
+          "component_groups": [
+            "gravebound:elite",
+            "gravebound:champion",
+            "gravebound:legendary",
+            "gravebound:champion_grave_cantor",
+            "gravebound:champion_soul_shepherd",
+            "gravebound:legendary_grave_cantor",
+            "gravebound:legendary_soul_shepherd"
+          ]
+        },
+        "add": {
+          "component_groups": [
+            "gravebound:champion_soul_shepherd"
+          ]
+        }
+      },
+      "gravebound:appearance_legendary_grave_cantor": {
+        "remove": {
+          "component_groups": [
+            "gravebound:elite",
+            "gravebound:champion",
+            "gravebound:legendary",
+            "gravebound:champion_grave_cantor",
+            "gravebound:champion_soul_shepherd",
+            "gravebound:legendary_grave_cantor",
+            "gravebound:legendary_soul_shepherd"
+          ]
+        },
+        "add": {
+          "component_groups": [
+            "gravebound:legendary_grave_cantor"
+          ]
+        }
+      },
+      "gravebound:appearance_legendary_soul_shepherd": {
+        "remove": {
+          "component_groups": [
+            "gravebound:elite",
+            "gravebound:champion",
+            "gravebound:legendary",
+            "gravebound:champion_grave_cantor",
+            "gravebound:champion_soul_shepherd",
+            "gravebound:legendary_grave_cantor",
+            "gravebound:legendary_soul_shepherd"
+          ]
+        },
+        "add": {
+          "component_groups": [
+            "gravebound:legendary_soul_shepherd"
           ]
         }
       }

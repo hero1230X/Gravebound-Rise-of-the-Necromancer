@@ -8,8 +8,8 @@ BP = ROOT / "src" / "BP"
 def test_soulweaver_rank_effect_selectors_match_behavior_variants():
     desc = json.loads((RP / "entity/soulweaver.entity.json").read_text())["minecraft:client_entity"]["description"]
     scripts = desc["scripts"]["animate"]
-    assert {"champion_mote": "query.is_variant(2) || query.is_variant(10) || query.is_variant(11)"} in scripts
-    assert {"legendary_halo": "query.is_variant(3) || query.is_variant(30) || query.is_variant(31)"} in scripts
+    assert {"champion_mote": "query.is_variant(2) || query.is_variant(18) || query.is_variant(19)"} in scripts
+    assert {"legendary_halo": "query.is_variant(3) || query.is_variant(38) || query.is_variant(39)"} in scripts
     assert desc["particle_effects"]["soulweaver_champion_mote"] == "gravebound:soulweaver_champion_mote"
     assert desc["particle_effects"]["soulweaver_legendary_halo"] == "gravebound:soulweaver_legendary_halo"
 
