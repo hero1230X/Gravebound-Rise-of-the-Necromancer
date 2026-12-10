@@ -620,7 +620,7 @@ function collectSoulRecords(p,costs){
 function canPay(p,mana,costs){if(p.mana<mana)return "Not enough mana.";for(const [k,v] of Object.entries(costs||{}))if((p.souls[k]||0)<v)return `Insufficient ${k} souls: ${p.souls[k]||0}/${v}.`;return null;}
 function transaction(p,mana,costs){const error=canPay(p,mana,costs);if(error)return {error};p.mana-=mana;const used=collectSoulRecords(p,costs);return {used,imprint:imprintFromRecords(used),mana,costs:{...costs}};}
 function refund(p,tx){p.mana+=tx.mana;for(const [k,v] of Object.entries(tx.costs))p.souls[k]=(p.souls[k]||0)+v;p.soulRecords.push(...tx.used);}
-function addSoul(player,kind,amount=1,source="unknown",origin=null,originDimension=null){
+function addSoul(player,kind,amount=1,source="unknown",origin=null,originDimension=null,offlineReceipt=null){
   const p=getProfile(player);let profileBefore;
   try{profileBefore=snapshotProfileState(p);}catch{console.warn("[Gravebound] soul reward cancelled: profile snapshot failed.");return false;}
   const active=Number(player.getDynamicProperty("gravebound:siphon_until")||0)>Date.now();if(active)amount*=2;
@@ -630,6 +630,10 @@ function addSoul(player,kind,amount=1,source="unknown",origin=null,originDimensi
     p.soulRecords.push({kind,quality:q[0],potential,trait:traits[Math.floor(Math.random()*traits.length)],source:String(source).slice(0,64),stamp:Date.now()});
   }
   p.xp+=amount*(kind==="sovereign"?30:kind==="ancient"?16:kind==="void"?14:9);
+  if(offlineReceipt&&offlineReceipt.kind===kind&&Number.isSafeInteger(offlineReceipt.total)&&offlineReceipt.total>=0){
+    if(!p.offlineKillCreditAck||typeof p.offlineKillCreditAck!=="object"||Array.isArray(p.offlineKillCreditAck))p.offlineKillCreditAck={};
+    p.offlineKillCreditAck[kind]=Math.max(0,offlineReceipt.total);
+  }
   const saved=updateRank(player,p);
   if(!saved){
     restoreProfileState(p,profileBefore);
@@ -2348,18 +2352,23 @@ function applyOfflineNecromancerKillCredits(player){
   try{
     const id=pendingNecromancerKillCreditProperty(player.id),raw=world.getDynamicProperty(id);if(typeof raw!=="string")return 0;
     const pending=JSON.parse(raw);if(!pending||typeof pending!=="object"||Array.isArray(pending))return 0;
+    const profile=getProfile(player);
+    if(!profile.offlineKillCreditAck||typeof profile.offlineKillCreditAck!=="object"||Array.isArray(profile.offlineKillCreditAck))profile.offlineKillCreditAck={};
     let applied=0;
     for(const kind of SOUL_KEYS){
-      const amount=Math.max(0,Math.min(100000,Math.floor(Number(pending[kind])||0)));if(!amount)continue;
-      if(!grantNecromancerKillProgress(player,{kind,amount,source:"owned_undead:offline"}))return applied;
+      const total=Math.max(0,Math.min(100000,Math.floor(Number(pending[kind])||0)));
+      const acknowledged=Math.max(0,Math.min(100000,Math.floor(Number(profile.offlineKillCreditAck[kind])||0)));
+      const amount=Math.max(0,total-acknowledged);
+      if(!amount)continue;
+      // The profile reward and its monotonic acknowledgement are committed in
+      // the same dynamic-property write. A failed queue cleanup can never pay
+      // an already-committed reward twice on the next spawn.
+      if(!addSoul(player,kind,amount,"owned_undead:offline",null,null,{kind,total}))return applied;
       applied+=amount;
-      // Remove only the credit whose profile save has succeeded. If a later soul
-      // type fails, earlier rewards remain acknowledged and cannot be paid twice.
-      delete pending[kind];
-      const remaining=SOUL_KEYS.some(key=>Number(pending[key])>0);
-      world.setDynamicProperty(id,remaining?JSON.stringify(pending):undefined);
     }
-    if(!SOUL_KEYS.some(key=>Number(pending[key])>0))world.setDynamicProperty(id,undefined);
+    // Keep a compact high-water mark instead of deleting the queue. If this
+    // write fails, the profile acknowledgement still prevents duplicate pay.
+    world.setDynamicProperty(id,JSON.stringify(profile.offlineKillCreditAck));
     return applied;
   }catch(e){console.warn(`[Gravebound] offline necromancer kill credit restore failed: ${e}`);return 0;}
 }
