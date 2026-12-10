@@ -26,8 +26,8 @@ def test_wraith_atlas_and_all_geometry_uvs():
         assert image.size==(128,128)
         image.verify()
     files=("wraith.geo.json","wraith_elite.geo.json","wraith_champion.geo.json","wraith_legendary.geo.json",
-      "wraith_champion_veil_stalker.geo.json","wraith_legendary_veil_stalker.geo.json",
-      "wraith_champion_riftblade.geo.json","wraith_legendary_riftblade.geo.json","wraith_evolution.geo.json")
+      "wraith_champion_soul_sniper.geo.json","wraith_legendary_soul_sniper.geo.json",
+      "wraith_champion_bone_ballista.geo.json","wraith_legendary_bone_ballista.geo.json","wraith_evolution.geo.json")
     identifiers=set()
     for filename in files:
         doc=load(RP/"models"/"entity"/filename)
@@ -75,3 +75,23 @@ def test_wraith_evolution_geometry_is_overlay_only_and_variant_specific():
         signatures.add(json.dumps([(bone["name"],bone.get("cubes",[])) for bone in additions],sort_keys=True))
     assert len(signatures)==7, "each Wraith evolution needs a distinct overlay silhouette"
 
+
+def test_wraith_artillery_doctrines_match_role_events_and_geometry():
+    entity=load(BP/"entities"/"wraith.json")["minecraft:entity"]
+    groups=entity["component_groups"]
+    events=entity["events"]
+    expected={
+      "gravebound:champion_soul_sniper":16,
+      "gravebound:champion_bone_ballista":17,
+      "gravebound:legendary_soul_sniper":36,
+      "gravebound:legendary_bone_ballista":37
+    }
+    for group,variant in expected.items():
+        assert groups[group]["minecraft:variant"]["value"]==variant
+        suffix=group.split(":",1)[1]
+        assert "gravebound:appearance_"+suffix in events
+    client=load(RP/"entity"/"wraith.entity.json")["minecraft:client_entity"]["description"]
+    assert client["geometry"]["champion_soul_sniper"]=="geometry.gravebound.wraith_champion_soul_sniper"
+    assert client["geometry"]["legendary_soul_sniper"]=="geometry.gravebound.wraith_legendary_soul_sniper"
+    assert client["geometry"]["champion_bone_ballista"]=="geometry.gravebound.wraith_champion_bone_ballista"
+    assert client["geometry"]["legendary_bone_ballista"]=="geometry.gravebound.wraith_legendary_bone_ballista"
