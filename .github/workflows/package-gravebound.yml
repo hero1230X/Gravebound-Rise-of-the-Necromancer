@@ -99,7 +99,7 @@ jobs:
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: Gravebound-v2.42.31-Android-mcaddon
-          path: source/dist/Gravebound_Rise_of_the_Necromancer_v2.42.30.mcaddon
+          path: source/dist/Gravebound_Rise_of_the_Necromancer_v2.42.31.mcaddon
           if-no-files-found: error
           retention-days: 30
 # Integration audit: verify all 24 roster entries, owner progression, and rank/doctrine/evolution selectors.
