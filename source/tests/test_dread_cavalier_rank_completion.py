@@ -62,13 +62,13 @@ def test_dread_cavalier_signature_pulse_scales_by_rank():
 
 
 def test_player_and_owned_undead_kills_share_one_necromancer_reward_path():
-    assert "function resolveDamageSourceEntity(source)" in MAIN
-    assert 'source?.getComponent("minecraft:projectile")' in MAIN
+    assert "function resolveDamageSourceEntity(source,projectile)" in MAIN
+    assert 'candidate?.getComponent("minecraft:projectile")' in MAIN
     assert "function buildNecromancerKillCredit(dead)" in MAIN
     assert "const kind=classifySoul(dead);" in MAIN
     assert 'function grantNecromancerKillProgress(player,credit)' in MAIN
     assert "addSoul(player,credit.kind,credit.amount,credit.source,credit.origin,credit.dimension)" in MAIN
-    assert "const killer=resolveDamageSourceEntity(event.damageSource?.damagingEntity)" in MAIN
+    assert "const killer=resolveDamageSourceEntity(event.damageSource?.damagingEntity,event.damageSource?.damagingProjectile)" in MAIN
     assert "const credit=buildNecromancerKillCredit(dead);" in MAIN
     assert "if(!grantNecromancerKillProgress(killer,credit))queueOfflineNecromancerKillCredit(killer.id,credit);" in MAIN
     assert "if(!ownerPlayer||!grantNecromancerKillProgress(ownerPlayer,credit))queueOfflineNecromancerKillCredit(ownerId,credit)" in MAIN
