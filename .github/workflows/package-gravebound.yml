@@ -51,6 +51,8 @@ jobs:
         run: python source/tools/prepare_v2_42_28.py --root source
       - name: Prepare v2.42.29 Wraith Soul Executioner redesign
         run: python source/tools/prepare_v2_42_29.py --root source
+      - name: Optimize resource textures for Bedrock memory budgets
+        run: python source/tools/optimize_resource_textures.py --rp source/src/RP
       - name: Fail-closed source compatibility and integrity gate
         run: python source/tools/release_gate.py --root source --version 2.42.29
       - name: Validate JavaScript and full source test suite
