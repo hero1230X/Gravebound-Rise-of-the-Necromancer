@@ -81,13 +81,47 @@ def test_release_gate_rejects_unknown_molang_query_anywhere_in_resource_pack():
         audit_source_files(files, (2, 42, 29))
 
 
-def test_release_gate_accepts_entity_is_variant_query():
+def test_release_gate_rejects_unsupported_is_variant_query():
     files = source_files()
     path = "Gravebound_RP/entity/crypt_stalker.entity.json"
     data = json.loads(files[path])
     data["minecraft:client_entity"]["description"]["scripts"]["animate"].append({"idle": "query.is_variant(2)"})
     files[path] = json.dumps(data).encode()
+    with pytest.raises(GateError, match="UNSUPPORTED MOLANG QUERY query.is_variant"):
+        audit_source_files(files, (2, 42, 29))
+
+
+def test_release_gate_accepts_entity_variant_query():
+    files = source_files()
+    path = "Gravebound_RP/entity/crypt_stalker.entity.json"
+    data = json.loads(files[path])
+    data["minecraft:client_entity"]["description"]["scripts"]["animate"].append({"idle": "query.variant == 2"})
+    files[path] = json.dumps(data).encode()
     audit_source_files(files, (2, 42, 29))
+
+
+def test_release_gate_rejects_locator_bone_without_rotation():
+    files = source_files()
+    path = next(n for n in files if n.startswith("Gravebound_RP/models/entity/") and n.endswith(".json"))
+    data = json.loads(files[path])
+    target = next((b for g in data["minecraft:geometry"] for b in g.get("bones", []) if b.get("locators")), None)
+    if target is None:
+        pytest.skip("Selected geometry has no locators")
+    target.pop("rotation", None)
+    files[path] = json.dumps(data).encode()
+    with pytest.raises(GateError, match="LOCATOR BONE MISSING ROTATION"):
+        audit_source_files(files, (2, 42, 29))
+
+
+def test_release_gate_rejects_empty_animation_bone_map():
+    files = source_files()
+    path = "Gravebound_RP/animations/gravebound.animation.json"
+    data = json.loads(files[path])
+    animation = next(v for v in data["animations"].values() if v.get("bones"))
+    animation["bones"] = {}
+    files[path] = json.dumps(data).encode()
+    with pytest.raises(GateError, match="ANIMATION HAS NO BONES"):
+        audit_source_files(files, (2, 42, 29))
 
 
 def test_release_gate_rejects_query_in_wrong_molang_context():
