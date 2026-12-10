@@ -399,9 +399,35 @@ function recordExoticEncounterDiscovery(dead,killer){
     return true;
   }catch(e){console.warn("[Gravebound] exotic discovery: "+e);return false;}
 }
+function resolveDamageSourceEntity(source){
+  try{const projectile=source?.getComponent("minecraft:projectile");if(projectile?.owner)return projectile.owner;}catch{}
+  return source;
+}
+function buildNecromancerKillCredit(dead){
+  if(!dead||dead.typeId==="minecraft:player"||dead.hasTag("gb_owned")||!isHostileEntity(dead))return null;
+  const kind=classifySoul(dead);
+  const amount=(kind==="sovereign"||kind==="ancient")?1:(Math.random()<0.22?2:1);
+  return {kind,amount,source:String(dead.typeId||"unknown").slice(0,64),origin:{x:dead.location.x,y:dead.location.y,z:dead.location.z},dimension:dead.dimension};
+}
+function grantNecromancerKillProgress(player,credit){
+  try{
+    if(!player||!credit||!SOUL_KEYS.includes(credit.kind))return false;
+    addSoul(player,credit.kind,credit.amount,credit.source,credit.origin,credit.dimension);
+    const profile=getProfile(player);
+    if((profile.schools.bloodcraft||0)>0)player.addEffect("regeneration",60,{amplifier:Math.min(2,profile.schools.bloodcraft-1),showParticles:false});
+    return true;
+  }catch(e){console.warn(`[Gravebound] necromancer kill progress: ${e}`);return false;}
+}
 function recordUnitKill(killer,dead){
   try{
-    if(!isPermanentLegionEntity(killer)||!dead||dead.hasTag("gb_owned")||!isHostileEntity(dead))return;
+    if(!killer?.hasTag?.("gb_owned")||!dead||dead.hasTag("gb_owned")||!isHostileEntity(dead))return;
+    const ownerId=String(killer.getDynamicProperty("gravebound:owner")||"");if(!ownerId)return;
+    const credit=buildNecromancerKillCredit(dead);
+    if(credit){
+      const ownerPlayer=world.getAllPlayers().find(player=>String(player.id)===ownerId);
+      if(!ownerPlayer||!grantNecromancerKillProgress(ownerPlayer,credit))queueOfflineNecromancerKillCredit(ownerId,credit);
+    }
+    if(!isPermanentLegionEntity(killer))return;
     killer.setDynamicProperty("gravebound:unit_last_combat_at",world.getAbsoluteTime());
     killer.setDynamicProperty("gravebound:unit_kills",Math.max(0,Number(killer.getDynamicProperty("gravebound:unit_kills")||0))+1);
     killer.setDynamicProperty("gravebound:unit_last_kill_type",String(dead.typeId||"unknown").slice(0,96));
@@ -2053,6 +2079,30 @@ function queueOfflineRosterRemoval(owner,key){
     world.setDynamicProperty(id,JSON.stringify(pending.slice(-64)));
   }catch(e){console.warn(`[Gravebound] offline roster cleanup queue failed: ${e}`);}
 }
+function pendingNecromancerKillCreditProperty(owner){return `gravebound:kill_credit_${safeTag(owner)}`;}
+function queueOfflineNecromancerKillCredit(owner,credit){
+  try{
+    if(!owner||!credit||!SOUL_KEYS.includes(credit.kind))return false;
+    const id=pendingNecromancerKillCreditProperty(owner);let pending={};
+    try{const raw=world.getDynamicProperty(id);if(typeof raw==="string")pending=JSON.parse(raw)||{};}catch{}
+    if(!pending||typeof pending!=="object"||Array.isArray(pending))pending={};
+    pending[credit.kind]=Math.min(100000,Math.max(0,Number(pending[credit.kind])||0)+Math.max(1,Math.floor(Number(credit.amount)||1)));
+    world.setDynamicProperty(id,JSON.stringify(pending));return true;
+  }catch(e){console.warn(`[Gravebound] offline necromancer kill credit queue failed: ${e}`);return false;}
+}
+function applyOfflineNecromancerKillCredits(player){
+  try{
+    const id=pendingNecromancerKillCreditProperty(player.id),raw=world.getDynamicProperty(id);if(typeof raw!=="string")return 0;
+    const pending=JSON.parse(raw);if(!pending||typeof pending!=="object"||Array.isArray(pending))return 0;
+    let applied=0;
+    for(const kind of SOUL_KEYS){
+      const amount=Math.max(0,Math.min(100000,Math.floor(Number(pending[kind])||0)));if(!amount)continue;
+      if(!grantNecromancerKillProgress(player,{kind,amount,source:"owned_undead:offline"}))return applied;
+      applied+=amount;
+    }
+    world.setDynamicProperty(id,undefined);return applied;
+  }catch(e){console.warn(`[Gravebound] offline necromancer kill credit restore failed: ${e}`);return 0;}
+}
 function applyOfflineRosterRemovals(player,p){
   try{
     const id=pendingRosterProperty(player.id),raw=world.getDynamicProperty(id);let pending=[],hadRosterQueue=typeof raw==="string";
@@ -2065,6 +2115,7 @@ function applyOfflineRosterRemovals(player,p){
     }
     if(hadRosterQueue)world.setDynamicProperty(id,undefined);
     if(hadFallenQueue)world.setDynamicProperty(fallenId,undefined);
+    applyOfflineNecromancerKillCredits(player);
   }catch(e){console.warn(`[Gravebound] offline roster cleanup failed: ${e}`);}
 }
 function openLichdom(player){
@@ -2392,7 +2443,7 @@ world.afterEvents.playerInteractWithEntity.subscribe(handleOwnedUnitInteraction)
 world.afterEvents.entityDie.subscribe(event=>{
   try{
     const dead=event.deadEntity;if(!dead||dead.typeId==="minecraft:player")return;
-    const killer=event.damageSource?.damagingEntity;recordUnitKill(killer,dead);recordExoticEncounterDiscovery(dead,killer);
+    const killer=resolveDamageSourceEntity(event.damageSource?.damagingEntity);recordUnitKill(killer,dead);recordExoticEncounterDiscovery(dead,killer);
     const huntOwner=String(dead.getDynamicProperty("gravebound:hunt_owner")||"");
     if(huntOwner&&killer?.hasTag?.("gb_hunting_member")){const snapshot=HUNT_DROP_SNAPSHOTS.get(String(dead.id))||new Map();HUNT_DROP_SNAPSHOTS.delete(String(dead.id));const dim=dead.dimension,loc={x:dead.location.x,y:dead.location.y,z:dead.location.z};system.runTimeout(()=>depositHuntDrops(dim,loc,huntOwner,snapshot),6);}
     if(dead.hasTag("gb_crypt_keybearer"))dropCryptKey(dead,killer);
@@ -2417,9 +2468,7 @@ world.afterEvents.entityDie.subscribe(event=>{
       burstFX(dead.dimension,dead.location,2);particle(dead.dimension,"soul_burst",{x:dead.location.x,y:dead.location.y+0.5,z:dead.location.z});particle(dead.dimension,"necrotic_ash",{x:dead.location.x,y:dead.location.y+0.4,z:dead.location.z});return;
     }
     if(!killer||killer.typeId!=="minecraft:player")return;
-    if(dead.typeId.startsWith("gravebound:")&&dead.hasTag("gb_owned"))return;
-    const kind=classifySoul(dead);const amount=(kind==="sovereign"||kind==="ancient")?1:(Math.random()<0.22?2:1);addSoul(killer,kind,amount,dead.typeId,dead.location,dead.dimension);
-    const p=getProfile(killer);if((p.schools.bloodcraft||0)>0)killer.addEffect("regeneration",60,{amplifier:Math.min(2,p.schools.bloodcraft-1),showParticles:false});
+    const credit=buildNecromancerKillCredit(dead);grantNecromancerKillProgress(killer,credit);
   }catch(e){console.warn(`[Gravebound] death event: ${e}`);}
 });
 
