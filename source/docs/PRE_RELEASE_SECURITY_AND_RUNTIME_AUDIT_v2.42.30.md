@@ -58,3 +58,5 @@ Automated validation covers source tests, JavaScript syntax, resource-pack invar
 ## Physical catalyst removal
 
 - Physical item removal now rejects zero/negative/non-finite quantities, snapshots every inventory slot before mutation, verifies the resulting count, and restores the original stacks if any slot operation fails or the read-back differs. This prevents a partial catalyst removal from being reported as a successful full transaction.
+
+- Spell cooldown validation now checks every stored entry, not only the root JSON shape. Non-numeric, non-finite, negative, or empty-key timer records cancel casting without overwriting the saved timer map.
