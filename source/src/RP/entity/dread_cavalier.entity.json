@@ -80,10 +80,10 @@
             "hurt": "query.hurt_time > 0.0"
           },
           {
-            "champion_aura": "query.is_variant(2) || query.is_variant(10) || query.is_variant(11)"
+            "champion_aura": "query.variant == 2 || query.variant == 10 || query.variant == 11"
           },
           {
-            "legendary_aura": "query.is_variant(3) || query.is_variant(30) || query.is_variant(31)"
+            "legendary_aura": "query.variant == 3 || query.variant == 30 || query.variant == 31"
           }
         ]
       },
