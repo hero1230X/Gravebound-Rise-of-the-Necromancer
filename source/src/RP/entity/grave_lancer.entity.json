@@ -16,10 +16,6 @@
         "evolution_royal": "textures/entity/evolution/royal_armour",
         "evolution_corrupted": "textures/entity/evolution/corrupted_armour"
       },
-      "render_controllers": [
-        "controller.render.gravebound",
-        "controller.render.gravebound_evolution"
-      ],
       "particle_effects": {
         "grave_lancer_champion_spark": "gravebound:grave_lancer_champion_spark",
         "grave_lancer_legendary_wake": "gravebound:grave_lancer_legendary_wake"
