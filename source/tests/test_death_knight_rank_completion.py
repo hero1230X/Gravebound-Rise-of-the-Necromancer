@@ -14,7 +14,7 @@ def test_death_knight_is_a_rank_three_grimemore_recruit_and_owned_legion_unit():
     assert summon in MAIN
     assert '"gravebound:death_knight"' in MAIN.split("const GRAVEBOUND_OWNABLE_ENTITY_IDS", 1)[1].split("]);", 1)[0]
     assert 'id.includes("death_knight")' in MAIN.split("function classifySoul", 1)[1].split("function isHostileEntity", 1)[0]
-    assert '"gravebound_allied"' in BP_ENTITY["components"]["minecraft:type_family"]["family"]
+    assert "gravebound_allied" in BP_ENTITY["components"]["minecraft:type_family"]["family"]
 
 
 def test_death_knight_has_distinct_elite_champion_and_legendary_combat_stats():
