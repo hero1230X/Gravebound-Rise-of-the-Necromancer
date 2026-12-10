@@ -84,7 +84,7 @@ def test_three_phase_boss_escalation_and_crypt_stalker_guard():
     assert 'function bossWaveSize(stage){return stage===2?2:stage>=3?3:0;}' in main
     assert 'const base={"crypt_king":1150,"hollow_king":1500,"abyssal_colossus":2200}' in main
     assert 'const minion=id==="abyssal_colossus"?"gravebound:soul_devourer":id==="hollow_king"?"gravebound:void_revenant":"gravebound:crypt_stalker"' in main
-    assert 'add.addTag("gb_boss_add")' in main
+    assert 'entity.addTag("gb_boss_add")' in main
     assert 'if(id==="crypt_king")entity.addEffect("resistance",700,{amplifier:phase,showParticles:true})' in main
     assert 'if(id==="crypt_king")' in main
     assert 'if(phase>=3&&pulse%2===0)' in main
