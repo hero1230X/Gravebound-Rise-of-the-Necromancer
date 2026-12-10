@@ -76,7 +76,7 @@ def test_three_stage_pressure_boss_and_soul_devourer_reinforcements():
     assert 'const base={"crypt_king":1150,"hollow_king":1500,"abyssal_colossus":2200}' in main
     assert 'id==="abyssal_colossus"?"gravebound:soul_devourer"' in main
     assert 'add.triggerEvent("gravebound:make_boss_ally")' in main
-    assert 'add.addTag("gb_boss_add")' in main
+    assert 'entity.addTag("gb_boss_add")' in main
     assert 'abyssal_colossus:["The Abyssal Colossus begins drawing quarry into its undertow.","The undertow now collapses in two successive pressure waves."]' in main
     assert 'for(const target of bossTargets(entity,owner,14))' in main
     assert 'entity.addEffect("resistance",700,{amplifier:phase-1,showParticles:true})' in main
@@ -120,3 +120,22 @@ def test_six_personal_evolution_marks_are_preserved_separately():
         assert entity["component_groups"][group]["minecraft:mark_variant"]["value"] == mark
         event = entity["events"][group.replace("visual_", "set_visual_")]
         assert event["add"]["component_groups"] == [group]
+
+def test_boss_reinforcements_remain_owned_when_summoner_is_offline():
+    main = (BP / "scripts/main.js").read_text()
+    helper = main.split("function addBossReinforcementOwnerData", 1)[1].split("function bossPhase", 1)[0]
+    assert 'if(!entity||!owner)return false;' in helper
+    assert 'entity.addTag(OWNER_PREFIX+safeTag(owner))' in helper
+    assert 'entity.addTag("gb_owned")' in helper
+    assert 'entity.setDynamicProperty("gravebound:owner",owner)' in helper
+    assert 'entity.setDynamicProperty("gravebound:temp_until",Date.now()+180000)' in helper
+    phase = main.split("function bossPhase", 1)[1].split("function huntRoleForType", 1)[0]
+    assert 'const owner=String(entity.getDynamicProperty("gravebound:owner")||"")' in phase
+    assert 'add.triggerEvent("gravebound:make_boss_ally")' in phase
+    assert 'addBossReinforcementOwnerData(add,owner)' in phase
+    assert "ownerPlayer" not in phase
+    record = main.split("function recordUnitKill", 1)[1].split("function createUnitChronicleEntry", 1)[0]
+    assert 'killer.getDynamicProperty("gravebound:owner")' in record
+    assert "grantNecromancerKillProgress(ownerPlayer,credit)" in record
+    assert "queueOfflineNecromancerKillCredit(ownerId,credit)" in record
+
