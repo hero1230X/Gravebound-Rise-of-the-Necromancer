@@ -106,66 +106,6 @@
           "value": 3
         }
       },
-      "gravebound:champion_harbinger": {
-        "minecraft:health": {
-          "value": 175,
-          "max": 175
-        },
-        "minecraft:attack": {
-          "damage": 22
-        },
-        "minecraft:movement": {
-          "value": 0.27
-        },
-        "minecraft:variant": {
-          "value": 20
-        }
-      },
-      "gravebound:legendary_harbinger": {
-        "minecraft:health": {
-          "value": 236,
-          "max": 236
-        },
-        "minecraft:attack": {
-          "damage": 27
-        },
-        "minecraft:movement": {
-          "value": 0.285
-        },
-        "minecraft:variant": {
-          "value": 40
-        }
-      },
-      "gravebound:champion_plague_oracle": {
-        "minecraft:health": {
-          "value": 175,
-          "max": 175
-        },
-        "minecraft:attack": {
-          "damage": 22
-        },
-        "minecraft:movement": {
-          "value": 0.27
-        },
-        "minecraft:variant": {
-          "value": 21
-        }
-      },
-      "gravebound:legendary_plague_oracle": {
-        "minecraft:health": {
-          "value": 236,
-          "max": 236
-        },
-        "minecraft:attack": {
-          "damage": 27
-        },
-        "minecraft:movement": {
-          "value": 0.285
-        },
-        "minecraft:variant": {
-          "value": 41
-        }
-      },
       "gravebound:follow_owner": {
         "minecraft:behavior.follow_owner": {
           "priority": 4,
@@ -239,6 +179,66 @@
               "max_dist": 36
             }
           ]
+        }
+      },
+      "gravebound:champion_bastion": {
+        "minecraft:health": {
+          "value": 2093,
+          "max": 2093
+        },
+        "minecraft:attack": {
+          "damage": 53
+        },
+        "minecraft:movement": {
+          "value": 0.259
+        },
+        "minecraft:variant": {
+          "value": 12
+        }
+      },
+      "gravebound:legendary_bastion": {
+        "minecraft:health": {
+          "value": 2818,
+          "max": 2818
+        },
+        "minecraft:attack": {
+          "damage": 66
+        },
+        "minecraft:movement": {
+          "value": 0.274
+        },
+        "minecraft:variant": {
+          "value": 32
+        }
+      },
+      "gravebound:champion_grave_sentinel": {
+        "minecraft:health": {
+          "value": 2093,
+          "max": 2093
+        },
+        "minecraft:attack": {
+          "damage": 53
+        },
+        "minecraft:movement": {
+          "value": 0.259
+        },
+        "minecraft:variant": {
+          "value": 13
+        }
+      },
+      "gravebound:legendary_grave_sentinel": {
+        "minecraft:health": {
+          "value": 2818,
+          "max": 2818
+        },
+        "minecraft:attack": {
+          "damage": 66
+        },
+        "minecraft:movement": {
+          "value": 0.274
+        },
+        "minecraft:variant": {
+          "value": 33
         }
       }
     },
@@ -371,10 +371,10 @@
           "component_groups": [
             "gravebound:champion",
             "gravebound:legendary",
-            "gravebound:champion_harbinger",
-            "gravebound:legendary_harbinger",
-            "gravebound:champion_plague_oracle",
-            "gravebound:legendary_plague_oracle"
+            "gravebound:champion_bastion",
+            "gravebound:legendary_bastion",
+            "gravebound:champion_grave_sentinel",
+            "gravebound:legendary_grave_sentinel"
           ]
         },
         "add": {
@@ -388,10 +388,10 @@
           "component_groups": [
             "gravebound:elite",
             "gravebound:legendary",
-            "gravebound:champion_harbinger",
-            "gravebound:legendary_harbinger",
-            "gravebound:champion_plague_oracle",
-            "gravebound:legendary_plague_oracle"
+            "gravebound:champion_bastion",
+            "gravebound:legendary_bastion",
+            "gravebound:champion_grave_sentinel",
+            "gravebound:legendary_grave_sentinel"
           ]
         },
         "add": {
@@ -405,87 +405,15 @@
           "component_groups": [
             "gravebound:elite",
             "gravebound:champion",
-            "gravebound:champion_harbinger",
-            "gravebound:legendary_harbinger",
-            "gravebound:champion_plague_oracle",
-            "gravebound:legendary_plague_oracle"
+            "gravebound:champion_bastion",
+            "gravebound:legendary_bastion",
+            "gravebound:champion_grave_sentinel",
+            "gravebound:legendary_grave_sentinel"
           ]
         },
         "add": {
           "component_groups": [
             "gravebound:legendary"
-          ]
-        }
-      },
-      "gravebound:appearance_champion_harbinger": {
-        "remove": {
-          "component_groups": [
-            "gravebound:elite",
-            "gravebound:champion",
-            "gravebound:legendary",
-            "gravebound:champion_harbinger",
-            "gravebound:legendary_harbinger",
-            "gravebound:champion_plague_oracle",
-            "gravebound:legendary_plague_oracle"
-          ]
-        },
-        "add": {
-          "component_groups": [
-            "gravebound:champion_harbinger"
-          ]
-        }
-      },
-      "gravebound:appearance_legendary_harbinger": {
-        "remove": {
-          "component_groups": [
-            "gravebound:elite",
-            "gravebound:champion",
-            "gravebound:legendary",
-            "gravebound:champion_harbinger",
-            "gravebound:legendary_harbinger",
-            "gravebound:champion_plague_oracle",
-            "gravebound:legendary_plague_oracle"
-          ]
-        },
-        "add": {
-          "component_groups": [
-            "gravebound:legendary_harbinger"
-          ]
-        }
-      },
-      "gravebound:appearance_champion_plague_oracle": {
-        "remove": {
-          "component_groups": [
-            "gravebound:elite",
-            "gravebound:champion",
-            "gravebound:legendary",
-            "gravebound:champion_harbinger",
-            "gravebound:legendary_harbinger",
-            "gravebound:champion_plague_oracle",
-            "gravebound:legendary_plague_oracle"
-          ]
-        },
-        "add": {
-          "component_groups": [
-            "gravebound:champion_plague_oracle"
-          ]
-        }
-      },
-      "gravebound:appearance_legendary_plague_oracle": {
-        "remove": {
-          "component_groups": [
-            "gravebound:elite",
-            "gravebound:champion",
-            "gravebound:legendary",
-            "gravebound:champion_harbinger",
-            "gravebound:legendary_harbinger",
-            "gravebound:champion_plague_oracle",
-            "gravebound:legendary_plague_oracle"
-          ]
-        },
-        "add": {
-          "component_groups": [
-            "gravebound:legendary_plague_oracle"
           ]
         }
       },
@@ -635,6 +563,78 @@
         "remove": {
           "component_groups": [
             "gravebound:hunting_mode"
+          ]
+        }
+      },
+      "gravebound:appearance_champion_bastion": {
+        "remove": {
+          "component_groups": [
+            "gravebound:elite",
+            "gravebound:champion",
+            "gravebound:legendary",
+            "gravebound:champion_bastion",
+            "gravebound:legendary_bastion",
+            "gravebound:champion_grave_sentinel",
+            "gravebound:legendary_grave_sentinel"
+          ]
+        },
+        "add": {
+          "component_groups": [
+            "gravebound:champion_bastion"
+          ]
+        }
+      },
+      "gravebound:appearance_legendary_bastion": {
+        "remove": {
+          "component_groups": [
+            "gravebound:elite",
+            "gravebound:champion",
+            "gravebound:legendary",
+            "gravebound:champion_bastion",
+            "gravebound:legendary_bastion",
+            "gravebound:champion_grave_sentinel",
+            "gravebound:legendary_grave_sentinel"
+          ]
+        },
+        "add": {
+          "component_groups": [
+            "gravebound:legendary_bastion"
+          ]
+        }
+      },
+      "gravebound:appearance_champion_grave_sentinel": {
+        "remove": {
+          "component_groups": [
+            "gravebound:elite",
+            "gravebound:champion",
+            "gravebound:legendary",
+            "gravebound:champion_bastion",
+            "gravebound:legendary_bastion",
+            "gravebound:champion_grave_sentinel",
+            "gravebound:legendary_grave_sentinel"
+          ]
+        },
+        "add": {
+          "component_groups": [
+            "gravebound:champion_grave_sentinel"
+          ]
+        }
+      },
+      "gravebound:appearance_legendary_grave_sentinel": {
+        "remove": {
+          "component_groups": [
+            "gravebound:elite",
+            "gravebound:champion",
+            "gravebound:legendary",
+            "gravebound:champion_bastion",
+            "gravebound:legendary_bastion",
+            "gravebound:champion_grave_sentinel",
+            "gravebound:legendary_grave_sentinel"
+          ]
+        },
+        "add": {
+          "component_groups": [
+            "gravebound:legendary_grave_sentinel"
           ]
         }
       }
