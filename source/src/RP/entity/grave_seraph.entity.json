@@ -61,7 +61,9 @@
         "idle": "animation.gravebound.grave_seraph.idle",
         "move": "animation.gravebound.grave_seraph.move",
         "attack": "animation.gravebound.grave_seraph.attack",
-        "hurt": "animation.gravebound.grave_seraph.hurt"
+        "hurt": "animation.gravebound.grave_seraph.hurt",
+        "seraph_champion_aura": "animation.gravebound.grave_seraph.champion_aura",
+        "seraph_legendary_celestial": "animation.gravebound.grave_seraph.legendary_celestial"
       },
       "scripts": {
         "animate": [
@@ -76,6 +78,12 @@
           },
           {
             "hurt": "query.hurt_time > 0.0"
+          },
+          {
+            "seraph_champion_aura": "query.is_variant(2) || query.is_variant(18) || query.is_variant(19)"
+          },
+          {
+            "seraph_legendary_celestial": "query.is_variant(3) || query.is_variant(38) || query.is_variant(39)"
           }
         ]
       }

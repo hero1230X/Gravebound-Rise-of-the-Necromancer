@@ -15582,6 +15582,48 @@
           "locator": "eclipse_core"
         }
       }
+    },
+    "animation.gravebound.grave_seraph.champion_aura": {
+      "loop": true,
+      "animation_length": 0.96,
+      "bones": {},
+      "particle_effects": {
+        "0.0": {
+          "effect": "grave_seraph_champion_mote",
+          "locator": "seraph_core"
+        },
+        "0.32": {
+          "effect": "grave_seraph_champion_mote",
+          "locator": "seraph_halo"
+        },
+        "0.64": {
+          "effect": "grave_seraph_champion_mote",
+          "locator": "seraph_core"
+        }
+      }
+    },
+    "animation.gravebound.grave_seraph.legendary_celestial": {
+      "loop": true,
+      "animation_length": 0.8,
+      "bones": {},
+      "particle_effects": {
+        "0.0": {
+          "effect": "grave_seraph_legendary_halo",
+          "locator": "seraph_halo"
+        },
+        "0.2": {
+          "effect": "grave_seraph_legendary_halo",
+          "locator": "seraph_core"
+        },
+        "0.4": {
+          "effect": "grave_seraph_legendary_halo",
+          "locator": "seraph_wing_left"
+        },
+        "0.6": {
+          "effect": "grave_seraph_legendary_halo",
+          "locator": "seraph_wing_right"
+        }
+      }
     }
   }
 }
