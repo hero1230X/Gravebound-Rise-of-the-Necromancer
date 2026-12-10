@@ -44,3 +44,28 @@ def test_post_commit_notifications_and_visuals_cannot_turn_a_saved_reward_into_a
     assert "bloodcraft reward effect failed after commit" in grant
     assert grant.index("if(!saved){credit.amount=rewardAmount;return false;}") < grant.index("player.addEffect(")
     assert "return true;" in grant
+
+
+
+def test_all_profile_dependent_reward_follow_up_is_read_before_the_commit():
+    source = (ROOT / "src/BP/scripts/main.js").read_text(encoding="utf-8")
+    grant = _body(source, "function grantNecromancerKillProgress(", "function recordUnitKill(")
+    assert grant.index("const profile=getProfile(player);") < grant.index("const saved=addSoul(")
+    assert grant.index("const bloodcraftLevel=") < grant.index("const saved=addSoul(")
+    assert "if(bloodcraftLevel>0){try{player.addEffect(" in grant
+    assert "return true;" in grant
+
+
+
+def test_online_unit_death_save_failure_queues_idempotent_roster_and_archive_retries():
+    source = (ROOT / "src/BP/scripts/main.js").read_text(encoding="utf-8")
+    death = _body(source, "world.afterEvents.entityDie.subscribe(", "world.afterEvents.playerSpawn.subscribe(")
+    assert "if(!saveProfile(player,profile)){" in death
+    failure = death.index("if(!saveProfile(player,profile)){")
+    assert death.index("queueOfflineRosterRemoval(owner,key);", failure) > failure
+    assert death.index("queueOfflineFallenArchive(owner,archive);", failure) > failure
+    assert death.index("queueOfflineRosterRemoval(owner,key);", failure) < death.index("say(player,archive.name+", failure)
+    helpers = _body(source, "function queueOfflineFallenArchive(", "function ownerEntityPurgeProperty(")
+    assert "if(!pending.some(x=>x?.key===entry.key))pending.push(entry)" in helpers
+    roster = _body(source, "function queueOfflineRosterRemoval(", "function pendingNecromancerKillCreditProperty(")
+    assert "if(!pending.includes(key))pending.push(key)" in roster
