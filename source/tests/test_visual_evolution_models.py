@@ -110,3 +110,10 @@ def test_legacy_geometry_generators_and_source_archive_are_absent():
         assert not (TOOLS/name).exists(),name
     assert not list(ROOT.parent.glob("*_Source.zip"))
     assert not (RP/"textures"/"entity"/"remodel_low_tier").exists()
+    obsolete_thrall_textures = [
+        RP/"textures"/"entity"/"skeletal_thrall.png",
+        RP/"textures"/"entity"/"variants"/"skeletal_thrall_champion.png",
+        RP/"textures"/"entity"/"variants"/"skeletal_thrall_elite.png",
+        RP/"textures"/"entity"/"variants"/"skeletal_thrall_legendary.png",
+    ]
+    assert all(not path.exists() for path in obsolete_thrall_textures)
