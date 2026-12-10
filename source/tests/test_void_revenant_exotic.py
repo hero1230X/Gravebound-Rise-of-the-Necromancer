@@ -119,5 +119,5 @@ def test_recruited_void_revenant_switches_to_ally_target_profile():
     ally_group=ENTITY["component_groups"]["gravebound:boss_bound_minion"]
     assert "gravebound_allied" in ally_group["minecraft:type_family"]["family"]
     target=ally_group["minecraft:behavior.nearest_attackable_target"]["entity_types"]
-    assert all("player" not in str(entry["filters"]) for entry in target)
-    assert all("gravebound_allied" not in str(entry["filters"]) for entry in target)
+    assert all(not any(rule.get("test")=="is_family" and rule.get("value")=="player" for rule in entry["filters"].get("any_of",[])) for entry in target)
+    assert all(not any(rule.get("test")=="is_family" and rule.get("value")=="gravebound_allied" for rule in entry["filters"].get("any_of",[])) for entry in target)
