@@ -61,7 +61,9 @@
         "idle": "animation.gravebound.soul_colossus.idle",
         "move": "animation.gravebound.soul_colossus.move",
         "attack": "animation.gravebound.soul_colossus.attack",
-        "hurt": "animation.gravebound.soul_colossus.hurt"
+        "hurt": "animation.gravebound.soul_colossus.hurt",
+        "champion_sigil": "animation.gravebound.soul_colossus.champion_sigil",
+        "legendary_gravity": "animation.gravebound.soul_colossus.legendary_gravity"
       },
       "scripts": {
         "animate": [
@@ -76,6 +78,12 @@
           },
           {
             "hurt": "query.hurt_time > 0.0"
+          },
+          {
+            "champion_sigil": "query.is_variant(2) || query.is_variant(12) || query.is_variant(13)"
+          },
+          {
+            "legendary_gravity": "query.is_variant(3) || query.is_variant(32) || query.is_variant(33)"
           }
         ]
       }

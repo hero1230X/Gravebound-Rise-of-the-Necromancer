@@ -15234,6 +15234,48 @@
           }
         }
       }
+    },
+    "animation.gravebound.soul_colossus.champion_sigil": {
+      "loop": true,
+      "animation_length": 1.4,
+      "bones": {},
+      "particle_effects": {
+        "0.0": {
+          "effect": "soul_colossus_champion_sigil",
+          "locator": "colossus_rune_core"
+        },
+        "0.45": {
+          "effect": "soul_colossus_champion_sigil",
+          "locator": "colossus_rune_core"
+        },
+        "0.9": {
+          "effect": "soul_colossus_champion_sigil",
+          "locator": "colossus_rune_core"
+        }
+      }
+    },
+    "animation.gravebound.soul_colossus.legendary_gravity": {
+      "loop": true,
+      "animation_length": 1.2,
+      "bones": {},
+      "particle_effects": {
+        "0.0": {
+          "effect": "soul_colossus_legendary_gravity",
+          "locator": "colossus_rune_core"
+        },
+        "0.3": {
+          "effect": "soul_colossus_legendary_gravity",
+          "locator": "colossus_crown"
+        },
+        "0.6": {
+          "effect": "soul_colossus_legendary_gravity",
+          "locator": "colossus_rune_core"
+        },
+        "0.9": {
+          "effect": "soul_colossus_legendary_gravity",
+          "locator": "colossus_crown"
+        }
+      }
     }
   }
 }
