@@ -115,3 +115,12 @@ def test_crypt_key_claim_is_saved_before_physical_key_delivery():
     assert body.index("site.keyDropped=true;") < body.index("if(!saveCryptLedger(ledger))")
     assert body.index("if(!saveCryptLedger(ledger))") < body.index('give(recipient,"gravebound:grave_key",1)')
     assert "if(!give(recipient,\"gravebound:grave_key\",1))" in body
+
+def test_crypt_ledger_pruning_uses_candidate_copy_until_commit_succeeds():
+    source = (ROOT / "src/BP/scripts/main.js").read_text(encoding="utf-8")
+    body = _body(source, "function saveCryptLedger(", "function ensureCryptLedgerCapacity(")
+    assert "const candidate=ledger.sites.slice();" in body
+    assert "candidate.splice(candidate.indexOf(oldest),1);" in body
+    assert "ledger.sites=candidate;" in body
+    assert body.index("world.getDynamicProperty(CRYPT_LEDGER_KEY)!==encoded") < body.index("ledger.sites=candidate;")
+    assert "ledger.sites.splice(" not in body
