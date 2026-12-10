@@ -105,14 +105,18 @@ def test_hunting_kill_loot_requires_a_fresh_owner_mark_and_predeath_snapshot():
     assert "&&huntSnapshot" in death
 
 
-def test_hunting_drop_cleanup_failure_rolls_back_the_unremoved_loot_credit():
+def test_hunting_drops_are_removed_before_the_chest_is_credited():
     source = (ROOT / "src/BP/scripts/main.js").read_text(encoding="utf-8")
     body = _function_body(source, "function depositHuntDrops(", "function openCommands(")
-    assert body.index("if(!saveProfile(player,p)){") < body.index("entry.item.remove()")
-    assert "if(entry.item.isValid)throw new Error(" in body
-    assert "const cleanupFailed=[];" in body
-    assert "stored.count=Math.max(0,Number(stored.count)||0)-failed.accepted;" in body
-    assert "if(!saveProfile(player,p))console.warn" in body
+    assert "const restorePhysical=entry=>" in body
+    assert body.index("entry.item.remove()") < body.index("stored.count=Math.min(9999")
+    assert body.index("entry.stack.amount=remaining") < body.index("stored.count=Math.min(9999")
+    assert body.index("if(!saveProfile(player,p)){") > body.index("stored.count=Math.min(9999")
+    failed = body.index("if(!saveProfile(player,p)){")
+    assert "restoreProfileState(p,profileBefore)" in body[failed:]
+    assert "for(const entry of consumed)if(!restorePhysical(entry))restored=false;" in body[failed:]
+    assert "No Army Loot Chest credit was created." in body
+    assert "cleanupFailed" not in body
 
 
 def test_hunting_kill_credit_must_match_the_attacking_legions_owner():
