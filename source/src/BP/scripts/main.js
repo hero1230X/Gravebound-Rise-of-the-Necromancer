@@ -167,7 +167,7 @@ const EXOTIC_SUMMONS = new Set(["ashen_revenant","void_revenant","soul_devourer"
 const EXOTIC_ENCOUNTER_RULES = {
   ashen_revenant:{siteStyle:2,roleTag:"gb_crypt_warden",message:"ASHEN REVENANT DISCOVERED — The Cinder Bastion binding is understood."},
   void_revenant:{siteStyle:1,roleTag:"gb_crypt_keybearer",message:"VOID REVENANT DISCOVERED — The Veilbound Curator rift-lore is yours to command."},
-  soul_devourer:{siteStyle:2,roleTag:"gb_crypt_keybearer",message:"SOUL DEVOURER DISCOVERED — The Ashen Soulkeeper’s devouring rite is yours to command."}
+  soul_devourer:{siteStyle:3,roleTag:"gb_crypt_keybearer",message:"SOUL DEVOURER DISCOVERED — The Ashen Soulkeeper’s devouring rite is yours to command."}
 };
 
 function freshProfile(){ return {version:7,unitChronicle:[],unitEvolutionChronicle:[],fallenCount:0,xp:0,rank:0,mana:100,maxMana:100,schoolPoints:0,schools:{bonecraft:0,wraithcraft:0,bloodcraft:0,soulweaving:0},souls:{raw:3,beast:0,warrior:0,arcane:0,ancient:0,sovereign:0,void:0,refined:0},soulRecords:[{kind:"raw",quality:"Faint",potential:1,trait:"Faint Echo",stamp:Date.now()},{kind:"raw",quality:"Faint",potential:1,trait:"Unshaped Memory",stamp:Date.now()}],units:[],squads:[[],[],[],[]],generals:[null,null,null,null],squadFormations:["wedge","wedge","wedge","wedge"],squadDoctrines:["balanced","balanced","balanced","balanced"],squadManeuvers:["adaptive","adaptive","adaptive","adaptive"],squadRecovery:[null,null,null,null],squadIntel:[null,null,null,null],ritualTier:1,lichdom:false,structureCount:0,craftedCores:0,epithet:"gravebound",profileCreatedAt:Date.now(),mutationChronicle:[],mutationLegacy:[],guide:{introSeen:false,read:[]},graveworks:[],graveworkTrialsCleared:0,cryptDiscoveries:[],exoticDiscoveries:[],cryptsSealed:0,hunting:{active:false,squadIndex:0,prey:["minecraft:pig","minecraft:cow","minecraft:sheep","minecraft:chicken","minecraft:goat"],dimension:"",origin:null},huntingLoot:[]}; }
@@ -2350,7 +2350,26 @@ function useItem(player,id){
 }
 const INTERACTIVE_COMPONENT={onUse(event){try{if(event.source?.typeId!=="minecraft:player")return;useItem(event.source,event.itemStack?.typeId||"");}catch(e){console.warn(`[Gravebound] item interaction: ${e}`);}}};
 system.beforeEvents.startup.subscribe(({itemComponentRegistry})=>{itemComponentRegistry.registerCustomComponent("gravebound:interactive",INTERACTIVE_COMPONENT);});
-world.afterEvents.playerInteractWithBlock.subscribe(event=>{try{const player=event.player,block=event.block;if(handleCryptGateInteraction(player,block))return;const id=block?.typeId;if(id==="gravebound:soul_altar")openRituals(player);else if(id==="gravebound:bone_forge")openEvolution(player);else if(id==="gravebound:soul_crucible")openVault(player);else if(id==="gravebound:grave_spire")openCommands(player);}catch(e){console.warn(`[Gravebound] workstation: ${e}`);}});
+function handleSoulfallAltarInteraction(player,block){
+  try{
+    if(!player||!block||block.typeId!=="gravebound:soul_altar")return false;
+    const ledger=getCryptLedger();
+    const site=ledger.sites.find(x=>x.style===3&&!x.cleared&&!x.soulkeeperSummoned&&
+      x.dimension===player.dimension.id&&block.location.x===x.x&&block.location.y===x.floorY+1&&block.location.z===x.z-1);
+    if(!site)return false;
+    const dimension=player.dimension;
+    const soulkeeper=spawnCryptEntity(dimension,site,"gravebound:soul_devourer",
+      {x:site.x+0.5,y:site.floorY+1,z:site.z+2.5},"keybearer",2,"bruiser");
+    if(!soulkeeper){say(player,"The corrupted altar shudders, but the soulkeeper does not answer. Try again.");return true;}
+    site.soulkeeperSummoned=true;saveCryptLedger(ledger);
+    ringFX(dimension,soulkeeper.location,5,24);burstFX(dimension,soulkeeper.location,3);
+    particle(dimension,"soul_burst",{x:soulkeeper.location.x,y:soulkeeper.location.y+1,z:soulkeeper.location.z});
+    soundFX(dimension,"ritual_bind",soulkeeper.location,0.9,0.48);
+    say(player,"The corrupted altar answers. The Ashen Soulkeeper has awakened to defend the souls bound beneath this site.");
+    return true;
+  }catch(e){console.warn("[Gravebound] Soulfall altar: "+e);return false;}
+}
+world.afterEvents.playerInteractWithBlock.subscribe(event=>{try{const player=event.player,block=event.block;if(handleSoulfallAltarInteraction(player,block)||handleCryptGateInteraction(player,block))return;const id=block?.typeId;if(id==="gravebound:soul_altar")openRituals(player);else if(id==="gravebound:bone_forge")openEvolution(player);else if(id==="gravebound:soul_crucible")openVault(player);else if(id==="gravebound:grave_spire")openCommands(player);}catch(e){console.warn(`[Gravebound] workstation: ${e}`);}});
 
 function handleOwnedUnitInteraction(event){
   try{
@@ -4372,7 +4391,8 @@ const CRYPT_MAX_LEDGER_CHARS = 30000;
 const CRYPT_STYLES = [
   {name:"Crown Ossuary",wall:"minecraft:deepslate_bricks",floor:"minecraft:polished_deepslate",trim:"minecraft:chiseled_deepslate",accent:"minecraft:bone_block",light:"minecraft:soul_lantern",warden:"gravebound:death_knight",wardenName:"The Crown's Last Warden",keybearer:"gravebound:crypt_stalker",keybearerName:"Ossuary Castellan",guards:["gravebound:bone_archer","gravebound:ashen_revenant"],keybearerRole:"duelist",guardRoles:["artillery","flanker"],wardenPattern:"execution",hazardKind:"bone_surge",hazardBlock:"minecraft:chiseled_deepslate"},
   {name:"Veilbound Reliquary",wall:"minecraft:polished_blackstone_bricks",floor:"minecraft:polished_blackstone",trim:"minecraft:chiseled_polished_blackstone",accent:"minecraft:crying_obsidian",light:"minecraft:soul_lantern",warden:"gravebound:crypt_guardian",wardenName:"The Veilbound Sentinel",keybearer:"gravebound:void_revenant",keybearerName:"Veilbound Curator",guards:["gravebound:wraith","gravebound:soul_devourer"],keybearerRole:"hexer",guardRoles:["artillery","support"],wardenPattern:"rift",hazardKind:"veil_collapse",hazardBlock:"minecraft:crying_obsidian"},
-  {name:"Ashen Sepulchre",wall:"minecraft:tuff_bricks",floor:"minecraft:polished_tuff",trim:"minecraft:chiseled_tuff",accent:"minecraft:basalt",light:"minecraft:soul_lantern",warden:"gravebound:ashen_revenant",wardenName:"Warden of the Ashen Sepulchre",keybearer:"gravebound:soul_devourer",keybearerName:"Ashen Soulkeeper",guards:["gravebound:crypt_stalker","gravebound:void_revenant"],keybearerRole:"bruiser",guardRoles:["flanker","hexer"],wardenPattern:"inferno",hazardKind:"ash_vent",hazardBlock:"minecraft:magma_block"}
+  {name:"Ashen Sepulchre",wall:"minecraft:tuff_bricks",floor:"minecraft:polished_tuff",trim:"minecraft:chiseled_tuff",accent:"minecraft:basalt",light:"minecraft:soul_lantern",warden:"gravebound:ashen_revenant",wardenName:"Warden of the Ashen Sepulchre",keybearer:"gravebound:soul_devourer",keybearerName:"Ashen Soulkeeper",guards:["gravebound:crypt_stalker","gravebound:void_revenant"],keybearerRole:"bruiser",guardRoles:["flanker","hexer"],wardenPattern:"inferno",hazardKind:"ash_vent",hazardBlock:"minecraft:magma_block"},
+  {name:"Soulfall Site",wall:"minecraft:polished_blackstone_bricks",floor:"minecraft:soul_soil",trim:"minecraft:crying_obsidian",accent:"minecraft:sculk",light:"minecraft:soul_lantern",warden:"gravebound:crypt_guardian",wardenName:"Soulfall Sentinel",keybearer:"gravebound:soul_devourer",keybearerName:"Ashen Soulkeeper",guards:["gravebound:ashen_revenant","gravebound:wraith"],keybearerRole:"bruiser",guardRoles:["support","hexer"],wardenPattern:"rift",hazardKind:"ash_vent",hazardBlock:"minecraft:soul_sand"}
 ];
 const CRYPT_NATURAL_BLOCKS = new Set([
   "minecraft:stone","minecraft:deepslate","minecraft:granite","minecraft:diorite","minecraft:andesite",
@@ -4533,7 +4553,7 @@ function buildNaturalCrypt(dimension,cx,cz,surfaceY,styleIndex){
       }
       set(cx,floorY+1,cz+1,"minecraft:respawn_anchor");
       for(const x of [-2,2])set(cx+x,floorY+1,cz+1,"minecraft:amethyst_block");
-    }else{
+    }else if(styleIndex===2){
       // Ashen Sepulchre: basalt vents and soul-fire braziers flank the nave.
       for(const x of [-5,5])for(const z of [-5,0,5]){
         set(cx+x,floorY+1,cz+z,"minecraft:polished_basalt");
@@ -4544,6 +4564,19 @@ function buildNaturalCrypt(dimension,cx,cz,surfaceY,styleIndex){
         set(cx+x,floorY+2,cz-6,"minecraft:soul_campfire");
       }
       for(const x of [-2,2])set(cx+x,floorY+1,cz+6,"minecraft:polished_basalt");
+    }else{
+      // Soulfall Site: a corrupted altar sits in a basin of soul soil and sculk.
+      for(const x of [-5,5])for(const z of [-5,0,5]){
+        set(cx+x,floorY+1,cz+z,"minecraft:crying_obsidian");
+        set(cx+x,floorY+2,cz+z,"minecraft:sculk");
+      }
+      for(const x of [-3,3])for(const z of [-4,4]){
+        set(cx+x,floorY+1,cz+z,"minecraft:soul_sand");
+        set(cx+x,floorY+2,cz+z,"minecraft:soul_lantern");
+      }
+      set(cx,floorY+1,cz-1,"gravebound:soul_altar");
+      for(const x of [-2,2])set(cx+x,floorY+1,cz+2,"minecraft:crying_obsidian");
+      for(const x of [-1,1])set(cx+x,floorY+1,cz-3,"minecraft:sculk");
     }
     // Four visible seal-plates create a telegraphed environmental trial in each order.
     // Their effect is scripted rather than relying on unpredictable vanilla block damage.
@@ -4602,8 +4635,8 @@ function spawnCryptDefenders(dimension,site){
     {x:site.x-4.5,y:site.floorY+1,z:site.z+0.5},
     {x:site.x+4.5,y:site.floorY+1,z:site.z+0.5}
   ];
-  // Each order fields a different tactical trio rather than a repeated melee pack.
-  spawnCryptEntity(dimension,site,style.keybearer,positions[0],"keybearer",2,style.keybearerRole);
+  // Soulfall’s Ashen Soulkeeper remains dormant until the corrupted altar is investigated.
+  if(site.style!==3)spawnCryptEntity(dimension,site,style.keybearer,positions[0],"keybearer",2,style.keybearerRole);
   spawnCryptEntity(dimension,site,style.guards[0],positions[1],style.guardRoles[0],0);
   spawnCryptEntity(dimension,site,style.guards[1],positions[2],style.guardRoles[1],0);
 }
