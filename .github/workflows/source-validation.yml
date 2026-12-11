@@ -126,3 +126,34 @@ jobs:
         run: python -m pip install --disable-pip-version-check pytest==8.3.5 pillow==11.1.0
       - name: Run clean-model reset checks
         run: python -m pytest -q source/tests/test_visual_evolution_models.py source/tests/test_bedrock_runtime_resource_integrity.py
+      - name: Run complete Python test suite
+        run: python -m pytest -q source/tests
+      - name: Check all Behavior Pack JavaScript syntax
+        run: find source/src -type f -name '*.js' -print0 | xargs -0 -r -n1 node --check
+      - name: Run JavaScript integration regression tests
+        working-directory: source
+        run: |
+          node tests/test_ai_targeting.js
+          node tests/test_squad_coordination.js
+          node tests/test_legion_spawn_geometry.js
+          node tests/test_legion_follow_behavior.js
+      - name: Validate raw packs with Mojang Creator Tools
+        run: |
+          mkdir -p "$RUNNER_TEMP/gravebound-reset-mct/behavior_packs" "$RUNNER_TEMP/gravebound-reset-mct/resource_packs"
+          cp -a source/src/BP "$RUNNER_TEMP/gravebound-reset-mct/behavior_packs/Gravebound_BP"
+          cp -a source/src/RP "$RUNNER_TEMP/gravebound-reset-mct/resource_packs/Gravebound_RP"
+          set +e
+          npx --yes @minecraft/creator-tools@0.23.0 validate -i "$RUNNER_TEMP/gravebound-reset-mct" --json --force > "$RUNNER_TEMP/gravebound-reset-mct-report.json"
+          mct_status=$?
+          python source/tools/check_mct_report.py "$RUNNER_TEMP/gravebound-reset-mct-report.json"
+          report_status=$?
+          set -e
+          if [ "$mct_status" -ne 0 ] || [ "$report_status" -ne 0 ]; then exit 1; fi
+      - name: Preserve raw-pack Creator Tools report
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: gravebound-reset-creator-tools-report
+          path: ${{ runner.temp }}/gravebound-reset-mct-report.json
+          if-no-files-found: ignore
+          retention-days: 7
