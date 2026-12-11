@@ -80,10 +80,10 @@
             "hurt": "query.hurt_time > 0.0"
           },
           {
-            "hollow_king_champion_void": "query.is_variant(2) || query.is_variant(20) || query.is_variant(21)"
+            "hollow_king_champion_void": "query.variant == 2 || query.variant == 20 || query.variant == 21"
           },
           {
-            "hollow_king_legendary_rift": "query.is_variant(3) || query.is_variant(40) || query.is_variant(41)"
+            "hollow_king_legendary_rift": "query.variant == 3 || query.variant == 40 || query.variant == 41"
           }
         ]
       }

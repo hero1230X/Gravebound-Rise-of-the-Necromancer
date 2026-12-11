@@ -83,21 +83,42 @@ def test_bone_guard_client_mapping_selects_five_models_textures_and_shared_anima
     assert set(client["geometry"])=={f"bone_guard_{stage}" for stage in STAGES}
     assert set(client["textures"])=={f"bone_guard_{stage}" for stage in STAGES}
     assert set(client["animations"])=={"idle","walk"}
-    assert client["render_controllers"]==["controller.render.gravebound"]
+    assert client["render_controllers"]==["controller.render.gravebound_bone_guard"]
     animations=read_json(RP/"animations"/"gravebound.animation.json")["animations"]
-    assert set(animations)=={"animation.bone_guard.idle","animation.bone_guard.walk"}
+    assert {"animation.bone_guard.idle","animation.bone_guard.walk"}<=set(animations)
     assert animations["animation.bone_guard.idle"]["bones"]
     assert animations["animation.bone_guard.walk"]["bones"]
 
-def test_other_creatures_remain_unmapped_until_their_own_rebuild():
-    for path in (RP/"entity").glob("*.entity.json"):
-        if path.name=="skeletal_thrall.entity.json":
-            continue
+
+def test_all_revamped_creatures_have_resolved_resource_mappings():
+    animations=set(read_json(RP/"animations"/"gravebound.animation.json")["animations"])
+    render_controllers=set(read_json(RP/"render_controllers"/"gravebound.render_controllers.json")["render_controllers"])
+    geometry_ids=set()
+    for path in (RP/"models"/"entity").glob("*.geo.json"):
+        for geometry in read_json(path).get("minecraft:geometry",[]):
+            geometry_ids.add(geometry["description"]["identifier"])
+    texture_ids={
+        path.relative_to(RP).as_posix()[:-4]
+        for path in (RP/"textures").rglob("*.png")
+    }
+    entity_files=sorted((RP/"entity").glob("*.entity.json"))
+    assert len(entity_files)==24
+    for path in entity_files:
         desc=read_json(path)["minecraft:client_entity"]["description"]
-        assert not desc.get("geometry"),path.name
-        assert not desc.get("animations"),path.name
-        assert not desc.get("render_controllers"),path.name
-        assert not desc.get("scripts",{}).get("animate"),path.name
+        assert desc.get("geometry"),path.name
+        assert desc.get("textures"),path.name
+        assert desc.get("animations"),path.name
+        assert desc.get("render_controllers"),path.name
+        for geometry_id in desc["geometry"].values():
+            assert geometry_id in geometry_ids,(path.name,geometry_id)
+        for texture_id in desc["textures"].values():
+            assert texture_id in texture_ids,(path.name,texture_id)
+        for animation_id in desc["animations"].values():
+            assert animation_id in animations,(path.name,animation_id)
+        for controller_id in desc["render_controllers"]:
+            assert controller_id in render_controllers,(path.name,controller_id)
+        serialized=json.dumps(desc)
+        assert "query.is_variant(" not in serialized,path.name
 
 def test_legacy_geometry_generators_and_source_archive_are_absent():
     forbidden=[
