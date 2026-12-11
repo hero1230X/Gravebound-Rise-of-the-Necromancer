@@ -33,7 +33,7 @@
         ]
       },
       "render_controllers": [
-        "controller.render.gravebound"
+        "controller.render.gravebound_bone_guard"
       ]
     }
   }

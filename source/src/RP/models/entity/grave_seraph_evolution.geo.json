@@ -1,0 +1,7152 @@
+{
+  "format_version": "1.12.0",
+  "minecraft:geometry": [
+    {
+      "description": {
+        "identifier": "geometry.gravebound.grave_seraph_evolution_standard",
+        "texture_width": 128,
+        "texture_height": 128,
+        "visible_bounds_width": 7.3,
+        "visible_bounds_height": 7.3,
+        "visible_bounds_offset": [
+          0,
+          1.79,
+          0
+        ]
+      },
+      "bones": [
+        {
+          "name": "root",
+          "pivot": [
+            0,
+            0,
+            0
+          ],
+          "cubes": []
+        },
+        {
+          "name": "reliquary_spine",
+          "pivot": [
+            0,
+            21,
+            0
+          ],
+          "locators": {"seraph_core":[0,8,-4]},
+          "cubes": []
+        },
+        {
+          "name": "seraph_mask",
+          "pivot": [
+            0,
+            32,
+            -2
+          ],
+          "parent": "reliquary_spine",
+          "cubes": []
+        },
+        {
+          "name": "arm_l",
+          "pivot": [
+            6,
+            25,
+            0
+          ],
+          "parent": "reliquary_spine",
+          "cubes": []
+        },
+        {
+          "name": "arm_r",
+          "pivot": [
+            -6,
+            25,
+            0
+          ],
+          "parent": "reliquary_spine",
+          "cubes": []
+        },
+        {
+          "name": "wing_l_high",
+          "pivot": [
+            4,
+            26,
+            2
+          ],
+          "locators": {"seraph_wing_left":[0,2,0]},
+          "parent": "reliquary_spine",
+          "cubes": []
+        },
+        {
+          "name": "wing_r_high",
+          "pivot": [
+            -4,
+            26,
+            2
+          ],
+          "locators": {"seraph_wing_right":[0,2,0]},
+          "parent": "reliquary_spine",
+          "cubes": []
+        },
+        {
+          "name": "wing_l_mid",
+          "pivot": [
+            4,
+            22,
+            2
+          ],
+          "parent": "reliquary_spine",
+          "cubes": []
+        },
+        {
+          "name": "wing_r_mid",
+          "pivot": [
+            -4,
+            22,
+            2
+          ],
+          "parent": "reliquary_spine",
+          "cubes": []
+        },
+        {
+          "name": "wing_l_low",
+          "pivot": [
+            3,
+            18,
+            2
+          ],
+          "parent": "reliquary_spine",
+          "cubes": []
+        },
+        {
+          "name": "wing_r_low",
+          "pivot": [
+            -3,
+            18,
+            2
+          ],
+          "parent": "reliquary_spine",
+          "cubes": []
+        },
+        {
+          "name": "halo_arch",
+          "pivot": [
+            0,
+            36,
+            3
+          ],
+          "locators": {"seraph_halo":[0,0,-2]},
+          "parent": "seraph_mask",
+          "cubes": []
+        },
+        {
+          "name": "seraph_soul_cuirass",
+          "parent": "reliquary_spine",
+          "pivot": [
+            0,
+            0,
+            0
+          ],
+          "cubes": [
+            {
+              "origin": [
+                -4.5,
+                14.0,
+                -10.0
+              ],
+              "size": [
+                9.0,
+                12.0,
+                2.2
+              ],
+              "uv": {
+                "north": {
+                  "uv": [
+                    0,
+                    0
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "south": {
+                  "uv": [
+                    0,
+                    0
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "east": {
+                  "uv": [
+                    0,
+                    0
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "west": {
+                  "uv": [
+                    0,
+                    0
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "up": {
+                  "uv": [
+                    0,
+                    0
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "down": {
+                  "uv": [
+                    0,
+                    0
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                }
+              }
+            },
+            {
+              "origin": [
+                -3.8,
+                14.0,
+                -12.0
+              ],
+              "size": [
+                7.6,
+                1.3,
+                1.0
+              ],
+              "uv": {
+                "north": {
+                  "uv": [
+                    0,
+                    32
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "south": {
+                  "uv": [
+                    0,
+                    32
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "east": {
+                  "uv": [
+                    0,
+                    32
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "west": {
+                  "uv": [
+                    0,
+                    32
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "up": {
+                  "uv": [
+                    0,
+                    32
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "down": {
+                  "uv": [
+                    0,
+                    32
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                }
+              }
+            },
+            {
+              "origin": [
+                -1.4,
+                19.6,
+                -12.2
+              ],
+              "size": [
+                2.8,
+                2.8,
+                0.78
+              ],
+              "uv": {
+                "north": {
+                  "uv": [
+                    96,
+                    32
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "south": {
+                  "uv": [
+                    96,
+                    32
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "east": {
+                  "uv": [
+                    96,
+                    32
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "west": {
+                  "uv": [
+                    96,
+                    32
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "up": {
+                  "uv": [
+                    96,
+                    32
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "down": {
+                  "uv": [
+                    96,
+                    32
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "seraph_standard_wing_high_-1",
+          "parent": "wing_r_high",
+          "pivot": [
+            0,
+            0,
+            0
+          ],
+          "cubes": [
+            {
+              "origin": [
+                -16.0,
+                29.0,
+                5.2
+              ],
+              "size": [
+                1.5,
+                10.0,
+                1.8
+              ],
+              "uv": {
+                "north": {
+                  "uv": [
+                    0,
+                    32
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "south": {
+                  "uv": [
+                    0,
+                    32
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "east": {
+                  "uv": [
+                    0,
+                    32
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "west": {
+                  "uv": [
+                    0,
+                    32
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "up": {
+                  "uv": [
+                    0,
+                    32
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "down": {
+                  "uv": [
+                    0,
+                    32
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                }
+              },
+              "rotation": [
+                0.0,
+                0.0,
+                -12.0
+              ],
+              "pivot": [
+                -15.25,
+                34.0,
+                6.1
+              ]
+            }
+          ]
+        },
+        {
+          "name": "seraph_standard_wing_mid_-1",
+          "parent": "wing_r_mid",
+          "pivot": [
+            0,
+            0,
+            0
+          ],
+          "cubes": [
+            {
+              "origin": [
+                -20.0,
+                22.0,
+                5.3
+              ],
+              "size": [
+                1.5,
+                9.0,
+                1.8
+              ],
+              "uv": {
+                "north": {
+                  "uv": [
+                    0,
+                    0
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "south": {
+                  "uv": [
+                    0,
+                    0
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "east": {
+                  "uv": [
+                    0,
+                    0
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "west": {
+                  "uv": [
+                    0,
+                    0
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "up": {
+                  "uv": [
+                    0,
+                    0
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "down": {
+                  "uv": [
+                    0,
+                    0
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                }
+              },
+              "rotation": [
+                0.0,
+                0.0,
+                -18.0
+              ],
+              "pivot": [
+                -19.25,
+                26.5,
+                6.2
+              ]
+            }
+          ]
+        },
+        {
+          "name": "seraph_standard_wing_high_1",
+          "parent": "wing_l_high",
+          "pivot": [
+            0,
+            0,
+            0
+          ],
+          "cubes": [
+            {
+              "origin": [
+                16.0,
+                29.0,
+                5.2
+              ],
+              "size": [
+                1.5,
+                10.0,
+                1.8
+              ],
+              "uv": {
+                "north": {
+                  "uv": [
+                    0,
+                    32
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "south": {
+                  "uv": [
+                    0,
+                    32
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "east": {
+                  "uv": [
+                    0,
+                    32
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "west": {
+                  "uv": [
+                    0,
+                    32
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "up": {
+                  "uv": [
+                    0,
+                    32
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "down": {
+                  "uv": [
+                    0,
+                    32
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                }
+              },
+              "rotation": [
+                0.0,
+                0.0,
+                12.0
+              ],
+              "pivot": [
+                16.75,
+                34.0,
+                6.1
+              ]
+            }
+          ]
+        },
+        {
+          "name": "seraph_standard_wing_mid_1",
+          "parent": "wing_l_mid",
+          "pivot": [
+            0,
+            0,
+            0
+          ],
+          "cubes": [
+            {
+              "origin": [
+                20.0,
+                22.0,
+                5.3
+              ],
+              "size": [
+                1.5,
+                9.0,
+                1.8
+              ],
+              "uv": {
+                "north": {
+                  "uv": [
+                    0,
+                    0
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "south": {
+                  "uv": [
+                    0,
+                    0
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "east": {
+                  "uv": [
+                    0,
+                    0
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "west": {
+                  "uv": [
+                    0,
+                    0
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "up": {
+                  "uv": [
+                    0,
+                    0
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "down": {
+                  "uv": [
+                    0,
+                    0
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                }
+              },
+              "rotation": [
+                0.0,
+                0.0,
+                18.0
+              ],
+              "pivot": [
+                20.75,
+                26.5,
+                6.2
+              ]
+            }
+          ]
+        },
+        {
+          "name": "seraph_standard_halo",
+          "parent": "seraph_mask",
+          "pivot": [
+            0,
+            0,
+            0
+          ],
+          "cubes": [
+            {
+              "origin": [
+                -5.5,
+                44.5,
+                6.0
+              ],
+              "size": [
+                11.0,
+                1.2,
+                1.1
+              ],
+              "uv": {
+                "north": {
+                  "uv": [
+                    96,
+                    32
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "south": {
+                  "uv": [
+                    96,
+                    32
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "east": {
+                  "uv": [
+                    96,
+                    32
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "west": {
+                  "uv": [
+                    96,
+                    32
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "up": {
+                  "uv": [
+                    96,
+                    32
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "down": {
+                  "uv": [
+                    96,
+                    32
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                }
+              }
+            },
+            {
+              "origin": [
+                -1.0,
+                44.0,
+                6.0
+              ],
+              "size": [
+                2.0,
+                2.2,
+                1.1
+              ],
+              "uv": {
+                "north": {
+                  "uv": [
+                    32,
+                    96
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "south": {
+                  "uv": [
+                    32,
+                    96
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "east": {
+                  "uv": [
+                    32,
+                    96
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "west": {
+                  "uv": [
+                    32,
+                    96
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "up": {
+                  "uv": [
+                    32,
+                    96
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "down": {
+                  "uv": [
+                    32,
+                    96
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                }
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "description": {
+        "identifier": "geometry.gravebound.grave_seraph_evolution_spectral_ascendant",
+        "texture_width": 128,
+        "texture_height": 128,
+        "visible_bounds_width": 7.3,
+        "visible_bounds_height": 7.3,
+        "visible_bounds_offset": [
+          0,
+          1.79,
+          0
+        ]
+      },
+      "bones": [
+        {
+          "name": "root",
+          "pivot": [
+            0,
+            0,
+            0
+          ],
+          "cubes": []
+        },
+        {
+          "name": "reliquary_spine",
+          "pivot": [
+            0,
+            21,
+            0
+          ],
+          "locators": {"seraph_core":[0,8,-4]},
+          "cubes": []
+        },
+        {
+          "name": "seraph_mask",
+          "pivot": [
+            0,
+            32,
+            -2
+          ],
+          "parent": "reliquary_spine",
+          "cubes": []
+        },
+        {
+          "name": "arm_l",
+          "pivot": [
+            6,
+            25,
+            0
+          ],
+          "parent": "reliquary_spine",
+          "cubes": []
+        },
+        {
+          "name": "arm_r",
+          "pivot": [
+            -6,
+            25,
+            0
+          ],
+          "parent": "reliquary_spine",
+          "cubes": []
+        },
+        {
+          "name": "wing_l_high",
+          "pivot": [
+            4,
+            26,
+            2
+          ],
+          "locators": {"seraph_wing_left":[0,2,0]},
+          "parent": "reliquary_spine",
+          "cubes": []
+        },
+        {
+          "name": "wing_r_high",
+          "pivot": [
+            -4,
+            26,
+            2
+          ],
+          "locators": {"seraph_wing_right":[0,2,0]},
+          "parent": "reliquary_spine",
+          "cubes": []
+        },
+        {
+          "name": "wing_l_mid",
+          "pivot": [
+            4,
+            22,
+            2
+          ],
+          "parent": "reliquary_spine",
+          "cubes": []
+        },
+        {
+          "name": "wing_r_mid",
+          "pivot": [
+            -4,
+            22,
+            2
+          ],
+          "parent": "reliquary_spine",
+          "cubes": []
+        },
+        {
+          "name": "wing_l_low",
+          "pivot": [
+            3,
+            18,
+            2
+          ],
+          "parent": "reliquary_spine",
+          "cubes": []
+        },
+        {
+          "name": "wing_r_low",
+          "pivot": [
+            -3,
+            18,
+            2
+          ],
+          "parent": "reliquary_spine",
+          "cubes": []
+        },
+        {
+          "name": "halo_arch",
+          "pivot": [
+            0,
+            36,
+            3
+          ],
+          "locators": {"seraph_halo":[0,0,-2]},
+          "parent": "seraph_mask",
+          "cubes": []
+        },
+        {
+          "name": "seraph_soul_cuirass",
+          "parent": "reliquary_spine",
+          "pivot": [
+            0,
+            0,
+            0
+          ],
+          "cubes": [
+            {
+              "origin": [
+                -5.04,
+                13.28,
+                -10.0
+              ],
+              "size": [
+                10.08,
+                13.44,
+                2.2
+              ],
+              "uv": {
+                "north": {
+                  "uv": [
+                    0,
+                    0
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "south": {
+                  "uv": [
+                    0,
+                    0
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "east": {
+                  "uv": [
+                    0,
+                    0
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "west": {
+                  "uv": [
+                    0,
+                    0
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "up": {
+                  "uv": [
+                    0,
+                    0
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "down": {
+                  "uv": [
+                    0,
+                    0
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                }
+              }
+            },
+            {
+              "origin": [
+                -4.26,
+                14.0,
+                -12.0
+              ],
+              "size": [
+                8.51,
+                1.3,
+                1.0
+              ],
+              "uv": {
+                "north": {
+                  "uv": [
+                    0,
+                    32
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "south": {
+                  "uv": [
+                    0,
+                    32
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "east": {
+                  "uv": [
+                    0,
+                    32
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "west": {
+                  "uv": [
+                    0,
+                    32
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "up": {
+                  "uv": [
+                    0,
+                    32
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "down": {
+                  "uv": [
+                    0,
+                    32
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                }
+              }
+            },
+            {
+              "origin": [
+                -1.57,
+                19.43,
+                -12.2
+              ],
+              "size": [
+                3.14,
+                3.14,
+                0.88
+              ],
+              "uv": {
+                "north": {
+                  "uv": [
+                    96,
+                    32
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "south": {
+                  "uv": [
+                    96,
+                    32
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "east": {
+                  "uv": [
+                    96,
+                    32
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "west": {
+                  "uv": [
+                    96,
+                    32
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "up": {
+                  "uv": [
+                    96,
+                    32
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "down": {
+                  "uv": [
+                    96,
+                    32
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "seraph_spectral_wing_high_-1",
+          "parent": "wing_r_high",
+          "pivot": [
+            0,
+            0,
+            0
+          ],
+          "cubes": [
+            {
+              "origin": [
+                -22.0,
+                31.0,
+                5.8
+              ],
+              "size": [
+                1.8,
+                14.0,
+                1.6
+              ],
+              "uv": {
+                "north": {
+                  "uv": [
+                    96,
+                    32
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "south": {
+                  "uv": [
+                    96,
+                    32
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "east": {
+                  "uv": [
+                    96,
+                    32
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "west": {
+                  "uv": [
+                    96,
+                    32
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "up": {
+                  "uv": [
+                    96,
+                    32
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "down": {
+                  "uv": [
+                    96,
+                    32
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                }
+              },
+              "rotation": [
+                0.0,
+                0.0,
+                -20.0
+              ],
+              "pivot": [
+                -21.1,
+                38.0,
+                6.6
+              ]
+            }
+          ]
+        },
+        {
+          "name": "seraph_spectral_wing_mid_-1",
+          "parent": "wing_r_mid",
+          "pivot": [
+            0,
+            0,
+            0
+          ],
+          "cubes": [
+            {
+              "origin": [
+                -15.0,
+                23.0,
+                6.2
+              ],
+              "size": [
+                1.8,
+                13.0,
+                1.6
+              ],
+              "uv": {
+                "north": {
+                  "uv": [
+                    32,
+                    96
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "south": {
+                  "uv": [
+                    32,
+                    96
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "east": {
+                  "uv": [
+                    32,
+                    96
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "west": {
+                  "uv": [
+                    32,
+                    96
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "up": {
+                  "uv": [
+                    32,
+                    96
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "down": {
+                  "uv": [
+                    32,
+                    96
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                }
+              },
+              "rotation": [
+                0.0,
+                0.0,
+                -14.0
+              ],
+              "pivot": [
+                -14.1,
+                29.5,
+                7.0
+              ]
+            }
+          ]
+        },
+        {
+          "name": "seraph_spectral_wing_low_-1",
+          "parent": "wing_r_low",
+          "pivot": [
+            0,
+            0,
+            0
+          ],
+          "cubes": [
+            {
+              "origin": [
+                -8.0,
+                16.0,
+                6.0
+              ],
+              "size": [
+                1.6,
+                10.0,
+                1.5
+              ],
+              "uv": {
+                "north": {
+                  "uv": [
+                    32,
+                    0
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "south": {
+                  "uv": [
+                    32,
+                    0
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "east": {
+                  "uv": [
+                    32,
+                    0
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "west": {
+                  "uv": [
+                    32,
+                    0
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "up": {
+                  "uv": [
+                    32,
+                    0
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "down": {
+                  "uv": [
+                    32,
+                    0
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                }
+              },
+              "rotation": [
+                0.0,
+                0.0,
+                -10.0
+              ],
+              "pivot": [
+                -7.2,
+                21.0,
+                6.75
+              ]
+            }
+          ]
+        },
+        {
+          "name": "seraph_spectral_wing_high_1",
+          "parent": "wing_l_high",
+          "pivot": [
+            0,
+            0,
+            0
+          ],
+          "cubes": [
+            {
+              "origin": [
+                22.0,
+                31.0,
+                5.8
+              ],
+              "size": [
+                1.8,
+                14.0,
+                1.6
+              ],
+              "uv": {
+                "north": {
+                  "uv": [
+                    96,
+                    32
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "south": {
+                  "uv": [
+                    96,
+                    32
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "east": {
+                  "uv": [
+                    96,
+                    32
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "west": {
+                  "uv": [
+                    96,
+                    32
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "up": {
+                  "uv": [
+                    96,
+                    32
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "down": {
+                  "uv": [
+                    96,
+                    32
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                }
+              },
+              "rotation": [
+                0.0,
+                0.0,
+                20.0
+              ],
+              "pivot": [
+                22.9,
+                38.0,
+                6.6
+              ]
+            }
+          ]
+        },
+        {
+          "name": "seraph_spectral_wing_mid_1",
+          "parent": "wing_l_mid",
+          "pivot": [
+            0,
+            0,
+            0
+          ],
+          "cubes": [
+            {
+              "origin": [
+                15.0,
+                23.0,
+                6.2
+              ],
+              "size": [
+                1.8,
+                13.0,
+                1.6
+              ],
+              "uv": {
+                "north": {
+                  "uv": [
+                    32,
+                    96
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "south": {
+                  "uv": [
+                    32,
+                    96
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "east": {
+                  "uv": [
+                    32,
+                    96
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "west": {
+                  "uv": [
+                    32,
+                    96
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "up": {
+                  "uv": [
+                    32,
+                    96
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "down": {
+                  "uv": [
+                    32,
+                    96
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                }
+              },
+              "rotation": [
+                0.0,
+                0.0,
+                14.0
+              ],
+              "pivot": [
+                15.9,
+                29.5,
+                7.0
+              ]
+            }
+          ]
+        },
+        {
+          "name": "seraph_spectral_wing_low_1",
+          "parent": "wing_l_low",
+          "pivot": [
+            0,
+            0,
+            0
+          ],
+          "cubes": [
+            {
+              "origin": [
+                8.0,
+                16.0,
+                6.0
+              ],
+              "size": [
+                1.6,
+                10.0,
+                1.5
+              ],
+              "uv": {
+                "north": {
+                  "uv": [
+                    32,
+                    0
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "south": {
+                  "uv": [
+                    32,
+                    0
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "east": {
+                  "uv": [
+                    32,
+                    0
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "west": {
+                  "uv": [
+                    32,
+                    0
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "up": {
+                  "uv": [
+                    32,
+                    0
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "down": {
+                  "uv": [
+                    32,
+                    0
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                }
+              },
+              "rotation": [
+                0.0,
+                0.0,
+                10.0
+              ],
+              "pivot": [
+                8.8,
+                21.0,
+                6.75
+              ]
+            }
+          ]
+        },
+        {
+          "name": "seraph_spectral_crown",
+          "parent": "seraph_mask",
+          "pivot": [
+            0,
+            0,
+            0
+          ],
+          "cubes": [
+            {
+              "origin": [
+                -1.0,
+                45.0,
+                7.0
+              ],
+              "size": [
+                2.0,
+                5.0,
+                1.2
+              ],
+              "uv": {
+                "north": {
+                  "uv": [
+                    32,
+                    96
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "south": {
+                  "uv": [
+                    32,
+                    96
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "east": {
+                  "uv": [
+                    32,
+                    96
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "west": {
+                  "uv": [
+                    32,
+                    96
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "up": {
+                  "uv": [
+                    32,
+                    96
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "down": {
+                  "uv": [
+                    32,
+                    96
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                }
+              }
+            },
+            {
+              "origin": [
+                -7.0,
+                43.0,
+                7.0
+              ],
+              "size": [
+                14.0,
+                1.2,
+                1.2
+              ],
+              "uv": {
+                "north": {
+                  "uv": [
+                    96,
+                    32
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "south": {
+                  "uv": [
+                    96,
+                    32
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "east": {
+                  "uv": [
+                    96,
+                    32
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "west": {
+                  "uv": [
+                    96,
+                    32
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "up": {
+                  "uv": [
+                    96,
+                    32
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "down": {
+                  "uv": [
+                    96,
+                    32
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                }
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "description": {
+        "identifier": "geometry.gravebound.grave_seraph_evolution_spectral_exalted",
+        "texture_width": 128,
+        "texture_height": 128,
+        "visible_bounds_width": 7.3,
+        "visible_bounds_height": 7.3,
+        "visible_bounds_offset": [
+          0,
+          1.79,
+          0
+        ]
+      },
+      "bones": [
+        {
+          "name": "root",
+          "pivot": [
+            0,
+            0,
+            0
+          ],
+          "cubes": []
+        },
+        {
+          "name": "reliquary_spine",
+          "pivot": [
+            0,
+            21,
+            0
+          ],
+          "locators": {"seraph_core":[0,8,-4]},
+          "cubes": []
+        },
+        {
+          "name": "seraph_mask",
+          "pivot": [
+            0,
+            32,
+            -2
+          ],
+          "parent": "reliquary_spine",
+          "cubes": []
+        },
+        {
+          "name": "arm_l",
+          "pivot": [
+            6,
+            25,
+            0
+          ],
+          "parent": "reliquary_spine",
+          "cubes": []
+        },
+        {
+          "name": "arm_r",
+          "pivot": [
+            -6,
+            25,
+            0
+          ],
+          "parent": "reliquary_spine",
+          "cubes": []
+        },
+        {
+          "name": "wing_l_high",
+          "pivot": [
+            4,
+            26,
+            2
+          ],
+          "locators": {"seraph_wing_left":[0,2,0]},
+          "parent": "reliquary_spine",
+          "cubes": []
+        },
+        {
+          "name": "wing_r_high",
+          "pivot": [
+            -4,
+            26,
+            2
+          ],
+          "locators": {"seraph_wing_right":[0,2,0]},
+          "parent": "reliquary_spine",
+          "cubes": []
+        },
+        {
+          "name": "wing_l_mid",
+          "pivot": [
+            4,
+            22,
+            2
+          ],
+          "parent": "reliquary_spine",
+          "cubes": []
+        },
+        {
+          "name": "wing_r_mid",
+          "pivot": [
+            -4,
+            22,
+            2
+          ],
+          "parent": "reliquary_spine",
+          "cubes": []
+        },
+        {
+          "name": "wing_l_low",
+          "pivot": [
+            3,
+            18,
+            2
+          ],
+          "parent": "reliquary_spine",
+          "cubes": []
+        },
+        {
+          "name": "wing_r_low",
+          "pivot": [
+            -3,
+            18,
+            2
+          ],
+          "parent": "reliquary_spine",
+          "cubes": []
+        },
+        {
+          "name": "halo_arch",
+          "pivot": [
+            0,
+            36,
+            3
+          ],
+          "locators": {"seraph_halo":[0,0,-2]},
+          "parent": "seraph_mask",
+          "cubes": []
+        },
+        {
+          "name": "seraph_soul_cuirass",
+          "parent": "reliquary_spine",
+          "pivot": [
+            0,
+            0,
+            0
+          ],
+          "cubes": [
+            {
+              "origin": [
+                -5.76,
+                12.32,
+                -10.0
+              ],
+              "size": [
+                11.52,
+                15.36,
+                2.2
+              ],
+              "uv": {
+                "north": {
+                  "uv": [
+                    0,
+                    0
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "south": {
+                  "uv": [
+                    0,
+                    0
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "east": {
+                  "uv": [
+                    0,
+                    0
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "west": {
+                  "uv": [
+                    0,
+                    0
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "up": {
+                  "uv": [
+                    0,
+                    0
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "down": {
+                  "uv": [
+                    0,
+                    0
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                }
+              }
+            },
+            {
+              "origin": [
+                -4.86,
+                14.0,
+                -12.0
+              ],
+              "size": [
+                9.73,
+                1.3,
+                1.0
+              ],
+              "uv": {
+                "north": {
+                  "uv": [
+                    0,
+                    32
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "south": {
+                  "uv": [
+                    0,
+                    32
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "east": {
+                  "uv": [
+                    0,
+                    32
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "west": {
+                  "uv": [
+                    0,
+                    32
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "up": {
+                  "uv": [
+                    0,
+                    32
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "down": {
+                  "uv": [
+                    0,
+                    32
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                }
+              }
+            },
+            {
+              "origin": [
+                -1.79,
+                19.21,
+                -12.2
+              ],
+              "size": [
+                3.58,
+                3.58,
+                1.0
+              ],
+              "uv": {
+                "north": {
+                  "uv": [
+                    96,
+                    32
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "south": {
+                  "uv": [
+                    96,
+                    32
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "east": {
+                  "uv": [
+                    96,
+                    32
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "west": {
+                  "uv": [
+                    96,
+                    32
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "up": {
+                  "uv": [
+                    96,
+                    32
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "down": {
+                  "uv": [
+                    96,
+                    32
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "seraph_spectral_wing_high_-1",
+          "parent": "wing_r_high",
+          "pivot": [
+            0,
+            0,
+            0
+          ],
+          "cubes": [
+            {
+              "origin": [
+                -22.0,
+                31.0,
+                5.8
+              ],
+              "size": [
+                1.8,
+                14.0,
+                1.6
+              ],
+              "uv": {
+                "north": {
+                  "uv": [
+                    96,
+                    32
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "south": {
+                  "uv": [
+                    96,
+                    32
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "east": {
+                  "uv": [
+                    96,
+                    32
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "west": {
+                  "uv": [
+                    96,
+                    32
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "up": {
+                  "uv": [
+                    96,
+                    32
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "down": {
+                  "uv": [
+                    96,
+                    32
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                }
+              },
+              "rotation": [
+                0.0,
+                0.0,
+                -20.0
+              ],
+              "pivot": [
+                -21.1,
+                38.0,
+                6.6
+              ]
+            }
+          ]
+        },
+        {
+          "name": "seraph_spectral_wing_mid_-1",
+          "parent": "wing_r_mid",
+          "pivot": [
+            0,
+            0,
+            0
+          ],
+          "cubes": [
+            {
+              "origin": [
+                -15.0,
+                23.0,
+                6.2
+              ],
+              "size": [
+                1.8,
+                13.0,
+                1.6
+              ],
+              "uv": {
+                "north": {
+                  "uv": [
+                    32,
+                    96
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "south": {
+                  "uv": [
+                    32,
+                    96
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "east": {
+                  "uv": [
+                    32,
+                    96
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "west": {
+                  "uv": [
+                    32,
+                    96
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "up": {
+                  "uv": [
+                    32,
+                    96
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "down": {
+                  "uv": [
+                    32,
+                    96
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                }
+              },
+              "rotation": [
+                0.0,
+                0.0,
+                -14.0
+              ],
+              "pivot": [
+                -14.1,
+                29.5,
+                7.0
+              ]
+            }
+          ]
+        },
+        {
+          "name": "seraph_spectral_wing_low_-1",
+          "parent": "wing_r_low",
+          "pivot": [
+            0,
+            0,
+            0
+          ],
+          "cubes": [
+            {
+              "origin": [
+                -8.0,
+                16.0,
+                6.0
+              ],
+              "size": [
+                1.6,
+                10.0,
+                1.5
+              ],
+              "uv": {
+                "north": {
+                  "uv": [
+                    32,
+                    0
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "south": {
+                  "uv": [
+                    32,
+                    0
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "east": {
+                  "uv": [
+                    32,
+                    0
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "west": {
+                  "uv": [
+                    32,
+                    0
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "up": {
+                  "uv": [
+                    32,
+                    0
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "down": {
+                  "uv": [
+                    32,
+                    0
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                }
+              },
+              "rotation": [
+                0.0,
+                0.0,
+                -10.0
+              ],
+              "pivot": [
+                -7.2,
+                21.0,
+                6.75
+              ]
+            }
+          ]
+        },
+        {
+          "name": "seraph_spectral_wing_high_1",
+          "parent": "wing_l_high",
+          "pivot": [
+            0,
+            0,
+            0
+          ],
+          "cubes": [
+            {
+              "origin": [
+                22.0,
+                31.0,
+                5.8
+              ],
+              "size": [
+                1.8,
+                14.0,
+                1.6
+              ],
+              "uv": {
+                "north": {
+                  "uv": [
+                    96,
+                    32
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "south": {
+                  "uv": [
+                    96,
+                    32
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "east": {
+                  "uv": [
+                    96,
+                    32
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "west": {
+                  "uv": [
+                    96,
+                    32
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "up": {
+                  "uv": [
+                    96,
+                    32
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "down": {
+                  "uv": [
+                    96,
+                    32
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                }
+              },
+              "rotation": [
+                0.0,
+                0.0,
+                20.0
+              ],
+              "pivot": [
+                22.9,
+                38.0,
+                6.6
+              ]
+            }
+          ]
+        },
+        {
+          "name": "seraph_spectral_wing_mid_1",
+          "parent": "wing_l_mid",
+          "pivot": [
+            0,
+            0,
+            0
+          ],
+          "cubes": [
+            {
+              "origin": [
+                15.0,
+                23.0,
+                6.2
+              ],
+              "size": [
+                1.8,
+                13.0,
+                1.6
+              ],
+              "uv": {
+                "north": {
+                  "uv": [
+                    32,
+                    96
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "south": {
+                  "uv": [
+                    32,
+                    96
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "east": {
+                  "uv": [
+                    32,
+                    96
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "west": {
+                  "uv": [
+                    32,
+                    96
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "up": {
+                  "uv": [
+                    32,
+                    96
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "down": {
+                  "uv": [
+                    32,
+                    96
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                }
+              },
+              "rotation": [
+                0.0,
+                0.0,
+                14.0
+              ],
+              "pivot": [
+                15.9,
+                29.5,
+                7.0
+              ]
+            }
+          ]
+        },
+        {
+          "name": "seraph_spectral_wing_low_1",
+          "parent": "wing_l_low",
+          "pivot": [
+            0,
+            0,
+            0
+          ],
+          "cubes": [
+            {
+              "origin": [
+                8.0,
+                16.0,
+                6.0
+              ],
+              "size": [
+                1.6,
+                10.0,
+                1.5
+              ],
+              "uv": {
+                "north": {
+                  "uv": [
+                    32,
+                    0
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "south": {
+                  "uv": [
+                    32,
+                    0
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "east": {
+                  "uv": [
+                    32,
+                    0
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "west": {
+                  "uv": [
+                    32,
+                    0
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "up": {
+                  "uv": [
+                    32,
+                    0
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "down": {
+                  "uv": [
+                    32,
+                    0
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                }
+              },
+              "rotation": [
+                0.0,
+                0.0,
+                10.0
+              ],
+              "pivot": [
+                8.8,
+                21.0,
+                6.75
+              ]
+            }
+          ]
+        },
+        {
+          "name": "seraph_spectral_crown",
+          "parent": "seraph_mask",
+          "pivot": [
+            0,
+            0,
+            0
+          ],
+          "cubes": [
+            {
+              "origin": [
+                -1.0,
+                45.0,
+                7.0
+              ],
+              "size": [
+                2.0,
+                5.0,
+                1.2
+              ],
+              "uv": {
+                "north": {
+                  "uv": [
+                    32,
+                    96
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "south": {
+                  "uv": [
+                    32,
+                    96
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "east": {
+                  "uv": [
+                    32,
+                    96
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "west": {
+                  "uv": [
+                    32,
+                    96
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "up": {
+                  "uv": [
+                    32,
+                    96
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "down": {
+                  "uv": [
+                    32,
+                    96
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                }
+              }
+            },
+            {
+              "origin": [
+                -7.0,
+                43.0,
+                7.0
+              ],
+              "size": [
+                14.0,
+                1.2,
+                1.2
+              ],
+              "uv": {
+                "north": {
+                  "uv": [
+                    96,
+                    32
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "south": {
+                  "uv": [
+                    96,
+                    32
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "east": {
+                  "uv": [
+                    96,
+                    32
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "west": {
+                  "uv": [
+                    96,
+                    32
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "up": {
+                  "uv": [
+                    96,
+                    32
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "down": {
+                  "uv": [
+                    96,
+                    32
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "seraph_exalted_seal",
+          "parent": "seraph_mask",
+          "pivot": [
+            0,
+            0,
+            0
+          ],
+          "cubes": [
+            {
+              "origin": [
+                -9.0,
+                47.0,
+                5.0
+              ],
+              "size": [
+                18.0,
+                1.2,
+                1.4
+              ],
+              "uv": {
+                "north": {
+                  "uv": [
+                    32,
+                    96
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "south": {
+                  "uv": [
+                    32,
+                    96
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "east": {
+                  "uv": [
+                    32,
+                    96
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "west": {
+                  "uv": [
+                    32,
+                    96
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "up": {
+                  "uv": [
+                    32,
+                    96
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "down": {
+                  "uv": [
+                    32,
+                    96
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                }
+              }
+            },
+            {
+              "origin": [
+                -1.0,
+                47.0,
+                5.0
+              ],
+              "size": [
+                2.0,
+                5.0,
+                1.4
+              ],
+              "uv": {
+                "north": {
+                  "uv": [
+                    96,
+                    32
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "south": {
+                  "uv": [
+                    96,
+                    32
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "east": {
+                  "uv": [
+                    96,
+                    32
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "west": {
+                  "uv": [
+                    96,
+                    32
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "up": {
+                  "uv": [
+                    96,
+                    32
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "down": {
+                  "uv": [
+                    96,
+                    32
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                }
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "description": {
+        "identifier": "geometry.gravebound.grave_seraph_evolution_royal_ascendant",
+        "texture_width": 128,
+        "texture_height": 128,
+        "visible_bounds_width": 7.3,
+        "visible_bounds_height": 7.3,
+        "visible_bounds_offset": [
+          0,
+          1.79,
+          0
+        ]
+      },
+      "bones": [
+        {
+          "name": "root",
+          "pivot": [
+            0,
+            0,
+            0
+          ],
+          "cubes": []
+        },
+        {
+          "name": "reliquary_spine",
+          "pivot": [
+            0,
+            21,
+            0
+          ],
+          "locators": {"seraph_core":[0,8,-4]},
+          "cubes": []
+        },
+        {
+          "name": "seraph_mask",
+          "pivot": [
+            0,
+            32,
+            -2
+          ],
+          "parent": "reliquary_spine",
+          "cubes": []
+        },
+        {
+          "name": "arm_l",
+          "pivot": [
+            6,
+            25,
+            0
+          ],
+          "parent": "reliquary_spine",
+          "cubes": []
+        },
+        {
+          "name": "arm_r",
+          "pivot": [
+            -6,
+            25,
+            0
+          ],
+          "parent": "reliquary_spine",
+          "cubes": []
+        },
+        {
+          "name": "wing_l_high",
+          "pivot": [
+            4,
+            26,
+            2
+          ],
+          "locators": {"seraph_wing_left":[0,2,0]},
+          "parent": "reliquary_spine",
+          "cubes": []
+        },
+        {
+          "name": "wing_r_high",
+          "pivot": [
+            -4,
+            26,
+            2
+          ],
+          "locators": {"seraph_wing_right":[0,2,0]},
+          "parent": "reliquary_spine",
+          "cubes": []
+        },
+        {
+          "name": "wing_l_mid",
+          "pivot": [
+            4,
+            22,
+            2
+          ],
+          "parent": "reliquary_spine",
+          "cubes": []
+        },
+        {
+          "name": "wing_r_mid",
+          "pivot": [
+            -4,
+            22,
+            2
+          ],
+          "parent": "reliquary_spine",
+          "cubes": []
+        },
+        {
+          "name": "wing_l_low",
+          "pivot": [
+            3,
+            18,
+            2
+          ],
+          "parent": "reliquary_spine",
+          "cubes": []
+        },
+        {
+          "name": "wing_r_low",
+          "pivot": [
+            -3,
+            18,
+            2
+          ],
+          "parent": "reliquary_spine",
+          "cubes": []
+        },
+        {
+          "name": "halo_arch",
+          "pivot": [
+            0,
+            36,
+            3
+          ],
+          "locators": {"seraph_halo":[0,0,-2]},
+          "parent": "seraph_mask",
+          "cubes": []
+        },
+        {
+          "name": "seraph_soul_cuirass",
+          "parent": "reliquary_spine",
+          "pivot": [
+            0,
+            0,
+            0
+          ],
+          "cubes": [
+            {
+              "origin": [
+                -5.04,
+                13.28,
+                -10.0
+              ],
+              "size": [
+                10.08,
+                13.44,
+                2.2
+              ],
+              "uv": {
+                "north": {
+                  "uv": [
+                    0,
+                    0
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "south": {
+                  "uv": [
+                    0,
+                    0
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "east": {
+                  "uv": [
+                    0,
+                    0
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "west": {
+                  "uv": [
+                    0,
+                    0
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "up": {
+                  "uv": [
+                    0,
+                    0
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "down": {
+                  "uv": [
+                    0,
+                    0
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                }
+              }
+            },
+            {
+              "origin": [
+                -4.26,
+                14.0,
+                -12.0
+              ],
+              "size": [
+                8.51,
+                1.3,
+                1.0
+              ],
+              "uv": {
+                "north": {
+                  "uv": [
+                    32,
+                    32
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "south": {
+                  "uv": [
+                    32,
+                    32
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "east": {
+                  "uv": [
+                    32,
+                    32
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "west": {
+                  "uv": [
+                    32,
+                    32
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "up": {
+                  "uv": [
+                    32,
+                    32
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "down": {
+                  "uv": [
+                    32,
+                    32
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                }
+              }
+            },
+            {
+              "origin": [
+                -1.57,
+                19.43,
+                -12.2
+              ],
+              "size": [
+                3.14,
+                3.14,
+                0.88
+              ],
+              "uv": {
+                "north": {
+                  "uv": [
+                    64,
+                    32
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "south": {
+                  "uv": [
+                    64,
+                    32
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "east": {
+                  "uv": [
+                    64,
+                    32
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "west": {
+                  "uv": [
+                    64,
+                    32
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "up": {
+                  "uv": [
+                    64,
+                    32
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "down": {
+                  "uv": [
+                    64,
+                    32
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "seraph_royal_wing_plate_high_-1",
+          "parent": "wing_r_high",
+          "pivot": [
+            0,
+            0,
+            0
+          ],
+          "cubes": [
+            {
+              "origin": [
+                -20.6,
+                28.0,
+                5.9
+              ],
+              "size": [
+                3.2,
+                8.0,
+                1.6
+              ],
+              "uv": {
+                "north": {
+                  "uv": [
+                    32,
+                    32
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "south": {
+                  "uv": [
+                    32,
+                    32
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "east": {
+                  "uv": [
+                    32,
+                    32
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "west": {
+                  "uv": [
+                    32,
+                    32
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "up": {
+                  "uv": [
+                    32,
+                    32
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "down": {
+                  "uv": [
+                    32,
+                    32
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "seraph_royal_wing_plate_mid_-1",
+          "parent": "wing_r_mid",
+          "pivot": [
+            0,
+            0,
+            0
+          ],
+          "cubes": [
+            {
+              "origin": [
+                -13.4,
+                18.0,
+                6.0
+              ],
+              "size": [
+                2.8,
+                7.0,
+                1.6
+              ],
+              "uv": {
+                "north": {
+                  "uv": [
+                    96,
+                    96
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "south": {
+                  "uv": [
+                    96,
+                    96
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "east": {
+                  "uv": [
+                    96,
+                    96
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "west": {
+                  "uv": [
+                    96,
+                    96
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "up": {
+                  "uv": [
+                    96,
+                    96
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "down": {
+                  "uv": [
+                    96,
+                    96
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "seraph_royal_wing_plate_high_1",
+          "parent": "wing_l_high",
+          "pivot": [
+            0,
+            0,
+            0
+          ],
+          "cubes": [
+            {
+              "origin": [
+                17.4,
+                28.0,
+                5.9
+              ],
+              "size": [
+                3.2,
+                8.0,
+                1.6
+              ],
+              "uv": {
+                "north": {
+                  "uv": [
+                    32,
+                    32
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "south": {
+                  "uv": [
+                    32,
+                    32
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "east": {
+                  "uv": [
+                    32,
+                    32
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "west": {
+                  "uv": [
+                    32,
+                    32
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "up": {
+                  "uv": [
+                    32,
+                    32
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "down": {
+                  "uv": [
+                    32,
+                    32
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "seraph_royal_wing_plate_mid_1",
+          "parent": "wing_l_mid",
+          "pivot": [
+            0,
+            0,
+            0
+          ],
+          "cubes": [
+            {
+              "origin": [
+                10.6,
+                18.0,
+                6.0
+              ],
+              "size": [
+                2.8,
+                7.0,
+                1.6
+              ],
+              "uv": {
+                "north": {
+                  "uv": [
+                    96,
+                    96
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "south": {
+                  "uv": [
+                    96,
+                    96
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "east": {
+                  "uv": [
+                    96,
+                    96
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "west": {
+                  "uv": [
+                    96,
+                    96
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "up": {
+                  "uv": [
+                    96,
+                    96
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "down": {
+                  "uv": [
+                    96,
+                    96
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "seraph_royal_diadem",
+          "parent": "seraph_mask",
+          "pivot": [
+            0,
+            0,
+            0
+          ],
+          "cubes": [
+            {
+              "origin": [
+                -7.0,
+                44.0,
+                7.0
+              ],
+              "size": [
+                14.0,
+                1.5,
+                1.3
+              ],
+              "uv": {
+                "north": {
+                  "uv": [
+                    32,
+                    32
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "south": {
+                  "uv": [
+                    32,
+                    32
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "east": {
+                  "uv": [
+                    32,
+                    32
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "west": {
+                  "uv": [
+                    32,
+                    32
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "up": {
+                  "uv": [
+                    32,
+                    32
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "down": {
+                  "uv": [
+                    32,
+                    32
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                }
+              }
+            },
+            {
+              "origin": [
+                -1.2,
+                44.0,
+                7.0
+              ],
+              "size": [
+                2.4,
+                4.0,
+                1.4
+              ],
+              "uv": {
+                "north": {
+                  "uv": [
+                    96,
+                    96
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "south": {
+                  "uv": [
+                    96,
+                    96
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "east": {
+                  "uv": [
+                    96,
+                    96
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "west": {
+                  "uv": [
+                    96,
+                    96
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "up": {
+                  "uv": [
+                    96,
+                    96
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "down": {
+                  "uv": [
+                    96,
+                    96
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                }
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "description": {
+        "identifier": "geometry.gravebound.grave_seraph_evolution_royal_exalted",
+        "texture_width": 128,
+        "texture_height": 128,
+        "visible_bounds_width": 7.3,
+        "visible_bounds_height": 7.3,
+        "visible_bounds_offset": [
+          0,
+          1.79,
+          0
+        ]
+      },
+      "bones": [
+        {
+          "name": "root",
+          "pivot": [
+            0,
+            0,
+            0
+          ],
+          "cubes": []
+        },
+        {
+          "name": "reliquary_spine",
+          "pivot": [
+            0,
+            21,
+            0
+          ],
+          "locators": {"seraph_core":[0,8,-4]},
+          "cubes": []
+        },
+        {
+          "name": "seraph_mask",
+          "pivot": [
+            0,
+            32,
+            -2
+          ],
+          "parent": "reliquary_spine",
+          "cubes": []
+        },
+        {
+          "name": "arm_l",
+          "pivot": [
+            6,
+            25,
+            0
+          ],
+          "parent": "reliquary_spine",
+          "cubes": []
+        },
+        {
+          "name": "arm_r",
+          "pivot": [
+            -6,
+            25,
+            0
+          ],
+          "parent": "reliquary_spine",
+          "cubes": []
+        },
+        {
+          "name": "wing_l_high",
+          "pivot": [
+            4,
+            26,
+            2
+          ],
+          "locators": {"seraph_wing_left":[0,2,0]},
+          "parent": "reliquary_spine",
+          "cubes": []
+        },
+        {
+          "name": "wing_r_high",
+          "pivot": [
+            -4,
+            26,
+            2
+          ],
+          "locators": {"seraph_wing_right":[0,2,0]},
+          "parent": "reliquary_spine",
+          "cubes": []
+        },
+        {
+          "name": "wing_l_mid",
+          "pivot": [
+            4,
+            22,
+            2
+          ],
+          "parent": "reliquary_spine",
+          "cubes": []
+        },
+        {
+          "name": "wing_r_mid",
+          "pivot": [
+            -4,
+            22,
+            2
+          ],
+          "parent": "reliquary_spine",
+          "cubes": []
+        },
+        {
+          "name": "wing_l_low",
+          "pivot": [
+            3,
+            18,
+            2
+          ],
+          "parent": "reliquary_spine",
+          "cubes": []
+        },
+        {
+          "name": "wing_r_low",
+          "pivot": [
+            -3,
+            18,
+            2
+          ],
+          "parent": "reliquary_spine",
+          "cubes": []
+        },
+        {
+          "name": "halo_arch",
+          "pivot": [
+            0,
+            36,
+            3
+          ],
+          "locators": {"seraph_halo":[0,0,-2]},
+          "parent": "seraph_mask",
+          "cubes": []
+        },
+        {
+          "name": "seraph_soul_cuirass",
+          "parent": "reliquary_spine",
+          "pivot": [
+            0,
+            0,
+            0
+          ],
+          "cubes": [
+            {
+              "origin": [
+                -5.76,
+                12.32,
+                -10.0
+              ],
+              "size": [
+                11.52,
+                15.36,
+                2.2
+              ],
+              "uv": {
+                "north": {
+                  "uv": [
+                    0,
+                    0
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "south": {
+                  "uv": [
+                    0,
+                    0
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "east": {
+                  "uv": [
+                    0,
+                    0
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "west": {
+                  "uv": [
+                    0,
+                    0
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "up": {
+                  "uv": [
+                    0,
+                    0
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "down": {
+                  "uv": [
+                    0,
+                    0
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                }
+              }
+            },
+            {
+              "origin": [
+                -4.86,
+                14.0,
+                -12.0
+              ],
+              "size": [
+                9.73,
+                1.3,
+                1.0
+              ],
+              "uv": {
+                "north": {
+                  "uv": [
+                    32,
+                    32
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "south": {
+                  "uv": [
+                    32,
+                    32
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "east": {
+                  "uv": [
+                    32,
+                    32
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "west": {
+                  "uv": [
+                    32,
+                    32
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "up": {
+                  "uv": [
+                    32,
+                    32
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "down": {
+                  "uv": [
+                    32,
+                    32
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                }
+              }
+            },
+            {
+              "origin": [
+                -1.79,
+                19.21,
+                -12.2
+              ],
+              "size": [
+                3.58,
+                3.58,
+                1.0
+              ],
+              "uv": {
+                "north": {
+                  "uv": [
+                    64,
+                    32
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "south": {
+                  "uv": [
+                    64,
+                    32
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "east": {
+                  "uv": [
+                    64,
+                    32
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "west": {
+                  "uv": [
+                    64,
+                    32
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "up": {
+                  "uv": [
+                    64,
+                    32
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "down": {
+                  "uv": [
+                    64,
+                    32
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "seraph_royal_wing_plate_high_-1",
+          "parent": "wing_r_high",
+          "pivot": [
+            0,
+            0,
+            0
+          ],
+          "cubes": [
+            {
+              "origin": [
+                -20.6,
+                28.0,
+                5.9
+              ],
+              "size": [
+                3.2,
+                8.0,
+                1.6
+              ],
+              "uv": {
+                "north": {
+                  "uv": [
+                    32,
+                    32
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "south": {
+                  "uv": [
+                    32,
+                    32
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "east": {
+                  "uv": [
+                    32,
+                    32
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "west": {
+                  "uv": [
+                    32,
+                    32
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "up": {
+                  "uv": [
+                    32,
+                    32
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "down": {
+                  "uv": [
+                    32,
+                    32
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "seraph_royal_wing_plate_mid_-1",
+          "parent": "wing_r_mid",
+          "pivot": [
+            0,
+            0,
+            0
+          ],
+          "cubes": [
+            {
+              "origin": [
+                -13.4,
+                18.0,
+                6.0
+              ],
+              "size": [
+                2.8,
+                7.0,
+                1.6
+              ],
+              "uv": {
+                "north": {
+                  "uv": [
+                    96,
+                    96
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "south": {
+                  "uv": [
+                    96,
+                    96
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "east": {
+                  "uv": [
+                    96,
+                    96
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "west": {
+                  "uv": [
+                    96,
+                    96
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "up": {
+                  "uv": [
+                    96,
+                    96
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "down": {
+                  "uv": [
+                    96,
+                    96
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "seraph_royal_wing_plate_high_1",
+          "parent": "wing_l_high",
+          "pivot": [
+            0,
+            0,
+            0
+          ],
+          "cubes": [
+            {
+              "origin": [
+                17.4,
+                28.0,
+                5.9
+              ],
+              "size": [
+                3.2,
+                8.0,
+                1.6
+              ],
+              "uv": {
+                "north": {
+                  "uv": [
+                    32,
+                    32
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "south": {
+                  "uv": [
+                    32,
+                    32
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "east": {
+                  "uv": [
+                    32,
+                    32
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "west": {
+                  "uv": [
+                    32,
+                    32
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "up": {
+                  "uv": [
+                    32,
+                    32
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "down": {
+                  "uv": [
+                    32,
+                    32
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "seraph_royal_wing_plate_mid_1",
+          "parent": "wing_l_mid",
+          "pivot": [
+            0,
+            0,
+            0
+          ],
+          "cubes": [
+            {
+              "origin": [
+                10.6,
+                18.0,
+                6.0
+              ],
+              "size": [
+                2.8,
+                7.0,
+                1.6
+              ],
+              "uv": {
+                "north": {
+                  "uv": [
+                    96,
+                    96
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "south": {
+                  "uv": [
+                    96,
+                    96
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "east": {
+                  "uv": [
+                    96,
+                    96
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "west": {
+                  "uv": [
+                    96,
+                    96
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "up": {
+                  "uv": [
+                    96,
+                    96
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "down": {
+                  "uv": [
+                    96,
+                    96
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "seraph_royal_diadem",
+          "parent": "seraph_mask",
+          "pivot": [
+            0,
+            0,
+            0
+          ],
+          "cubes": [
+            {
+              "origin": [
+                -7.0,
+                44.0,
+                7.0
+              ],
+              "size": [
+                14.0,
+                1.5,
+                1.3
+              ],
+              "uv": {
+                "north": {
+                  "uv": [
+                    32,
+                    32
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "south": {
+                  "uv": [
+                    32,
+                    32
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "east": {
+                  "uv": [
+                    32,
+                    32
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "west": {
+                  "uv": [
+                    32,
+                    32
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "up": {
+                  "uv": [
+                    32,
+                    32
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "down": {
+                  "uv": [
+                    32,
+                    32
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                }
+              }
+            },
+            {
+              "origin": [
+                -1.2,
+                44.0,
+                7.0
+              ],
+              "size": [
+                2.4,
+                4.0,
+                1.4
+              ],
+              "uv": {
+                "north": {
+                  "uv": [
+                    96,
+                    96
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "south": {
+                  "uv": [
+                    96,
+                    96
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "east": {
+                  "uv": [
+                    96,
+                    96
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "west": {
+                  "uv": [
+                    96,
+                    96
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "up": {
+                  "uv": [
+                    96,
+                    96
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "down": {
+                  "uv": [
+                    96,
+                    96
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "seraph_exalted_seal",
+          "parent": "seraph_mask",
+          "pivot": [
+            0,
+            0,
+            0
+          ],
+          "cubes": [
+            {
+              "origin": [
+                -9.0,
+                47.0,
+                5.0
+              ],
+              "size": [
+                18.0,
+                1.2,
+                1.4
+              ],
+              "uv": {
+                "north": {
+                  "uv": [
+                    96,
+                    96
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "south": {
+                  "uv": [
+                    96,
+                    96
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "east": {
+                  "uv": [
+                    96,
+                    96
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "west": {
+                  "uv": [
+                    96,
+                    96
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "up": {
+                  "uv": [
+                    96,
+                    96
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "down": {
+                  "uv": [
+                    96,
+                    96
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                }
+              }
+            },
+            {
+              "origin": [
+                -1.0,
+                47.0,
+                5.0
+              ],
+              "size": [
+                2.0,
+                5.0,
+                1.4
+              ],
+              "uv": {
+                "north": {
+                  "uv": [
+                    64,
+                    32
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "south": {
+                  "uv": [
+                    64,
+                    32
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "east": {
+                  "uv": [
+                    64,
+                    32
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "west": {
+                  "uv": [
+                    64,
+                    32
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "up": {
+                  "uv": [
+                    64,
+                    32
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "down": {
+                  "uv": [
+                    64,
+                    32
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                }
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "description": {
+        "identifier": "geometry.gravebound.grave_seraph_evolution_corrupted_ascendant",
+        "texture_width": 128,
+        "texture_height": 128,
+        "visible_bounds_width": 7.3,
+        "visible_bounds_height": 7.3,
+        "visible_bounds_offset": [
+          0,
+          1.79,
+          0
+        ]
+      },
+      "bones": [
+        {
+          "name": "root",
+          "pivot": [
+            0,
+            0,
+            0
+          ],
+          "cubes": []
+        },
+        {
+          "name": "reliquary_spine",
+          "pivot": [
+            0,
+            21,
+            0
+          ],
+          "locators": {"seraph_core":[0,8,-4]},
+          "cubes": []
+        },
+        {
+          "name": "seraph_mask",
+          "pivot": [
+            0,
+            32,
+            -2
+          ],
+          "parent": "reliquary_spine",
+          "cubes": []
+        },
+        {
+          "name": "arm_l",
+          "pivot": [
+            6,
+            25,
+            0
+          ],
+          "parent": "reliquary_spine",
+          "cubes": []
+        },
+        {
+          "name": "arm_r",
+          "pivot": [
+            -6,
+            25,
+            0
+          ],
+          "parent": "reliquary_spine",
+          "cubes": []
+        },
+        {
+          "name": "wing_l_high",
+          "pivot": [
+            4,
+            26,
+            2
+          ],
+          "locators": {"seraph_wing_left":[0,2,0]},
+          "parent": "reliquary_spine",
+          "cubes": []
+        },
+        {
+          "name": "wing_r_high",
+          "pivot": [
+            -4,
+            26,
+            2
+          ],
+          "locators": {"seraph_wing_right":[0,2,0]},
+          "parent": "reliquary_spine",
+          "cubes": []
+        },
+        {
+          "name": "wing_l_mid",
+          "pivot": [
+            4,
+            22,
+            2
+          ],
+          "parent": "reliquary_spine",
+          "cubes": []
+        },
+        {
+          "name": "wing_r_mid",
+          "pivot": [
+            -4,
+            22,
+            2
+          ],
+          "parent": "reliquary_spine",
+          "cubes": []
+        },
+        {
+          "name": "wing_l_low",
+          "pivot": [
+            3,
+            18,
+            2
+          ],
+          "parent": "reliquary_spine",
+          "cubes": []
+        },
+        {
+          "name": "wing_r_low",
+          "pivot": [
+            -3,
+            18,
+            2
+          ],
+          "parent": "reliquary_spine",
+          "cubes": []
+        },
+        {
+          "name": "halo_arch",
+          "pivot": [
+            0,
+            36,
+            3
+          ],
+          "locators": {"seraph_halo":[0,0,-2]},
+          "parent": "seraph_mask",
+          "cubes": []
+        },
+        {
+          "name": "seraph_soul_cuirass",
+          "parent": "reliquary_spine",
+          "pivot": [
+            0,
+            0,
+            0
+          ],
+          "cubes": [
+            {
+              "origin": [
+                -5.04,
+                13.28,
+                -10.0
+              ],
+              "size": [
+                10.08,
+                13.44,
+                2.2
+              ],
+              "uv": {
+                "north": {
+                  "uv": [
+                    0,
+                    0
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "south": {
+                  "uv": [
+                    0,
+                    0
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "east": {
+                  "uv": [
+                    0,
+                    0
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "west": {
+                  "uv": [
+                    0,
+                    0
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "up": {
+                  "uv": [
+                    0,
+                    0
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "down": {
+                  "uv": [
+                    0,
+                    0
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                }
+              }
+            },
+            {
+              "origin": [
+                -4.26,
+                14.0,
+                -12.0
+              ],
+              "size": [
+                8.51,
+                1.3,
+                1.0
+              ],
+              "uv": {
+                "north": {
+                  "uv": [
+                    0,
+                    32
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "south": {
+                  "uv": [
+                    0,
+                    32
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "east": {
+                  "uv": [
+                    0,
+                    32
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "west": {
+                  "uv": [
+                    0,
+                    32
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "up": {
+                  "uv": [
+                    0,
+                    32
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "down": {
+                  "uv": [
+                    0,
+                    32
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                }
+              }
+            },
+            {
+              "origin": [
+                -1.57,
+                19.43,
+                -12.2
+              ],
+              "size": [
+                3.14,
+                3.14,
+                0.88
+              ],
+              "uv": {
+                "north": {
+                  "uv": [
+                    64,
+                    96
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "south": {
+                  "uv": [
+                    64,
+                    96
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "east": {
+                  "uv": [
+                    64,
+                    96
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "west": {
+                  "uv": [
+                    64,
+                    96
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "up": {
+                  "uv": [
+                    64,
+                    96
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "down": {
+                  "uv": [
+                    64,
+                    96
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "seraph_corrupt_wing_high_-1",
+          "parent": "wing_r_high",
+          "pivot": [
+            0,
+            0,
+            0
+          ],
+          "cubes": [
+            {
+              "origin": [
+                -22.0,
+                29.0,
+                5.8
+              ],
+              "size": [
+                2.0,
+                15.0,
+                1.8
+              ],
+              "uv": {
+                "north": {
+                  "uv": [
+                    64,
+                    96
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "south": {
+                  "uv": [
+                    64,
+                    96
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "east": {
+                  "uv": [
+                    64,
+                    96
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "west": {
+                  "uv": [
+                    64,
+                    96
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "up": {
+                  "uv": [
+                    64,
+                    96
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "down": {
+                  "uv": [
+                    64,
+                    96
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                }
+              },
+              "rotation": [
+                0.0,
+                0.0,
+                -28.0
+              ],
+              "pivot": [
+                -21.0,
+                36.5,
+                6.7
+              ]
+            }
+          ]
+        },
+        {
+          "name": "seraph_corrupt_wing_mid_-1",
+          "parent": "wing_r_mid",
+          "pivot": [
+            0,
+            0,
+            0
+          ],
+          "cubes": [
+            {
+              "origin": [
+                -13.0,
+                20.0,
+                6.0
+              ],
+              "size": [
+                2.0,
+                11.0,
+                1.8
+              ],
+              "uv": {
+                "north": {
+                  "uv": [
+                    0,
+                    32
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "south": {
+                  "uv": [
+                    0,
+                    32
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "east": {
+                  "uv": [
+                    0,
+                    32
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "west": {
+                  "uv": [
+                    0,
+                    32
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "up": {
+                  "uv": [
+                    0,
+                    32
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "down": {
+                  "uv": [
+                    0,
+                    32
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                }
+              },
+              "rotation": [
+                0.0,
+                0.0,
+                25.0
+              ],
+              "pivot": [
+                -12.0,
+                25.5,
+                6.9
+              ]
+            }
+          ]
+        },
+        {
+          "name": "seraph_corrupt_wing_high_1",
+          "parent": "wing_l_high",
+          "pivot": [
+            0,
+            0,
+            0
+          ],
+          "cubes": [
+            {
+              "origin": [
+                22.0,
+                29.0,
+                5.8
+              ],
+              "size": [
+                2.0,
+                15.0,
+                1.8
+              ],
+              "uv": {
+                "north": {
+                  "uv": [
+                    64,
+                    96
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "south": {
+                  "uv": [
+                    64,
+                    96
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "east": {
+                  "uv": [
+                    64,
+                    96
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "west": {
+                  "uv": [
+                    64,
+                    96
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "up": {
+                  "uv": [
+                    64,
+                    96
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "down": {
+                  "uv": [
+                    64,
+                    96
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                }
+              },
+              "rotation": [
+                0.0,
+                0.0,
+                28.0
+              ],
+              "pivot": [
+                23.0,
+                36.5,
+                6.7
+              ]
+            }
+          ]
+        },
+        {
+          "name": "seraph_corrupt_wing_mid_1",
+          "parent": "wing_l_mid",
+          "pivot": [
+            0,
+            0,
+            0
+          ],
+          "cubes": [
+            {
+              "origin": [
+                13.0,
+                20.0,
+                6.0
+              ],
+              "size": [
+                2.0,
+                11.0,
+                1.8
+              ],
+              "uv": {
+                "north": {
+                  "uv": [
+                    0,
+                    32
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "south": {
+                  "uv": [
+                    0,
+                    32
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "east": {
+                  "uv": [
+                    0,
+                    32
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "west": {
+                  "uv": [
+                    0,
+                    32
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "up": {
+                  "uv": [
+                    0,
+                    32
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "down": {
+                  "uv": [
+                    0,
+                    32
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                }
+              },
+              "rotation": [
+                0.0,
+                0.0,
+                -25.0
+              ],
+              "pivot": [
+                14.0,
+                25.5,
+                6.9
+              ]
+            }
+          ]
+        },
+        {
+          "name": "seraph_corrupt_halo",
+          "parent": "seraph_mask",
+          "pivot": [
+            0,
+            0,
+            0
+          ],
+          "cubes": [
+            {
+              "origin": [
+                -7.0,
+                45.0,
+                6.0
+              ],
+              "size": [
+                14.0,
+                1.4,
+                1.4
+              ],
+              "uv": {
+                "north": {
+                  "uv": [
+                    0,
+                    64
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "south": {
+                  "uv": [
+                    0,
+                    64
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "east": {
+                  "uv": [
+                    0,
+                    64
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "west": {
+                  "uv": [
+                    0,
+                    64
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "up": {
+                  "uv": [
+                    0,
+                    64
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "down": {
+                  "uv": [
+                    0,
+                    64
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                }
+              }
+            },
+            {
+              "origin": [
+                -1.0,
+                44.0,
+                6.0
+              ],
+              "size": [
+                2.0,
+                4.0,
+                1.4
+              ],
+              "uv": {
+                "north": {
+                  "uv": [
+                    64,
+                    96
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "south": {
+                  "uv": [
+                    64,
+                    96
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "east": {
+                  "uv": [
+                    64,
+                    96
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "west": {
+                  "uv": [
+                    64,
+                    96
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "up": {
+                  "uv": [
+                    64,
+                    96
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "down": {
+                  "uv": [
+                    64,
+                    96
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                }
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "description": {
+        "identifier": "geometry.gravebound.grave_seraph_evolution_corrupted_exalted",
+        "texture_width": 128,
+        "texture_height": 128,
+        "visible_bounds_width": 7.3,
+        "visible_bounds_height": 7.3,
+        "visible_bounds_offset": [
+          0,
+          1.79,
+          0
+        ]
+      },
+      "bones": [
+        {
+          "name": "root",
+          "pivot": [
+            0,
+            0,
+            0
+          ],
+          "cubes": []
+        },
+        {
+          "name": "reliquary_spine",
+          "pivot": [
+            0,
+            21,
+            0
+          ],
+          "locators": {"seraph_core":[0,8,-4]},
+          "cubes": []
+        },
+        {
+          "name": "seraph_mask",
+          "pivot": [
+            0,
+            32,
+            -2
+          ],
+          "parent": "reliquary_spine",
+          "cubes": []
+        },
+        {
+          "name": "arm_l",
+          "pivot": [
+            6,
+            25,
+            0
+          ],
+          "parent": "reliquary_spine",
+          "cubes": []
+        },
+        {
+          "name": "arm_r",
+          "pivot": [
+            -6,
+            25,
+            0
+          ],
+          "parent": "reliquary_spine",
+          "cubes": []
+        },
+        {
+          "name": "wing_l_high",
+          "pivot": [
+            4,
+            26,
+            2
+          ],
+          "locators": {"seraph_wing_left":[0,2,0]},
+          "parent": "reliquary_spine",
+          "cubes": []
+        },
+        {
+          "name": "wing_r_high",
+          "pivot": [
+            -4,
+            26,
+            2
+          ],
+          "locators": {"seraph_wing_right":[0,2,0]},
+          "parent": "reliquary_spine",
+          "cubes": []
+        },
+        {
+          "name": "wing_l_mid",
+          "pivot": [
+            4,
+            22,
+            2
+          ],
+          "parent": "reliquary_spine",
+          "cubes": []
+        },
+        {
+          "name": "wing_r_mid",
+          "pivot": [
+            -4,
+            22,
+            2
+          ],
+          "parent": "reliquary_spine",
+          "cubes": []
+        },
+        {
+          "name": "wing_l_low",
+          "pivot": [
+            3,
+            18,
+            2
+          ],
+          "parent": "reliquary_spine",
+          "cubes": []
+        },
+        {
+          "name": "wing_r_low",
+          "pivot": [
+            -3,
+            18,
+            2
+          ],
+          "parent": "reliquary_spine",
+          "cubes": []
+        },
+        {
+          "name": "halo_arch",
+          "pivot": [
+            0,
+            36,
+            3
+          ],
+          "locators": {"seraph_halo":[0,0,-2]},
+          "parent": "seraph_mask",
+          "cubes": []
+        },
+        {
+          "name": "seraph_soul_cuirass",
+          "parent": "reliquary_spine",
+          "pivot": [
+            0,
+            0,
+            0
+          ],
+          "cubes": [
+            {
+              "origin": [
+                -5.76,
+                12.32,
+                -10.0
+              ],
+              "size": [
+                11.52,
+                15.36,
+                2.2
+              ],
+              "uv": {
+                "north": {
+                  "uv": [
+                    0,
+                    0
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "south": {
+                  "uv": [
+                    0,
+                    0
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "east": {
+                  "uv": [
+                    0,
+                    0
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "west": {
+                  "uv": [
+                    0,
+                    0
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "up": {
+                  "uv": [
+                    0,
+                    0
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "down": {
+                  "uv": [
+                    0,
+                    0
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                }
+              }
+            },
+            {
+              "origin": [
+                -4.86,
+                14.0,
+                -12.0
+              ],
+              "size": [
+                9.73,
+                1.3,
+                1.0
+              ],
+              "uv": {
+                "north": {
+                  "uv": [
+                    0,
+                    32
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "south": {
+                  "uv": [
+                    0,
+                    32
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "east": {
+                  "uv": [
+                    0,
+                    32
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "west": {
+                  "uv": [
+                    0,
+                    32
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "up": {
+                  "uv": [
+                    0,
+                    32
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "down": {
+                  "uv": [
+                    0,
+                    32
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                }
+              }
+            },
+            {
+              "origin": [
+                -1.79,
+                19.21,
+                -12.2
+              ],
+              "size": [
+                3.58,
+                3.58,
+                1.0
+              ],
+              "uv": {
+                "north": {
+                  "uv": [
+                    64,
+                    96
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "south": {
+                  "uv": [
+                    64,
+                    96
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "east": {
+                  "uv": [
+                    64,
+                    96
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "west": {
+                  "uv": [
+                    64,
+                    96
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "up": {
+                  "uv": [
+                    64,
+                    96
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "down": {
+                  "uv": [
+                    64,
+                    96
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "seraph_corrupt_wing_high_-1",
+          "parent": "wing_r_high",
+          "pivot": [
+            0,
+            0,
+            0
+          ],
+          "cubes": [
+            {
+              "origin": [
+                -22.0,
+                29.0,
+                5.8
+              ],
+              "size": [
+                2.0,
+                15.0,
+                1.8
+              ],
+              "uv": {
+                "north": {
+                  "uv": [
+                    64,
+                    96
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "south": {
+                  "uv": [
+                    64,
+                    96
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "east": {
+                  "uv": [
+                    64,
+                    96
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "west": {
+                  "uv": [
+                    64,
+                    96
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "up": {
+                  "uv": [
+                    64,
+                    96
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "down": {
+                  "uv": [
+                    64,
+                    96
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                }
+              },
+              "rotation": [
+                0.0,
+                0.0,
+                -28.0
+              ],
+              "pivot": [
+                -21.0,
+                36.5,
+                6.7
+              ]
+            }
+          ]
+        },
+        {
+          "name": "seraph_corrupt_wing_mid_-1",
+          "parent": "wing_r_mid",
+          "pivot": [
+            0,
+            0,
+            0
+          ],
+          "cubes": [
+            {
+              "origin": [
+                -13.0,
+                20.0,
+                6.0
+              ],
+              "size": [
+                2.0,
+                11.0,
+                1.8
+              ],
+              "uv": {
+                "north": {
+                  "uv": [
+                    0,
+                    32
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "south": {
+                  "uv": [
+                    0,
+                    32
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "east": {
+                  "uv": [
+                    0,
+                    32
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "west": {
+                  "uv": [
+                    0,
+                    32
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "up": {
+                  "uv": [
+                    0,
+                    32
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "down": {
+                  "uv": [
+                    0,
+                    32
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                }
+              },
+              "rotation": [
+                0.0,
+                0.0,
+                25.0
+              ],
+              "pivot": [
+                -12.0,
+                25.5,
+                6.9
+              ]
+            }
+          ]
+        },
+        {
+          "name": "seraph_corrupt_wing_high_1",
+          "parent": "wing_l_high",
+          "pivot": [
+            0,
+            0,
+            0
+          ],
+          "cubes": [
+            {
+              "origin": [
+                22.0,
+                29.0,
+                5.8
+              ],
+              "size": [
+                2.0,
+                15.0,
+                1.8
+              ],
+              "uv": {
+                "north": {
+                  "uv": [
+                    64,
+                    96
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "south": {
+                  "uv": [
+                    64,
+                    96
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "east": {
+                  "uv": [
+                    64,
+                    96
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "west": {
+                  "uv": [
+                    64,
+                    96
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "up": {
+                  "uv": [
+                    64,
+                    96
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "down": {
+                  "uv": [
+                    64,
+                    96
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                }
+              },
+              "rotation": [
+                0.0,
+                0.0,
+                28.0
+              ],
+              "pivot": [
+                23.0,
+                36.5,
+                6.7
+              ]
+            }
+          ]
+        },
+        {
+          "name": "seraph_corrupt_wing_mid_1",
+          "parent": "wing_l_mid",
+          "pivot": [
+            0,
+            0,
+            0
+          ],
+          "cubes": [
+            {
+              "origin": [
+                13.0,
+                20.0,
+                6.0
+              ],
+              "size": [
+                2.0,
+                11.0,
+                1.8
+              ],
+              "uv": {
+                "north": {
+                  "uv": [
+                    0,
+                    32
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "south": {
+                  "uv": [
+                    0,
+                    32
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "east": {
+                  "uv": [
+                    0,
+                    32
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "west": {
+                  "uv": [
+                    0,
+                    32
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "up": {
+                  "uv": [
+                    0,
+                    32
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "down": {
+                  "uv": [
+                    0,
+                    32
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                }
+              },
+              "rotation": [
+                0.0,
+                0.0,
+                -25.0
+              ],
+              "pivot": [
+                14.0,
+                25.5,
+                6.9
+              ]
+            }
+          ]
+        },
+        {
+          "name": "seraph_corrupt_halo",
+          "parent": "seraph_mask",
+          "pivot": [
+            0,
+            0,
+            0
+          ],
+          "cubes": [
+            {
+              "origin": [
+                -7.0,
+                45.0,
+                6.0
+              ],
+              "size": [
+                14.0,
+                1.4,
+                1.4
+              ],
+              "uv": {
+                "north": {
+                  "uv": [
+                    0,
+                    64
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "south": {
+                  "uv": [
+                    0,
+                    64
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "east": {
+                  "uv": [
+                    0,
+                    64
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "west": {
+                  "uv": [
+                    0,
+                    64
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "up": {
+                  "uv": [
+                    0,
+                    64
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "down": {
+                  "uv": [
+                    0,
+                    64
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                }
+              }
+            },
+            {
+              "origin": [
+                -1.0,
+                44.0,
+                6.0
+              ],
+              "size": [
+                2.0,
+                4.0,
+                1.4
+              ],
+              "uv": {
+                "north": {
+                  "uv": [
+                    64,
+                    96
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "south": {
+                  "uv": [
+                    64,
+                    96
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "east": {
+                  "uv": [
+                    64,
+                    96
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "west": {
+                  "uv": [
+                    64,
+                    96
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "up": {
+                  "uv": [
+                    64,
+                    96
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "down": {
+                  "uv": [
+                    64,
+                    96
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "seraph_exalted_seal",
+          "parent": "seraph_mask",
+          "pivot": [
+            0,
+            0,
+            0
+          ],
+          "cubes": [
+            {
+              "origin": [
+                -9.0,
+                47.0,
+                5.0
+              ],
+              "size": [
+                18.0,
+                1.2,
+                1.4
+              ],
+              "uv": {
+                "north": {
+                  "uv": [
+                    96,
+                    96
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "south": {
+                  "uv": [
+                    96,
+                    96
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "east": {
+                  "uv": [
+                    96,
+                    96
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "west": {
+                  "uv": [
+                    96,
+                    96
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "up": {
+                  "uv": [
+                    96,
+                    96
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "down": {
+                  "uv": [
+                    96,
+                    96
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                }
+              }
+            },
+            {
+              "origin": [
+                -1.0,
+                47.0,
+                5.0
+              ],
+              "size": [
+                2.0,
+                5.0,
+                1.4
+              ],
+              "uv": {
+                "north": {
+                  "uv": [
+                    64,
+                    96
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "south": {
+                  "uv": [
+                    64,
+                    96
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "east": {
+                  "uv": [
+                    64,
+                    96
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "west": {
+                  "uv": [
+                    64,
+                    96
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "up": {
+                  "uv": [
+                    64,
+                    96
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "down": {
+                  "uv": [
+                    64,
+                    96
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                }
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
