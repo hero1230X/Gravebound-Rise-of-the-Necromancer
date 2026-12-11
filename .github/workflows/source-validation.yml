@@ -127,7 +127,7 @@ jobs:
       - name: Run clean-model reset checks
         run: python -m pytest -q source/tests/test_visual_evolution_models.py source/tests/test_bedrock_runtime_resource_integrity.py
       - name: Run complete Python test suite
-        run: python -m pytest -q source/tests
+        run: PYTHONPATH=source python -m pytest -q source/tests
       - name: Check all Behavior Pack JavaScript syntax
         run: find source/src -type f -name '*.js' -print0 | xargs -0 -r -n1 node --check
       - name: Run JavaScript integration regression tests
