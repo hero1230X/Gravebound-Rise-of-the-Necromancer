@@ -24,7 +24,7 @@ These rules are mandatory. Read this file and `source/docs/ASSISTANT_FAILURE_LOG
 - Main-hand and off-hand are distinct. Confirm `slot.weapon.mainhand` / `slot.weapon.offhand`, hand-equipped/allow-off-hand flags where required, equipment loot table, and the correct `rightItem` / `leftItem` host anchor.
 - Bone names are case-sensitive. Use actual skeleton names and actual hand bones, not guessed names or forearm sockets.
 - Never use raw strings such as `"rightItem"` or `"leftItem"` as Molang `binding`. For model binding use the documented expression `q.item_slot_to_bone_name(context.item_slot)` when that approach is selected.
-- If using the copied-host-skeleton method, copy the exact relevant host hierarchy, preserve parent-before-child ordering, and parent the item mesh bone to the copied item anchor. Verify pivots and coordinate spaces; do not assume model-space and parent-local coordinates are interchangeable.
+- If using the copied-host-skeleton method, copy the exact relevant host hierarchy and parent the item mesh bone to the copied item anchor. Microsoft's documented example places the item bone first and appends the copied holder skeleton afterward, so do NOT reject a forward parent reference merely because its parent appears later in the array. Validate that every parent name resolves and that the hierarchy is acyclic. Verify pivots and coordinate spaces; do not assume model-space and parent-local coordinates are interchangeable.
 - Do not blindly apply a documented offset (including a -24 Y example) without establishing that it applies to this custom-entity attachment path.
 - Check the render controller and aliases exactly against a known-good host. Do not casually change `Geometry.default`, `Material.default`, or `Texture.default` casing; these aliases are used in existing working Gravebound assets.
 - Check visible bounds/culling, mesh dimensions in blocks, grip pivot, hand anchor, orientation, ground clearance, and animation transforms. Compare mesh scale to the actual creature, not just cube counts.
@@ -34,6 +34,7 @@ These rules are mandatory. Read this file and `source/docs/ASSISTANT_FAILURE_LOG
 ## 4. Pack manifests and packaging
 - Behavior Pack must declare its Resource Pack dependency using the Resource Pack header UUID and matching version. Resource Pack must not declare the reverse dependency.
 - Validate both manifests, module UUIDs, dependency UUID/version alignment, pack identifiers, and the final outer .mcaddon archive.
+- When re-importing an updated pack with the same header UUID, increment its `header.version`; an equal or lower version is ignored by Minecraft. Keep module versions and BP dependency version aligned with the update.
 - A client entity belongs in the Resource Pack and its identifier must match the Behavior Pack entity identifier exactly.
 - Never infer that activating two packs independently makes a reversed or missing dependency correct.
 - Re-open the exact final archive after packaging and validate the bytes that will be delivered, not only the staging directory.
