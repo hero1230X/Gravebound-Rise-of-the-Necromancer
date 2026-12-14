@@ -49,7 +49,7 @@ This document records recurring assistant mistakes from the Gravebound model/equ
     - Prevention: direct-equip test first, then loot-table test. Capture Content Log and distinguish missing item, missing attachable, missing geometry, and wrong transform.
 
 15. **The first skeleton-parented experiment made the entire creature invisible.** Test 01 reversed the pack dependency: the Resource Pack depended on the Behavior Pack, while the Behavior Pack had no Resource Pack dependency. Test 02 corrected the direction so BP depends on RP. Test 01 was not a valid visual attachment test because the host model itself did not render.
-    - Prevention: always verify BP manifest dependencies point to the RP header UUID and matching version. Add a baseline render check for the host entity before testing equipment. Test 02 has only an offline dependency correction; it is not yet proven in Minecraft.
+   - Prevention: always verify BP manifest dependencies point to the RP header UUID and matching version. Add a baseline render check for the host entity before testing equipment. **Test 02 is now user-confirmed working in Minecraft:** the Standard Bone Guard body and separate main-hand sword rendered successfully. Preserve Test 02 as the golden reference.
 
 16. **A false-positive hierarchy-order defect was reported against Skeleton Parent Attachment Test 02.** The assistant said the weapon bone preceding the copied `rightItem` bone violated a required parent-before-child rule. Microsoft's official `Using Attachables` documentation explicitly demonstrates the opposite order: the item bone is first, points to `rightItem`, and the holder's skeleton is pasted after it (steps 2–6 and sample geometry). Test 02's item-first ordering is intentional and follows the documented pattern; it must not be reordered based solely on array position.
    - Prevention: validate that the referenced parent exists somewhere in the same geometry and that the parent graph has no cycles. Do not call this documented forward reference an error. Source: https://learn.microsoft.com/en-us/minecraft/creator/documents/attachables?view=minecraft-bedrock-stable
@@ -102,10 +102,13 @@ This document records recurring assistant mistakes from the Gravebound model/equ
 
 ## E. Current state of the attachment experiments
 
-- **Progression 11:** strongest previous complete package; static checks passed. No live Bedrock runtime confirmation. Do not call its attachment positions fixed.
-- **Skeleton Parent Attachment Test 01:** invalid test; BP/RP dependency direction was reversed, so host model invisibility was expected. Also had weapon child declared before copied parent anchor.
-- **Skeleton Parent Attachment Test 02:** BP -> RP dependency direction is corrected. Both pack and module versions are now [1, 0, 1] (up from Test 01's [1, 0, 0]) so Minecraft can import the update rather than ignore it as an equal-version duplicate. The copied-skeleton item-first ordering follows Microsoft's official example. Offline static audit passed for JSON, identifiers, references, pivots, copied skeleton, UV bounds, dependency/version links, and archive integrity. It has NOT been launched in Minecraft; runtime behavior remains unverified.
-- **Next valid experiment:** import Test 02 and first confirm the complete host body renders; then verify the separate sword appears and sits at the right hand. If either fails, isolate direct item assignment from loot-table auto-equipment and inspect Content Log. Do not proceed to all five creatures until the single-weapon test passes.
+- **Progression 11:** strongest previous complete production package; static checks passed. Its original attachment positioning approach is not the newly proven copied-skeleton implementation. Preserve as a source checkpoint.
+- **Skeleton Parent Attachment Test 01:** invalid test; BP/RP dependency direction was reversed, so host model invisibility was expected.
+- **Skeleton Parent Attachment Test 02:** **USER-CONFIRMED WORKING IN MINECRAFT.** The user reports that the test finally worked after the corrected package was imported. The package uses BP -> RP dependency, version [1, 0, 1], copied host skeleton (36 bones), item-first weapon bone parented to `rightItem`, anchor-relative pivot/cube transform, and a separate main-hand item/attachable. This is the proven golden reference for the static main-hand path. The assistant did not run the game; runtime confirmation comes from the user's report.
+- **Still unproven:** offhand `leftItem` shield, animated arm-following, other Bone Guard tiers, Dread Bastion equipment, Executioner halberd, and behavior under combat/movement.
+- **Next experiment:** duplicate Test 02 into a separate Test 03 and change only the equipment/slot/anchor to a single offhand shield parented to the exact copied `leftItem` bone. Preserve the body/client setup and manifest dependency pattern. Test shield visibility and hand placement before scaling the method to the production equipment set. Do not edit the golden Test 02 archive.
+
+
 
 ## F. User collaboration constraints
 
@@ -121,3 +124,6 @@ This document records recurring assistant mistakes from the Gravebound model/equ
 
 25. **Did not increment pack versions when re-importing Test 02 with Test 01's UUIDs.** Test 02 initially reused the same BP/RP header UUIDs and the same [1, 0, 0] versions as Test 01. Minecraft ignores an imported pack when its UUID and version are equal to the installed pack, so the user could accidentally keep testing Test 01 even though the archive contents were corrected.
    - Prevention: for an update, preserve the header and module UUIDs but increment BP/RP header and module versions (Test 02: [1, 0, 1]); update the BP dependency to exactly match the RP header UUID and version; inspect the manifests inside the final nested .mcaddon after rebuilding. Microsoft manifest documentation: https://learn.microsoft.com/en-us/minecraft/creator/reference/content/addonsreference/packmanifest?view=minecraft-bedrock-stable
+
+26. **The first successful copied-skeleton attachment was not immediately captured as a reusable implementation recipe.** Test 02 finally worked in the user's game, but the assistant had not yet promoted the exact proven file pattern and transform math into mandatory project documentation.
+   - Prevention: keep this section as the canonical copied-skeleton recipe in `AGENTS.md`. Treat Test 02 as immutable golden reference. Clone it for each controlled experiment; change one variable at a time. Clearly mark user-reported runtime confirmation separately from assistant-performed static checks.
