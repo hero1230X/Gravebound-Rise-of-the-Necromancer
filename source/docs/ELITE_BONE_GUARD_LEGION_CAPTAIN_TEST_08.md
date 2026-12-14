@@ -35,7 +35,7 @@ Blockbench files:
 - Geometry: `geometry.gravebound.bone_guard_t1_elite_captain_test08`
 - Right hand anchor: [5.32, 10.633000000000001, -0.22000000000000003]
 - Left hand anchor: [-5.5440000000000005, 11.01275, -0.6050000000000001]
-- Host skeleton: 69 bones.
+- Host skeleton: 69 bones; remodeled body has 208 cubes.
 - Elite sword/shield remain separate attachables; their copied host skeleton metadata matches the remodelled host.
 - Pack versions: [1, 0, 2]. BP depends on RP header UUID and version.
 
@@ -61,9 +61,9 @@ The assistant did not launch Minecraft Bedrock. The previous Test 06 flourish wa
 
 ## SHA-256
 
-- MCADDON: `b5a065be49785277f026a5d4ce8bc83f686c07364977b4f01f7b4587c07641b4`
-- Source ZIP: `0d75e2ab968606e6b152c6bed75b9607d8947cd8da89ca2b60d4100bab8f96aa`
-- Blockbench ZIP: `355037252961e9fe624e5f5269ba353321b55bad5ba335496d18ed7c2b74e492`
+- MCADDON: `a83787538228181c698f98010a756790744e01eb16eb37cb1a3b1e74d2d79801`
+- Source ZIP: `635a0bd5b1c543fb4564f0a84c9cf6671dd883f512bb7baf986b99bedd475e11`
+- Blockbench ZIP: `f1d7b9aa7c831233635c39cbc1529a9c34158b44b9d43fe1c98d87be94ff0036`
 
 ## Summon commands
 
