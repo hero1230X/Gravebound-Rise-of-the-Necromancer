@@ -11,9 +11,10 @@ Test the copied-host-skeleton attachable method on the Standard Bone Guard's **o
 - MCADDON: `Gravebound_Skeleton_Parent_Attachment_Test_03/Gravebound_Skeleton_Parent_Attachment_Test_03.mcaddon`
 - Source ZIP: `Gravebound_Skeleton_Parent_Attachment_Test_03/Gravebound_Skeleton_Parent_Attachment_Test_03_Source.zip`
 - MCADDON SHA-256: `fccf252173f3f7123f1a61a1a3ea62b2435a6a213ae0374796e5137c3adf77e8`
+- Source ZIP SHA-256: `2db459c4fd223340acb1e1df950d9534fd8346b62eda22b63ea99547f66d9ee4`
 - Test 02 golden MCADDON SHA-256 at build time: `1562c48c81b9dd25f43378b647a74abce391b8b3a44215e7ade3f120daa14b69`
 - P11 source MCADDON SHA-256: `ef55cefa00190ed06f067673dc070c33d872984be572746ea257cc934d8dec4d`
-- P11 Standard shield geometry SHA-256: `` (the SHA-256 is preserved in the generated local `AUDIT_SUMMARY.txt`; use that file as the exact source record rather than copying a value from memory).
+- P11 Standard shield geometry SHA-256: `81f4b92f9b6cd16f6c90bb980fc012f18ee756b0634631528143c8ff2f779fba`
 
 ## Identifiers and attachment transform
 
