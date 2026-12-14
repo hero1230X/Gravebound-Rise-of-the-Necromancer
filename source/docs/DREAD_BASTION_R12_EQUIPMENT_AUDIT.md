@@ -32,8 +32,8 @@ The corrected R12 file has 29 bones, 401 visible cubes and 16 locators. After st
 - Local AABB: min [-7.0875, -11.07, -3.7395], max [7.0875, 10.2195, 2.457].
 - Dimensions: 14.175 × 21.2895 × 6.1965 model units = 0.8859 × 1.3306 × 0.3873 blocks.
 - At the approved rightItem anchor, without host-arm rotation, the placed AABB is [0.4625, 0.18, -6.4595] to [14.6375, 21.4695, -0.263].
-- The broad head lies on the positive-Y side of the maul's local origin. A 180-degree rotation around local Z flips the head downward while preserving the separate mesh. Its calculated lower head extent is about Y=0.6525 model units from the source anchor before the wrist / forearm is posed.
-- The first preview animation rotates/translates the rightItem attachment pivot while leaving the maul mesh separate. The right-hand model remains the parent grip reference; visual hand-to-shaft seating must still be checked.
+- The broad head lies on the positive-Y side of the maul's local origin. A 180-degree rotation around local Z flips the head downward while preserving the separate mesh. Its calculated lower head extent is about Y=1.0305 model units from the source anchor before the wrist / forearm is posed.
+- The preview animation rotates/translates rightItem and settles it downward by 1.0305 model units, while leaving the maul mesh separate. The right-hand model remains the parent grip reference; visual hand-to-shaft seating must still be checked.
 
 ## Great Bulwark Shield
 
@@ -60,7 +60,7 @@ The corrected R12 file has 29 bones, 401 visible cubes and 16 locators. After st
 ## R12 equipment locators
 
 - `leftItem.shield_front_ward`: `[-7.55, 11.218, -8.24]`, derived from the shield's central teal sigil and the approved leftItem pivot.
-- `rightItem.maul_ground_contact`: `[7.55, 21.8475, -3.36125]`, derived from the broad head-tip contact point and approved rightItem pivot.
+- `rightItem.maul_ground_contact`: `[7.55, 21.4695, -2.72]`, derived from the broad head-tip contact point and approved rightItem pivot.
 - These are model-space points attached to the respective item bones, so they follow their item attachment bones when animated.
 - Remaining effect points `shield_impact`, `maul_trail_origin`, and `maul_impact_face` are deferred with combat / ability presentation.
 
@@ -73,7 +73,7 @@ The preview-only animation package includes:
 - `animation.dread_bastion.idle_weapon_ready` — future active-entity held pose.
 - `controller.animation.dread_bastion.presentation` — preview-only plant-once, then hold controller.
 
-The animation moves only `rightItem`, leaving the maul as a separate attachable. Its -0.65 model-unit final offset brings the static calculated head contact near Y=0.0025, but actual hand grip and ground contact are unverified. The lift and active idle are registered assets, not a finished live-entity state machine.
+The animation moves only `rightItem`, leaving the maul as a separate attachable. Its -1.0305 model-unit final offset brings the static calculated head contact near Y=0.0, but actual hand grip and ground contact are unverified. The lift and active idle are registered assets, not a finished live-entity state machine.
 
 The shield-originating ward veil is specified and its locators are ready, but particle JSON, emissive/material wiring and the shield-presentation pose are not included yet.
 
@@ -103,15 +103,15 @@ Static checks performed:
 
 Hashes:
 
-- Corrected R12 geometry: `f35691993fbcd04425d2cb22f52c1507cfaa5f20fac514a237366f2f74839242`
+- Corrected R12 geometry: `5a4e398c75ee09edc1c45b2de5a7355e4190e9ae42718c7eeb74d88571df95a3`
 - R12 body atlas: `cba1750b4af57e66fb22a41d0be81a229bdfa1798a201ca92c7e86e7604a1f89`
-- Locator audit JSON: `909ad24d66acc18001cbe34898fec9447704f273cdf669da00ab5172ce24d726`
-- Presentation animation JSON: `fe71189f474ca2cab5dca620c564064baa769275263f4dced5139c9e73d71a49`
+- Locator audit JSON: `674318022dd6deda59725be38c2b83933143594bc34caddaf3253f2247d093f4`
+- Presentation animation JSON: `bf13be69c387136e525a28cc2e2cc090d0160b77495272b1f48c7ed7a899a906`
 - Presentation controller JSON: `c30b925363341e62b7a500eaf67dae622a1fa84bd820e2604b9d7169db16ee5d`
 - Preview client-entity patch: `e3ecd6a1a1b22929b0bdf74bbaa03f297a838a9b094ecdfbdb63ceb4aa190aec`
-- Body / presentation ZIP: `158825c31824a80f688ac96ee4ae55fa0f60be7d5e9df30db5e57b8f27068742`
-- Weapon-presentation ZIP: `aeec84401c5755dba9c973e1b16cd3980afc116c23abb5450736fd6f94e2f965`
-- Equipment review ZIP: `8f909fbe855817a1415fe4e1683da23acce57e5cb157d876f2a65f46f83775c9`
+- Body / presentation ZIP: `a010ff96bea23007a712fdd1126c849f01be06177448e4db7bf7948c426c6b4b`
+- Weapon-presentation ZIP: `e8fc4a21c4f15e485a5f89eeb9ec9d979f47c8e5e370fe3540d73e03968697b2`
+- Equipment review ZIP: `b43155295504fccdf1b451fb0aaaa8daf1dd59c7b0e2727b9a83040333d4994b`
 
 ## Runtime boundary
 
