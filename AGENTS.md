@@ -31,6 +31,32 @@ These rules are mandatory. Read this file and `source/docs/ASSISTANT_FAILURE_LOG
 - Test main hand and off hand separately. Test a moving/animated arm, not only an idle pose.
 - Isolate assignment from rendering: first equip an item directly (e.g. controlled `/replaceitem` test where supported), then test loot-table auto-equipment.
 
+## 3A. Proven working copied-skeleton attachable recipe
+
+**User-confirmed working baseline:** `Gravebound_Skeleton_Parent_Attachment_Test_02` successfully rendered the Standard Bone Guard body and its separate main-hand sword in the user's Minecraft Bedrock game. This is user-reported runtime confirmation, not a test performed by the assistant. Preserve the exact Test 02 package as an immutable golden reference; do not modify it in place.
+
+The proven approach is Microsoft's **copied-host-skeleton / parented item bone** method, not the earlier Molang item-slot binding approach.
+
+### Exact implementation pattern from Test 02
+1. Clone the known-good Standard Bone Guard host geometry and client-entity setup. Test 02 body geometry is the Progression 11 Standard Bone Guard geometry with only a unique geometry identifier; its body texture is byte-identical to P11.
+2. In the attachable's geometry, include the complete host skeleton (Test 02: 36 copied host bones), retaining exact bone names, parent links, pivots, and rotations. Remove the host body's cubes and any irrelevant host-only binding data from the copied skeleton.
+3. Add the equipment mesh as its own bone and set its `parent` to the actual item anchor in the copied skeleton. For the proven main-hand sword, the mesh bone is `standard_sword_parent_test` with `parent: "rightItem"`.
+4. **Important ordering:** Test 02 and Microsoft's example put the equipment bone FIRST, before the copied skeleton bones, even though its parent `rightItem` appears later. This forward parent reference is intentional and WORKS in the user's game. Do not reorder it to parent-first.
+5. Rebase the weapon mesh to the copied hand-anchor pivot. Test 02's `rightItem` pivot is `[4.75, 9.8, -0.2]`; the weapon bone pivot is exactly the same. Translate every sword cube `origin` and every per-cube `pivot` by that same anchor vector, preserving cube sizes, face UVs, and the original weapon bone rotation `[56, 0, 17]`. This makes the weapon bone's positional offset from its parent anchor zero while preserving the grip-relative mesh transform.
+6. The host client entity must have `enable_attachables: true`. Keep its working body render-controller aliases as in P11 (uppercase `Geometry.default`, `Material.default`, `Texture.default`). Keep the equipment render-controller aliases as in P11 (lowercase `geometry.default`, `material.default`, `texture.default`). Do not normalize their casing.
+7. Keep the equipment separate: BP item identifier equals attachable identifier and attachable `description.item`; item uses `minecraft:hand_equipped: true` and `minecraft:wearable.slot = "slot.weapon.mainhand"`; host entity equips it through its loot table's main-hand slot. Verify the whole identifier chain and all referenced files.
+8. BP manifest depends on RP header UUID and exact RP header version; no reverse RP dependency. When updating packs with reused header UUIDs, increment header and module versions and keep the BP dependency version synchronized.
+9. Test 02's host test entity has no movement/attack animations. Its success proves static body rendering and static main-hand sword attachment, but not animated arm-following, offhand shields, combat behavior, or every mob/tier.
+
+### Non-negotiable validation
+- Copy the exact skeleton from the intended host model, not a different tier's assumed skeleton.
+- Confirm the named anchor exists in that copied skeleton and is the actual hand anchor.
+- Validate parent references resolve and graph is acyclic; do not impose universal parent-before-child ordering.
+- Preserve the equipment's grip-relative transforms when rebasing; never translate only the bone pivot while leaving cube origins/pivots behind.
+- Keep host geometry/render setup unchanged except unique identifiers and required references.
+- Build and audit the final nested MCADDON, not only source folders.
+- Record user-reported runtime success distinctly from assistant-performed static validation.
+
 ## 4. Pack manifests and packaging
 - Behavior Pack must declare its Resource Pack dependency using the Resource Pack header UUID and matching version. Resource Pack must not declare the reverse dependency.
 - Validate both manifests, module UUIDs, dependency UUID/version alignment, pack identifiers, and the final outer .mcaddon archive.
