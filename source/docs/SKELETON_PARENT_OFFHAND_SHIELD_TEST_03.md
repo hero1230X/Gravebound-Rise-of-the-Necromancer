@@ -1,6 +1,6 @@
 # Skeleton Parent Attachment Test 03 — Offhand Shield
 
-**Status: Static validation passed; not runtime verified.** The assistant has not launched Minecraft. The offhand shield's visibility, alignment, automatic equipment assignment, and Content Log behaviour require the user's in-game test.
+**Status: STATIC VALIDATION PASSED; USER-CONFIRMED MINECRAFT RUNTIME SUCCESS for offhand shield visibility and spawn equipment.** The user imported Test 03 and reported that the Bone Guard appears with the shield and that it works. The assistant did not launch Minecraft. The user did not report the Bedrock version or Content Log status, so those details remain unverified.
 
 ## Purpose
 
@@ -58,7 +58,7 @@ If the body appears but the shield is absent, test the attachable separately fro
 /replaceitem entity @e[type=gravebound:bone_guard_standard_offhand_parent_test,c=1] slot.weapon.offhand 0 gravebound:bone_guard_standard_shield_parent_test 1
 ```
 
-Report separately whether the body renders, automatic shield assignment works, direct offhand assignment renders, alignment is correct, and the Content Log has errors. Test 03 has no movement/attack animations, so it does not establish animation-following.
+User-reported result: the entity appears with the shield; the shield works. This confirms the offhand `leftItem` attachable path and spawn equipment assignment for this static test. The sword is intentionally absent: Test 03 assigns only the shield; Test 02 separately assigns only the mainhand sword. Test 03 has no movement/attack animations, so it does not establish animation-following. Bedrock version, detailed alignment review, direct `/replaceitem` behaviour, and Content Log status were not separately reported.
 
 ## Static checks performed
 
@@ -71,4 +71,4 @@ Report separately whether the body renders, automatic shield assignment works, d
 - Verified item offhand flags, equipment-table assignment, render-controller alias casing, BP→RP manifest dependency, unique UUIDs, and version alignment.
 - Reopened the outer MCADDON and both nested MCPACK archives; ZIP CRC and contained JSON checks passed.
 
-**Do not call this Minecraft-runtime verified until the user reports the in-game result.**
+**Runtime result: user-confirmed successful offhand shield rendering/equipment in Minecraft.** Do not extend this confirmation to animated arm-following, combat, other tiers, or other mobs.
