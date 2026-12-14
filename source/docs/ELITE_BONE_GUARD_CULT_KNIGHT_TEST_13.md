@@ -1,6 +1,10 @@
 # Elite Bone Guard Cult Knight — Test 13 (Approved Design Reference)
 
-## User approval\n\n**APPROVED AND FROZEN BY THE USER (2026-12-14).** This is the definitive Elite Bone Guard Cult Knight design. Preserve the silver-white full plate, dark blood-red cape/front lappets, closed knightly helmet, and teal skull heraldry on the chest and separate shield. No further redesign or recolour without explicit instruction. The full-progression integration is Test 14; see `ELITE_BONE_GUARD_CULT_KNIGHT_TEST_14.md`.\n\n## User's design brief
+## User approval
+
+**APPROVED AND FROZEN BY THE USER (2026-12-14).** This is the definitive Elite Bone Guard Cult Knight design. Preserve the silver-white full plate, dark blood-red cape/front lappets, closed knightly helmet, and teal skull heraldry on the chest and separate shield. No further redesign or recolour without explicit instruction. The full-progression integration is Test 14; see `ELITE_BONE_GUARD_CULT_KNIGHT_TEST_14.md`.
+
+## User's design brief
 
 A grounded Bone Guard wearing fully enclosed silver-white manufactured plate armour, a dark blood-red cape, and a strong contrasting skull emblem on both chest and shield. The design should feel like a special cult knight while staying within the established Gravebound / Minecraft aesthetic, not becoming spectral, monstrous or excessively ornate.
 
