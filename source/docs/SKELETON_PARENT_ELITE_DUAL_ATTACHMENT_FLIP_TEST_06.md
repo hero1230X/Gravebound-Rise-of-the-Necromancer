@@ -1,6 +1,6 @@
 # Skeleton Parent Elite Dual Attachment + Sword Flip/Catch Test 06
 
-**Status: STATIC VALIDATION PASSED; NOT RUNTIME VERIFIED.** The assistant did not launch Minecraft. This test applies the copied-skeleton method to the exact P11 Elite Bone Guard and prototypes a sword flourish as an animation on the sword attachable itself.
+**Status: USER-REPORTED MINECRAFT RUNTIME SUCCESS for the prior combined Test 05 + Test 06 addon (2026-12-14).** The assistant did not launch Minecraft. The user explicitly reported that the Elite sword flourish worked in-game. Test 07 is a separate remodel of the Elite body/atlas and remains NOT RUNTIME VERIFIED.
 
 ## Purpose
 
@@ -60,7 +60,7 @@ Test 02–05 are preserved as separate checkpoints.
 - Right arm remains mostly still so the sword flourish can be evaluated independently.
 - Sword attachable declares its own `animations` mapping and `scripts.animate` entry. The animation rotates the sword mesh bone through a full turn, lifts it away from the hand, then returns it to the grip and holds.
 - Microsoft Bedrock's attachable definition supports attachable-level animation mappings and `scripts.animate`; see [Attachables Documentation](https://learn.microsoft.com/en-us/minecraft/creator/reference/content/attachablereference/examples/attachabledefinitions/attachable?view=minecraft-bedrock-stable) and [Using Attachables](https://learn.microsoft.com/en-us/minecraft/creator/documents/attachables?view=minecraft-bedrock-stable).
-- **Important limitation:** this is a prototype, not runtime proof of a convincing toss/catch. The attachable animation may need timing, axis, pivot or position tuning after in-game observation.
+- **Runtime result:** the user subsequently tested the combined Test 05 + Test 06 add-on and confirmed that it worked, explicitly including the Elite flourish. This supersedes the earlier runtime-pending status for this exact Test 06 package. The assistant did not launch Minecraft. The user did not provide exact Bedrock version, Content Log output, or detailed clipping measurements.
 
 ## User test
 
@@ -96,11 +96,8 @@ Report body visibility, both equipment items, shield brace, sword spin/lift/retu
 - Reopened the final MCADDON and both nested MCPACKs; CRC passed and packaged JSON parsed.
 - Reopened source ZIP and combined Test 05 + Test 06 bundle; CRC passed.
 
-## Not established by static validation
+## User runtime result (2026-12-14)
 
-- Minecraft import/runtime rendering of Test 06.
-- Both Elite items appearing and seating correctly.
-- Shield brace animation playback and attachment following.
-- Sword attachable animation playback or whether the flourish/catch looks convincing.
-- Actual grip alignment, clipping/culling, Content Log cleanliness or device performance.
-- Test 05 Advanced runtime success; it remains a separate pending test.
+The user confirmed the prior combined Test 05 + Test 06 add-on worked in Minecraft and specifically said that the Elite flourish worked. This is user-reported runtime confirmation for the previous P11 Elite body/texture and Test 06 equipment/animation implementation; the assistant did not personally launch Minecraft.
+
+The exact Bedrock version, Content Log cleanliness, and detailed hand/clipping observations were not supplied. Test 07 changes the Elite body geometry and texture atlas, so the remodelled package requires its own in-game check even though the original flourish/attachment implementation was confirmed working.
