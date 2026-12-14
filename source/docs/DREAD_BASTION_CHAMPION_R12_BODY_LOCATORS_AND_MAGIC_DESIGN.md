@@ -16,14 +16,16 @@ The user's approved Dread Bastion Armoured Warlord / Refinement 11 body is froze
 
 ## R12 geometry preservation
 
-- Base: exact Dread Bastion geometry from the approved P11 / Test 14 five-entity source package.
-- Geometry ID: geometry.gravebound.dread_bastion_base.
-- Bones: 29 (27 body bones + rightItem and leftItem).
+- Authoritative baseline: exact Bastion host geometry in `Gravebound_Bone_Guard_Full_Progression_01_Source_v1.1.zip`, member `Resource_Pack/models/entity/dread_bastion/dread_bastion_base.geo.json`.
+- Geometry ID: `geometry.gravebound.dread_bastion_base`.
+- Bones: 29 (27 body bones + `rightItem` and `leftItem`).
 - Visible body cubes: 401.
-- Texture: exact unchanged 512×512 RGBA Refinement 11 atlas.
-- rightItem and leftItem anchors remain unchanged.
-- All bone names, parent links, pivots, rotations, visible cube origins, sizes, rotations, face UVs, geometry identifier and visible bounds remain unchanged.
-- Only 14 locator entries were added to existing animated bones.
+- Texture: exact unchanged 512×512 RGBA approved atlas.
+- The approved item anchors are preserved exactly:
+  - `rightItem`: `[7.55, 11.25, -2.72]`, parent `bastion_right_gauntlet`.
+  - `leftItem`: `[-7.55, 11.25, -2.72]`, parent `bastion_left_gauntlet`.
+- An earlier R12 draft incorrectly moved `leftItem` Y to `13.7`. A direct comparison against the actual full-progression source caught this; the geometry is corrected back to `11.25`. Do not reuse the bad draft.
+- After stripping only the 14 locator maps, the corrected R12 geometry object is exactly equal to the approved source geometry. Bone names, parents, pivots, rotations, cubes, UVs, identifier and visible bounds all match.
 
 ## Added invisible locators
 
@@ -92,6 +94,19 @@ The exact identifiers may be refined to match pack conventions, but the planted 
 - Preserve existing body anchors unless the user explicitly approves a rig change. Do not stack arbitrary offsets to hide an incorrect equipment pivot.
 - Add shield-front, shield-pulse, maul-contact or other equipment locators only after the exact meshes and transforms are measured.
 
+## Separate equipment — static transform audit
+
+The current `Equipment_01` assets were compared with the equipment files inside the full-progression v1.1 source archive. The maul geometry, shield geometry, both attachable JSON files and shared 128×128 equipment atlas are byte-identical across those sources.
+
+- **Bastion Maul:** `gravebound:dread_bastion_maul`, geometry `geometry.gravebound.dread_bastion_maul`, 28 cubes, dimensions `14.175 × 21.2895 × 6.1965` model units (`0.8859 × 1.3306 × 0.3873` blocks). Local bounds: min `[-7.0875, -11.07, -3.7395]`, max `[7.0875, 10.2195, 2.457]`.
+- **Great Bulwark Shield:** `gravebound:dread_bastion_bulwark_shield`, geometry `geometry.gravebound.dread_bastion_bulwark_shield`, 27 cubes, dimensions `11.904 × 14.8 × 5.968` model units (`0.744 × 0.925 × 0.373` blocks). Local bounds: min `[-5.952, -9.36, -5.52]`, max `[5.952, 5.44, 0.448]`.
+- Both attachables have one `root` bone at `[0,0,0]`, bound using `q.item_slot_to_bone_name(context.item_slot)`. The maul item is hand-equipped; the shield item allows off-hand use.
+- At the approved anchors, with the host arm in its unrotated reference pose, the maul AABB is `[0.4625, 0.18, -6.4595]` to `[14.6375, 21.4695, -0.263]`; the shield AABB is `[-13.502, 1.89, -8.24]` to `[-1.598, 16.69, -2.272]`.
+- Turning the maul 180 degrees around its local Z axis points its broad head down while retaining the same separate mesh. Its calculated head lower extent is around Y=`0.6525` model units from the source anchor, before the required forearm / wrist pose. That is a placement starting point, not proof of floor contact.
+- The shield's static lower bound is Y=`1.89` model units in the unrotated anchor frame. The forearm / gauntlet animation will change that bound, so runtime ground clearance and face orientation remain unverified.
+
+This audit is sufficient to begin **drafting** the planted and held presentation poses without changing the weapon meshes. It is not sufficient to certify a final in-game grip or floor contact. Do not add shield / maul effect locators or claim final placement until the animation transforms are viewed in Blockbench and Minecraft Bedrock.
+
 ## Champion and Legendary visual rule
 
 Champion and Legendary forms each require their own distinctive magical visual identity and unique animation language. Legendary must exceed Champion in scale, layering, spectacle and animation uniqueness—not merely by adding particles, recolouring or speeding up Champion animations.
@@ -101,7 +116,7 @@ Role-specific abilities are designed later as part of the complete Bone Guard ev
 ## Implementation order
 
 1. R12 body / locator pass — complete; approved R11 visible geometry and texture are unchanged.
-2. Separate equipment audit — inspect the exact Bastion shield and maul attachables; measure grips, orientation, bounds, anchors and shield ground clearance.
+2. Separate equipment audit — static source, binding and AABB audit complete; measured transforms are in source/docs/DREAD_BASTION_R12_EQUIPMENT_AUDIT.md. Runtime grip, orientation and shield clearance remain unverified.
 3. Equipment presentation and animation — establish planted-maul idle, lift transition, shield presentation and active held-weapon pose against measured transforms.
 4. Ward visual implementation — add shield-face effect locators and create the subtle shield-originating pulse / close-fitting full-body veil using existing body locators.
 5. Bedrock runtime validation — check attachment, ground contact, pulse continuity, all-side readability, Content Log and Android performance.
@@ -109,23 +124,23 @@ Role-specific abilities are designed later as part of the complete Bone Guard ev
 
 ## Static validation evidence
 
-- Exact P11 / Test14 source body comparison: after removing the 14 newly added locator properties, the R12 geometry object is exactly equal to the source geometry.
+- Exact full-progression v1.1 source comparison: after removing only the 14 locator maps, corrected R12 geometry is exactly equal to the actual source geometry.
 - 29 bones; 401 visible cubes.
 - All bone names unique; all parent references resolve.
 - 14 locator positions are finite three-component vectors.
-- Both existing item anchors remain present and unchanged.
+- Both item anchors match the authoritative source exactly: rightItem [7.55, 11.25, -2.72], leftItem [-7.55, 11.25, -2.72]. An earlier wrong R12 leftItem pivot (Y=13.7) was corrected.
 - Texture decode: 512×512 RGBA; texture bytes identical to approved R11 / P11.
 - Blockbench ZIP archive CRC passed; packaged geometry re-opened and parsed.
 
 ### SHA-256
 
-- R12 geometry: 6274e88e02282c1402cf6d818dcaaedbc1ebda397905e556ff29cb24ac155848
+- R12 geometry: 871b47837454d1c3cee13397208dd73d0fb973c6c2f3b3a7913079c0ba42b698
 - Texture (unchanged R11): cba1750b4af57e66fb22a41d0be81a229bdfa1798a201ca92c7e86e7604a1f89
-- Blockbench ZIP: 23ea75609f8265b25e23c1d049defc300040ab1d9dd46825fea2e10f346a04c1
-- Locator audit JSON: d6cccd48f59437d52ff3f7edcd868f1712fbb194cbcd693d4203796dc503674f
+- Blockbench ZIP: 2d60ee1bbfc215ed923bca5d18956a1f1b12ce2e7d7d4a66c456aa910ef037b0
+- Locator audit JSON: 21c4fc85895474f38a7ac3a50b9954d065681cefed05d4a1049db31fbde7a1ad
 
 ## Runtime boundary
 
 **STATIC VALIDATION PASSED — NOT BLOCKBENCH IMPORT VERIFIED OR MINECRAFT RUNTIME VERIFIED.**
 
-The R12 package contains locator anchors and a design/implementation plan only. It does not contain active particle systems, emissive materials, animation files/controllers, ability triggers, or AI ability logic. The existing R11 equipment assets remain separate and are not being certified for live grip/orientation in this pass.
+The R12 body package contains the corrected host geometry, invisible locators and presentation/equipment audit documents. It does not contain active particle systems, emissive materials or animation files/controllers. The maul and shield remain separate attachables. No Blockbench application import or Minecraft Bedrock runtime test was performed.
