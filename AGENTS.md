@@ -93,3 +93,10 @@ Use explicit labels:
 - **Not runtime verified** — no claim about in-game rendering or behaviour is allowed.
 
 Read the detailed failure log for concrete past regressions and their prevention rules.
+
+
+## 3B. Test 04 runtime milestone — user-confirmed
+
+**Skeleton Parent Dual Attachment + Animation Test 04 is now USER-CONFIRMED WORKING IN MINECRAFT (2026-12-14).** The user tested the package and reported that it works. Test 04 combines the proven separate main-hand sword and off-hand shield on one Standard Bone Guard and runs the looping arm-sweep animation. This is user-reported runtime confirmation; the assistant did not personally launch Minecraft. Treat this exact Test 04 package as a successful checkpoint. Do not claim an exact Bedrock version, Content Log cleanliness, or detailed clipping assessment because those were not reported. See `source/docs/SKELETON_PARENT_DUAL_ATTACHMENT_ANIMATION_TEST_04.md` for exact package hashes and scope.
+
+This establishes the working path for dual separate equipment with animated arm-following on the Test 04 host. It does NOT automatically prove all Bone Guard tiers, other undead skeletons, Bastion, Executioner, combat animations, or every animation state. For each new host, copy its exact skeleton and validate its own hand anchors and transforms. Keep future tests isolated and preserve Test 02, Test 03, and Test 04 as immutable successful references.
