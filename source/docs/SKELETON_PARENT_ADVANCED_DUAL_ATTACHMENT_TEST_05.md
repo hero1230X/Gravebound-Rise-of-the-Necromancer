@@ -1,6 +1,6 @@
 # Skeleton Parent Advanced Dual Attachment + Animation Test 05
 
-**Status: STATIC VALIDATION PASSED; NOT RUNTIME VERIFIED.** The assistant did not launch Minecraft. This is the first application of the user-confirmed Test 02–04 copied-skeleton dual-attachable method to the actual Advanced Bone Guard host skeleton. User-side Bedrock testing is required.
+**Status: USER-REPORTED MINECRAFT RUNTIME SUCCESS for the prior combined Test 05 + Test 06 addon (2026-12-14).** The assistant did not launch Minecraft. The user reported that both Advanced and Elite worked in-game, including the Elite sword flourish. The separately remodelled Elite package in Test 07 is a new build and remains NOT RUNTIME VERIFIED.
 
 ## Purpose
 
@@ -84,10 +84,8 @@ Report body visibility, sword visibility, shield visibility, whether both items 
 - Reopened the outer MCADDON and both nested MCPACKs; CRC checks passed and packaged JSON parsed.
 - Reopened source ZIP; CRC passed.
 
-## Not established by static checks
+## User runtime result (2026-12-14)
 
-- Whether Bedrock imports and renders this exact Advanced test package.
-- Whether both items auto-equip and display correctly on the Advanced host.
-- Whether Bedrock plays the loop and both copied skeletons inherit the Advanced arm animation transforms.
-- Actual grip contact, clipping/culling, Content Log cleanliness, or target-device runtime performance.
-- Elite sword flip/catch, Elite-specific combat animation, or Champion-path animation sets. Those remain separate future tests.
+The user imported and tested the combined add-on containing Advanced Test 05 and Elite Test 06, then reported that both worked in Minecraft. The user's report also explicitly confirmed that the Elite sword flourish worked. This establishes user-reported runtime success for the prior combined package, including the Advanced test. The assistant did not personally launch Minecraft.
+
+The user did not provide the exact Bedrock version, Content Log output, or a detailed clipping/hand-alignment assessment. Test 07 keeps the Advanced Test 05 assets unchanged, but the updated combined package has not yet been runtime-tested.
