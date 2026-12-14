@@ -25,7 +25,7 @@ The user's approved Dread Bastion Armoured Warlord / Refinement 11 body is froze
   - `rightItem`: `[7.55, 11.25, -2.72]`, parent `bastion_right_gauntlet`.
   - `leftItem`: `[-7.55, 11.25, -2.72]`, parent `bastion_left_gauntlet`.
 - An earlier R12 draft incorrectly moved `leftItem` Y to `13.7`. A direct comparison against the actual full-progression source caught this; the geometry is corrected back to `11.25`. Do not reuse the bad draft.
-- After stripping only the 14 locator maps, the corrected R12 geometry object is exactly equal to the approved source geometry. Bone names, parents, pivots, rotations, cubes, UVs, identifier and visible bounds all match.
+- After stripping only the 16 locator maps, the corrected R12 geometry object is exactly equal to the approved source geometry. Bone names, parents, pivots, rotations, cubes, UVs, identifier and visible bounds all match.
 
 ## Added invisible locators
 
@@ -42,8 +42,10 @@ The user's approved Dread Bastion Armoured Warlord / Refinement 11 body is froze
 | bastion_right_boot | ground_ward_right | Right ground-field anchor |
 | bastion_root | ground_ward_center | Ground-ring centre |
 | bastion_root | aura_center_low, aura_center_high | Lower / upper ward-field reference |
+| leftItem | shield_front_ward | Measured shield-face ward origin; follows the off-hand shield |
+| rightItem | maul_ground_contact | Measured maul-head ground-contact point; follows the planted weapon |
 
-The shield-front, shield-impact, maul-trail and maul-impact locators are deliberately deferred until the separate equipment meshes' final transforms and grips are measured.
+The shield-front ward and maul-head contact locators are now measured against the separate Equipment_01 meshes and approved hand anchors. Remaining future points (`shield_impact`, `maul_trail_origin`, `maul_impact_face`) remain deferred because combat / ability animation is out of scope.
 
 ## Champion visual signature — the Shield Ward Veil
 
@@ -55,7 +57,7 @@ The shield-front, shield-impact, maul-trail and maul-impact locators are deliber
 - The shield sigil is the clearest and brightest source. Chest, eye and pauldron locators answer briefly in sequence. The moving pulse front may have a pale highlight; the resting veil remains almost transparent.
 - Keep motes rare and purposeful. No generic fireballs, random lightning, dense fog, permanent bright outline or constant particle cloud.
 - Body locators for the current ambient veil: chest_ward, chest_pulse, ward_eye_left, ward_eye_right, pauldron_ward_left, pauldron_ward_right, helm_aura, aura_center_low and aura_center_high. The shelter_origin locator remains reserved for later ability design and is unused in this stage.
-- Add shield_front_ward and any additional shield effect locators only after the exact shield grip transform, orientation and bounds have been audited.
+- `shield_front_ward` is now present on `leftItem` at `[-7.55, 11.218, -8.24]`; `maul_ground_contact` is present on `rightItem` at `[7.55, 21.8475, -3.36125]`. Both are model-space points derived from the Equipment_01 meshes and source-approved attachment pivots. Their in-game tracking / visual placement still needs runtime review.
 
 ## Champion showcase idle — the planted Bastion stance
 
@@ -86,6 +88,21 @@ The exact identifiers may be refined to match pack conventions, but the planted 
 
 **No ability design in this stage.** Do not add Citadel's Shelter, Guardian Intercept, Siegebreaker, maul strike combos, combat reactions, AI triggers, cooldowns or gameplay effects here. These belong to the later full Bone Guard evolution-tree profile, when all stages and roles can be designed together.
 
+## Implemented presentation animation prototype
+
+The initial preview-only animation files are now authored:
+
+- `animation.dread_bastion.maul_plant`: 1.55-second controlled lowering; rotates the separate maul by 180° around local Z and settles the rightItem attachment downward by 0.65 model units.
+- `animation.dread_bastion.idle_bastion_planted`: holds the head-down sentinel pose.
+- `animation.dread_bastion.maul_lift`: reverses the planted pose into a normal held orientation.
+- `animation.dread_bastion.idle_weapon_ready`: separate normal-held pose for the future active entity.
+- `controller.animation.dread_bastion.presentation`: preview controller plants the maul once, then enters the planted idle.
+- These files are statically parsed and their bone / client references resolve. The controller is for `gravebound:dread_bastion_base_preview` only. The future live entity must not use the planted idle for locomotion.
+
+The final -0.65 translation is a static estimate: the measured maul head contact point calculates to approximately Y=0.0025 above the nominal ground plane. This is not proof of actual floor contact or a correct in-game grip. The hand / shaft, clipping and head contact still require visual confirmation.
+
+The shield guard-angle animation is not yet authored because its exact arm-facing pose needs inspection. The shield-originating ward particles / emissive implementation are also not yet included. The measured shield-face and body locators are prepared for that next presentation step.
+
 ## Separate equipment requirements
 
 - Keep the Bastion Maul and Great Bulwark Shield as separate Bedrock attachables; never bake them into the body geometry.
@@ -115,10 +132,10 @@ Role-specific abilities are designed later as part of the complete Bone Guard ev
 
 ## Implementation order
 
-1. R12 body / locator pass — complete; approved R11 visible geometry and texture are unchanged.
-2. Separate equipment audit — static source, binding and AABB audit complete; measured transforms are in source/docs/DREAD_BASTION_R12_EQUIPMENT_AUDIT.md. Runtime grip, orientation and shield clearance remain unverified.
-3. Equipment presentation and animation — establish planted-maul idle, lift transition, shield presentation and active held-weapon pose against measured transforms.
-4. Ward visual implementation — add shield-face effect locators and create the subtle shield-originating pulse / close-fitting full-body veil using existing body locators.
+1. R12 body / locator pass — complete; approved R11 visible geometry and texture are unchanged; 16 locator maps total.
+2. Separate equipment audit — static source, binding, mesh byte-equality and AABB audit complete; measured locators are placed. Runtime grip, shield orientation and clearance remain unverified.
+3. Weapon presentation prototype — maul plant, planted idle, reverse lift and future held idle are authored; next validate the maul pose and then refine shield guard presentation.
+4. Ward visual implementation — implement the shield-originating pulse and close-fitting full-body veil using `shield_front_ward` and the existing body locators.
 5. Bedrock runtime validation — check attachment, ground contact, pulse continuity, all-side readability, Content Log and Android performance.
 6. Later progression-tree stage — design Champion / Legendary abilities and combat animation sequences only after the complete Bone Guard tree has been profiled.
 
@@ -127,20 +144,25 @@ Role-specific abilities are designed later as part of the complete Bone Guard ev
 - Exact full-progression v1.1 source comparison: after removing only the 14 locator maps, corrected R12 geometry is exactly equal to the actual source geometry.
 - 29 bones; 401 visible cubes.
 - All bone names unique; all parent references resolve.
-- 14 locator positions are finite three-component vectors.
+- 16 locator positions are finite three-component vectors.
 - Both item anchors match the authoritative source exactly: rightItem [7.55, 11.25, -2.72], leftItem [-7.55, 11.25, -2.72]. An earlier wrong R12 leftItem pivot (Y=13.7) was corrected.
 - Texture decode: 512×512 RGBA; texture bytes identical to approved R11 / P11.
 - Blockbench ZIP archive CRC passed; packaged geometry re-opened and parsed.
 
 ### SHA-256
 
-- R12 geometry: 871b47837454d1c3cee13397208dd73d0fb973c6c2f3b3a7913079c0ba42b698
+- R12 geometry: f35691993fbcd04425d2cb22f52c1507cfaa5f20fac514a237366f2f74839242
 - Texture (unchanged R11): cba1750b4af57e66fb22a41d0be81a229bdfa1798a201ca92c7e86e7604a1f89
-- Blockbench ZIP: 2d60ee1bbfc215ed923bca5d18956a1f1b12ce2e7d7d4a66c456aa910ef037b0
-- Locator audit JSON: 21c4fc85895474f38a7ac3a50b9954d065681cefed05d4a1049db31fbde7a1ad
+- Locator audit JSON: 909ad24d66acc18001cbe34898fec9447704f273cdf669da00ab5172ce24d726
+- Presentation animation JSON: fe71189f474ca2cab5dca620c564064baa769275263f4dced5139c9e73d71a49
+- Presentation controller JSON: c30b925363341e62b7a500eaf67dae622a1fa84bd820e2604b9d7169db16ee5d
+- Preview client-entity patch: e3ecd6a1a1b22929b0bdf74bbaa03f297a838a9b094ecdfbdb63ceb4aa190aec
+- Body / presentation ZIP: 158825c31824a80f688ac96ee4ae55fa0f60be7d5e9df30db5e57b8f27068742
+- Weapon-presentation prototype ZIP: aeec84401c5755dba9c973e1b16cd3980afc116c23abb5450736fd6f94e2f965
+- Equipment review ZIP: 8f909fbe855817a1415fe4e1683da23acce57e5cb157d876f2a65f46f83775c9
 
 ## Runtime boundary
 
 **STATIC VALIDATION PASSED — NOT BLOCKBENCH IMPORT VERIFIED OR MINECRAFT RUNTIME VERIFIED.**
 
-The R12 body package contains the corrected host geometry, invisible locators and presentation/equipment audit documents. It does not contain active particle systems, emissive materials or animation files/controllers. The maul and shield remain separate attachables. No Blockbench application import or Minecraft Bedrock runtime test was performed.
+The R12 presentation package contains the corrected host geometry, 16 invisible locators, the separate maul-presentation animation prototype, controller and client-entity patch. It does not contain active ward particle systems or emissive-material wiring. The maul and shield remain separate attachables. No Blockbench application import or Minecraft Bedrock runtime test was performed.
