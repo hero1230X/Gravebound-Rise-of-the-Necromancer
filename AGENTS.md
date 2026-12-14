@@ -147,3 +147,21 @@ Geometry: `geometry.gravebound.bone_guard_t1_elite_captain_test08`
 Pack versions: [1, 0, 2].
 
 Do not call Test 08 runtime-successful until the user imports this exact package and reports the body, attached equipment and animations in Minecraft Bedrock. The assistant performed static file/package checks only.
+
+
+## 3G. Elite Bone Guard Captain — Test 09 silver-steel correction
+
+Test 09 corrects the user's specific critique of Test 08: the neck's rear was visibly missing, and the armour looked like extra bone growth layered onto the skeleton rather than manufactured armour. The user approved a pale silver-steel armour palette.
+
+- Armour is now cold pale silver steel with graphite recesses and the existing deep-violet cloth accents. Do not interpret "bone-armoured" as adding extra bone anatomy or bone protrusions.
+- Added a continuous rear neck shell and side protection integrated into the gorget, plus an upper rear collar lip and shoulder-to-back yoke. This closes the back-neck gap between helmet and upper back.
+- Narrowed the helmet shell and added side cheek/temple plates to soften the square bucket silhouette.
+- Preserved the 69-bone host rig and exact hand anchors. Equipment attachable skeleton metadata (name, parent, pivot, rotation) still matches the host; mesh bone remains first.
+- Sword/shield separate attachables and their animation files were not modified. Advanced Test 05 assets were not modified.
+- Static checks: all package JSON parsed; MCADDON ZIP CRC clean; 69 host bones; exact right/left hand anchors; both 70-bone attachables contain 69 copied skeleton bones with matching hierarchy metadata; client entity identifier resolves.
+- **Test 09 is NOT RUNTIME VERIFIED.** User must inspect neck coverage from rear and sides, armour material appearance, equipment alignment, animations and Content Log in Bedrock.
+
+Files: `Gravebound_Elite_Bone_Guard_Captain_Test_09.mcaddon`, `Gravebound_Elite_Bone_Guard_Captain_Test_09_Source.zip`, `Elite_Bone_Guard_Captain_Test_09_Blockbench_Files.zip`.
+MCADDON SHA-256: `c33ae817e165dae35411f3ae1bb61ac4665aa4129682707116cdcfadb265946f`.
+Source ZIP SHA-256: `67f848be81f0b28ef1e61348364c01e561b6efbf608ca26547eef65a09d88c`.
+Blockbench ZIP SHA-256: `e7149ea4b35d1094cf8da67298fd4f29e6d4ad93261ed5512ad9511760a3d400`.
