@@ -199,3 +199,21 @@ Static verification: 27 JSON files parsed; 6 geometries; 346 total geometry bone
 - Exact delivery hashes and checks: `source/docs/ELITE_BONE_GUARD_CULT_KNIGHT_TEST_14.md`.
 
 **TEST 14 IS STATICALLY VALIDATED ONLY — NOT RUNTIME VERIFIED.** The assistant did not launch Minecraft Bedrock. The earlier user-reported 42 Content Log warnings remain undiagnosed because the actual log was not supplied. Do not describe them as resolved. The exact integrated Test 14 package must be tested in Bedrock, and its actual Content Log inspected, before claiming runtime success or warning-free behaviour.
+
+
+## 8. Champion and Legendary signature effects / animations
+
+- Champion forms must have a distinct role-specific signature ability, a named unique animation set, and a coherent magical visual language. Do not settle for a generic particle aura or reused humanoid attacks.
+- Legendary forms must be a clear step above Champion in scale, layered spectacle, and uniqueness. Do not merely increase particle count, recolour the Champion, or reuse the Champion animation at a different speed. Legendary gets its own signature sequence and visual grammar while remaining recognisably descended from its Champion path.
+- Effects should be state-driven and readable, telegraphed through animation, and bounded for Android/mobile performance. Ambient effects remain restrained; ability/impact effects are event-driven. Coloured texture pixels alone do not prove emissive rendering.
+- Implement effects with geometry locators, particle resources, client-entity effects and animation/controller wiring appropriate to the target Bedrock version. Validate actual renderer/runtime behaviour; static JSON is not proof of visible emission.
+
+## 8A. Dread Bastion Champion Path A — approved baseline / R12
+
+- Preserve the user's approved Dread Bastion Armoured Warlord / Refinement 11 visual body: obsidian and cold-gunmetal armour, restrained bronze, spired crown helm, narrow Warding Teal face channel, chest ward, broad spiked pauldrons and split violet cloth.
+- Body baseline is frozen. R12 is a locator-only extension of exact P11/Test 14 Bastion geometry; 29 bones, 401 visible body cubes and exact 512x512 atlas remain unchanged. The approved base silhouette, bone metadata, cubes, UVs, anchors, and texture must not be redesigned while implementing equipment or effects unless the user explicitly reopens it.
+- R12 adds 14 invisible body locators for eyes, crown, chest/core, shoulder wards and ground/shelter field. The Great Bulwark Shield and Bastion Maul remain separate attachable assets. Their own shield-impact/front and maul-trail/impact effect locators are deferred until their final separate grip transforms are measured.
+- Champion signature identity is Citadel's Shelter: a staged, directional ward sanctuary for allied undead, supported by Guardian Intercept and the Siegebreaker counterattack. Warding Teal is #58BFA8, with pale highlight #A2E4CE; it colours magic only, not the armour.
+- Required animation set: idle_guard, walk_heavy, turn_guard, block_raise, block_hold, block_release, guardian_intercept, citadel_shelter, maul_windup, maul_siege_strike, maul_recover, heavy_hit, defeat. Build around this Bastion rig and the separately attached items; do not reuse generic Bone Guard attack loops.
+- Order is mandatory: R12 body/locators -> separate weapon/shield transform and effect locator audit -> bespoke animations -> particles/emissive implementation -> Bedrock runtime / Content Log / Android performance validation.
+- R12 is locator and design preparation only, not active particles/animations/ability implementation and NOT runtime verified. See source/docs/DREAD_BASTION_CHAMPION_R12_BODY_LOCATORS_AND_MAGIC_DESIGN.md.
