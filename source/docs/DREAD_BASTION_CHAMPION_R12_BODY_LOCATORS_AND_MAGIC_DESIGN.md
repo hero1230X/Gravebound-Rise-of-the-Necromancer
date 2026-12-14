@@ -1,4 +1,4 @@
-# Dread Bastion Champion — R12 Body Locator Pass & Signature Magic Plan
+# Dread Bastion Champion — R12 Body Locator Pass, Idle Presentation & Ward Style
 
 ## Status
 
@@ -11,7 +11,7 @@ The user's approved Dread Bastion Armoured Warlord / Refinement 11 body is froze
 - Broad, imposing obsidian / cold-gunmetal armoured warlord.
 - Tall multi-spired crown helm, narrow Warding Teal eyes and vertical face channel.
 - Central chest ward, layered spiked pauldrons, restrained bronze reinforcement, split dark-violet cloth.
-- Defensive Champion Path A identity. The Dread Bastion protects allied undead and intercepts threats.
+- Defensive Champion identity: an immovable frontline bastion. Detailed gameplay mechanics and abilities are deferred until the full Bone Guard evolution tree is profiled.
 - Keep the Bastion Maul and Great Bulwark Shield as separate attachable models. Never bake them into body geometry.
 
 ## R12 geometry preservation
@@ -43,63 +43,69 @@ The user's approved Dread Bastion Armoured Warlord / Refinement 11 body is froze
 
 The shield-front, shield-impact, maul-trail and maul-impact locators are deliberately deferred until the separate equipment meshes' final transforms and grips are measured.
 
-## Champion signature magic — Warding Teal
+## Champion visual signature — the Shield Ward Veil
 
 - Ward colour: #58BFA8; pale highlight: #A2E4CE.
-- Teal is effect energy only. Do not tint the obsidian armour with teal.
-- Visual grammar: crisp angular sigil lines, interlocking ward segments, directional barrier planes, contained impact rings. Avoid generic fireballs, random lightning spam and a permanent huge bubble.
+- Teal is effect energy only. Do not tint the obsidian armour or recolour the approved atlas.
+- The Great Bulwark Shield is the source and focus of the Bastion's protective magic. Its central sigil gives a restrained pulse that travels across a faint, close-fitting ward veil surrounding the entire model.
+- The veil follows the Bastion's silhouette at a small distance. Use thin, broken angular segments and a few linked planes around the helm, shoulders, chest, arms and lower legs. It must not become a large spherical bubble or obscure the armour.
+- Each pulse begins at the shield face, travels along the left arm and torso, then continues around the helm and back before fading near the lower body. It must read as one coherent field wrapping the whole figure, not a flat one-sided plane.
+- The shield sigil is the clearest and brightest source. Chest, eye and pauldron locators answer briefly in sequence. The moving pulse front may have a pale highlight; the resting veil remains almost transparent.
+- Keep motes rare and purposeful. No generic fireballs, random lightning, dense fog, permanent bright outline or constant particle cloud.
+- Body locators for the current ambient veil: chest_ward, chest_pulse, ward_eye_left, ward_eye_right, pauldron_ward_left, pauldron_ward_right, helm_aura, aura_center_low and aura_center_high. The shelter_origin locator remains reserved for later ability design and is unused in this stage.
+- Add shield_front_ward and any additional shield effect locators only after the exact shield grip transform, orientation and bounds have been audited.
 
-### Passive: Aegis Resonance
+## Champion showcase idle — the planted Bastion stance
 
-The chest crystal is the ward engine. Calm state: slow two-stage chest pulse, then a short face-channel / eye response. Threat state: faster double-pulse, with the nearest pauldron rune answering briefly. Active defence: sustained bright core. This makes state readable while keeping ambient effects restrained.
+The signature idle should make the Dread Bastion look like a fortress that has stopped walking because nothing can force it to move.
 
-### Signature ability: Citadel's Shelter
+- Keep the feet broad and balanced, torso upright and heavy, shoulders level, and helm forward with at most restrained deliberate tracking.
+- Present the Great Bulwark Shield as a defensive wall, angled enough for its face and ward sigil to read clearly.
+- Plant the Bastion Maul head-down against / into the ground beside the Bastion, with the gauntlet still controlling the haft. Its weight must visibly rest on the ground rather than look like a light staff being held low.
+- The maul head must make convincing ground contact without burying important geometry or clipping through the floor. Exact contact position and inclination must come from the real separate maul mesh and final attachment transform.
+- Keep the body almost completely still: no obvious idle bob, repeated torso sway, exaggerated breathing or restless foot movement. The ward pulse and a very small delayed movement in the split violet cloth should provide most of the motion.
+- Preserve the approved body silhouette. Do not widen or remodel the body to create the pose.
 
-A temporary directional sanctuary for allied undead.
+The planted-maul pose is a deliberate showcase / sentinel idle. It must be separate from the future active-entity pose, where the maul can be held normally in the right hand and the shield in the left. Do not force a live, moving entity to walk with its maul stuck in the ground.
 
-1. **Call (0.0–0.45 s):** chest core brightens from the centre; eye channel drops for a split beat, then relights.
-2. **Plant (0.45–1.05 s):** shield arm draws across the body; feet widen; Bastion drives the separate Great Bulwark into a braced, ground-facing pose.
-3. **Raise (1.05–1.75 s):** a Warding Teal ground ring expands; angular runic segments rise in sequence into a protective forward arc. Thin ward lines connect chest to shield.
-4. **Hold:** Bastion locks into a heavy brace. Barrier segments pulse in order when they absorb damage; small ward flakes peel away and dissolve.
-5. **Release (final 0.5 s):** the field collapses into a few geometric motes that return toward the shield and chest; shield lifts and the Bastion returns to guard.
+## Foundational Champion animation set — presentation only
 
-Gameplay identity is protection/interception, not raw area damage. Make the arc's protected direction and edge legible. Do not leave a permanent full-screen barrier.
+- idle_bastion_planted — near-motionless sentinel stance; shield presented; maul head grounded; slow ward veil pulse.
+- maul_plant — controlled heavy lowering into ground contact, preserving hand grip and equipment clearance.
+- maul_lift — weighty lift from the ground into a natural right-hand carry, with no snapping or hand separation.
+- idle_weapon_ready — future active-entity idle with the maul normally held and shield in the left hand.
+- walk_heavy — future locomotion foundation: broad foot plants, low body bounce and controlled shoulder counter-sway; weapons remain hand-held.
+- turn_heavy — hips / torso lead as one heavy mass; helm follows; shield and maul settle with delayed weight.
+- shield_guard_settle — measured adjustment into a stable shield presentation.
+- shield_ward_pulse — shield sigil brightens and sends one restrained pulse through the close-fitting full-body veil.
+- cloth_settle — minimal delayed movement in the split violet cloth; never overpower the still pose.
 
-### Reactive defence: Guardian Intercept
+The exact identifiers may be refined to match pack conventions, but the planted showcase pose and normal held-weapon state must remain separate.
 
-The upper torso turns first, then the left shoulder and shield snap into line. A thin directional hex-plane flashes at the shield. On contact, the plane compresses to one bright point and releases one clean ripple with a few sharp teal fragments. The chest answers with one strong pulse. Target animation length: approximately 0.7–0.9 seconds; deliberate and heavy rather than agile.
+**No ability design in this stage.** Do not add Citadel's Shelter, Guardian Intercept, Siegebreaker, maul strike combos, combat reactions, AI triggers, cooldowns or gameplay effects here. These belong to the later full Bone Guard evolution-tree profile, when all stages and roles can be designed together.
 
-### Offensive counter: Siegebreaker
+## Separate equipment requirements
 
-The maul is the controlled counterattack, not the Bastion's primary identity. Right foot plants; maul draws back; torso rotates as a single heavy mass; ward energy channels along the arm to the maul socket. A deliberate overhead/diagonal strike keeps the striking face leading the movement, followed by one sharp teal impact flash, low angular ground ring and a few stone/metal motes. No huge fireball. Recovery absorbs the recoil and returns the head to low guard.
+- Keep the Bastion Maul and Great Bulwark Shield as separate Bedrock attachables; never bake them into the body geometry.
+- Inspect the exact attachable definitions, geometry, texture, item slot, binding expression, copied / host skeleton arrangement, pivots and anchors before editing.
+- Measure the maul's true grip point, head bounds, ground contact position and clearance from the feet. Measure shield face orientation, grip, and lower-edge clearance.
+- Preserve existing body anchors unless the user explicitly approves a rig change. Do not stack arbitrary offsets to hide an incorrect equipment pivot.
+- Add shield-front, shield-pulse, maul-contact or other equipment locators only after the exact meshes and transforms are measured.
 
-## Unique Champion animation set
+## Champion and Legendary visual rule
 
-- idle_guard — weighted mass shift, restrained helm tracking, core/eye pulse, delayed split-cloak sway.
-- walk_heavy — broad foot plants, controlled shoulder counter-sway, shield stable, maul trails with weight.
-- turn_guard — torso leads; helm follows; cloak and shoulders settle.
-- block_raise, block_hold, block_release — stable defensive brace and measured recovery.
-- guardian_intercept — quick upper-body turn and shield snap, brief recoil.
-- citadel_shelter — staged plant, ward raise, hold and release.
-- maul_windup, maul_siege_strike, maul_recover — anticipation, face-leading strike, impact and weighted recovery.
-- heavy_hit — armour absorbs blow, one ward flare, no ragdoll flailing.
-- defeat — final core pulse, eye/chest light fades, armour and cloth settle, effects dissipate.
+Champion and Legendary forms each require their own distinctive magical visual identity and unique animation language. Legendary must exceed Champion in scale, layering, spectacle and animation uniqueness—not merely by adding particles, recolouring or speeding up Champion animations.
 
-These animations must be authored for the Bastion rig and separately attached equipment. Do not reuse generic Bone Guard sword/attack loops. Validate hand seating and equipment transforms before authoring wide motion arcs.
-
-## Champion vs Legendary rule — global project rule
-
-Champion forms require their own signature ability, named animation set, and identifiable magical visual language. Legendary forms must be a clear step above Champion in scale, layered spectacle, and uniqueness—not simply more particles, a recolour, or the same animation sped up. A Legendary must have its own signature sequence and visual grammar while remaining recognisably descended from its Champion path.
-
-For the Bastion, Champion identity is a directional defensive sanctuary and decisive interception. A future Legendary Bastion should evolve this into a larger battlefield-scale ward architecture and a distinct multi-stage signature sequence. That Legendary design is not part of R12.
+Role-specific abilities are designed later as part of the complete Bone Guard evolution-tree profile. Do not invent a standalone Champion ability kit while the wider tree is still being profiled.
 
 ## Implementation order
 
-1. **R12 body / locator pass** — complete in this package.
-2. **Separate equipment stage** — audit the existing Bastion Maul and Great Bulwark; measure grip and orientation; add shield-front / impact and maul-trail / impact locator points to their separate geometry only after transforms are settled.
-3. **Animation stage** — author Bastion-specific locomotion, guard, intercept, shelter and maul sequences against final equipment transforms.
-4. **VFX stage** — create custom Warding Teal particles and validated emissive treatment; connect effects to geometry locators through the entity / animation-controller path.
-5. **Runtime stage** — test in Bedrock: body, equipment, animations, hand contact, effect positions, ground contact, clipping, Content Log and Android performance.
+1. R12 body / locator pass — complete; approved R11 visible geometry and texture are unchanged.
+2. Separate equipment audit — inspect the exact Bastion shield and maul attachables; measure grips, orientation, bounds, anchors and shield ground clearance.
+3. Equipment presentation and animation — establish planted-maul idle, lift transition, shield presentation and active held-weapon pose against measured transforms.
+4. Ward visual implementation — add shield-face effect locators and create the subtle shield-originating pulse / close-fitting full-body veil using existing body locators.
+5. Bedrock runtime validation — check attachment, ground contact, pulse continuity, all-side readability, Content Log and Android performance.
+6. Later progression-tree stage — design Champion / Legendary abilities and combat animation sequences only after the complete Bone Guard tree has been profiled.
 
 ## Static validation evidence
 
