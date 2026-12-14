@@ -1,0 +1,119 @@
+# Gravebound assistant failure log and prevention record
+
+This document records recurring assistant mistakes from the Gravebound model/equipment development sessions. It is intentionally blunt. Future assistants must use it as a regression checklist, not as optional background.
+
+## A. False confidence and misleading verification
+
+1. **Claimed complete audits that were not complete.** Earlier Progression 05/06 audits reported zero errors or implied all attachments were correct, but later runtime reports showed geometry-not-found errors, invisible equipment, underground weapons, and incorrect pivots.
+   - Prevention: audit the exact final archive, not stale extracted files or a previous version. Record the exact pack versions and SHA-256. Static checks must never be described as proof of runtime rendering.
+
+2. **Stale audit metadata.** At least one audit summary was version 1.0.2 while the actual pack manifests had advanced to 1.0.4. This made the claimed audit status unreliable.
+   - Prevention: audit metadata must be generated from the exact archive being delivered. Assert BP/RP manifest versions and dependency versions match the audit record.
+
+3. **False alarms from incomplete inspection.** The assistant claimed some geometries lacked item-slot bindings, then retracted the claim after inspecting the complete files. Other audits missed genuine pivot, hierarchy, and geometry-path faults.
+   - Prevention: inspect complete files and references before declaring a defect. Distinguish confirmed defect, suspected defect, and ruled-out hypothesis.
+
+4. **Repeatedly saying fixes were complete without live Bedrock evidence.** Progression packages were called fixed even though no live Minecraft test had been performed.
+   - Prevention: use the explicit status labels in root `AGENTS.md`. Never claim an item is held correctly until observed in-game.
+
+## B. Geometry paths, attachment bones, and equipment
+
+5. **Unsupported geometry directory caused missing geometry.** Earlier Bone Guard equipment geometries were placed under an unsupported `models/equipment/` path, leading to errors such as `geometry not found`.
+   - Prevention: use the known-good Bedrock resource-pack geometry path and resolve every attachable geometry identifier against the actual geometry files inside the final RP.
+
+6. **Invalid Molang binding syntax.** Progression 09 used literal strings such as `"rightItem"` / `"leftItem"` as `binding`, producing unknown-token errors for `rightitem` and `leftitem`.
+   - Prevention: never use a bone name as a raw Molang binding expression. Use the documented `q.item_slot_to_bone_name(context.item_slot)` expression for model binding, or implement the copied-skeleton approach correctly.
+
+7. **Hand anchors were sometimes attached to forearms or misplaced.** Earlier audits found sockets on forearms rather than hands, plus incorrect Advanced sword and Elite shield pivots.
+   - Prevention: inspect the complete hierarchy and attach at the actual hand/grip point. Verify right and left sides independently and animate the arm during the test.
+
+8. **Parent hierarchy and bone ordering were overlooked.** Standard's `leftItem` anchor appeared before its `left_hand` parent in one package. The first skeleton-parented test also put the weapon child bone before the copied skeleton parent bones.
+   - Prevention: enforce parent-before-child order in every geometry. Validate every parent exists and is declared earlier. Do not call a copied-skeleton implementation complete until the hierarchy is structurally valid and runtime tested.
+
+9. **Pivots were treated as if visual alignment could be solved by arbitrary offsets.** Advanced/Elite pivots, Bastion maul grip, Executioner halberd pivot and hand socket positions were missed or corrected inconsistently across revisions.
+   - Prevention: derive pivots from the actual mesh grip, actual host hand pivot, and documented coordinate system. Keep a per-entity attachment drawing/table. Never stack offsets without a clear transform calculation and test.
+
+10. **Equipment mesh dimensions were not compared to creature scale.** P10 Bone Guard swords were only about 0.5–0.7 blocks long and shields about 0.36–0.59 blocks high, far too small relative to the models. This was missed by earlier audits.
+    - Prevention: calculate mesh bounding dimensions in Bedrock blocks and compare against the creature's measured height and intended weapon proportions. Cube count is not a scale check.
+
+11. **Dread Bastion shield was positioned too low.** P10 calculations put the bottom about 0.35 blocks below ground. P11 moved the left-hand anchor and scaled/rebased the shield, but calculated clearance was only about 0.027 blocks — too tight to call safe.
+    - Prevention: allow a sensible ground-clearance margin and confirm in-game from multiple views. Do not treat a near-zero theoretical clearance as a pass.
+
+12. **Dread Bastion maul and Executioner halberd pivots/bounds were mishandled.** Earlier work placed the maul below its grip and had erroneous Executioner visible bounds; later revisions rebased the halberd grip and recalculated bounds.
+    - Prevention: set pivots at real grip positions, calculate bounds from the actual mesh, and verify culling while moving.
+
+13. **Off-hand configuration was incomplete or not consistently verified.** Earlier audits missed explicit shield offhand declarations/allow-off-hand details.
+    - Prevention: validate item wearable slot, `minecraft:allow_off_hand`, hand-equipped flags where applicable, loot-table assignment, and leftItem anchor as one chain.
+
+14. **Item assignment and attachable rendering were conflated.** Some tests relied on equipment loot tables, making it unclear whether the item failed to equip or equipped but failed to render.
+    - Prevention: direct-equip test first, then loot-table test. Capture Content Log and distinguish missing item, missing attachable, missing geometry, and wrong transform.
+
+15. **The first skeleton-parented experiment made the entire creature invisible.** Test 01 reversed the pack dependency: the Resource Pack depended on the Behavior Pack, while the Behavior Pack had no Resource Pack dependency. Test 02 corrected the direction so BP depends on RP. Test 01 was not a valid visual attachment test because the host model itself did not render.
+    - Prevention: always verify BP manifest dependencies point to the RP header UUID and matching version. Add a baseline render check for the host entity before testing equipment. Test 02 has only an offline dependency correction; it is not yet proven in Minecraft.
+
+16. **The skeleton-parented experiment was structurally incomplete.** In Test 01/02, the weapon mesh bone was declared before its copied `rightItem` parent bone, violating the project's parent-before-child validation rule. This must be corrected before that test can be trusted.
+    - Prevention: reorder the geometry so the copied host skeleton (including `rightItem`) is declared first, then declare the weapon mesh child bone. Re-run hierarchy validation. This issue is separate from the reversed dependency that made Test 01's host model invisible.
+
+17. **The copied-skeleton method was started without a minimal host-render acceptance gate.** The test was created as a new pack, but the assistant did not first prove that a copy of the host client entity, render controller, texture, and geometry rendered unchanged.
+    - Prevention: build a no-equipment clone first and confirm it renders. Only then add a single attached weapon. Preserve the known-good client entity and render controller exactly except identifiers needed for the clone.
+
+18. **Render-controller aliases and client entity setup were not compared systematically.** The test created new client entity and render-controller files instead of first cloning a known-good setup and changing only identifiers/references.
+    - Prevention: clone the exact known-good RP client entity and render-controller structure, then make the smallest necessary edits. Do not introduce unnecessary renderer changes during an attachment experiment.
+
+## C. Design and collaboration failures
+
+19. **Elite Bone Guard first concept did not meet evolution requirements.** It was too thin, reused the prior model/equipment/texture, and looked like a recolour rather than a genuine Elite evolution. The user explicitly required a taller/broader, fully armoured, distinct silhouette and equipment.
+    - Prevention: higher ranks must visibly evolve in geometry, proportions, armour coverage, equipment craftsmanship/scale and identity. Preserve the grounded Bone Guard aesthetic; do not make it spectral.
+
+20. **Approved designs were not consistently treated as frozen.** The assistant drifted from approved Dread Bastion/Executioner direction, forgot the Bastion's huge hammer and shield, and at times proposed extraction or concept changes when the user asked for the base remodel first.
+    - Prevention: record approved design constraints and execute in the requested order. For Bastion: base remodel first, equipment separate afterward. For Executioner: preserve the approved Champion Concept 30 body; halberd remains separate. Never substitute a new concept for an approved model.
+
+21. **The separate-equipment architecture was suggested too late.** The user had to propose that weapons should be separate attachable assets after many attempts to make weapons appear embedded/held correctly.
+    - Prevention: identify native Bedrock attachables as the intended architecture early for mobs that need independently held weapons and shields. Do not waste iterations on baked-in held geometry.
+
+22. **Image-generation attempts were wasted.** The assistant generated or proposed unnecessary concept images after the user had already approved the first design and explicitly asked for remodeling rather than new concepts.
+    - Prevention: do not call image generation for a model/package editing task unless the user explicitly requests a new or edited image. Once a design is approved, use the approved reference; no alternative concepts.
+
+23. **The assistant stalled and repeatedly asked/planned instead of executing.** The user repeatedly asked for direct action, batching related work, and fewer redundant questions.
+    - Prevention: execute the next concrete task, batch compatible checks, ask only for genuinely missing essential information, and avoid progress narration that does not deliver work.
+
+24. **The assistant made confident claims about fixes without explaining what was and was not verified.**
+    - Prevention: each delivery must state exact changes, exact checks, exact untested areas, and any remaining risks. Never hide behind a generic "validated" claim.
+
+## D. Required checklist before any future equipment package
+
+- [ ] Approved base geometry and texture preserved; only intended changes made.
+- [ ] BP/RP identifiers, module UUIDs, versions and dependency direction verified.
+- [ ] Client entity identifier exactly matches BP entity.
+- [ ] Client entity geometry, texture, material, render controller and aliases resolve.
+- [ ] `enable_attachables: true` is present on the intended host.
+- [ ] Item identifier, attachable identifier, geometry, texture and render controller chain resolves.
+- [ ] Correct mainhand/offhand wearable slot and equipment assignment are configured.
+- [ ] Actual `rightItem` / `leftItem` anchors are children of the correct hand bones.
+- [ ] Every geometry parent exists and appears before its children.
+- [ ] Binding method is internally consistent: valid Molang binding OR copied skeleton; never a broken hybrid.
+- [ ] Weapon mesh bone is parented to the correct copied anchor in the copied-skeleton method.
+- [ ] Grip pivot, mesh bounds, orientation, scale and visible bounds are measured.
+- [ ] Weapon and shield dimensions are compared to creature height.
+- [ ] Direct-equipment test is separated from loot-table auto-equipment test.
+- [ ] Final archive is reopened and validated after packaging.
+- [ ] In-game test on the target Bedrock version confirms host visibility, item visibility, hand placement, animation-following, ground clearance, and Content Log cleanliness.
+- [ ] Release status clearly distinguishes static validation from runtime verification.
+
+## E. Current state of the attachment experiments
+
+- **Progression 11:** strongest previous complete package; static checks passed. No live Bedrock runtime confirmation. Do not call its attachment positions fixed.
+- **Skeleton Parent Attachment Test 01:** invalid test; BP/RP dependency direction was reversed, so host model invisibility was expected. Also had weapon child declared before copied parent anchor.
+- **Skeleton Parent Attachment Test 02:** dependency direction corrected offline, but copied-skeleton parent ordering still needs correction and no Minecraft runtime test has occurred. Do not present it as a successful fix.
+- **Next valid experiment:** first create a no-equipment clone whose body renders identically to the known-good Standard Bone Guard; verify it in-game. Then add exactly one weapon with copied skeleton bones declared parent-first. Do not proceed to all five creatures until this one test passes.
+
+## F. User collaboration constraints
+
+- Be direct, candid, and execution-focused.
+- Do not address the user by name.
+- Do not waste image-generation attempts.
+- Do not redesign approved bodies.
+- Do not repeat questions when the answer is already in project context.
+- Keep one command per code block when providing commands.
+- Do not claim runtime success without a real in-game test.
+- Preserve a known-good checkpoint and use isolated experiments.
