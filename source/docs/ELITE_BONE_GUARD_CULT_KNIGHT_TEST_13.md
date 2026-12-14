@@ -1,6 +1,6 @@
-# Elite Bone Guard Cult Knight — Test 13
+# Elite Bone Guard Cult Knight — Test 13 (Approved Design Reference)
 
-## User's design brief
+## User approval\n\n**APPROVED AND FROZEN BY THE USER (2026-12-14).** This is the definitive Elite Bone Guard Cult Knight design. Preserve the silver-white full plate, dark blood-red cape/front lappets, closed knightly helmet, and teal skull heraldry on the chest and separate shield. No further redesign or recolour without explicit instruction. The full-progression integration is Test 14; see `ELITE_BONE_GUARD_CULT_KNIGHT_TEST_14.md`.\n\n## User's design brief
 
 A grounded Bone Guard wearing fully enclosed silver-white manufactured plate armour, a dark blood-red cape, and a strong contrasting skull emblem on both chest and shield. The design should feel like a special cult knight while staying within the established Gravebound / Minecraft aesthetic, not becoming spectral, monstrous or excessively ornate.
 
@@ -37,9 +37,9 @@ A grounded Bone Guard wearing fully enclosed silver-white manufactured plate arm
 
 ## Runtime status and warning caveat
 
-**STATIC AUDIT PASSED — NOT RUNTIME VERIFIED.**
+**DESIGN APPROVED — TEST 13 PACKAGE STATICALLY VALIDATED, NOT RUNTIME VERIFIED.**
 
-Minecraft Bedrock was not launched. The user's report of 42 warnings has not been diagnosed because the actual Content Log was not supplied. These static checks do not prove in-game rendering, alignment, animation, clipping or warning-free runtime. Test 13 is a design candidate and has not yet been approved by the user.
+Minecraft Bedrock was not launched. The user's report of 42 warnings has not been diagnosed because the actual Content Log was not supplied. These static checks do not prove in-game rendering, alignment, animation, clipping or warning-free runtime. The design itself is now user-approved; the standalone Test 13 candidate package is not runtime verified. The subsequent full-progression integration and its hashes are documented in Test 14.
 
 The multi-angle QA image is a simple geometry cube projection. It excludes the separate attachables because their transforms depend on the host skeleton and are not simulated by that preview.
 
