@@ -27,8 +27,8 @@ This document records recurring assistant mistakes from the Gravebound model/equ
 7. **Hand anchors were sometimes attached to forearms or misplaced.** Earlier audits found sockets on forearms rather than hands, plus incorrect Advanced sword and Elite shield pivots.
    - Prevention: inspect the complete hierarchy and attach at the actual hand/grip point. Verify right and left sides independently and animate the arm during the test.
 
-8. **Parent hierarchy and bone ordering were overlooked.** Standard's `leftItem` anchor appeared before its `left_hand` parent in one package. The first skeleton-parented test also put the weapon child bone before the copied skeleton parent bones.
-   - Prevention: enforce parent-before-child order in every geometry. Validate every parent exists and is declared earlier. Do not call a copied-skeleton implementation complete until the hierarchy is structurally valid and runtime tested.
+8. **Parent hierarchy references were not audited consistently, and a later audit produced a false ordering rule.** The assistant treated forward parent references as inherently invalid. Microsoft's documented copied-skeleton attachable example deliberately places the weapon bone first with `parent: "rightItem"`, then appends the copied host skeleton containing `rightItem`.
+   - Prevention: verify that every parent name resolves and that the hierarchy is acyclic. Do not enforce parent-before-child array ordering as a universal Bedrock rule. For copied-skeleton attachables, follow the exact documented item-first / copied-skeleton-after pattern unless a target-version schema or runtime test proves otherwise.
 
 9. **Pivots were treated as if visual alignment could be solved by arbitrary offsets.** Advanced/Elite pivots, Bastion maul grip, Executioner halberd pivot and hand socket positions were missed or corrected inconsistently across revisions.
    - Prevention: derive pivots from the actual mesh grip, actual host hand pivot, and documented coordinate system. Keep a per-entity attachment drawing/table. Never stack offsets without a clear transform calculation and test.
@@ -51,8 +51,8 @@ This document records recurring assistant mistakes from the Gravebound model/equ
 15. **The first skeleton-parented experiment made the entire creature invisible.** Test 01 reversed the pack dependency: the Resource Pack depended on the Behavior Pack, while the Behavior Pack had no Resource Pack dependency. Test 02 corrected the direction so BP depends on RP. Test 01 was not a valid visual attachment test because the host model itself did not render.
     - Prevention: always verify BP manifest dependencies point to the RP header UUID and matching version. Add a baseline render check for the host entity before testing equipment. Test 02 has only an offline dependency correction; it is not yet proven in Minecraft.
 
-16. **The skeleton-parented experiment was structurally incomplete.** In Test 01/02, the weapon mesh bone was declared before its copied `rightItem` parent bone, violating the project's parent-before-child validation rule. This must be corrected before that test can be trusted.
-    - Prevention: reorder the geometry so the copied host skeleton (including `rightItem`) is declared first, then declare the weapon mesh child bone. Re-run hierarchy validation. This issue is separate from the reversed dependency that made Test 01's host model invisible.
+16. **A false-positive hierarchy-order defect was reported against Skeleton Parent Attachment Test 02.** The assistant said the weapon bone preceding the copied `rightItem` bone violated a required parent-before-child rule. Microsoft's official `Using Attachables` documentation explicitly demonstrates the opposite order: the item bone is first, points to `rightItem`, and the holder's skeleton is pasted after it (steps 2–6 and sample geometry). Test 02's item-first ordering is intentional and follows the documented pattern; it must not be reordered based solely on array position.
+   - Prevention: validate that the referenced parent exists somewhere in the same geometry and that the parent graph has no cycles. Do not call this documented forward reference an error. Source: https://learn.microsoft.com/en-us/minecraft/creator/documents/attachables?view=minecraft-bedrock-stable
 
 17. **The copied-skeleton method was started without a minimal host-render acceptance gate.** The test was created as a new pack, but the assistant did not first prove that a copy of the host client entity, render controller, texture, and geometry rendered unchanged.
     - Prevention: build a no-equipment clone first and confirm it renders. Only then add a single attached weapon. Preserve the known-good client entity and render controller exactly except identifiers needed for the clone.
@@ -90,7 +90,7 @@ This document records recurring assistant mistakes from the Gravebound model/equ
 - [ ] Item identifier, attachable identifier, geometry, texture and render controller chain resolves.
 - [ ] Correct mainhand/offhand wearable slot and equipment assignment are configured.
 - [ ] Actual `rightItem` / `leftItem` anchors are children of the correct hand bones.
-- [ ] Every geometry parent exists and appears before its children.
+- [ ] Every geometry parent reference resolves and the hierarchy is acyclic; do not assume parent bones must appear earlier in the array.
 - [ ] Binding method is internally consistent: valid Molang binding OR copied skeleton; never a broken hybrid.
 - [ ] Weapon mesh bone is parented to the correct copied anchor in the copied-skeleton method.
 - [ ] Grip pivot, mesh bounds, orientation, scale and visible bounds are measured.
@@ -104,8 +104,8 @@ This document records recurring assistant mistakes from the Gravebound model/equ
 
 - **Progression 11:** strongest previous complete package; static checks passed. No live Bedrock runtime confirmation. Do not call its attachment positions fixed.
 - **Skeleton Parent Attachment Test 01:** invalid test; BP/RP dependency direction was reversed, so host model invisibility was expected. Also had weapon child declared before copied parent anchor.
-- **Skeleton Parent Attachment Test 02:** dependency direction corrected offline, but copied-skeleton parent ordering still needs correction and no Minecraft runtime test has occurred. Do not present it as a successful fix.
-- **Next valid experiment:** first create a no-equipment clone whose body renders identically to the known-good Standard Bone Guard; verify it in-game. Then add exactly one weapon with copied skeleton bones declared parent-first. Do not proceed to all five creatures until this one test passes.
+- **Skeleton Parent Attachment Test 02:** BP -> RP dependency direction is corrected. Both pack and module versions are now [1, 0, 1] (up from Test 01's [1, 0, 0]) so Minecraft can import the update rather than ignore it as an equal-version duplicate. The copied-skeleton item-first ordering follows Microsoft's official example. Offline static audit passed for JSON, identifiers, references, pivots, copied skeleton, UV bounds, dependency/version links, and archive integrity. It has NOT been launched in Minecraft; runtime behavior remains unverified.
+- **Next valid experiment:** import Test 02 and first confirm the complete host body renders; then verify the separate sword appears and sits at the right hand. If either fails, isolate direct item assignment from loot-table auto-equipment and inspect Content Log. Do not proceed to all five creatures until the single-weapon test passes.
 
 ## F. User collaboration constraints
 
@@ -117,3 +117,7 @@ This document records recurring assistant mistakes from the Gravebound model/equ
 - Keep one command per code block when providing commands.
 - Do not claim runtime success without a real in-game test.
 - Preserve a known-good checkpoint and use isolated experiments.
+
+
+25. **Did not increment pack versions when re-importing Test 02 with Test 01's UUIDs.** Test 02 initially reused the same BP/RP header UUIDs and the same [1, 0, 0] versions as Test 01. Minecraft ignores an imported pack when its UUID and version are equal to the installed pack, so the user could accidentally keep testing Test 01 even though the archive contents were corrected.
+   - Prevention: for an update, preserve the header and module UUIDs but increment BP/RP header and module versions (Test 02: [1, 0, 1]); update the BP dependency to exactly match the RP header UUID and version; inspect the manifests inside the final nested .mcaddon after rebuilding. Microsoft manifest documentation: https://learn.microsoft.com/en-us/minecraft/creator/reference/content/addonsreference/packmanifest?view=minecraft-bedrock-stable
