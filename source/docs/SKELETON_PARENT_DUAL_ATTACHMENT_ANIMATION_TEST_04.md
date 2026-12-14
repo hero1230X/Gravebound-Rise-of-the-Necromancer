@@ -101,3 +101,10 @@ Report body visibility, sword visibility, shield visibility, whether both object
 - Content Log cleanliness and target-version runtime behaviour.
 
 **Do not mark Test 04 runtime-verified until the user reports the actual in-game result.**
+
+
+## User-confirmed runtime result — 2026-12-14
+
+**Status: USER-CONFIRMED MINECRAFT RUNTIME SUCCESS.** After importing and testing this exact Test 04 package, the user reported: "It fucking works". This confirms the combined sword + shield loadout and the animated-arm attachment test succeeded in the user's game. The user described this as a 2/2 milestone with no mistakes (referring to the two consecutive recent tests, Test 03 and Test 04).
+
+Scope of confirmation: Test 04 works in the user's Minecraft runtime with both items present and the arm animation test functioning. The assistant did not personally launch Minecraft. No exact Bedrock version, Content Log capture, or detailed clipping assessment was supplied; do not invent those details. Preserve the Test 04 package as a successful checkpoint.
