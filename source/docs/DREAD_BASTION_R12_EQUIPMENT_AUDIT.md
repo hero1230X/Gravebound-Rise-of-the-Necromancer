@@ -22,7 +22,7 @@ A prior R12 draft used an incorrect left item anchor. The approved source values
 
 The prior erroneous leftItem value was [-7.55, 13.7, -2.72]. It has been corrected. The previous claim that all anchors were unchanged must be treated as retracted for that draft.
 
-The corrected R12 file has 29 bones, 401 visible cubes and 14 locators. After stripping only locator maps, the geometry JSON object is exactly equal to the source. The approved 512×512 RGBA body atlas is byte-identical to the source archive.
+The corrected R12 file has 29 bones, 401 visible cubes and 16 locators. After stripping only locator maps, the geometry JSON object is exactly equal to the source. The approved 512×512 RGBA body atlas is byte-identical to the source archive.
 
 ## Bastion Maul
 
@@ -33,7 +33,7 @@ The corrected R12 file has 29 bones, 401 visible cubes and 14 locators. After st
 - Dimensions: 14.175 × 21.2895 × 6.1965 model units = 0.8859 × 1.3306 × 0.3873 blocks.
 - At the approved rightItem anchor, without host-arm rotation, the placed AABB is [0.4625, 0.18, -6.4595] to [14.6375, 21.4695, -0.263].
 - The broad head lies on the positive-Y side of the maul's local origin. A 180-degree rotation around local Z flips the head downward while preserving the separate mesh. Its calculated lower head extent is about Y=0.6525 model units from the source anchor before the wrist / forearm is posed.
-- Animation should move the actual right arm / hand and attachment bone. Do not bake a planted maul into the body or alter the maul mesh just to fake the stance.
+- The first preview animation rotates/translates the rightItem attachment pivot while leaving the maul mesh separate. The right-hand model remains the parent grip reference; visual hand-to-shaft seating must still be checked.
 
 ## Great Bulwark Shield
 
@@ -56,6 +56,26 @@ The corrected R12 file has 29 bones, 401 visible cubes and 14 locators. After st
 - The Behavior Pack manifest dependency points to the Resource Pack header UUID at the matching version.
 - Equipment loot table assigns the Maul and Great Bulwark Shield to main-hand and off-hand slots respectively.
 - Equipment_01 maul geometry, shield geometry, both attachable JSONs and shared 128×128 equipment atlas are byte-identical to the matching files in the full-progression v1.1 source package.
+
+## R12 equipment locators
+
+- `leftItem.shield_front_ward`: `[-7.55, 11.218, -8.24]`, derived from the shield's central teal sigil and the approved leftItem pivot.
+- `rightItem.maul_ground_contact`: `[7.55, 21.8475, -3.36125]`, derived from the broad head-tip contact point and approved rightItem pivot.
+- These are model-space points attached to the respective item bones, so they follow their item attachment bones when animated.
+- Remaining effect points `shield_impact`, `maul_trail_origin`, and `maul_impact_face` are deferred with combat / ability presentation.
+
+## Weapon presentation animation prototype
+
+The preview-only animation package includes:
+- `animation.dread_bastion.maul_plant` — 1.55-second lowering sequence.
+- `animation.dread_bastion.idle_bastion_planted` — nearly motionless planted display pose.
+- `animation.dread_bastion.maul_lift` — reverse transition to held.
+- `animation.dread_bastion.idle_weapon_ready` — future active-entity held pose.
+- `controller.animation.dread_bastion.presentation` — preview-only plant-once, then hold controller.
+
+The animation moves only `rightItem`, leaving the maul as a separate attachable. Its -0.65 model-unit final offset brings the static calculated head contact near Y=0.0025, but actual hand grip and ground contact are unverified. The lift and active idle are registered assets, not a finished live-entity state machine.
+
+The shield-originating ward veil is specified and its locators are ready, but particle JSON, emissive/material wiring and the shield-presentation pose are not included yet.
 
 ## Champion presentation implications
 
@@ -83,12 +103,16 @@ Static checks performed:
 
 Hashes:
 
-- Corrected R12 geometry SHA-256: `871b47837454d1c3cee13397208dd73d0fb973c6c2f3b3a7913079c0ba42b698`
-- R12 texture SHA-256: `cba1750b4af57e66fb22a41d0be81a229bdfa1798a201ca92c7e86e7604a1f89`
-- Corrected R12 Blockbench ZIP SHA-256: `2d60ee1bbfc215ed923bca5d18956a1f1b12ce2e7d7d4a66c456aa910ef037b0`
-- Equipment review ZIP SHA-256: `075227e27179ad22471458c7f2f49a55728a8dfccd5d12c1a245f8514593cefe`
-- Locator audit JSON SHA-256: `21c4fc85895474f38a7ac3a50b9954d065681cefed05d4a1049db31fbde7a1ad`
+- Corrected R12 geometry: `f35691993fbcd04425d2cb22f52c1507cfaa5f20fac514a237366f2f74839242`
+- R12 body atlas: `cba1750b4af57e66fb22a41d0be81a229bdfa1798a201ca92c7e86e7604a1f89`
+- Locator audit JSON: `909ad24d66acc18001cbe34898fec9447704f273cdf669da00ab5172ce24d726`
+- Presentation animation JSON: `fe71189f474ca2cab5dca620c564064baa769275263f4dced5139c9e73d71a49`
+- Presentation controller JSON: `c30b925363341e62b7a500eaf67dae622a1fa84bd820e2604b9d7169db16ee5d`
+- Preview client-entity patch: `e3ecd6a1a1b22929b0bdf74bbaa03f297a838a9b094ecdfbdb63ceb4aa190aec`
+- Body / presentation ZIP: `158825c31824a80f688ac96ee4ae55fa0f60be7d5e9df30db5e57b8f27068742`
+- Weapon-presentation ZIP: `aeec84401c5755dba9c973e1b16cd3980afc116c23abb5450736fd6f94e2f965`
+- Equipment review ZIP: `8f909fbe855817a1415fe4e1683da23acce57e5cb157d876f2a65f46f83775c9`
 
 ## Runtime boundary
 
-No Blockbench desktop/application import or Minecraft Bedrock launch was performed. Grip alignment, shield facing, maul planted contact, full-body ward rendering, animation playback, Content Log warnings and Android performance are not certified by this static audit.
+No Blockbench desktop/application import or Minecraft Bedrock launch was performed. Grip alignment, shield facing, maul planted contact, animation playback, full-body ward rendering, Content Log warnings and Android performance are not certified by this static audit. Active ward particle / emissive files are not included.
