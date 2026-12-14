@@ -171,3 +171,12 @@ This document records recurring assistant mistakes from the Gravebound model/equ
    - MCADDON SHA-256: `1f9cfd9580ea86cd4e8c78d880f4e2fc16a1a5f6b02864659356ffe967f82bc3`.
    - Source ZIP SHA-256: `019715a23c07249987e71a6bf3c42c69cfc2f09e336b0036653fd7bb79552fb7`.
    - Blockbench ZIP SHA-256: `be4c2ba89a3680547a8dcf023e38c0bd29248293f218cdfa1e7bb61d4b8cd375`.
+
+
+35. **Test 11/12/13 cult-knight redesign — maintain a single coherent brief and diagnose logs from evidence.** The user's explicit design is a fully armoured silver-white Bone Guard knight, dark blood-red cape, and a contrasting skull emblem on both chest and shield. Test 10 was rejected; do not reuse its model. Test 13 is a new candidate, not user-approved.
+   - Test 13 retains original Elite 69-bone host rig/anchors and separate sword/shield attachables. It replaces the armour geometry with a closed great-helm, fitted breastplate, compact gorget, refined pauldrons, articulated limbs, red cape/lappets and heraldic shield.
+   - Static audit passed: 27 JSON, 6 geometries, 346 bones total, 611 cubes, 611 explicit per-face UVs, no UV overflows, geometry ID uniqueness, client/texture/render-controller/animation/item/loot references, sword mainhand and shield offhand configuration, copied skeleton equality, manifest dependency and nested ZIP CRC.
+   - Found and corrected a packaging bug during the Test 11 branch: the client entity was modified in memory but its bytes were not saved back into the pack file map. For every future build, assert the final archived client entity points at the actual new geometry identifier and texture, not merely that the in-memory object does.
+   - Test 13 geometry-only preview is a simple cube projection and does not reproduce Bedrock bone transforms. It is not a true Blockbench/Bedrock render.
+   - **The user's reported 42 warnings are not diagnosable from a count alone.** Request the exact Content Log file or screenshots and separate warnings from errors; never assert they were resolved by static JSON/ZIP checks.
+   - Test 13 hashes: MCADDON 610cc3a25409abb496ccfeda765cbcb718c5fb0e1fc6db7949a1a15033c23fcf; Source ZIP 72924b829e3d7d343f2d02062cf91f79cbf01ff92a80f19ef5989bf10fdfce54; Blockbench ZIP c02d190543a7b2bee0a9a21dc41949c2b23857bf425ae7b53f40c6ef5c75cb08.
