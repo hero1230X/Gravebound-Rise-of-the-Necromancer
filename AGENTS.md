@@ -181,3 +181,21 @@ Test 13:
 Static verification: 27 JSON files parsed; 6 geometries; 346 total geometry bones; 611 cubes; all 611 use explicit per-face UVs; zero UV bounds violations; duplicate geometry IDs absent; host client geometry/texture references, render controllers, animation identifiers, item/attachable IDs, equipment loot table, main/offhand flags, copied skeleton metadata and BP→RP manifest dependency all resolve. Outer MCADDON and nested MCPACK CRC tests passed.
 
 **Test 13 is a design candidate, not user-approved and NOT runtime verified.** No Minecraft Bedrock launch was performed. The user's reported 42 warnings remain undiagnosed because the actual Content Log was not provided. Do not claim they are fixed.
+
+
+## 3I. Approved Elite Bone Guard Cult Knight — full progression integration Test 14
+
+**The Test 13 Cult Knight design is USER-APPROVED AND FROZEN (2026-12-14).** The exact approved design is a fully armoured silver-white manufactured-plate Bone Guard, dark blood-red rear cape and short front lappets, closed knightly helmet, and contrasting teal skull heraldry on chest and separate shield. Do not redesign, recolour, simplify, or reinterpret it unless the user explicitly requests that.
+
+**Test 14** promotes that approved Test 13 body, texture and separate sword/shield attachable meshes into the full five-entity Bone Guard progression package. It starts from the exact P11 source package saved in the user's Library, whose manifest versions were [1,0,10]. The new P11-derived package retains the same BP/RP UUIDs and advances header/module/dependency versions to [1,0,11].
+
+- Full package entity roster remains: Standard Bone Guard, Advanced Bone Guard, Elite Bone Guard, Dread Bastion, and Dread Executioner.
+- Production Elite entity ID remains `gravebound:bone_guard_elite_preview`; production Elite equipment IDs remain `gravebound:bone_guard_elite_sword` and `gravebound:bone_guard_elite_shield`.
+- Elite retains the exact P11 69-bone skeleton metadata and hand anchors: rightItem [5.32, 10.633000000000001, -0.22000000000000003], leftItem [-5.5440000000000005, 11.01275, -0.6050000000000001].
+- The separate Elite sword and shield attachables each have 70 bones (mesh-first + exact copied 69-bone host skeleton), parented to rightItem / leftItem.
+- Test 06 sword flourish and shield brace animation assets are included and connected to the production Elite client entity / sword attachable.
+- Standard, Advanced, Dread Bastion and Dread Executioner assets are byte-identical to the P11 source baseline.
+- Static checks: 55 JSON files; 14 geometry files; five BP/client entity matches; nine attachable/item chains; animation references; exact rig/copy skeleton; UV bounds; finite dimensions; parent graph; manifest dependency/version; final nested archive CRC. Zero static audit errors.
+- Exact delivery hashes and checks: `source/docs/ELITE_BONE_GUARD_CULT_KNIGHT_TEST_14.md`.
+
+**TEST 14 IS STATICALLY VALIDATED ONLY — NOT RUNTIME VERIFIED.** The assistant did not launch Minecraft Bedrock. The earlier user-reported 42 Content Log warnings remain undiagnosed because the actual log was not supplied. Do not describe them as resolved. The exact integrated Test 14 package must be tested in Bedrock, and its actual Content Log inspected, before claiming runtime success or warning-free behaviour.
