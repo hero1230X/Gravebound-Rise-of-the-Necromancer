@@ -139,9 +139,9 @@ User-approved design specification:
 **Test 08 static validation passed; NOT RUNTIME VERIFIED.** It is a single combined `.mcaddon` containing the existing Advanced Test 05 and the remade Elite Test 08. Host retains 69 bones and exact hand anchors: rightItem [5.32, 10.633000000000001, -0.22000000000000003], leftItem [-5.5440000000000005, 11.01275, -0.6050000000000001]. Both copied attachable skeletons match the host; sword/shield item chains, loot assignment, animation registrations, manifests and nested archive passed static checks. Only expected Elite visual files, client entity and pack manifests changed; Advanced Test 05 assets remain byte-identical to Test 07 source.
 
 Package: `Gravebound_Elite_Bone_Guard_Captain_Test_08.mcaddon`
-MCADDON SHA-256: `b5a065be49785277f026a5d4ce8bc83f686c07364977b4f01f7b4587c07641b4`
-Source ZIP SHA-256: `0d75e2ab968606e6b152c6bed75b9607d8947cd8da89ca2b60d4100bab8f96aa`
-Blockbench geometry/texture ZIP SHA-256: `355037252961e9fe624e5f5269ba353321b55bad5ba335496d18ed7c2b74e492`
+MCADDON SHA-256: `a83787538228181c698f98010a756790744e01eb16eb37cb1a3b1e74d2d79801`
+Source ZIP SHA-256: `635a0bd5b1c543fb4564f0a84c9cf6671dd883f512bb7baf986b99bedd475e11`
+Blockbench geometry/texture ZIP SHA-256: `f1d7b9aa7c831233635c39cbc1529a9c34158b44b9d43fe1c98d87be94ff0036`
 Entity: `gravebound:bone_guard_elite_dual_flourish_test`
 Geometry: `geometry.gravebound.bone_guard_t1_elite_captain_test08`
 Pack versions: [1, 0, 2].
