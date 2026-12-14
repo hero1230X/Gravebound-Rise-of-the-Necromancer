@@ -160,3 +160,14 @@ This document records recurring assistant mistakes from the Gravebound model/equ
    - Prevention: Abandon Test 08/09 body geometry as a design foundation. Start a clean model pass from the established Bone Guard anatomy/rig, then design the captain silhouette and manufactured armour as one coherent model. Preserve proportionate skeletal anatomy and the separate-equipment attachment rig only where it does not constrain the body redesign.
    - Required direction: closed non-antlered helmet; compact, integrated neck/gorget with full rear coverage; shaped tapered cuirass rather than stacked square blocks; controlled shoulder silhouette; articulated matching arm and leg armour; clear waist transition; front/back deep-violet tabard; pale silver-steel manufactured armour with graphite recesses. No extra bone anatomy, no skeletal protrusions, no oversized helmet, no elongated limbs, no hybrid traits.
    - Do not ship another add-on until a geometry-only multi-angle preview has been inspected for silhouette, proportions, front/rear continuity and clean plate construction. Clearly distinguish preview/static validation from Bedrock runtime testing.
+
+
+34. **Test 10 — clean-slate Elite Captain geometry draft.** This is the first full rebuild after Test 09 rejection, not a repair of Test 08/09 armour geometry.
+   - Rebuilt armour as a new set of shaped, fitted plate groups: closed helm, continuous compact gorget, cuirass/backplate, smaller pauldrons, articulated vambraces/gauntlets, thigh/knee/greave/sabatons, split tassets, and front/rear violet tabard.
+   - Preserved all original 69 rig bone names, parents and pivots (old failed armour bones retained empty for rig/attachable compatibility); added 24 new model bones. Existing hand anchors remain unchanged. Separate sword/shield attachables and animations are preserved from the Test 08 package.
+   - New model geometry has 93 bones and 177 cubes. Geometry JSON parsed; package JSON parsed; MCADDON CRC passed; BP/RP version/dependency chain advanced to [1,0,3].
+   - A simple front/back silhouette QA projection was generated, but it is only a bounds/layout check and does not simulate Bedrock bone transforms or provide a true rendered Blockbench preview.
+   - **NOT RUNTIME VERIFIED OR USER APPROVED.** Do not claim this is final or visually validated. The next review must inspect a true 3D Blockbench render from front, rear and both sides; correct any silhouette/proportion issues before calling the design done.
+   - MCADDON SHA-256: `1f9cfd9580ea86cd4e8c78d880f4e2fc16a1a5f6b02864659356ffe967f82bc3`.
+   - Source ZIP SHA-256: `019715a23c07249987e71a6bf3c42c69cfc2f09e336b0036653fd7bb79552fb7`.
+   - Blockbench ZIP SHA-256: `be4c2ba89a3680547a8dcf023e38c0bd29248293f218cdfa1e7bb61d4b8cd375`.
