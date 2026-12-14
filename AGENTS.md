@@ -165,3 +165,19 @@ Files: `Gravebound_Elite_Bone_Guard_Captain_Test_09.mcaddon`, `Gravebound_Elite_
 MCADDON SHA-256: `c33ae817e165dae35411f3ae1bb61ac4665aa4129682707116cdcfadb265946f`.
 Source ZIP SHA-256: `67f848be81f0b28ef1e61348364c01e561b6efbf608ca26547eef65a09d88c`.
 Blockbench ZIP SHA-256: `e7149ea4b35d1094cf8da67298fd4f29e6d4ad93261ed5512ad9511760a3d400`.
+
+
+## 3H. Elite Bone Guard Cult Knight — Test 13 design candidate
+
+The user's current direction is a grounded, fully armoured cult knight: silver-white manufactured plate, dark blood-red cape, and a contrasting teal skull emblem on chest and shield. Keep the established Bone Guard / Minecraft design language; do not drift into a spectral, monstrous, or over-ornamented character.
+
+Test 13:
+- Rebuilt the closed great-helm with a tapered crown, angled cheeks, narrow teal eye slit and restrained red brow mark.
+- Reworked the cuirass as paired sloped breastplates with articulated abdominal lames, matching rear/side coverage, and a compact teal skull plaque.
+- Refined shoulder caps, shortened the front red lappets, retained a long dark-red rear cape, and redesigned the separate shield as a tapered heraldic shield with a matching skull crest.
+- Preserved the original Elite 69-bone host rig and hand anchors; Elite sword/shield remain separate attachables with exact copied skeletons and existing animations.
+- Retained 13 Advanced Test 05 assets byte-identically from the supplied baseline.
+
+Static verification: 27 JSON files parsed; 6 geometries; 346 total geometry bones; 611 cubes; all 611 use explicit per-face UVs; zero UV bounds violations; duplicate geometry IDs absent; host client geometry/texture references, render controllers, animation identifiers, item/attachable IDs, equipment loot table, main/offhand flags, copied skeleton metadata and BP→RP manifest dependency all resolve. Outer MCADDON and nested MCPACK CRC tests passed.
+
+**Test 13 is a design candidate, not user-approved and NOT runtime verified.** No Minecraft Bedrock launch was performed. The user's reported 42 warnings remain undiagnosed because the actual Content Log was not provided. Do not claim they are fixed.
