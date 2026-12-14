@@ -121,3 +121,29 @@ Preserve Test 06 as an immutable successful checkpoint. Test 07 uses the same at
 **Test 07 is built and statically validated; NOT RUNTIME VERIFIED.** It combines the unchanged Advanced Test 05 with a remodelled Elite body and cool-rebalanced Elite atlas. The Elite host retains the exact P11 69-bone skeleton metadata and exact `rightItem` / `leftItem` anchors. Its skull/jaw bones remain in the hierarchy, but exposed anatomy cubes are removed beneath a sealed crowned helm. The cuirass, pauldron layers, and helmet geometry are rebuilt; the atlas follows cold bone/steel, near-black obsidian, and dark violet. The separate Elite sword/shield geometry, copied attachable skeletons, equipment transforms, item definitions, loot table, render controller, shield-brace animation, and sword flourish animation are preserved. Advanced Test 05 assets are byte-identical to the prior combined package. Package versions were incremented to `[1,0,1]` under the same BP/RP UUIDs for Bedrock update recognition. Full hashes, checks and commands: `source/docs/ELITE_BONE_GUARD_REMODEL_TEST_07.md`.
 
 Do not claim the remodelled Elite renders correctly until the user imports Test 07 and confirms the body, equipment, shield brace and sword flourish in-game. The prior user-confirmed Test 06 flourish does not prove the new body/atlas is free of clipping or texture issues.
+
+
+## 3F. Elite Bone Guard Legion Captain remodel — Test 08
+
+**Test 08 is the current bone-armoured Elite Legion Captain direction.** It supersedes Test 07 as the intended visual direction. Test 07's antlered / dark-armour remodel was explicitly rejected by the user as an awkward incomplete evolution; do not continue that appearance.
+
+User-approved design specification:
+- Elite is the perfected Bone Guard immediately before Champion: a disciplined, intimidating Legion Captain, not a different species or hybrid.
+- Main armour is cold ivory / grey-white bone. Black is only a restrained articulation / undersuit colour; it is not the dominant armour material.
+- Fully enclosed tapered greathelm, narrow separated eye slits, no exposed skull, antlers or horns.
+- Deep-violet front-and-back tabard; no cape.
+- Subtle engraved Legion insignia; no royal or oversized glowing crest.
+- Complete overlapping bone cuirass, layered shoulders, arms, faulds, thighs, knees, greaves and sabatons. Keep proportions grounded and recognisably Bone Guard.
+- Separate sword and shield attachables remain separate; preserve the proven dual-hand attachment and sword flourish implementation.
+
+**Test 08 static validation passed; NOT RUNTIME VERIFIED.** It is a single combined `.mcaddon` containing the existing Advanced Test 05 and the remade Elite Test 08. Host retains 69 bones and exact hand anchors: rightItem [5.32, 10.633000000000001, -0.22000000000000003], leftItem [-5.5440000000000005, 11.01275, -0.6050000000000001]. Both copied attachable skeletons match the host; sword/shield item chains, loot assignment, animation registrations, manifests and nested archive passed static checks. Only expected Elite visual files, client entity and pack manifests changed; Advanced Test 05 assets remain byte-identical to Test 07 source.
+
+Package: `Gravebound_Elite_Bone_Guard_Captain_Test_08.mcaddon`
+MCADDON SHA-256: `b5a065be49785277f026a5d4ce8bc83f686c07364977b4f01f7b4587c07641b4`
+Source ZIP SHA-256: `0d75e2ab968606e6b152c6bed75b9607d8947cd8da89ca2b60d4100bab8f96aa`
+Blockbench geometry/texture ZIP SHA-256: `355037252961e9fe624e5f5269ba353321b55bad5ba335496d18ed7c2b74e492`
+Entity: `gravebound:bone_guard_elite_dual_flourish_test`
+Geometry: `geometry.gravebound.bone_guard_t1_elite_captain_test08`
+Pack versions: [1, 0, 2].
+
+Do not call Test 08 runtime-successful until the user imports this exact package and reports the body, attached equipment and animations in Minecraft Bedrock. The assistant performed static file/package checks only.
