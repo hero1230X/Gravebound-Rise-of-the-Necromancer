@@ -314,3 +314,14 @@ Static verification: 27 JSON files parsed; 6 geometries; 346 total geometry bone
 - Do as much useful work as possible before replying; avoid progress-only messages, repeated explanations, redundant confirmations, unnecessary questions and asking the user to approve safe intermediate steps.
 - Ask only when an essential user decision or runtime observation is genuinely required. If a runtime test is required, provide all relevant commands and checks together in one concise test request.
 - Deliver one complete response with artifacts, checksums, exact validation status, limitations and the single next required user action. Never sacrifice accuracy or verification to appear fast.
+
+
+
+## 12. Dread Executioner Halberd — Pass 10 attachment contract
+- Do not reuse the Dread Bastion's copied-host-skeleton/parented-equipment architecture for the Executioner. The Executioner halberd uses the documented model-binding method because its item is in slot.weapon.mainhand and its host geometry has a rightItem bone.
+- The Executioner halberd geometry must use format version 1.16.0 and a single weapon root with binding q.item_slot_to_bone_name(context.item_slot). Do not leave a root with neither binding nor parent; do not retain empty copied body bones in this binding-based geometry.
+- Weapon cube origins and cube pivots are in item-local coordinates relative to frozen rightItem anchor [1.85,19.2,-3.72]. Preserve the approved 66-cube geometry, UVs, per-cube rotations, root rotation [0,0,-31.09731], texture and separate item/attachable chain unless explicitly instructed otherwise.
+- Blood Omen locator offsets are already local to the weapon bone. NEVER subtract the entity rightItem anchor from locator offsets. Preserve all eight front/rear locators and verify their transformed world positions land on the blade.
+- Frozen host anchors: rightItem [1.85,19.2,-3.72]; left hand [-1.95,12.9,-3.72]. Check the inverse root transform so the left hand lies on the shaft centreline. The item is attached by the main hand; the left-hand contact is geometric alignment only, not an independent engine constraint.
+- Use oriented-box/SAT checks for diagonal weapon-vs-body clearance; broad AABB overlap can report false positives. Specifically check head, jaw and antlers. Still distinguish mathematical pose checks from Minecraft runtime rendering.
+- Pass09 is superseded and must not be presented as a test candidate. Pass10 is structurally and mathematically checked, but Blockbench import and Minecraft runtime are still required before approval. Do not add flourish/attack animations until user approves the weapon.
