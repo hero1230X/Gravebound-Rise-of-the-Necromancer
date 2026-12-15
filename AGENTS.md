@@ -95,3 +95,15 @@ Use explicit labels:
 Read the detailed failure log for concrete past regressions and their prevention rules.
 
 [The remainder of this file is preserved verbatim below; the new mandatory source-archive policy is in section 10.]
+
+
+## 10. Mandatory GitHub source archive and delivery policy
+- GitHub is the persistent source of truth for Gravebound. Commit every source file, model, texture, script, build input, document, validation report, and release created or materially updated for the user to this repository as part of the same work. Do not rely on chat uploads or transient attachments as the only copy.
+- Fetch current contents and blob SHA before every edit to an existing repository file. Preserve all unrelated content and use the current SHA; never overwrite from stale content.
+- Preserve immutable approved and runtime-tested checkpoints. Use versioned source/release paths; never overwrite golden references.
+- Every Gravebound build delivery must include a complete editable source ZIP, installable `.mcaddon`, separate BP/RP `.mcpack` files when applicable, README with changes/install steps/limitations, and SHA-256 checksums for every delivered package. The source ZIP is mandatory every time.
+- The source ZIP must include editable source assets and exact scripts/configuration/docs required to reproduce and validate the build. Commit the source tree and build/validation tooling to GitHub too, so future work can retrieve them without another user upload.
+- After committing, verify repository paths/commit and verify every local downloadable artifact exists and matches its checksum before sharing links. Never claim upload success without a successful tool result.
+- For binary/large files, use Git-data/blob or Git LFS where available. If unavailable, clearly report the limitation and provide a verified download while preserving source and build inputs in GitHub.
+- Archive user-provided source inputs in GitHub as immutable checkpoints when technically possible, retaining original filename and checksum. Do not ask for a re-upload when the file already exists in GitHub or accessible conversation/library files.
+- Work autonomously where possible: retrieve prior source from GitHub first, build from repository copies, commit changes/reports, then deliver verified downloads. Ask for files only when genuinely absent from GitHub and accessible files.
