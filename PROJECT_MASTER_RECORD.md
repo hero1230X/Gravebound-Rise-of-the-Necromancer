@@ -575,3 +575,11 @@ Pass 04 adds the first authored animation layer: `animation.gravebound.dread_exe
 - Frozen body geometry/texture, exact 32-bone copied host skeleton, mesh-first parented item bone, rightItem anchor [1.85,19.2,-3.72], weapon rotation [0,0,-31.09731], eight Blood Omen locators, equipment chain and animation assets preserved.
 - BP/RP header/module/dependency versions synchronized at 1.0.15. Static checks passed: JSON, geometry/anchor/locator preservation, archive CRC, duplicate-entry, nested BP/RP byte identity and checksums.
 - Not Blockbench-import or Bedrock-runtime verified. The new weapon's in-game blade clearance and natural two-hand hold require user confirmation. Pass 06 binary packages/source archive are delivered in chat; GitHub release folder contains documentation/manifests/checksums only.
+
+
+## Pass 06 user review — weapon head depth and face clearance (2026-12-15)
+- User says the crescent curve is good and weapon is visible, but the blade has no substantial back/body and looks like only a curved outline. Weapon sits too close to the Executioner's head and visually glitches/clips with the face.
+- Pass 06 is not visually accepted. The next pass must retain the approved crescent silhouette while giving the head a broad, solid forged body, visible rear face, meaningful thickness, defined spine and reinforced socket. Adjust weapon position/pose to clear the face without compromising natural right-hand and left-hand support.
+- Inspect exact Pass 06 mesh, host hand anchors, pivots and front/side/rear views before changing transforms. No arbitrary offsets. Frozen body/armour/texture stay untouched; weapon remains a separate attachable.
+- Required acceptance: blade depth reads as a real three-dimensional weapon; no head/face clipping; both hands contact the haft naturally; weapon clears ground and remains stable during idle; Content Log and Android runtime reviewed. Do not proceed to flourish or execution animation until user accepts the weapon.
+- Documentation-only feedback update. No source geometry, texture, package or checksum was changed; Pass 06 remains the latest delivered build.
