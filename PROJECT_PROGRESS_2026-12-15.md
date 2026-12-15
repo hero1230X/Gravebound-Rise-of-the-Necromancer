@@ -31,4 +31,4 @@ Static JSON/geometry/reference/ZIP checks, Blockbench application import and Min
 For full specifications, history, exact IDs/anchors/hashes, known risks and next actions, use [the Master Project Record](PROJECT_MASTER_RECORD.md).
 
 ## Current task pointer (2026-12-15)
-Read [PROJECT_TIMELINE.md](PROJECT_TIMELINE.md) before continuing. The active workstream is **Dread Executioner — Blood Omen animation and presentation**. Pass 03 is the baseline; the next step is to inspect its animation/controller sources and define the next Executioner animation. Do not switch to Dread Bastion unless explicitly redirected.
+Read [PROJECT_TIMELINE.md](PROJECT_TIMELINE.md) before continuing. Active workstream: **Dread Executioner animation development**. Source audit complete; Pass 03 contains cloth idle only. Next: author intimidating idle, then halberd flourish, then heavy overhead execution. See [DREAD_EXECUTIONER_ANIMATION_PLAN.md](source/docs/DREAD_EXECUTIONER_ANIMATION_PLAN.md). Preserve frozen Concept 30 and the separate two-hand halberd.
