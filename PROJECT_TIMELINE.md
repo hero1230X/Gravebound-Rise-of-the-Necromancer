@@ -216,3 +216,10 @@ Repository: https://github.com/hero1230X/Gravebound-Rise-of-the-Necromancer
 - Deliverables: MCADDON, standalone BP/RP MCPACKs, complete editable source ZIP, README, static audit and front/side/rear custom offline geometry projections. The original bundled Blockbench project is retained as historical Pass01 source; the corrected production geometry JSON and texture are authoritative and can be imported into Blockbench. No claim of a native Pass07 Blockbench project.
 - NOT TESTED: Blockbench application import, Minecraft Bedrock runtime, actual in-game blade clearance/grip, Content Log or Android performance. This is a review candidate, not an approved Executioner weapon.
 - Next: user imports Pass07 on Android and checks front/side/rear blade clearance, face/head clearance, both hand grip, and Content Log. Do not author flourish or overhead execution until the weapon is approved.
+
+
+## 2026-12-15 — Dread Executioner Halberd Pass 08 position-only correction
+- User rejected Pass07 because the crescent still crowded/intersected the Executioner's face. Root cause was weapon depth placement, not blade silhouette or thickness. Pass08 therefore changes the whole separate weapon bone's depth pivot only: `[1.85,19.2,-3.72]` → `[1.85,19.2,-6.0]` (2.28 model units forward, negative Z).
+- Preserved unchanged: weapon mesh (66 cubes), XY pivot/grip line, root rotation `[0,0,-31.09731]`, rightItem/left-hand host rig, Executioner body/atlas, Blood Omen locators and equipment/effect chain. BP/RP versions advanced to 1.0.17.
+- Static JSON/ZIP/embedded-pack checks and SHA-256 verification passed. Deliverables: Pass08 MCADDON, standalone BP/RP MCPACKs, complete editable source ZIP and checksum manifest.
+- NOT TESTED: Blockbench import, Minecraft runtime, actual face clearance, grip appearance, culling or Android performance. Pass08 is a review candidate, not approved. User must check front/side and hand grip in-game before any animation work.
