@@ -16,10 +16,11 @@
     "branch": "automation/import-test14-source",
     "commit": "83917e144c33882beb92f971a75c5fe656980827",
     "pull_request": 56,
-    "pull_request_state": "open_unmerged",
+    "pull_request_state": "merged",
     "tree_entries": 87,
     "changed_files": 65,
-    "additions": 142703
+    "additions": 142703,
+    "merge_commit": "03871f1647e58855f33113146d9819a8e8b843b1"
   },
   "contents": [
     "BP/RP manifests",
@@ -50,19 +51,30 @@
     "executioner": "Exclude from this consolidation."
   },
   "validation": {
-    "source_recovery": "EXTRACTED_TO_REVIEW_BRANCH",
-    "pr_merge": "PENDING",
+    "source_recovery": "MERGED_TO_MAIN",
+    "pr_merge": "MERGED",
     "full_pack_assembly": "NOT_BUILT",
     "consolidated_static_validation": "NOT_RUN",
     "blockbench_import": "NOT_TESTED",
     "minecraft_runtime": "NOT_TESTED"
   },
   "next_steps": [
-    "Review/merge PR #56 or otherwise integrate the extracted Test14 sources into the collection.",
-    "Integrate only Bone Guard Standard/Advanced/Elite from Test14.",
-    "Integrate approved Dread Bastion R12 Pass08 body, equipment and presentation sources after exact comparison.",
-    "Build unified BP/RP manifests, dependencies and all reference chains.",
-    "Run consolidated static audit and build MCADDON, BP MCPACK, RP MCPACK and editable source ZIP with README and SHA-256 checksums.",
-    "Leave runtime acceptance pending until user tests on Android and supplies the actual Content Log."
-  ]
+    "Integrate only Bone Guard Standard/Advanced/Elite from the merged Test14 source; exclude its Executioner preview from the release build.",
+    "Assemble the approved R12 Bastion body by applying the 16 locator maps from the exact R12 Locator Audit to the verified 29-bone/401-cube R11-equivalent body source.",
+    "Recover/apply the Pass05 copied-skeleton maul and shield attachable source and Pass06/07 presentation animation/controller source; apply the Pass08 looping-emitter hotfix.",
+    "Merge BP/RP references and manifests, preserving exact entity/item/attachable identifiers and synchronized dependency versions.",
+    "Run complete static audits and build MCADDON, separate BP/RP MCPACKs, complete editable source ZIP, README/install notes and SHA-256 checksums.",
+    "Leave Blockbench and Minecraft Android runtime acceptance pending until tested; investigate the reported 42 Content Log warnings from the actual log."
+  ],
+  "r12_reconciliation": {
+    "body_source": "Dread_Bastion_body_with_item_anchors.geo.json",
+    "baseline_archive": "Dread_Bastion_Refinement_11_Source.zip",
+    "body_geometry_equal_to_r11": true,
+    "bones": 29,
+    "visible_cubes": 401,
+    "locator_audit": "Dread_Bastion_R12_Locator_Audit.json",
+    "locator_count": 16,
+    "locator_maps_present_in_materialized_body_file": false,
+    "runtime": "NOT_TESTED"
+  }
 }
