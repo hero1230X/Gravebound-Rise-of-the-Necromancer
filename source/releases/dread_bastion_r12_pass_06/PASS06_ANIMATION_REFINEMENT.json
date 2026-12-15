@@ -1,0 +1,18 @@
+{
+  "version": "Pass 06 / 1.0.4",
+  "scope": "Animation/controller refinement only; approved body, locators, textures and equipment meshes preserved.",
+  "changes": [
+    "Maul plant/lift: 11 sampled smoothstep keys per channel; original durations and endpoint transforms retained.",
+    "Shield settle: 7 sampled smoothstep keys per channel; endpoint retained.",
+    "Cape: smaller damped two-stage settle returning to neutral; no loop.",
+    "Controller state blends: 0.16s intro, 0.10s ward-cycle transitions.",
+    "Champion idle remains static; no breathing, bob, torso sway, foot shifts or repeated limb motion.",
+    "Existing shield pulse, full-body veil and eye/chest model orbs unchanged."
+  ],
+  "validation": "54 static assertions passed; 0 failed. 57 JSON files parsed. Geometry and texture assets byte-identical to Pass 05.",
+  "limits": [
+    "No Blockbench application import test.",
+    "No Minecraft Bedrock runtime test.",
+    "Grip, maul ground contact, shield facing and animation appearance remain unverified."
+  ]
+}
