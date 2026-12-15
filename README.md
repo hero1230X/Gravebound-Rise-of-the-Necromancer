@@ -14,7 +14,7 @@ A dark-fantasy necromancy RPG add-on for Minecraft Bedrock Edition.
 - [Failure log and prevention](source/docs/ASSISTANT_FAILURE_LOG_AND_PREVENTION.md)
 
 ## Recent workstreams (historical references; not task routing)
-- [Dread Executioner Blood Omen Pass 03](source/releases/dread_executioner_blood_omen_pass_03/)
+- [Dread Executioner Animation Pass 04](source/releases/dread_executioner_animation_pass_04/) — intimidating idle implementation (static validation only).\n- [Dread Executioner Blood Omen Pass 03](source/releases/dread_executioner_blood_omen_pass_03/)
 - [Dread Bastion R12 releases](source/releases/)
 - [Bone Guard Cult Knight Test 14](source/docs/ELITE_BONE_GUARD_CULT_KNIGHT_TEST_14.md)
 
