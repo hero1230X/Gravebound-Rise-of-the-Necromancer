@@ -495,7 +495,7 @@ The user's environment is Android-only, Minecraft Bedrock 1.26.70.3 / current 26
 | Advanced Test 05 / Elite Test 06 | User-confirmed working in combined add-on | Runtime reported by user |
 | Elite Cult Knight Test 14 | Integrated, 55 JSON and static checks passed | Not runtime verified; 42 warnings unresolved |
 | Dread Bastion R12 | Approved body/equipment; Pass 08 delivered; user says looks great/installed | User-confirmed general result; not every technical edge case |
-| Dread Executioner Pass 03 | ACTIVE workstream baseline; next: verify/refine faint crimson coating across the complete halberd attacking head; preserve Concept 30 and separate halberd | 58 JSON / 34 assertions; CRC and byte checks passed; not Blockbench-import or Minecraft-runtime verified |
+| Dread Executioner Pass 03 | ACTIVE animation workstream baseline; next: inspect Pass 01–03 animation/controller files and define/author the next Executioner animation; preserve Concept 30 and separate halberd | 58 JSON / 34 assertions; CRC and byte checks passed; not Blockbench-import or Minecraft-runtime verified |
 | Android v2.42.14 low-tier models | First-pass remodels superseded/rejected | Do not release as approved; redesign targets documented |
 | Latest top-level source ZIP | v2.42.14 named archive | Not a complete snapshot of v2.42.19 and later specialist work |
 
