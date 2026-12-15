@@ -19,7 +19,7 @@ Earlier timeline notes saying the P11/Test14 ZIP was not found are superseded by
 ## Latest consolidation milestone — 2026-12-15
 - Merged the recovered Test14 source into `main` (PR #56; merge commit `03871f1647e58855f33113146d9819a8e8b843b1`).
 - Materialized and compared the approved Bastion R11 source geometry against the R12 body-with-item-anchors geometry: exact geometry-object equality, 29 bones / 401 cubes. The separate R12 locator audit specifies the 16 locator maps and exact approved item anchors.
-- This is not yet the R12 Pass08 integration or a four-model build. The locator maps, Pass05 copied-skeleton equipment, Pass06/07 presentation source and Pass08 particle hotfix still need to be assembled and audited. No consolidated package has been built; no new runtime test occurred.
+- This is not yet the R12 Pass08 integration or a four-model build. The 16 R12 locators are now reconstructed locally with an exact expected SHA-256 match. Pass05/06/07/08 source scripts and JSON assets are present in GitHub but still need to be applied to the Test14 staging source and audited. No consolidated package has been built; no new runtime test occurred.
 
 ## Verification discipline
 Static JSON/geometry/reference/ZIP checks, Blockbench import and Minecraft Android runtime acceptance are separate gates. Do not claim runtime success from static validation.
