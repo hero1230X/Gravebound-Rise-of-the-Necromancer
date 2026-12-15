@@ -179,3 +179,14 @@ The R12 presentation package contains the corrected host geometry, 16 invisible 
 - Pass 03 artifact hashes: MCADDON 88c7ef4120156c4e9aabd5010cf9b0187cdbe60247fcd678907b5c24bc81ea29; RP 88c3a97db2b6840b2820cc49417c387ad2b7fda5d980426b79876e9f3c13780d; BP ef83516b1a1ba19f8c55c414576e23b4eb981506ef826bec30ca11a3d38f3adf.
 
 Validation boundary: JSON parse, geometry-reference resolution and ZIP CRC checks pass. Not Minecraft runtime tested, not Blockbench application-import verified, and not Content Log / particle / knockback / shield-grip / Android performance verified. See Dread_Bastion_R12_Presentation_Pass_03_README.md in the delivered artifact bundle.
+
+
+## Presentation pass 04 — equipment slot declaration and restrained polish
+
+- User reported no weapon visible in-game. The custom item definitions lacked explicit `minecraft:wearable` slot declarations. Pass 04 adds `slot.weapon.mainhand` to `gravebound:dread_bastion_maul` and `slot.weapon.offhand` to `gravebound:dread_bastion_bulwark_shield`. Maul remains hand-equipped; shield remains offhand-compatible. This addresses the slot declaration gap but requires in-game confirmation that the spawn equipment table populates the slots and attachables render.
+- Added one-time restrained `bastion_cape` settling motion during the initial maul plant/shield set animation; the final idle remains nearly motionless.
+- Added a separate subtle shield-sigil pulse at `shield_front_ward`. The full-body veil remains entity-AABB surface motes; eye/chest model orbs remain independent. Veil count/readability was slightly increased while keeping bounded low emission.
+- Pass 04 files: `Dread_Bastion_R12_Presentation_Pass_04.mcaddon`, RP MCPACK, BP MCPACK, README and SHA256SUMS in the work artifact bundle.
+- Hashes: MCADDON `c587f7f160a3642dc6fb4ce82e1a776adb0a8403447985425421b6c7af450647`; RP `9d58f08481560433a5d1b3e7f0e44b4852cd82d774c7d9b9cac80550c27c436a`; BP `e70c960f36b1898b3812f813cb60ace6b0a9f0f8adb541bb4e9075d819e8f658`.
+
+Validation boundary: all JSON parses; all 14 geometry IDs and attachable/client geometry refs resolve; seven animation definitions and controller/effect/locator refs resolve; package CRCs pass. Approved body geometry and texture are byte-identical to pass 03. No Minecraft runtime or Blockbench app import test has been performed.
