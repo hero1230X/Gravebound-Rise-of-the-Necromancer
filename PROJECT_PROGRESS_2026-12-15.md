@@ -53,3 +53,11 @@ For chronology, detailed decisions and routing, use [PROJECT_TIMELINE.md](PROJEC
 ## Pass 08 recheck correction
 - Recheck found initial BP dependency metadata mismatch (1.0.16 vs RP 1.0.17); corrected and rebuilt all Pass08 packages and source ZIP.
 - 58 production JSON files parse; archive CRCs and embedded-pack identity pass; BP/RP header/module/dependency versions synchronized at 1.0.17; all checksums verify. Runtime appearance remains untested.
+
+
+## Latest active work — Dread Executioner Halberd Pass 09 (2026-12-15)
+- Pass08 failed in-game. Deep source review found the attachable geometry was expressed in entity-space rather than item-local coordinates; pivot-only Z adjustment did not create the intended translation.
+- Pass09 localizes all 66 cube origins, cube pivots present and eight Blood Omen locator offsets against frozen rightItem anchor [1.85,19.2,-3.72]. Root bone [0,0,0], no external parent; rotation unchanged.
+- Preserves weapon design, dimensions, UVs, rotations, texture, body geometry/atlas, item/effect architecture. BP/RP synchronized at 1.0.18.
+- 58 JSON files parse; manifests/dependency match; ZIP CRC and embedded-pack identity pass; all package SHA-256 values verify. See source/releases/dread_executioner_halberd_pass_09/.
+- Runtime/Blockbench import, face clearance, two-hand grip, particles and Android performance NOT TESTED. Wait for user review; no attack animation until approval.
