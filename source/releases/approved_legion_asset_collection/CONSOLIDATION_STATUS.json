@@ -1,6 +1,6 @@
 {
   "collection": "Approved Legion Asset Collection",
-  "status": "INTEGRATION_AND_PACKAGING_ONLY_BASTION_R12_PASS08_FROZEN",
+  "status": "BUILT_STATIC_VALIDATION_PASSED_RUNTIME_PENDING",
   "current_scope": [
     "Bone Guard Standard",
     "Bone Guard Advanced",
@@ -51,20 +51,17 @@
     "executioner": "Exclude from this consolidation."
   },
   "validation": {
-    "source_recovery": "MERGED_TO_MAIN",
+    "source_recovery": "TEST14_AND_BASTION_R12_PASS08_RECOVERED",
     "pr_merge": "MERGED",
-    "full_pack_assembly": "NOT_BUILT",
-    "consolidated_static_validation": "NOT_RUN",
+    "full_pack_assembly": "BUILT",
+    "consolidated_static_validation": "PASS — 52 production JSON files; 21,257 assertions; zero failures",
     "blockbench_import": "NOT_TESTED",
     "minecraft_runtime": "NOT_TESTED"
   },
   "next_steps": [
-    "Locate and use the already completed, approved Dread Bastion R12 Pass08 deliverable as-is; do not redesign, rebuild, regenerate, or reapply any Bastion body/equipment/animation/particle passes.",
-    "Integrate Bone Guard Standard, Advanced and Elite from the merged Test14 source with the frozen R12 Pass08 Bastion BP/RP assets, preserving identifiers, models, textures, equipment, animations/controllers and particle behavior.",
-    "Compare source manifests, dependencies, identifiers and asset references; resolve only actual integration conflicts without altering approved model assets.",
-    "Exclude Dread Executioner from this four-model consolidation.",
-    "Run complete static audits and build MCADDON, separate BP/RP MCPACKs, complete editable source ZIP, README/install notes and SHA-256 checksums.",
-    "Leave Blockbench and Minecraft Android runtime acceptance pending until tested; investigate the reported 42 Content Log warnings from the actual log."
+    "User imports Approved Legion 1.0.12 on Android Minecraft Bedrock 1.26.70+ and checks all four preview entities, equipment placement, Elite animations and Bastion presentation.",
+    "Obtain the actual Content Log and diagnose the 42 previously reported warnings; do not infer causes from static checks.",
+    "Keep Dread Executioner excluded until its separate weapon visual and attack-animation work is resumed by explicit user direction."
   ],
   "r12_reconciliation": {
     "body_source": "Dread_Bastion_body_with_item_anchors.geo.json",
@@ -81,7 +78,60 @@
     "expected_geometry_sha256_match": true,
     "locator_reconstruction_audit": "R12_BODY_RECONSTRUCTION_AUDIT.json",
     "purpose": "REDUNDANT_LOCAL_CROSS_CHECK_ONLY_NOT_A_NEW_BASTION_DEVELOPMENT_TASK",
-    "approved_bastion_status": "R12_PASS08_ALREADY_COMPLETED_AND_APPROVED_BEFORE_DREAD_EXECUTIONER_WORK",
-    "do_not_rebuild_or_reapply": true
+    "approved_bastion_status": "R12_PASS08_RECOVERED_AND_INTEGRATED_UNCHANGED",
+    "do_not_rebuild_or_reapply": true,
+    "source_archive": "Dread_Bastion_R12_Presentation_Pass_08_Source.zip",
+    "source_archive_sha256": "e4a666042c0a23bd728fda2a86acace74fd75260e996ce63b86820fa9fa68a4d"
+  },
+  "release": {
+    "version": "1.0.12",
+    "scope": [
+      "Bone Guard Standard",
+      "Bone Guard Advanced",
+      "Bone Guard Elite Cult Knight",
+      "Dread Bastion Champion R12 Pass08"
+    ],
+    "excluded": [
+      "Dread Executioner"
+    ],
+    "files": {
+      "mcaddon": "Gravebound_Approved_Legion_1.0.12.mcaddon",
+      "bp": "Gravebound_Approved_Legion_BP_1.0.12.mcpack",
+      "rp": "Gravebound_Approved_Legion_RP_1.0.12.mcpack",
+      "source_zip": "Gravebound_Approved_Legion_1.0.12_Source.zip",
+      "checksums": "Gravebound_Approved_Legion_1.0.12_SHA256SUMS.txt"
+    },
+    "sha256": {
+      "mcaddon": "8627327d283e10d1cb12d95d5f6d7db87c46007564f1098fc7add8b9f920c6e3",
+      "bp": "7f2936e1809aa812fd9fb517d67f800ddf0ae458e50419a2e40a2d94544ba281",
+      "rp": "2a6070ab6075957dd9e62606ad531c1956449050a6c5c7790478c69720f01380",
+      "source": "10138e4f0ddb3e13224bcd23612bdb6a5f8bc3c52a547d51978ca2ebdc5ac01a"
+    },
+    "production_inventory": {
+      "entities": 4,
+      "client_entities": 4,
+      "items": 8,
+      "attachables": 8,
+      "loot_tables": 4,
+      "geometries": 12,
+      "json_files": 52
+    },
+    "static_checks": {
+      "integration_assertions": 25,
+      "deep_geometry_atlas_preservation_assertions": 21232,
+      "total": 21257,
+      "failures": 0
+    },
+    "bastion_pass08": {
+      "source_archive": "Dread_Bastion_R12_Presentation_Pass_08_Source.zip",
+      "source_sha256": "e4a666042c0a23bd728fda2a86acace74fd75260e996ce63b86820fa9fa68a4d",
+      "production_assets_byte_identical": 21,
+      "body_geometry_sha256": "5a4e398c75ee09edc1c45b2de5a7355e4190e9ae42718c7eeb74d88571df95a3",
+      "body_atlas_sha256": "cba1750b4af57e66fb22a41d0be81a229bdfa1798a201ca92c7e86e7604a1f89"
+    },
+    "test14_source": {
+      "archive": "Gravebound_Bone_Guard_Full_Progression_12_Cult_Knight_Test_14_Source.zip",
+      "source_sha256": "65717c92e3a27d1ba6845ef75e7d1ebc7c1631278aae8cbee51aa0e62fe3219b"
+    }
   }
 }
