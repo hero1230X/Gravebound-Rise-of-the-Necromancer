@@ -154,3 +154,7 @@ Validation boundary: all JSON parses, geometry references resolve and nested pac
 - Pass 04 BP SHA-256: `e70c960f36b1898b3812f813cb60ace6b0a9f0f8adb541bb4e9075d819e8f658`.
 
 **Validation boundary:** JSON parsing, 14 geometry IDs, attachable/client geometry references, seven animation definitions, controller/effect/locator references, body/atlas preservation and ZIP CRC checks pass. No Minecraft runtime item equip, particle render, animation playback, shield alignment or Android performance test has been performed.
+
+
+## Pass 05 recovery record
+Pass 05 corrects the exact user-uploaded Pass 04 package without redesigning the approved R11/R12 Bastion. It restores all six Bone Guard enchanted aliases, converts Bastion maul/shield to mesh-first copied-host-skeleton attachables parented to Bastion's exact rightItem/leftItem anchors, rebases every cube origin and per-cube pivot, removes full knockback resistance, and corrects particle variable identifiers to the documented underscore forms. The 29-bone host skeleton and locators are copied exactly; R12 body and approved atlas remain unchanged. Maul/shield source mesh cube data is preserved under inverse anchor translation. Pack versions are [1,0,3] with synchronized BP dependency. Static audit: 57 JSON documents parsed, 100 assertions passed, final nested archive CRC/JSON checks passed. **Static only; not Blockbench application-import verified and not Minecraft runtime verified.** See `source/releases/dread_bastion_r12_pass_05/STATIC_AUDIT.md`.
