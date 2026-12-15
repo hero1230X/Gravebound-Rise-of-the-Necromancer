@@ -116,3 +116,14 @@ Hashes:
 ## Runtime boundary
 
 No Blockbench desktop/application import or Minecraft Bedrock launch was performed. Grip alignment, shield facing, maul planted contact, animation playback, full-body ward rendering, Content Log warnings and Android performance are not certified by this static audit. Active ward particle / emissive files are not included.
+
+
+## 9. Presentation pass 02 — shield pose and ward pulse
+
+- Added shield_guard_settle: a conservative 0.65-second 3-degree rotation of the leftItem attachment, followed by shield_guard_hold. This preserves the existing shield mesh and attachment; it is not a final arm-facing claim.
+- Added gravebound:bastion_shield_pulse and gravebound:bastion_ward_veil particle definitions, using a custom 32×32 angular ward glyph texture.
+- The controller cycles shield + chest (0.38s), upper body (0.42s), and lower body (0.42s), then repeats. Each stage emits only locator-bound one-shot glyphs; the effect is intentionally sparse and bounded.
+- Integrated preview .mcaddon assembled from the full-progression v1.1 source archive. RP and BP header/module/dependency versions are aligned at 1.0.1. Existing BP logic and attachable assets are retained; the R12 body geometry/atlas and preview client entity are overlaid in the RP.
+- Pass 02 ZIP SHA-256: 132d562339bce9f08f2d0bc340638052423fb88133e551087a68fdf21efd773e.
+- Integrated preview MCADDON SHA-256: c8fcf02b8874ce26d33eef68487226c83201712d32fbd2fd2a98da94335656b0.
+- This is static packaging only. No Blockbench application import, Minecraft import/launch, particle render verification, Content Log check or Android performance test has occurred. The glyph-based travelling ward is an initial particle approximation, not a continuous mesh shield or emissive material.
