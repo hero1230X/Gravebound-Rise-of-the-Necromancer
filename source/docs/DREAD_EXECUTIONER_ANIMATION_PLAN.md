@@ -1,0 +1,74 @@
+# Dread Executioner — Animation Development Plan
+Updated: 2026-12-15
+Status: Source audit complete; animation authoring is the active work.
+
+## User-approved animation identity
+The Dread Executioner Champion animation set must communicate:
+1. **Intimidating idle** — controlled, heavy, threatening presence; no nervous fidgeting or excessive bobbing.
+2. **Halberd flourish** — a deliberate, weighty two-handed weapon flourish that showcases the massive separate halberd and returns to a stable ready grip.
+3. **Heavy overhead execution** — a committed two-handed overhead wind-up, forceful downward execution strike, readable impact hold/follow-through, and controlled recovery.
+
+These are animation goals recovered from the user's prior direction (2026-12-14). They are not permission to redesign the frozen Concept 30 body or halberd.
+
+## Immutable baseline
+- Latest package: Dread Executioner Blood Omen Pass 03.
+- Entity: `gravebound:dread_executioner_champion_preview`.
+- Frozen Concept 30 body/atlas; separate halberd attachable.
+- Halberd geometry: 44 visible cubes; approved Z rotation `-31.09731°`; dynamic binding `q.item_slot_to_bone_name(context.item_slot)`.
+- Existing cloth idle is 2.8 seconds and affects only four cloth/mantle bones.
+- Blood Omen particle controllers remain stable single-state controllers; retain eight front/rear halberd-head locators.
+- Do not alter geometry, texture, UVs, pivots, weapon orientation, attachable binding, or particle architecture as part of animation authoring unless a concrete animation defect is proven.
+
+## Source audit findings (2026-12-15)
+The Pass 03 source archive was materialized and inspected. Its SHA-256 is:
+`c337c31b7ff54219aad156122975bda6d1c8b021b1a3d6601bc6f7e20706cf28`
+
+The frozen body geometry contains 32 bones and 410 cubes. Its geometry object is byte-for-byte-equivalent at parsed JSON level to the archived Concept 30 body geometry inspected from the user's Library source. The rig includes:
+- Core: `dread_root`, `dread_pelvis`, `dread_torso`, `dread_neck`.
+- Head: `dread_animal_head`, `dread_animal_jaw`, `dread_antler_left`, `dread_antler_right`.
+- Legs: left/right thigh, shin and foot chains.
+- Cloth: `dread_left_cloth_tail`, `dread_right_cloth_tail`, `dread_rear_mantle`, `dread_front_wartabard`, plus `dread_shoulder_mantle`.
+- Arms: left/right shoulder, upper arm, forearm and hand chains.
+- Existing locators: eye left/right, chest, finisher.
+- Weapon anchor: `rightItem`, parented to `dread_right_hand`.
+
+Important grip coordinates in the frozen geometry:
+- `rightItem` / `dread_right_hand` pivot: `[1.85, 19.2, -3.72]`.
+- `dread_left_hand` pivot: `[-1.95, 12.9, -3.72]`.
+- The left hand is the support hand along the haft; preserve the visible two-hand grip during flourishes and the execution swing. The halberd is attached at the right hand and must remain a separate attachable.
+
+Pass 03 contains only the existing cloth idle animation. No intimidating idle, halberd flourish, overhead execution animation, or swing trail is authored in that package. Its preview BP entity has no melee-attack AI; do not invent an attack trigger or change combat behaviour merely to showcase animations.
+
+## Implementation order
+### Animation milestone A — intimidating idle
+- Extend the existing idle carefully, retaining its cloth motion.
+- Add restrained upper-body/head presence only after confirming pivots and rotation axes against the exact rig.
+- Keep both arms, hands and halberd steady so the approved two-hand grip is not disturbed.
+- Keep the animation loop seamless and avoid excessive body bobbing.
+
+### Animation milestone B — halberd flourish
+- Author as a separate one-shot animation.
+- Preserve the right-hand weapon anchor and animate the support arm to remain aligned with the haft.
+- Keep the motion deliberate and weighty; no rapid spin or weapon detachment.
+- Return to the same ready pose so it can blend cleanly back to idle.
+
+### Animation milestone C — overhead execution
+- Author as a separate one-shot animation.
+- Phases: controlled wind-up → brief apex/commitment → forceful overhead downswing → impact hold/follow-through → measured recovery.
+- Both hands must track the same weapon through the full arc. The halberd remains attached to `rightItem`; do not animate it as a baked body mesh.
+- Do not add the crimson swing trail until the motion path and timing are established.
+
+## Trigger and test strategy
+- Preserve the current preview entity's non-combat nature. Register the authored animations for explicit preview/testing; do not add unrequested AI, damage or finisher mechanics.
+- Use the supported Bedrock animation playback path for one-shot previews, and keep the normal presentation controller on the intimidating idle.
+- Validate all bone references against the 32-bone frozen rig, keyframe values, animation lengths, loops, controller/alias references, and package manifests.
+- Static JSON validation, Blockbench import, and Minecraft Bedrock runtime testing are separate gates. A static pass cannot prove the grip or visual quality.
+- Runtime checks: front/side/rear views; both hands remain on the haft; no shoulder/arm clipping; halberd head clears the body and ground; recovery returns to idle; Content Log and Android performance.
+
+## Milestone documentation rule
+After each completed milestone, update:
+- `PROJECT_TIMELINE.md` (chronology and next action),
+- `PROJECT_MASTER_RECORD.md` (durable technical status),
+- `PROJECT_PROGRESS_2026-12-15.md` (short pointer),
+- this animation plan and the relevant release README/audit.
+Fetch and verify every edited GitHub file after commit. Preserve prior pass files as immutable historical checkpoints.
