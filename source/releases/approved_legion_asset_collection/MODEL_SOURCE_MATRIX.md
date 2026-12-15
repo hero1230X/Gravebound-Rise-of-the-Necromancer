@@ -1,43 +1,32 @@
 # Approved Legion Consolidation — authoritative source inventory
 
 ## Scope
-The target is the approved Standard → Advanced → Elite Bone Guard progression plus Dread Bastion Champion. Dread Executioner remains a separate future addition; its intimidating idle exists, but attack animations do not, and the halberd is awaiting visual correction.
+Bone Guard Standard → Advanced → Elite plus Dread Bastion Champion. Dread Executioner is excluded from this milestone.
 
-## Canonical sources found
+## Bone Guard — recovered Test14 source
+- User-provided archive: `Gravebound_Bone_Guard_Full_Progression_12_Cult_Knight_Test_14_Source.zip`, uploaded to repository root.
+- Extracted path: branch `automation/import-test14-source`, `source/imports/test14/`; commit `83917e144c33882beb92f971a75c5fe656980827`; PR #56 open/unmerged.
+- Contains five preview entities, 14 geometries, nine attachables, BP/RP manifests, item/loot definitions, textures, render controllers, and two Elite Test06 animation files (sword flip/catch and shield brace).
+- Test14 audit: 55 JSON files parsed, geometry/entity/attachable checks, pack version/dependency synchronization and nested MCADDON CRC pass. Static only; runtime not verified. 42 reported Content Log warnings remain undiagnosed.
+- Approved Elite is the Test13 Cult Knight: silver-white full plate, blood-red cape/front lappets, closed knightly helmet, teal skull chest and shield heraldry.
+- Audit says Standard, Advanced, Dread Bastion and Executioner assets are byte-identical to P11. Do not infer P11 Bastion equals later R12 source.
 
-### Bone Guard
-- Library folder: `/Gravebound/Bone Guard Full Progression 01/`
-- Contains the complete P01 v1.1 source ZIP and MCADDON. This is an early baseline, not automatically the current P11/Test14 state.
-- Test 14 audit and approved Elite Cult Knight reference exist in the Library and GitHub. Test 14 explicitly says it was built from the exact P11 source ZIP and that Standard, Advanced, Bastion and Executioner assets are byte-identical to that P11 baseline.
-- The exact P11/Test14 source ZIP was not located in the inspected Library listings in this pass. Do not substitute P01 for P11 without byte-level comparison.
-- Approved Elite: Test13 Cult Knight, silver-white full plate, blood-red cape/front lappets, closed knightly helmet, teal skull chest/shield heraldry. Test14 includes Elite sword flip/catch and shield-brace animation files. Test14 is statically validated but not runtime verified.
+## Dread Bastion — authoritative current source
+- Approved R11 body/atlas and Equipment_01 source live in Library under `/Gravebound/Dread Bastion/Approved/` and `Equipment_01/`.
+- R12 adds 16 invisible locators to the 29-bone / 401-visible-cube approved body. Approved anchors: rightItem [7.55,11.25,-2.72], leftItem [-7.55,11.25,-2.72].
+- Use latest R12 Pass08 source for Champion body, equipment and presentation. Compare its assets with Test14's P11 copies; do not substitute on assumption.
 
-### Dread Bastion
-- Approved body folder: `/Gravebound/Dread Bastion/Approved/`
-- Canonical R11 geometry: `dread_bastion_base_refined11_approved.geo.json`
-- Canonical R11 atlas: `dread_bastion_base_atlas.png` (512×512 RGBA)
-- R11 source archive: `Dread_Bastion_Refinement_11_Source.zip`
-- Equipment source folder: `/Gravebound/Dread Bastion/Approved/Equipment_01/`
-- Contains the 29-bone/401-cube body with item anchors, Bastion Maul and Great Bulwark Shield geometries, attachable/item definitions, equipment atlas and R11 source archive.
-- R12 adds 16 invisible locators to the approved body. The R12 audit says removing only locator maps reproduces the R11 body geometry exactly. Approved hand anchors: rightItem [7.55,11.25,-2.72], leftItem [-7.55,11.25,-2.72].
-- R12 presentation/equipment passes are present in Library; GitHub has Pass05–08 documentation/source fragments. The latest full R12 source ZIP must be recovered and used as the integration source.
+## Dread Executioner — excluded
+Frozen Concept30/native Blockbench source exists in Library. Intimidating idle exists in Pass04/05. Pass06 crescent halberd needs substantial rear blade body and face clearance. No attack animations authored. Do not include in this consolidation.
 
-### Dread Executioner (excluded from this milestone)
-- Library folder: `/Gravebound/Dread Executioner/`
-- Frozen Concept30 body source ZIP and native Blockbench source are available.
-- Pass04/05 intimidating idle exists. Pass06 crescent halberd needs a solid broad rear blade body and more face clearance. Do not add attack animations; none have been authored.
-
-## Existing GitHub staging
-The collection folder already contains six Bone Guard attachable definitions, Bastion preview entity, maul/shield geometry, Pass06 presentation animation/controller and Pass08 ward particle. These are real source blobs copied from tracked releases, but they are not a complete pack.
-
-## Hard rules for consolidation
-1. Never replace approved designs with generic `crypt_guardian` geometry.
-2. Never assume P01 is byte-identical to P11/Test14; compare exact files.
-3. Preserve pack UUIDs/IDs where updating the production line; increment BP/RP versions together and synchronize BP dependency to RP.
-4. Keep all weapons/shields as separate attachables with exact approved host anchors.
-5. Include Elite Test06 sword flip/catch and shield-brace assets, plus Dread Bastion R12 presentation assets after extracting the latest R12 package.
-6. Exclude Executioner attack animations; retain only the approved existing intimidating idle if/when adding its body.
-7. Do not call the consolidated pack complete until every geometry, texture, attachable, item, loot, animation/controller and manifest reference resolves and archives pass CRC.
+## Reconciliation and build rules
+1. Keep only Bone Guard Standard, Advanced and Elite from Test14 for this milestone; do not include its Executioner preview assets.
+2. Preserve the approved Test13 Cult Knight Elite model and separate equipment architecture.
+3. Integrate Dread Bastion from approved R12 Pass08 source; explicitly compare before replacing any P11 Test14 copy.
+4. Preserve identifiers/anchors; synchronize BP/RP versions and BP dependency.
+5. Resolve every geometry, texture, attachable, item, loot, render-controller and animation reference.
+6. Static validation, Blockbench import and Bedrock runtime are separate gates.
+7. Deliver MCADDON, BP MCPACK, RP MCPACK, complete editable source ZIP, README/install notes and SHA-256 checksums.
 
 ## Current status
-Source locations are now identified, but binary extraction/reassembly and full pack build have not been performed in this turn. The workspace remains a source-reconciliation project, not an installable MCADDON.
+Test14 source is extracted on a review branch; PR #56 is open/unmerged. The consolidated collection remains staging-only, not an installable package. Unified pack assembly and consolidated static audit have not yet been performed. Runtime is not verified.
