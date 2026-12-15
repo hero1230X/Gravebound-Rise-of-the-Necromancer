@@ -152,3 +152,11 @@ The separate-halberd attachment and support-hand relationship must remain correc
 - Frozen Executioner body/atlas, exact copied 32-bone host skeleton, mesh-first parented attachable, rightItem anchor [1.85,19.2,-3.72], weapon rotation [0,0,-31.09731], eight Blood Omen locators, equipment identifiers/chains and animation systems are preserved. BP/RP header/module/dependency versions synchronized to 1.0.15.
 - Static JSON, geometry/skeleton/anchor/locator preservation, ZIP CRC, duplicate-entry, nested-pack byte identity and checksums passed. Packages/source ZIP delivered in chat. GitHub Pass 06 folder stores release docs/manifests/checksums only, not binary assets.
 - NOT Blockbench-import or Minecraft-runtime tested. User must inspect front/side/rear blade clearance, natural two-hand grip, idle stability, ground clearance, Content Log and Android performance. Do not claim visual acceptance until user confirms.
+
+
+### 2026-12-15 — Pass 06 user review: halberd blade depth and clearance revision required
+- User reports the new crescent curve is visually good and the weapon is visible, but the blade lacks a substantial back/body and reads like a curved outline. The weapon also sits too close to the Executioner's head and clips/glitches with his face.
+- Pass 06 is therefore NOT visually accepted. Do not proceed to flourish or overhead execution animation.
+- Next revision must give the crescent head real three-dimensional blade mass: broad forged body, visible rear/back face, substantial thickness, defined spine and reinforced socket; preserve the approved crescent silhouette. Reposition the weapon/holding pose so the blade clears the face/head while keeping a believable two-hand grip. Inspect exact Pass 06 geometry, hand pivots and rendered views before changing transforms; do not guess offsets.
+- Keep frozen Executioner body/armour/texture untouched. Preserve separate attachable architecture and validate front/side/rear views, support-hand contact, head clearance, ground clearance, idle stability, Content Log and Android runtime. Static validation is not visual/runtime acceptance.
+- Documentation-only update: no source geometry, texture, package or checksum changed. Pass 06 artifacts remain unchanged.
