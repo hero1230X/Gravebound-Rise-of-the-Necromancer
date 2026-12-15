@@ -21,12 +21,13 @@ Repository: https://github.com/hero1230X/Gravebound-Rise-of-the-Necromancer
 - The extracted source includes five preview entities, 14 geometry files, nine attachables, BP/RP manifests, item/loot definitions, textures, render controllers and two Elite Test06 animations. The archive's audit reports 55 JSON files parsed and CRC pass, but static-only; runtime is not verified.
 - This corrects the earlier “P11/Test14 archive not found” conclusion. Do not ask the user to upload it again.
 
-### Remaining source integration gates
-1. Reconcile the Test14 Bone Guard Standard/Advanced/Elite assets with their approved production references and keep only the first three Bone Guard tiers from this package.
-2. Use the approved Dread Bastion R12 Pass 08 source, not an assumed P11-equivalent, and compare the Bastion files before merging. Test14's audit only establishes byte identity to its P11 baseline.
-3. Assemble a unified BP/RP with synchronized manifests/dependencies and all model, texture, attachable, item, loot, render-controller and animation references resolved.
-4. Run full static audits and create MCADDON, separate BP/RP MCPACKs, complete editable source ZIP, README/install notes and SHA-256 checksums.
-5. Keep static validation, Blockbench import and Minecraft Android runtime as separate verification gates. Test14's 42 reported Content Log warnings remain unresolved until the actual log is examined.
+### Completed integration and remaining runtime gate
+1. Test14 Bone Guard Standard/Advanced/Elite source was integrated; only these three tiers were retained.
+2. The exact approved Dread Bastion R12 Pass08 source was recovered from Library and used unchanged; all 21 Bastion production assets compare byte-identically.
+3. Unified BP/RP manifests and dependencies are synchronized at 1.0.12; all four entity/client-entity, item/attachable, loot, geometry, texture, render-controller, animation and particle references resolve.
+4. Static audit passed: 52 production JSON files; 21,257 checks; zero failures. MCADDON, standalone MCPACKs, complete source ZIP and checksums were produced.
+5. Remaining gate: user-side Android Bedrock runtime and Content Log inspection. The reported 42 warnings remain undiagnosed.
+
 
 **Current deliverable status:** Approved Legion 1.0.12 has been assembled and statically validated. MCADDON, separate BP/RP MCPACKs, complete editable source ZIP, README and SHA-256 checksums were built. Blockbench application import and Minecraft Android runtime remain untested; the reported 42 Content Log warnings remain undiagnosed.
 
@@ -97,14 +98,10 @@ Repository: https://github.com/hero1230X/Gravebound-Rise-of-the-Necromancer
 
 ## 4. Forward plan — ordered and gated
 
-1. **Integrate Test14 Bone Guard assets.** Use the recovered Test14 source on branch `automation/import-test14-source`; include Standard, Advanced and Elite only. Keep Executioner excluded.
-2. **Reconcile Dread Bastion R12.** Use approved R12 Pass08 body, equipment, presentation animation/controller and Warding Veil sources. Compare against Test14's P11 copy; do not assume they are identical.
-3. **Assemble unified BP/RP.** Synchronize manifests and dependencies; resolve every geometry, texture, attachable, item, loot, render-controller, animation and controller reference.
-4. **Run consolidated static audit.** Validate JSON, geometry, skeletons, anchors, UVs, identifiers, animation bones, Molang, dependencies, archive CRCs and embedded-pack byte identity.
-5. **Package milestone.** Produce MCADDON, separate BP/RP MCPACKs, complete editable source ZIP, README/install notes, SHA-256 checksums and honest verification report.
-6. **Runtime gate.** User tests on Android Bedrock; inspect the actual Content Log and diagnose the reported 42 warnings. Static validation does not prove runtime correctness.
-7. **Executioner (paused).** Do not add it to this consolidation. Later fix halberd rear body/face clearance, then resume idle review, flourish and overhead execution in that order; defer trail until attack motion exists.
-8. **Core RPG implementation/acceptance.** Continue the master record's pillar-by-pillar audit: persistent undead progression, eight soul lineages, mutations/resonance, 24 archetypes, five evolution stages, squads/War Table, spells/Grimoire, rituals, Graveworks, crypts, ranks, Lichdom and mobile UI.
+1. **Android runtime acceptance (next).** Import Approved Legion 1.0.12 and test the four preview entities, equipment, Elite Test06 animations and Bastion presentation. Capture the actual Content Log.
+2. **Diagnose the reported 42 warnings.** Use the actual log; do not guess from the static audit.
+3. **Executioner (paused/excluded).** Do not add it to this release. Later fix halberd rear body/face clearance, then resume idle review, flourish and overhead execution in that order; defer trail until attack motion exists.
+4. **Core RPG implementation/acceptance.** Continue the master record's pillar-by-pillar audit: persistent undead progression, eight soul lineages, mutations/resonance, 24 archetypes, five evolution stages, squads/War Table, spells/Grimoire, rituals, Graveworks, crypts, ranks, Lichdom and mobile UI.
 
 ## 5. Non-negotiable continuity rules
 
@@ -200,4 +197,12 @@ Repository: https://github.com/hero1230X/Gravebound-Rise-of-the-Necromancer
 - `R12_BODY_RECONSTRUCTION_AUDIT.json` records this cross-check only. It is not a new authoritative Bastion asset and must not be treated as a request or requirement to rebuild the Bastion.
 - Correct active work: preserve the already completed/frozen R12 Pass08 body, equipment, animations/controllers, Warding Veil and particle hotfix as-is; integrate those finished assets with Bone Guard Standard/Advanced/Elite from Test14. No Bastion redesign or pass reapplication is authorized.
 - No consolidated four-model MCADDON/MCPACK/source ZIP has yet been built. Test14's 42 reported Content Log warnings remain undiagnosed.
-\n\n## 2026-12-15 — Approved Legion 1.0.12 assembled and statically validated\n- Recovered the actual `Dread_Bastion_R12_Presentation_Pass_08_Source.zip` from Library (SHA-256 `e4a666042c0a23bd728fda2a86acace74fd75260e996ce63b86820fa9fa68a4d`) and the Test14 source ZIP (SHA-256 `65717c92e3a27d1ba6845ef75e7d1ebc7c1631278aae8cbee51aa0e62fe3219b`). This corrects the earlier mistaken claim that Pass08 source was inaccessible.\n- Built four-entity release 1.0.12: Standard, Advanced, Elite Cult Knight and Dread Bastion R12 Pass08. Dread Executioner is absent from the installable pack.\n- Pass08 Bastion body, equipment, animations/controllers, particles and textures were copied as-is; 21 Bastion production files byte-compared identical to the Pass08 source. Body geometry hash `5a4e398c75ee09edc1c45b2de5a7355e4190e9ae42718c7eeb74d88571df95a3`; body atlas hash `cba1750b4af57e66fb22a41d0be81a229bdfa1798a201ca92c7e86e7604a1f89`.\n- Static validation: 52 production JSON files; 21,257 checks passed, zero failures; 12 geometry files; 4 BP entities/client entities; 8 items/attachables; 4 loot tables; ZIP CRC and embedded-pack identity passed.\n- Deliverables: `Gravebound_Approved_Legion_1.0.12.mcaddon`, standalone BP/RP MCPACKs, complete editable source ZIP, README and SHA-256 manifest. Checksums are in `source/releases/approved_legion_asset_collection/PACKAGE_SHA256SUMS.txt`.\n- Blockbench import and Minecraft runtime remain NOT TESTED. The 42 reported Content Log warnings remain UNDIAGNOSED pending the actual log.\n
+
+
+## 2026-12-15 — Approved Legion 1.0.12 assembled and statically validated
+- Recovered the actual `Dread_Bastion_R12_Presentation_Pass_08_Source.zip` from Library (SHA-256 `e4a666042c0a23bd728fda2a86acace74fd75260e996ce63b86820fa9fa68a4d`) and the Test14 source ZIP (SHA-256 `65717c92e3a27d1ba6845ef75e7d1ebc7c1631278aae8cbee51aa0e62fe3219b`). This corrects the earlier mistaken claim that Pass08 source was inaccessible.
+- Built four-entity release 1.0.12: Standard, Advanced, Elite Cult Knight and Dread Bastion R12 Pass08. Dread Executioner is absent from the installable pack.
+- Pass08 Bastion body, equipment, animations/controllers, particles and textures were copied as-is; 21 Bastion production files byte-compared identical to the Pass08 source. Body geometry hash `5a4e398c75ee09edc1c45b2de5a7355e4190e9ae42718c7eeb74d88571df95a3`; body atlas hash `cba1750b4af57e66fb22a41d0be81a229bdfa1798a201ca92c7e86e7604a1f89`.
+- Static validation: 52 production JSON files; 21,257 checks passed, zero failures; 12 geometry files; 4 BP entities/client entities; 8 items/attachables; 4 loot tables; ZIP CRC and embedded-pack identity passed.
+- Deliverables: `Gravebound_Approved_Legion_1.0.12.mcaddon`, standalone BP/RP MCPACKs, complete editable source ZIP, README and SHA-256 manifest. Checksums are in `source/releases/approved_legion_asset_collection/PACKAGE_SHA256SUMS.txt`.
+- Blockbench import and Minecraft runtime remain NOT TESTED. The 42 reported Content Log warnings remain UNDIAGNOSED pending the actual log.
