@@ -17,14 +17,18 @@ The user explicitly corrected the previous mistaken switch to Dread Bastion. Do 
 - Pass 03's stable presentation controllers, eight front/rear head locators and bounded weapon/body particles.
 - Existing 2.8-second cloth-only idle; only four cloth/mantle bones are animated.
 
+### Source-review milestone completed (2026-12-15)
+- Read `AGENTS.md`, the assistant failure log and Pass 01–03 release notes/audits/controllers.
+- Retrieved and inspected the Pass 03 source ZIP from the Library; SHA-256 `c337c31b7ff54219aad156122975bda6d1c8b021b1a3d6601bc6f7e20706cf28`.
+- Inspected the frozen Concept 30 geometry: 32 bones, 410 cubes; the Pass 03 body geometry matches the archived Concept 30 geometry exactly at parsed-object level.
+- Confirmed the only authored body animation is the 2.8-second cloth-only idle. No flourish, overhead execution or attack trail exists in Pass 03.
+- Recovered the user's animation direction: intimidating idle, halberd flourish and heavy overhead execution.
+- Recorded the two-hand grip rig anchors and constraints in `source/docs/DREAD_EXECUTIONER_ANIMATION_PLAN.md`.
+
 ### Exact current state and next action
-Pass 03 is the latest recorded package baseline. Its documented animation is the restrained cloth-only idle. A proper attack animation and swing trail were explicitly deferred; the Pass 03 README says not to add the trail until a real attack animation is authored.
+**Active milestone: author the Executioner's intimidating idle first**, preserving the existing cloth idle and keeping arms/hands/halberd in the approved two-hand ready pose. Then author the separate halberd flourish, followed by the heavy overhead execution. Do not add a swing trail until the attack path and timing are established. Preserve the preview entity's non-combat behaviour; do not invent melee AI or damage logic.
 
-**Next action:** inspect the actual Pass 01–03 animation, controller and attachable files plus the failure log; establish the next required Executioner animation from those sources and the user's latest direction; then implement that animation while preserving the frozen body and separate halberd. Do not substitute a Bastion animation task. Do not invent an animation sequence without first checking the source and the latest user-approved direction.
-
-After authoring, connect the animation to the correct controller/attack state, and only then design/attach a matching swing trail if the animation requires it. Validate static files, Blockbench application import and Bedrock runtime as separate gates. Runtime review must include hand grip, arm-following, weapon/head locator behaviour, particle readability/performance and Content Log. Pass 03 has not been Blockbench-import or Minecraft-runtime verified.
-
-**Correction to the previous pointer:** the active task is Executioner animation work. “Full halberd-head crimson coating” is not the current task directive and must not be used to divert the work away from animations.
+The separate-halberd attachment and support-hand relationship must remain correct through all motion. The exact rig inventory and pivot coordinates are in `source/docs/DREAD_EXECUTIONER_ANIMATION_PLAN.md`. Validate static JSON, Blockbench import and Bedrock runtime as separate gates. Pass 03 itself has not been Blockbench-import or Minecraft-runtime verified.
 
 ## 2. Recent chronological timeline
 
