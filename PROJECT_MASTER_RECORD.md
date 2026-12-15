@@ -1,0 +1,546 @@
+# GRAVEBOUND — MASTER PROJECT RECORD
+**Project:** Gravebound: Rise of the Necromancer  
+**Repository:** https://github.com/hero1230X/Gravebound-Rise-of-the-Necromancer  
+**Record date:** 2026-12-15  
+**Purpose:** Consolidated project specification, approved decisions, implementation history, build status, verification boundary and outstanding work. This document is the navigation point; linked technical records remain authoritative for exact source-level details.
+
+> **Truth rule:** “Implemented”, “statically validated”, “user-confirmed in Minecraft”, “Blockbench-import verified” and “Minecraft-runtime verified by the assistant” are different states. Never merge them. A static audit does not prove rendering, gameplay, mobile performance or Content Log cleanliness.
+
+---
+
+## 0. Current repository state and source-of-truth warning
+
+The repository contains:
+- The main Gravebound source tree under `source/`, including changelogs, build instructions, source code, tests, tools, release gate, Android acceptance checklists, and engineering/design documentation.
+- `AGENTS.md`, the mandatory contributor/assistant rules and detailed technical history.
+- Immutable/versioned test and release records under `source/docs/` and `source/releases/`.
+- The top-level `Gravebound_Rise_of_the_Necromancer_v2.42.14_Source.zip` (14,992,847 bytes in the repository listing).
+- A separate latest documented source changelog of v2.42.19 and additional later specialist-character work.
+
+**Important version distinction:** the top-level source ZIP is named v2.42.14, while the tracked source history includes v2.42.19 and later separate Bone Guard / Bastion / Executioner work. Do not call that top-level ZIP the complete latest source snapshot. The most recent full-progression package described in the project records is a P11-derived package at BP/RP version [1,0,11], while specialist presentation packages have their own isolated version lines. These version numbers describe different package tracks and must not be conflated.
+
+The GitHub repository is the persistent source/documentation record. Binary packages and source ZIPs may be delivered separately; do not assume every binary artifact is stored as a GitHub release asset. The current repository root listing does contain the v2.42.14 source ZIP, but it does not establish that the later Pass 03 Executioner binary/source ZIP is archived there.
+
+---
+
+## 1. Product vision and target
+
+Gravebound is a large dark-fantasy necromancy RPG add-on for Minecraft Bedrock Edition, designed for the current 26.70 line (user target: Bedrock 1.26.70.3 / latest 26.70). The user works on Android, is a beginner and does not write code. The development workflow should therefore maximize assistant-side automation: inspect source, implement, validate, package, archive, and provide simple Android import/test instructions. The user performs the actual Minecraft runtime acceptance on Android and reports screenshots/logs.
+
+The add-on is not intended to be a small summon-mob pack. Its identity is a persistent necromancer progression RPG with a growing undead host, distinct species, soul economy, tactical command, rituals, spells, grave infrastructure, exploration and Lichdom.
+
+### Core pillars / intended feature scope
+1. Persistent individual undead ownership, identity and progression.
+2. Eight soul lineages / soul economy, including soul classification, costs and higher-quality souls.
+3. Undead mutations and resonance.
+4. A 24-archetype undead legion, with species-specific battlefield roles.
+5. Five evolution stages: Standard → Advanced → Elite → Champion → Legendary.
+6. Tactical squads, formations and War Table command.
+7. Nine spells / Grimoire families and a mobile-friendly nine-slot interface.
+8. Independent ritual progression across four ritual tiers.
+9. Five functional Graveworks / grave infrastructure orders.
+10. Structured/procedural crypt exploration, hostile encounters and rewards.
+11. Necromancer progression across seven ranks.
+12. Lichdom and endgame progression.
+13. Owner-only ally interaction and mobile touch-friendly command controls.
+14. Species-specific animation, models, materials and magical signatures.
+
+These are the project's design pillars, not a claim that every pillar is fully implemented or runtime-accepted. Use the source registry, changelogs, tests and acceptance docs for per-feature status.
+
+### Overall architecture retained in the source history
+- Behavior Pack and Resource Pack remain separate.
+- Scripts and data registries live in the source tree.
+- BP entities and RP client entities must use exact matching identifiers.
+- Entity, geometry, texture, material, render-controller, animation, particle, item, attachable and loot/equipment references must resolve end-to-end.
+- GitHub Actions and local validation are used for source/pack checks; Android Bedrock remains the final runtime acceptance environment.
+
+---
+
+## 2. Locked progression and identity rules
+
+### Evolution stages
+The accepted evolution order is:
+**Standard → Advanced → Elite → Champion → Legendary.**
+
+Rules:
+- Tier is a species evolution stage, independent from the Necromancer's rank.
+- Bone Guard is Tier I.
+- Individual undead retain persistent identity and meaningful progression.
+- Each species evolves according to its own anatomy and battlefield role. Evolution is not a universal recolour or generic armour overlay.
+- Standard, Advanced and Elite must remain strategically useful; higher tiers should not invalidate the entire lower roster.
+- Champion evolution requires the player to review complete previews of both doctrine paths and explicitly choose one. No automatic evolution before the choice.
+- Champion doctrine is a permanent meaningful specialization choice.
+- Two persistent mutation slots are part of the accepted evolution architecture.
+- The Bone Guard begins as a balanced general-purpose frontline soldier. It is not pre-specialized; specialization is deferred to the Champion doctrine choice.
+
+### Champion / Legendary presentation
+- Champion and Legendary forms each require their own magical identity and animation language.
+- Legendary must exceed Champion in scale, layering, spectacle and animation uniqueness; it is not a faster Champion or particle-count upgrade.
+- Role-specific Champion/Legendary abilities are to be designed as part of the complete species evolution tree, not invented as isolated kits while the rest of the tree is undefined.
+- Foundational visual presentation (idle stance, equipment presentation, ambient magic) may be developed before gameplay abilities.
+- Effects should be state-driven, readable and bounded for Android/mobile performance.
+- Texture colour alone does not establish emissive rendering.
+
+---
+
+## 3. World identity and visual standards
+
+### The Abyssal Legion
+The selected overall aesthetic is **Palette Option 2 — The Abyssal Legion**:
+- Cold grey-white bone.
+- Near-black obsidian armour.
+- Dark violet cloth.
+- Cold gunmetal.
+- Restrained bronze where approved.
+- Arcane accents deliberately chosen by lineage/species rather than one universal glow colour.
+
+Each undead species should have its own colour identity while remaining part of one coherent dark-fantasy world. Magical effects use distinct colours according to the eight soul lineages.
+
+### Design constraints
+- Preserve approved/frozen designs exactly unless the user requests a change.
+- Grounded Bone Guard elites are not spectral, ethereal or soul-energy-bodied.
+- Genuine evolution changes silhouette, geometry, armour/equipment craftsmanship and identity.
+- Weapons and shields should be separate attachable assets unless the user explicitly requests otherwise.
+- Do not waste image generations when the task is source/model/package editing.
+- Do not replace a user's approved concept with an assistant-generated alternative.
+
+---
+
+## 4. Core systems and content map
+
+The following is the agreed project architecture. A named system is not automatically complete merely because its design is recorded.
+
+### Necromancer progression
+- Seven Necromancer ranks.
+- Rank progression is distinct from an undead creature's evolution tier.
+- Unlocks, summon access, rituals and higher-level systems should remain coordinated through registries.
+
+### Soul economy and lineages
+- Eight soul lineages form the resource and magical identity framework.
+- Souls have classifications and quality tiers; summoning costs and rituals consume the appropriate categories.
+- Mutations and resonance are linked to individual undead progression.
+- Species and abilities must not all share one generic magic colour.
+
+### Undead legion and command
+- 24 archetypes form the planned legion roster.
+- Units have battlefield roles, ownership, follow/guard behaviour and formation dimensions.
+- War Table provides tactical squad/legion command.
+- Touch interaction must be owner-filtered; other players and wild entities must not command another player's undead.
+- Ally visibility must remain reliable; temporary effects must not leave allied units invisible after their cue ends.
+
+### Spells, Grimoire and rituals
+- Nine spell families / Grimoire families.
+- Mobile-first nine-slot interface.
+- Four independent ritual tiers.
+- Ritual progression is separate from the Necromancer's rank and should have clear unlock/cost dependencies.
+
+### Graveworks, crypts and Lichdom
+- Five Graveworks orders / functional grave infrastructure systems.
+- Structured/procedural crypt exploration and hostile encounters.
+- Lichdom is the major endgame transformation/progression pillar.
+- The exact feature-level completion status must be read from the live source registries, changelogs and tests; do not infer it from this high-level scope record.
+
+---
+
+## 5. Roster and species history
+
+### Original roster and Warbound Court
+The project preserved the original 24 archetype concept and expanded specialist roles in waves. The Warbound Court v2.42.12 first wave records:
+- **Dread Cavalier:** heavy shock cavalry; barded spectral destrier, broad shield and soul-lanced charge.
+- **Grave Lancer:** pursuit/flanking cavalry; faster narrower mount, forward lance and pennon.
+- **Grave Arcanist:** offensive mage; shulker-bullet soulfire and weakening pulses.
+- **Soulweaver:** flying support mage; regeneration, resistance and absorption wards.
+
+The second wave was reserved rather than added as empty summon entries:
+- Soul Reaver — mounted executioner / wounded-target hunter.
+- Crypt Chariot — mobile siege platform / artillery and area disruption.
+- Plague Hierophant — contagion priest / area debuffer.
+- Archlich — high-tier flying hexer / magical commander.
+
+### Sepulchral Host v2.42.13
+Four specialist undead were added to the existing 20-unit roster without replacing existing identifiers:
+- **Soul Reaver:** single composite mounted executioner (rider + spectral steed), scythe and chained soul reliquary; hunts wounded targets.
+- **Crypt Chariot:** one composite siege entity with two spectral draft steeds, coffin-armoured carriage, wheels, driver, banner and necrotic ballista; avoid separate horse/carriage entities that fragment ownership.
+- **Plague Hierophant:** asymmetric plague-cult priest with beaked mask, bells, censer and plague-standard; clustered poison/weakness/slowness role.
+- **Archlich:** floating four-armed sovereign mage with soul core, crown, broken halo, orbiting crystals and staff; high-tier magical commander.
+
+The roster documentation specifies summoning costs, unlock rank/ritual tier, battlefield roles and implementation contracts. Refer to `source/docs/SEPULCHRAL_HOST_ROSTER_v2.42.13.md`.
+
+### Low-tier species visual line — v2.42.14 record
+The v2.42.14 changelog describes model work for:
+- Skeletal Thrall.
+- Crypt Stalker.
+- Crypt Guardian.
+
+However, the associated low-tier remodel batch is explicitly marked **superseded / rejected / not approved for release**. Do not treat the first-pass models as approved final designs:
+- Crypt Stalker approved target is a low elongated six-limbed insectoid Ossuary Hunter, with three differentiated limb pairs, narrow skull, split jaw, backward horns, cyan soul sensors, segmented spine/abdomen, dark membranes and dorsal blades.
+- Crypt Guardian approved target is a towering bipedal Tombbound Colossus, with a narrow skull inside an ossuary arch, broken crown/chains, huge rib cage around a floating soul heart, articulated arms/hands and legs/feet. The first-pass quadruped ram-shell is rejected.
+- Skeletal Thrall proposed Gravebound Warden concept: fallen soldier with elongated skull/strong jaw, partial corroded funerary helmet, burial cloth, asymmetrical iron/leather armour, bronze necromantic seal, one armoured gauntlet, wrapped skeletal arm and Grave Cleaver. This written proposal still awaits explicit approval; do not build it as final without approval.
+
+### Bone Guard progression and proven equipment architecture
+Bone Guard begins as balanced frontline infantry. Its approved evolution architecture is player-directed at Champion.
+
+**Copied-host-skeleton / parented-item-bone attachable method**
+This is the proven path for separate equipment:
+- Immutable Test 02: user-confirmed static Standard Bone Guard body + separate main-hand sword.
+- Test 03: user-confirmed static off-hand shield.
+- Test 04: user-confirmed separate sword + shield together and animated arm-following on one Standard Bone Guard.
+- Test 05 Advanced and Test 06 Elite: user-confirmed working in the combined add-on; user explicitly confirmed Elite sword flourish worked.
+- The assistant did not personally launch Minecraft for these confirmations; they are user-reported runtime success. Exact Bedrock version and detailed Content Log/clipping observations were not supplied.
+- Preserve Tests 02/03/04/05/06 as immutable references.
+
+Implementation rules:
+- Copy the exact intended host skeleton, not another tier's assumed rig.
+- Equipment mesh bone is first and may intentionally forward-reference a parent anchor later in the bone array; do not impose universal parent-before-child ordering.
+- Parent equipment mesh bone to the actual `rightItem` or `leftItem` anchor.
+- Rebase every cube origin and per-cube pivot by the exact anchor vector, preserving dimensions and face UVs.
+- Keep the host client entity's `enable_attachables: true`.
+- Verify item ID, attachable ID, attachable description item, wearable slot, hand flags, loot assignment, render-controller aliases, materials/textures, geometry references and manifests as one chain.
+- Do not use raw `"rightItem"` / `"leftItem"` Molang binding strings. Do not substitute a single-root binding where the proven copied-skeleton method is required.
+- Test both hands, animated arms and direct item assignment separately from loot-table auto-equipment.
+
+### Elite Bone Guard design evolution
+- Test 07's antlered/dark armour redesign was rejected by the user as an awkward incomplete evolution. Do not revive it.
+- Test 08 direction: disciplined fully armoured Legion Captain, grounded Bone Guard, enclosed tapered greathelm, narrow eye slits, no exposed skull/antlers/horns, deep-violet front/back tabard, no cape, complete overlapping armour.
+- Test 09 corrected rear-neck coverage and manufactured armour language; user approved pale silver-steel armour. It adds a continuous rear neck shell/gorget/yoke and cheek/temple plates. Test 09 is static-only, not runtime verified.
+- Test 13 developed the Cult Knight candidate: silver-white manufactured plate, dark blood-red rear cape and short front lappets, closed knightly helm, teal skull heraldry on chest and separate shield.
+- **Test 13 design was user-approved and frozen on 2026-12-14.**
+- Test 14 integrates that approved Cult Knight into the full five-entity progression package. Test 14 static validation passed (55 JSON files, 14 geometries, five BP/client entity matches, nine attachable/item chains, rig/UV/manifest/archive checks; zero static audit errors). It is **not runtime verified**. The user's reported 42 Content Log warnings remain undiagnosed because the actual log was not provided. Do not claim them fixed.
+
+Production Elite IDs in Test 14:
+- Entity: `gravebound:bone_guard_elite_preview`
+- Sword: `gravebound:bone_guard_elite_sword`
+- Shield: `gravebound:bone_guard_elite_shield`
+- Host rig: exact P11 69-bone skeleton.
+- Hand anchors: rightItem [5.32, 10.633000000000001, -0.22000000000000003]; leftItem [-5.5440000000000005, 11.01275, -0.6050000000000001].
+- Separate attachables each contain mesh-first + copied 69-bone host skeleton (70 bones total).
+- Advanced, Standard, Bastion and Executioner assets were byte-identical to P11 baseline in Test 14.
+
+---
+
+## 6. Dread Bastion — Champion Path A
+
+### Approved body (frozen)
+- Champion Path A: defensive frontline guardian.
+- Approved body baseline: Refinement 11 / Armoured Warlord.
+- Preserve near-black obsidian/cold-gunmetal segmented armour, restrained bronze trim, tall multi-spired crown helm, narrow Warding Teal eye slits and vertical face channel, central Warding Teal chest ward, broad spiked pauldrons, split violet cloth/tabard/cape.
+- Body geometry ID: `geometry.gravebound.dread_bastion_base`.
+- Preview entity: `gravebound:dread_bastion_base_preview`.
+- R11 baseline: 29 bones (27 body + rightItem/leftItem), 401 visible body cubes, 512×512 RGBA texture, approx. 44.0475 model units tall, X bounds approx. ±13.539.
+- Do not redesign or recolour the approved body.
+
+### Separate equipment
+- Great Bulwark Shield: left hand.
+- Bastion Maul: right hand.
+- Equipment must remain separate attachables, not baked into body geometry.
+- Maul geometry: `geometry.gravebound.dread_bastion_maul`, 28 cubes.
+- Shield geometry: `geometry.gravebound.dread_bastion_bulwark_shield`, 27 cubes.
+- Exact anchors: rightItem [7.55,11.25,-2.72] parent `bastion_right_gauntlet`; leftItem [-7.55,11.25,-2.72] parent `bastion_left_gauntlet`.
+- Use copied Bastion host skeleton and parented item bones; rebase every cube origin and pivot to the exact anchor. Do not use Bone Guard pivots or old single-root attachment method.
+- A former leftItem Y=13.7 draft was wrong.
+
+### R12 locator extension
+R12 is locator-only extension of the approved R11/P11 body. It contains 29 bones, 401 visible cubes and 16 invisible locators. Removing locator metadata should reproduce the original body geometry. The 512×512 atlas is unchanged.
+- Geometry hash: `f35691993fbcd04425d2cb22f52c1507cfaa5f20fac514a237366f2f74839242`.
+- Texture hash: `cba1750b4af57e66fb22a41d0be81a229bdfa1798a201ca92c7e86e7604a1f89`.
+- Locators include eye wards, helm aura, chest ward/pulse/shelter origin, belt ward, shoulder wards, boot ground wards, ground center, low/high aura centers, shield-front ward and maul-ground contact.
+- Keep the locator rig/body/equipment anchors unchanged unless explicitly instructed.
+
+### Champion presentation
+- Near-motionless sentinel stance; no body bob, breathing, torso sway, foot shifting or repeating limb motion.
+- Shield presented as a defensive wall with readable sigil.
+- Maul head planted beside the Bastion in showcase idle while the gauntlet retains the haft.
+- Live entity must carry the maul normally; do not make it walk with a planted weapon.
+- Warding Teal: #58BFA8, pale highlight #A2E4CE.
+- Keep model glow, dedicated tiny model-orb particles, and separate shield-originating full-body ward veil distinct.
+- Veil should be close-fitting and subtle, not a giant bubble, one-sided wall, neon outline, dense fog, random lightning or fireballs.
+- Shield-originating pulse direction: shield sigil → left arm/chest → helm/shoulders/back/lower body → fade near feet.
+- A particle-glyph veil is not a continuous geometric forcefield or emissive shader.
+- Champion abilities/combat moves remain deferred until the full Bone Guard evolution tree is profiled.
+
+### Bastion release history / status
+- Pass 04 was runtime-failed/rejected after the user reported the Bastion spawned without its weapon. Its aliases, particle Molang, binding and knockback-resistance issues must not be repeated.
+- Pass 05 corrected Bone Guard enchanted aliases, Bastion equipment attachment architecture, knockback resistance and particle Molang variables. Static validation passed; no Blockbench app import or Bedrock runtime test.
+- Pass 06 animation refinement: sampled maul plant/lift, shield settle, one-shot cape settle, stable near-motionless idle. Static checks: 100 recovery + 54 animation-specific checks, zero failures. Not runtime verified.
+- Pass 07 introduced shield enlargement and a full-body veil; static build record described 15 checks. Treat any claims as static unless exact user runtime feedback exists.
+- Pass 08 corrected `minecraft:emitter_lifetime_loop` to `minecraft:emitter_lifetime_looping`; BP/RP v1.0.6. User later reported Bastion looked great and confirmed installation. This is user-reported in-game acceptance of the visible Bastion result, not assistant-run test or proof of all edge cases.
+- Pass 08 GitHub source/docs are under `source/releases/dread_bastion_r12_pass_08/`.
+- Earlier Pass 06 GitHub commit: `a6d21329ad5f358d84c8fa80a51f1bc8a844dab6`.
+
+---
+
+## 7. Dread Executioner — Champion / Blood Omen
+
+### Frozen body and weapon direction
+- Champion entity: `gravebound:dread_executioner_champion_preview`.
+- Approved/frozen body: Concept 30. Do not redesign or recolour it.
+- Separate Dread Executioner Halberd attachable.
+- Two-handed hold: main-hand/right hand is the item anchor; left hand supports the shaft.
+- Approved diagonal halberd orientation: Z rotation -31.09731°.
+- Halberd is one main-hand item, not two separate weapon items.
+- Preserve the body/weapon separation. Do not bake the weapon into the body model.
+
+### Pass 01 — presentation foundation
+- Based on full progression P10 v1.0.9.
+- Preserved Concept 30 body and atlas byte-identically.
+- Preserved separate 44-cube halberd and approved diagonal orientation.
+- Tightened culling bounds to 2.4×2.0, offset [0,-0.05,0].
+- Added restrained 2.8-second looping idle affecting only four cloth/mantle bones: left cloth tail, right cloth tail, rear mantle and front war tabard.
+- Arms, hands, body stance and halberd remain static to preserve grip.
+- BP/RP v1.0.10; 25/25 static checks passed.
+- GitHub text/docs archived under `source/releases/dread_executioner_presentation_pass_01/`.
+- Pass 01 was built and statically validated; no Blockbench app import or Minecraft runtime test.
+
+### Blood Omen palette and effect intent
+- Executioner Crimson #681D2B.
+- Blood Red #A93643.
+- Pale Bloodlight #E18A83.
+- Blackened Garnet #21171D.
+- Body aura: close-fitting crimson wisps and subtle embers, strongest around shoulders/hands/upper body; restrained pulse, not a bubble/fog/neon outline.
+- Halberd: faint translucent crimson coating around the entire attacking head, brighter cutting-edge accents; shaft/grip untouched.
+- Swing trail is deferred until an actual attack animation exists.
+
+### Pass 02 — initial Blood Omen implementation
+- Added body aura emitter (entity AABB surface, 12 particles/s, max 20).
+- Added weapon effect on four front-side blade-head locators; 2.2 particles/s and max four per anchor.
+- Added controller state cycling based on `query.anim_time`; later review found this unnecessary for looping emitters.
+- Added four locator groups to native Blockbench source.
+- BP/RP v1.0.11.
+- Static checks passed after correction to 29/29; no Blockbench app or Minecraft runtime test.
+- Pass 02 GitHub docs/config history exists under `source/releases/dread_executioner_blood_omen_pass_02/`.
+
+### Pass 03 — current latest Executioner presentation package
+- Stable single-state body presentation controller; removed unnecessary controller state cycling.
+- Stable single-state halberd controller; starts all eight locator effects once.
+- Expanded weapon effect locators from four front-side to eight paired front/rear anchors.
+- Rear locator aliases point to the same Blood Omen particle effect; shaft/grip remains clear.
+- Per-anchor weapon emitter: 1.1 particles/s, max two particles; eight anchors, configured total maximum 16 weapon particles.
+- Weapon billboard widened slightly to [0.085,0.15].
+- Body aura remains 12 particles/s, max 20, using entity AABB surface emission.
+- Native Blockbench halberd source includes the four rear locator groups.
+- BP/RP v1.0.12; BP/RP dependency synchronized.
+- 58 production JSON files parsed; 34/34 static assertions passed.
+- ZIP CRCs passed; MCADDON embedded BP/RP match standalone packs byte-for-byte.
+- Concept 30 body geometry/atlas, 44 visible halberd cubes, weapon texture, diagonal orientation, dynamic item-slot binding and cloth idle preserved.
+- **Not Blockbench application import verified; not Minecraft runtime verified.**
+- Known theoretical concern: body aura is emitted from entity AABB; collision width 1.6 blocks is wider than visible model approx. 1.055 blocks, so motes may appear outside the armour silhouette. This is a possible visual mismatch, not an observed defect.
+- Attachables/locators still need target-version runtime confirmation; static references do not prove locator rendering.
+- Coating is particle-based, not a continuous solid shell or emissive shader. No swing trail until attack animation.
+- Pass 03 GitHub folder: `source/releases/dread_executioner_blood_omen_pass_03/`.
+- Pass 03 MCADDON SHA-256: `04645a3c7c7cfa90a07b612f652772da82373f900e67557998f961684557ad55`.
+- BP SHA-256: `b82916c7325b59841ef423a6beb1392606a7f3a47262738cc9b36bd43c3d1a74`.
+- RP SHA-256: `9b935d10154118cff64a5b97d348bf78b58fe472690f916ab8abfc3b9dd574d2`.
+- Source ZIP SHA-256: `c337c31b7ff54219aad156122975bda6d1c8b021b1a3d6601bc6f7e20706cf28`.
+- These binaries/source ZIP were delivered through verified chat artifacts, but are not recorded as binary GitHub release assets here.
+
+---
+
+## 8. Engineering standards and failure prevention
+
+### Source and design preservation
+- Start from the latest known-good approved source package; never reconstruct from memory.
+- Keep immutable checkpoints; experiment in isolated test packs with unique identifiers.
+- Never overwrite the last known-good package.
+- Inspect exact files/logs before fixing reported faults.
+- Make isolated, traceable changes rather than mixing unrelated model, transform, manifest and gameplay changes.
+- Preserve approved assets and user decisions.
+
+### Equipment / attachable validation
+Before editing, inspect host client entity, geometry, bone hierarchy, item definition, wearable slot, loot/equipment table, attachable, render controller, textures and manifests.
+Validate the complete chain:
+item ID → attachable ID → attachable description.item → geometry ID → material/texture/render aliases → host entity → slot → loot/equipment assignment.
+Bone names are case-sensitive. Check actual anchors and parent graph; parent graph must resolve and be acyclic. Check grip pivot, coordinate space, orientation, scale, culling, ground clearance and animation transforms.
+Do not infer transforms from another creature/tier.
+Test main hand and off hand separately, direct equipment assignment separately from loot auto-equipment, and animated arms as well as idle.
+
+### Manifests and packaging
+- BP declares dependency on RP header UUID and matching version; RP must not declare reverse dependency.
+- Client entity belongs in RP and identifier must exactly match BP entity identifier.
+- Increment header/module versions when re-importing updated packs with reused UUIDs; synchronize BP dependency version.
+- Re-open and audit the final outer MCADDON bytes, not just staging folders.
+- Resolve all geometry, texture, animation and script references.
+- Check JSON, UUIDs, paths, duplicate IDs, archive integrity and CRCs.
+
+### Release gate
+The release gate is stricter than JSON parsing. It checks manifests, UUIDs, dependencies, script entry points, entity IDs, startup banner version, Molang allowlist/context, duplicate IDs, bone hierarchy, animation compatibility across all model forms, textures, paths, ZIP safety, Creator Tools warnings, scripts and final archive.
+The exact reviewed warning baseline is version-controlled. New warnings block release until reviewed.
+Static release automation cannot prove Android rendering, AI, attack timing, touch UI, locator behaviour or performance.
+
+### Required verification labels
+- **Static validation passed:** name exact static checks.
+- **Blockbench import verified:** only if exact geometry imported in Blockbench.
+- **User-confirmed Minecraft runtime:** user tested exact package and reported observed behaviour.
+- **Minecraft runtime verified by assistant:** only if assistant actually ran the exact package in Minecraft (normally unavailable).
+- **Not runtime verified:** no claim about in-game rendering/behaviour is allowed.
+
+### Required delivery for every build
+1. Complete editable source ZIP (mandatory).
+2. Installable MCADDON.
+3. Separate BP/RP MCPACKs when applicable.
+4. README with changes, install steps and limitations.
+5. SHA-256 checksums for every delivered package.
+6. Static audit and exact verification boundary.
+7. GitHub commit for source/docs/config/model inputs when feasible; binary assets are separate unless uploaded successfully.
+8. Verify exact files exist and checksums match before sharing links.
+
+---
+
+## 9. Android workflow and acceptance
+
+The user's environment is Android-only, Minecraft Bedrock 1.26.70.3 / current 26.70. The user does not code. Keep test instructions simple and use separate command blocks where commands are needed.
+
+### General Android acceptance
+- Test in a COPY of the world, not the only world save.
+- Enable matching BP and RP together and check pack versions/dependencies.
+- Summon each target entity; verify visibility, ownership, follow, guard position, targeting, movement, attack, hurt, equipment and animations.
+- Inspect every model/evolution form and all texture/geometry references.
+- Inspect front, side and rear views for equipment grip, clipping, floating and ground contact.
+- Test owner touch interaction and ensure non-owners cannot command units.
+- Inspect Content Log after import and after representative actions.
+- Record exact Bedrock version, device, pack version, Content Log warnings/errors and screenshots.
+- Report runtime results as user-reported unless the assistant actually ran the client.
+
+### Current known runtime confirmations
+- Bone Guard Test 02: user-confirmed static main-hand sword attachment.
+- Test 03: user-confirmed static offhand shield attachment.
+- Test 04: user-confirmed sword + shield together and animated arm-following.
+- Test 05 Advanced + Test 06 Elite: user-confirmed working in combined add-on; Elite sword flourish explicitly confirmed.
+- Dread Bastion Pass 08: user reported Bastion looks great and confirmed installation.
+- These confirmations do not prove other models, new remodels, later integrations or every gameplay edge case.
+
+### Current runtime-unverified items
+- Bone Guard remodelled Elite Test 14 package and the 42 reported Content Log warnings (actual log absent).
+- Dread Bastion specific transform/animation/effect edge cases beyond user's general Pass 08 acceptance.
+- Dread Executioner Blood Omen Pass 03 body aura silhouette, attachable locator rendering, particle placement/density, grip under animation and mobile performance.
+- Low-tier remodel redesign targets and any new models not specifically user-confirmed.
+- Full RPG gameplay pillar acceptance across all systems.
+
+---
+
+## 10. Known source records and navigation index
+
+### Mandatory contributor instructions
+- `AGENTS.md` — full preservation, attachment, manifest, release, runtime and collaboration rules; includes detailed Bone Guard tests and Bastion R12 history.
+- `source/docs/ASSISTANT_FAILURE_LOG_AND_PREVENTION.md` — concrete prior regressions and prevention checks. Read before model/attachable/manifest/packaging/design changes.
+
+### Core project / systems
+- `source/BUILD_INSTRUCTIONS.md`
+- `source/RELEASE_GATE.md`
+- `source/UI_STYLE_GUIDE_v2.41.0.md`
+- `source/UI_MOBILE_TEST_CHECKLIST.md`
+- `source/P1_GRIMOIRE_PROTOTYPE.md`
+- `source/P1_UI_COMPATIBILITY_AUDIT.md`
+- `source/Gravebound_Android_Acceptance_v2.42.13.md`
+- `source/Gravebound_Android_Acceptance_v2.42.14.md`
+- `source/docs/ENGINEERING_AUDIT_v2.42.14.md` through `ENGINEERING_AUDIT_v2.42.19.md`
+- `source/CHANGELOG_v2.42.0.md` through recorded later v2.42.x changelogs.
+
+### Roster / creature docs
+- `source/docs/WARBOUND_COURT_ROSTER_v2.42.12.md`
+- `source/docs/SEPULCHRAL_HOST_ROSTER_v2.42.13.md`
+- `source/docs/LOW_TIER_REMODEL_BATCH_1_v2.42.14.md` (explicitly superseded/rejected; contains target redesign specifications)
+- `source/docs/BONE_ARCHER_VISUAL_PILOT.md`
+- `source/docs/BONE_ARCHER_REVENANT_MODEL_LINE_v2.42.10.md`
+
+### Bone Guard attachment / Elite docs
+- `source/docs/SKELETON_PARENT_OFFHAND_SHIELD_TEST_03.md`
+- `source/docs/SKELETON_PARENT_DUAL_ATTACHMENT_ANIMATION_TEST_04.md`
+- `source/docs/SKELETON_PARENT_ADVANCED_DUAL_ATTACHMENT_TEST_05.md`
+- `source/docs/SKELETON_PARENT_ELITE_DUAL_ATTACHMENT_FLIP_TEST_06.md`
+- `source/docs/ELITE_BONE_GUARD_REMODEL_TEST_07.md`
+- `source/docs/ELITE_BONE_GUARD_LEGION_CAPTAIN_TEST_08.md`
+- `source/docs/ELITE_BONE_GUARD_CAPTAIN_TEST_09.md`
+- `source/docs/ELITE_BONE_GUARD_CULT_KNIGHT_TEST_13.md`
+- `source/docs/ELITE_BONE_GUARD_CULT_KNIGHT_TEST_14.md`
+
+### Dread Bastion
+- `source/docs/DREAD_BASTION_CHAMPION_R12_BODY_LOCATORS_AND_MAGIC_DESIGN.md`
+- `source/docs/DREAD_BASTION_R12_EQUIPMENT_AUDIT.md`
+- `source/releases/dread_bastion_r12_pass_05/`
+- `source/releases/dread_bastion_r12_pass_06/`
+- `source/releases/dread_bastion_r12_pass_07/`
+- `source/releases/dread_bastion_r12_pass_08/`
+
+### Dread Executioner
+- `source/releases/dread_executioner_presentation_pass_01/`
+- `source/releases/dread_executioner_blood_omen_pass_02/`
+- `source/releases/dread_executioner_blood_omen_pass_03/`
+
+---
+
+## 11. Current status ledger (as of 2026-12-15)
+
+| Area | Latest recorded state | Verification |
+|---|---|---|
+| Core RPG architecture | Scope and source history established; feature completion varies by subsystem | Inspect registries/tests per feature |
+| Seven Necromancer ranks | Planned/recorded architecture | Do not infer full runtime completion |
+| Eight soul lineages | Core design pillar | Per-system verification required |
+| 24 undead archetypes | Roster architecture preserved and expanded | Per-entity/runtime acceptance required |
+| Five evolution stages | Locked architecture | Species tree completion varies |
+| Champion choice | Permanent player-selected doctrine after full previews | Design decision |
+| Two mutation slots | Locked progression decision | Implementation status must be checked in source |
+| War Table / squads | Core pillar and source implementation history | Runtime acceptance required |
+| Nine spells / Grimoire families | Core pillar; prototype/UI records exist | Mobile acceptance required |
+| Four ritual tiers | Core pillar | Feature-level audit required |
+| Five Graveworks | Core pillar | Feature-level audit required |
+| Crypt exploration | Core pillar | Feature-level audit required |
+| Lichdom | Core endgame pillar | Feature-level audit required |
+| Bone Guard Test 04 attachment | User-confirmed working | Runtime reported by user |
+| Advanced Test 05 / Elite Test 06 | User-confirmed working in combined add-on | Runtime reported by user |
+| Elite Cult Knight Test 14 | Integrated, 55 JSON and static checks passed | Not runtime verified; 42 warnings unresolved |
+| Dread Bastion R12 | Approved body/equipment; Pass 08 delivered; user says looks great/installed | User-confirmed general result; not every technical edge case |
+| Dread Executioner Pass 03 | Latest Blood Omen presentation package; 58 JSON / 34 assertions; package CRC and byte checks passed | Not Blockbench-import or Minecraft-runtime verified |
+| Android v2.42.14 low-tier models | First-pass remodels superseded/rejected | Do not release as approved; redesign targets documented |
+| Latest top-level source ZIP | v2.42.14 named archive | Not a complete snapshot of v2.42.19 and later specialist work |
+
+---
+
+## 12. Open work / no-gap checklist
+
+### Immediate source hygiene
+- [ ] Reconcile the top-level v2.42.14 source ZIP with later tracked v2.42.19 source history and later specialist releases. Do not overwrite historical archive; create a clearly versioned current complete source snapshot when build tooling is available.
+- [ ] Ensure every current specialist release has source/config/docs in GitHub; binaries remain separately delivered unless binary release upload is actually performed.
+- [ ] Link this master record from repository root README and keep it updated after every material project decision/build.
+- [ ] Review the full failure log before any model, attachable, manifest or package edits.
+
+### Bone Guard
+- [ ] Import and runtime-test exact Test 14 package on Android.
+- [ ] Obtain and diagnose the actual Content Log containing the reported 42 warnings; do not assume they are harmless or resolved.
+- [ ] Confirm Cult Knight rear cape, front lappets, silver-white armour, teal skull heraldry, separate sword/shield grip, brace and flourish in game.
+- [ ] Continue the species-wide evolution tree only with full preview comparisons and explicit user approval.
+
+### Dread Bastion
+- [ ] Retain frozen R11/R12 body, atlas, locators, separate maul/shield and exact anchors.
+- [ ] Runtime-check front/side/rear equipment grip, planted-maul contact, shield presentation, cape settle, ward effects and Content Log if a specific issue remains.
+- [ ] Do not modify approved body to solve an effect/attachment issue.
+
+### Dread Executioner
+- [ ] Test Pass 03 in Bedrock 1.26.70.x.
+- [ ] Confirm separate halberd grip in both hands, including arm movement.
+- [ ] Confirm all eight front/rear locators render and effects remain on the halberd head, not the shaft/grip.
+- [ ] Evaluate whether AABB body aura motes float beyond the visible silhouette; only then decide whether to replace it with locator-based coverage.
+- [ ] Inspect particle density/performance on Android.
+- [ ] Add a swing trail only after a real attack animation is designed and connected.
+- [ ] Import the native Blockbench source and record whether the exact body/weapon projects open correctly.
+
+### Core RPG
+- [ ] Maintain per-pillar implementation status in source registries and tests; distinguish design, source implementation, static checks and Android runtime acceptance.
+- [ ] Verify eight-lineage soul economy, individual persistence, mutations/resonance, squads/War Table, spell families, ritual tiers, Graveworks, crypt progression and Lichdom end-to-end.
+- [ ] Complete mobile UI acceptance for the nine-slot Grimoire and touch command interaction.
+- [ ] Continue species roster visual work using approved concepts; do not revive rejected low-tier models or unapproved Thrall proposal.
+
+---
+
+## 13. How to maintain this record
+
+After each meaningful decision or build:
+1. Update the relevant detailed technical document first.
+2. Update the status ledger here without erasing historical outcomes.
+3. Record exact entity/item/geometry/animation IDs, pack versions, source baseline, package hashes and verification level.
+4. Mark superseded/rejected experiments explicitly; never delete the history needed to avoid repeating failures.
+5. Fetch the current GitHub blob SHA before updating any existing file.
+6. Commit the source/docs and then fetch them again to verify the saved contents.
+7. For each build, deliver the editable source ZIP, MCADDON, BP/RP packs as applicable, README, checksums and audit.
+8. Do not label the project “fully complete” until every required system and acceptance gate has evidence.
+
+**This record is comprehensive as a project map and consolidated decision/status ledger, but it does not replace the exact source files, technical audits, full failure log, or future runtime acceptance evidence. Where a detailed linked document contains exact hashes, transforms, costs or implementation specifics, that document remains the authoritative record.**
