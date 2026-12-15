@@ -103,3 +103,9 @@ User feedback: crescent curve is approved and weapon is visible, but the blade l
 - Frozen: body/atlas, copied host skeleton, `rightItem` pivot `[1.85,19.2,-3.72]`, root rotation `[0,0,-31.09731]`, left support-hand anchor, eight Blood Omen locators, particle/controller/animation assets and equipment identifiers.
 - Static package checks pass. Blockbench import and Bedrock runtime are not tested. The updated geometry JSON is authoritative; the bundled native Blockbench file is historical Pass01, not a Pass07 native project.
 - The weapon remains unapproved. Required next gate: user-side Android import and front/side/rear checks for face/head clearance, natural two-hand grip and Content Log. Do not proceed to flourish, overhead execution or swing trails until explicit weapon approval.
+
+
+## Pass 08 — depth-position correction review candidate (2026-12-15)
+- User rejected Pass07 because the crescent remained in/crowded the Executioner's face. Treat this as an attachment depth-position issue, not a request to reshape or enlarge the blade.
+- Pass08 moves the entire separate halberd child bone 2.28 model units forward (negative Z): pivot `[1.85,19.2,-3.72]` → `[1.85,19.2,-6.0]`. X/Y pivot and root rotation `[0,0,-31.09731]` are unchanged; mesh, shaft, two-hand XY grip line, frozen body/atlas, host rig, Blood Omen locators and equipment references are unchanged.
+- Static package validation passed. Blockbench import and Minecraft runtime are NOT TESTED. User must verify front/side face clearance and natural two-hand grip on Android. No flourish/attack animation until explicit approval.
