@@ -1,0 +1,20 @@
+{
+  "format_version": "1.10.0",
+  "animation_controllers": {
+    "controller.animation.gravebound.dread_executioner_presentation": {
+      "initial_state": "blood_omen",
+      "states": {
+        "blood_omen": {
+          "animations": ["dread_executioner_idle"],
+          "particle_effects": [{"effect": "blood_omen_body"}],
+          "transitions": [{"blood_omen_refresh": "query.anim_time > 1.25"}]
+        },
+        "blood_omen_refresh": {
+          "animations": ["dread_executioner_idle"],
+          "particle_effects": [{"effect": "blood_omen_body"}],
+          "transitions": [{"blood_omen": "query.anim_time > 1.25"}]
+        }
+      }
+    }
+  }
+}
