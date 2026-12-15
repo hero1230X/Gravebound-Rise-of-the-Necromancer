@@ -278,3 +278,16 @@ Static verification: 27 JSON files parsed; 6 geometries; 346 total geometry bone
 - For binary/large files, use Git-data/blob or Git LFS where available. If unavailable, clearly report the limitation and provide a verified download while preserving source and build inputs in GitHub.
 - Archive user-provided source inputs in GitHub as immutable checkpoints when technically possible, retaining original filename and checksum. Do not ask for a re-upload when the file already exists in GitHub or accessible conversation/library files.
 - Work autonomously where possible: retrieve prior source from GitHub first, build from repository copies, commit changes/reports, then deliver verified downloads. Ask for files only when genuinely absent from GitHub and accessible files.
+
+
+## 11. Dread Bastion R12 Presentation Pass 06 — animation refinement
+- Pass 06 is an animation/controller-only refinement based on Pass 05; do not redesign the approved R11 body or change the R12 locator rig, body/equipment atlases, separate maul/shield meshes, item anchors, attachables, physics, or particle systems without a new user instruction.
+- Maul plant/lift use 11 sampled smoothstep keyframes per channel. Original durations and exact endpoint transforms are preserved.
+- Shield settle uses 7 sampled smoothstep keyframes per channel; endpoint transforms are preserved.
+- Cape settle is a small damped two-stage movement ending neutral; it is one-shot, not a looping sway.
+- Controller blends: 0.16s for intro transition and 0.10s for ward-cycle state transitions.
+- Champion idle remains nearly motionless: no body bob, breathing, torso sway, foot shifts, or repeating limb motion.
+- Bedrock keyframe interpolation is treated as linear; approximate easing through sampled keyframes, not unsupported/assumed spline modes.
+- Static validation: 100 comprehensive recovery checks + 54 animation-specific checks passed, 0 failures. This is not Blockbench or Bedrock runtime verification.
+- Pass 06 pack version [1,0,4]. Exact package/source checksums and animation files are recorded in `source/releases/dread_bastion_r12_pass_06/`.
+- Runtime review is still required for maul planted contact, hand grip, shield facing, cape motion, controller blends, and Content Log cleanliness.
