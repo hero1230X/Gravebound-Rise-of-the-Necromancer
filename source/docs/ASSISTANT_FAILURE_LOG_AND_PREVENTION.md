@@ -219,3 +219,12 @@ This document records recurring assistant mistakes from the Gravebound model/equ
    - The current ward is a particle-glyph approximation, not a continuous geometric forcefield, shader or emissive armor pass. Do not describe it as a full mesh shield.
    - Integrated preview .mcaddon packages the source progression BP with updated RP geometry/client/animations/particles. BP and RP versions/dependency are aligned at 1.0.1.
    - Static JSON parse, package CRC and reference checks pass. No Blockbench app import or Bedrock runtime test was performed. Require in-game inspection of shield facing, particle visibility, locator alignment, Content Log and Android performance before calling the visuals final.
+
+
+42. Dread Bastion R12 presentation pass 03 — separate model magic from shield veil and correct content-log / physics faults.
+   - User explicitly distinguished built-in model glow/orb effects from the shield's separate subtle full-body particles. Never use the same locator-bound glyph particles for both. Keep dedicated model-orb effects at eye/chest locators; make the shield veil a low-count entity-AABB surface emitter distributed around the whole body.
+   - Reported texture.enchanted / material.enchanted warnings come from controller.render.item_default expecting those aliases. Define both aliases on affected attachables, mapped to their existing default material/texture unless a real glint asset/material is intentionally implemented.
+   - Correct all Bone Guard attachable geometry IDs to the exact IDs inside their geometry files. Keep equipment geometry under models/entity/ so Bedrock discovers it; a correct identifier in an unscanned folder still produces geometry-not-found errors.
+   - Bastion previously had gravity and collision disabled and no knockback resistance. For the immovable preview guardian, enable physics collision/gravity and set minecraft:knockback_resistance to 1.0. Verify this in-game; static configuration is not a runtime test.
+   - Lowered the planted shield attachment 1.25 model units as a conservative correction without remodeling the approved shield or body. Confirm grip, orientation and clipping from front/side/rear screenshots before further adjustment.
+   - Pass 03 static JSON, geometry-reference and ZIP CRC checks pass. No Minecraft import/launch, Content Log recheck, particle rendering or Android performance test has yet occurred.
