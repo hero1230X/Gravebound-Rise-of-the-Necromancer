@@ -20,4 +20,4 @@ Import `Gravebound_Dread_Executioner_Blood_Omen_Pass_02.mcaddon`; remove/disable
 ## Summon
 `/summon gravebound:dread_executioner_champion_preview`
 
-Static validation passed 28/28 checks. See STATIC_AUDIT.md.
+Static validation passed 29/29 checks. See STATIC_AUDIT.md.
