@@ -82,3 +82,9 @@ Fetch and verify every edited GitHub file after commit. Preserve prior pass file
 - Static validation: 58 JSON parsed; 32 body bones / 410 cubes; 44 halberd cubes; new animation bone references resolve; controller and entity aliases connected; package CRC and nested BP/RP equality passed.
 - Pass 04 is not Blockbench-import or Minecraft-runtime verified. The animation's visual read and Android performance need user review.
 - Next: review intimidating idle in-game; then implement halberd flourish; then heavy overhead execution; swing trail only after attack motion is established.
+
+
+## Attachment regression and Pass 05 correction — 2026-12-15
+- Pass 04 runtime report: user observed the halberd underground. Exact Pass 04 source inspection found the one-bone root + dynamic item-slot binding, not a copied host skeleton. The host's exact `rightItem` is parented to `dread_right_hand`, pivot `[1.85,19.2,-3.72]`.
+- Pass 05 uses a mesh-first attachable bone parented to copied `rightItem`, the exact 32-bone host skeleton, and anchor-relative rebasing of every cube origin and explicit cube pivot. Preserve weapon bone rotation `[0,0,-31.09731]`; preserve eight local blade locators and all approved mesh/texture data. This is a source-level correction, not runtime acceptance.
+- Before flourish or attack authoring, the user must confirm the halberd is seated in the right hand, supported by the left hand, above ground, follows idle, and has no Content Log errors. Do not use arbitrary offsets if it remains wrong; inspect runtime screenshots and exact logs first.
