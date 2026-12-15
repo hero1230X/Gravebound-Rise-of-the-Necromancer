@@ -1,0 +1,22 @@
+{
+  "format_version": "1.10.0",
+  "animation_controllers": {
+    "controller.animation.gravebound.executioner_halberd_blood_omen": {
+      "initial_state": "edge_omen",
+      "states": {
+        "edge_omen": {
+          "particle_effects": [
+            {"effect":"blood_edge_upper","locator":"blood_edge_upper"},
+            {"effect":"blood_edge_outer","locator":"blood_edge_outer"},
+            {"effect":"blood_edge_mid","locator":"blood_edge_mid"},
+            {"effect":"blood_edge_lower","locator":"blood_edge_lower"},
+            {"effect":"blood_edge_upper_rear","locator":"blood_edge_upper_rear"},
+            {"effect":"blood_edge_outer_rear","locator":"blood_edge_outer_rear"},
+            {"effect":"blood_edge_mid_rear","locator":"blood_edge_mid_rear"},
+            {"effect":"blood_edge_lower_rear","locator":"blood_edge_lower_rear"}
+          ]
+        }
+      }
+    }
+  }
+}
