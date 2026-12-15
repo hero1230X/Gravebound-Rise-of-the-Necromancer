@@ -1,6 +1,6 @@
 # Timeline and active task routing
 
-**Read [PROJECT_TIMELINE.md](PROJECT_TIMELINE.md) before starting any work.** The active task is Dread Executioner animation development. Source audit is complete: Pass 03 contains only cloth idle; frozen Concept 30 rig is 32 bones / 410 cubes; user-approved animation goals are intimidating idle, halberd flourish and heavy overhead execution. See [DREAD_EXECUTIONER_ANIMATION_PLAN.md](source/docs/DREAD_EXECUTIONER_ANIMATION_PLAN.md) for the exact rig findings and implementation order. Do not switch to Dread Bastion unless explicitly redirected.
+**Read [PROJECT_TIMELINE.md](PROJECT_TIMELINE.md) before starting any work.** The active task is Approved Legion 1.0.12 runtime acceptance: Bone Guard Standard, Advanced, Elite Cult Knight and the frozen Dread Bastion R12 Pass08. The four-model package is built and statically validated; Dread Executioner remains paused and excluded. See [PROJECT_TIMELINE.md](PROJECT_TIMELINE.md) for the Android test gate and current routing. Do not resume Executioner unless explicitly directed.
 
 ---
 
@@ -493,8 +493,8 @@ The user's environment is Android-only, Minecraft Bedrock 1.26.70.3 / current 26
 | Lichdom | Core endgame pillar | Feature-level audit required |
 | Bone Guard Test 04 attachment | User-confirmed working | Runtime reported by user |
 | Advanced Test 05 / Elite Test 06 | User-confirmed working in combined add-on | Runtime reported by user |
-| Elite Cult Knight Test 14 | Integrated, 55 JSON and static checks passed | Not runtime verified; 42 warnings unresolved |
-| Dread Bastion R12 | Approved body/equipment; Pass 08 delivered; user says looks great/installed | User-confirmed general result; not every technical edge case |
+| Elite Cult Knight Test 14 | Integrated into Approved Legion 1.0.12 with Test06 animations | Static integration passed; runtime not verified; 42 warnings unresolved |
+| Dread Bastion R12 | Approved Pass08 body/equipment/presentation preserved byte-identically in Approved Legion 1.0.12 | User-confirmed general result; consolidated runtime still requires Android test |
 | Dread Executioner Pass 03 | ACTIVE animation workstream baseline; next: inspect Pass 01–03 animation/controller files and define/author the next Executioner animation; preserve Concept 30 and separate halberd | 58 JSON / 34 assertions; CRC and byte checks passed; not Blockbench-import or Minecraft-runtime verified |
 | Android v2.42.14 low-tier models | First-pass remodels superseded/rejected | Do not release as approved; redesign targets documented |
 | Latest top-level source ZIP | v2.42.14 named archive | Not a complete snapshot of v2.42.19 and later specialist work |
@@ -630,4 +630,24 @@ A real asset collection now exists at `source/releases/approved_legion_asset_col
 - The later local locator-hash cross-check was redundant verification only. It did not constitute a new Bastion build, and the audit file is not a replacement for the existing completed Pass08 deliverable.
 - The only Bastion task in this workstream is to integrate its frozen completed R12 Pass08 assets into the four-model Legion package alongside Bone Guard Standard/Advanced/Elite. Do not modify the approved Bastion model or reapply its passes.
 - No consolidated package has yet been built.
-\n\n## 2026-12-15 — Approved Legion 1.0.12 consolidated release\n\nThe approved four-entity Legion milestone is now assembled. Bone Guard Standard, Advanced and Elite Cult Knight use the exact Test14 source archive. Dread Bastion Champion uses the exact R12 Pass08 source archive recovered from the user's Library. The earlier claim that Pass08 source was inaccessible was incorrect; the archive was present and has now been recovered and used.\n\n### Scope and preservation\n- Included: Bone Guard Standard, Bone Guard Advanced, Bone Guard Elite Cult Knight, Dread Bastion Champion.\n- Excluded: Dread Executioner.\n- All 21 Bastion production assets overlaid from R12 Pass08 were byte-compared against the source and are unchanged. No Bastion body, equipment, animation/controller, particle or texture redesign occurred.\n- R12 body geometry SHA-256: `5a4e398c75ee09edc1c45b2de5a7355e4190e9ae42718c7eeb74d88571df95a3`; approved body atlas SHA-256: `cba1750b4af57e66fb22a41d0be81a229bdfa1798a201ca92c7e86e7604a1f89`.\n\n### Package and static verification\n- Version 1.0.12; BP/RP versions and BP dependency synchronized.\n- Four BP entities/client entities; eight items/attachables; four loot tables; 12 geometry files; 52 production JSON files.\n- 21,257 static checks passed, zero failures. JSON, identifiers, geometry/texture/render-controller/animation/particle references, item slots, loot links, skeleton hierarchy, UV bounds, texture dimensions, manifests, ZIP CRC and nested pack byte identity were checked.\n- MCADDON SHA-256: `8627327d283e10d1cb12d95d5f6d7db87c46007564f1098fc7add8b9f920c6e3`. BP MCPACK: `7f2936e1809aa812fd9fb517d67f800ddf0ae458e50419a2e40a2d94544ba281`. RP MCPACK: `2a6070ab6075957dd9e62606ad531c1956449050a6c5c7790478c69720f01380`. Complete editable source ZIP: `10138e4f0ddb3e13224bcd23612bdb6a5f8bc3c52a547d51978ca2ebdc5ac01a`.\n- Deliverables were produced in the conversation; GitHub stores the text audit/build notes/checksums, while binary packages are not uploaded by the available connector.\n\n### Verification boundary / next gate\nStatic validation passed. Blockbench application import and Minecraft Bedrock runtime are NOT TESTED. The user's reported 42 Content Log warnings remain undiagnosed pending the actual log. Next step is user-side Android import/runtime testing; do not claim runtime success based on this audit.\n
+
+
+## 2026-12-15 — Approved Legion 1.0.12 consolidated release
+
+The approved four-entity Legion milestone is now assembled. Bone Guard Standard, Advanced and Elite Cult Knight use the exact Test14 source archive. Dread Bastion Champion uses the exact R12 Pass08 source archive recovered from the user's Library. The earlier claim that Pass08 source was inaccessible was incorrect; the archive was present and has now been recovered and used.
+
+### Scope and preservation
+- Included: Bone Guard Standard, Bone Guard Advanced, Bone Guard Elite Cult Knight, Dread Bastion Champion.
+- Excluded: Dread Executioner.
+- All 21 Bastion production assets overlaid from R12 Pass08 were byte-compared against the source and are unchanged. No Bastion body, equipment, animation/controller, particle or texture redesign occurred.
+- R12 body geometry SHA-256: `5a4e398c75ee09edc1c45b2de5a7355e4190e9ae42718c7eeb74d88571df95a3`; approved body atlas SHA-256: `cba1750b4af57e66fb22a41d0be81a229bdfa1798a201ca92c7e86e7604a1f89`.
+
+### Package and static verification
+- Version 1.0.12; BP/RP versions and BP dependency synchronized.
+- Four BP entities/client entities; eight items/attachables; four loot tables; 12 geometry files; 52 production JSON files.
+- 21,257 static checks passed, zero failures. JSON, identifiers, geometry/texture/render-controller/animation/particle references, item slots, loot links, skeleton hierarchy, UV bounds, texture dimensions, manifests, ZIP CRC and nested pack byte identity were checked.
+- MCADDON SHA-256: `8627327d283e10d1cb12d95d5f6d7db87c46007564f1098fc7add8b9f920c6e3`. BP MCPACK: `7f2936e1809aa812fd9fb517d67f800ddf0ae458e50419a2e40a2d94544ba281`. RP MCPACK: `2a6070ab6075957dd9e62606ad531c1956449050a6c5c7790478c69720f01380`. Complete editable source ZIP: `10138e4f0ddb3e13224bcd23612bdb6a5f8bc3c52a547d51978ca2ebdc5ac01a`.
+- Deliverables were produced in the conversation; GitHub stores the text audit/build notes/checksums, while binary packages are not uploaded by the available connector.
+
+### Verification boundary / next gate
+Static validation passed. Blockbench application import and Minecraft Bedrock runtime are NOT TESTED. The user's reported 42 Content Log warnings remain undiagnosed pending the actual log. Next step is user-side Android import/runtime testing; do not claim runtime success based on this audit.
