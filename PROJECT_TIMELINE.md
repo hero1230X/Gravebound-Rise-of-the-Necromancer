@@ -137,3 +137,10 @@ The separate-halberd attachment and support-hand relationship must remain correc
 - `PROJECT_PROGRESS_2026-12-15.md` — short snapshot; defer to this timeline and the master record for details.
 
 **When records appear to disagree, use this priority:** latest explicit user instruction → this timeline's Current active work → relevant latest release README/audit → master record → older changelogs and historical experiment notes.
+
+
+### 2026-12-15 — Dread Executioner Pass 05: halberd hand-anchor repair (static only)
+- User reported the Pass 04 halberd rendered underground. Exact Pass 04 archive inspection found a single `root` geometry bone with `q.item_slot_to_bone_name(context.item_slot)` binding and no copied host skeleton. The exact Executioner host has 32 bones; `rightItem` is parented to `dread_right_hand` at `[1.85,19.2,-3.72]`. The weapon mesh is authored around local origin, so a failed custom-entity binding leaves its long shaft around the entity/world origin and below terrain.
+- Pass 05 replaces that binding with the user-confirmed Test 02–04 copied-skeleton method: mesh-first 44-cube halberd bone parented to `rightItem`, exact 32-bone Executioner skeleton appended, exact anchor pivot and full cube-origin/per-cube-pivot rebasing. Approved `-31.09731°` weapon rotation, cube dimensions/UVs/rotations, weapon texture, body, atlas, equipment IDs and particle/animation systems preserved. Weapon locators retain local grip-relative offsets.
+- BP/RP/dependency incremented together to 1.0.14. Static validation: production JSON parsed; copied skeleton 32 + mesh bone; parent references resolved/acyclic; 44 cubes; item chain and manifests checked; final nested archive CRC and BP/RP byte identity passed. Package hashes are in `source/releases/dread_executioner_animation_pass_05/SHA256SUMS.txt` and the delivered source ZIP.
+- **Not Blockbench-import or Minecraft-runtime verified.** The user must test Pass 05 for right-hand placement, left-hand support, ground clearance, particle locator alignment, Content Log and Android performance. Do not proceed to flourish until attachment is accepted.
