@@ -223,3 +223,9 @@ Repository: https://github.com/hero1230X/Gravebound-Rise-of-the-Necromancer
 - Preserved unchanged: weapon mesh (66 cubes), XY pivot/grip line, root rotation `[0,0,-31.09731]`, rightItem/left-hand host rig, Executioner body/atlas, Blood Omen locators and equipment/effect chain. BP/RP versions advanced to 1.0.17.
 - Static JSON/ZIP/embedded-pack checks and SHA-256 verification passed. Deliverables: Pass08 MCADDON, standalone BP/RP MCPACKs, complete editable source ZIP and checksum manifest.
 - NOT TESTED: Blockbench import, Minecraft runtime, actual face clearance, grip appearance, culling or Android performance. Pass08 is a review candidate, not approved. User must check front/side and hand grip in-game before any animation work.
+
+
+### Pass 08 package recheck correction — 2026-12-15
+- User requested a recheck. Found one packaging defect: BP dependency referenced RP 1.0.16 while RP was 1.0.17. Corrected BP dependency to 1.0.17 and rebuilt MCADDON, standalone BP/RP packs and source ZIP; regenerated SHA-256 manifest.
+- Recheck: 58 production JSON files parse; all four ZIP archives pass CRC; MCADDON embeds byte-identical standalone packs; BP/RP header/module/dependency versions synchronized at 1.0.17; all four checksums verify.
+- GitHub Pass08 README, static audit and checksum manifest updated and fetched back for verification. Runtime placement and hand grip remain untested.
