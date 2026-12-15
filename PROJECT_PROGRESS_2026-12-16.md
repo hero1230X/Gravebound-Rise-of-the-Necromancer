@@ -1,0 +1,25 @@
+# Gravebound Project Progress — 2026-12-16
+
+## Active workstream: Dread Executioner Halberd
+
+### Latest milestone: Pass10 attachment architecture correction
+- Pass09 was rejected in-game. Source reinspection found the actual structural fault: its weapon root had neither a model binding nor a parent, while 32 empty host bones remained in the geometry. It also incorrectly transformed the eight weapon-local Blood Omen locator offsets by subtracting the entity anchor.
+- Pass10 now uses the documented single-root model-binding method and removes the copied host skeleton. All eight locators are restored to their correct weapon-local offsets.
+- Frozen weapon design preserved: 66 cubes, cube origins/dimensions/UVs/pivots/rotations, crescent silhouette, root rotation, texture and item identifiers. Frozen Executioner body geometry and texture unchanged.
+- Mathematical two-hand fit: left hand inverse-transforms to weapon-local [-0.00000037,-7.35730929,0], within 0.000001 model units of shaft centreline. Locator positions transform to the blade region. Oriented-box test reports zero head/jaw/antler intersections.
+- BP/RP/dependency version 1.0.19. 58 production JSON files parse; package consistency, ZIP CRC and all four SHA-256 values pass.
+
+### Pass10 deliverables
+- Gravebound_Dread_Executioner_Halberd_Pass_10.mcaddon
+- Standalone BP and RP MCPACKs
+- Complete editable source ZIP
+- SHA256SUMS.txt
+- GitHub release documentation under source/releases/dread_executioner_halberd_pass_10/
+
+### Verification boundary / next gate
+Pass10 is structurally and mathematically checked, but it is NOT runtime-approved. Blockbench GUI import, Minecraft Bedrock runtime, actual engine-side attachable rendering, particle alignment, Content Log and Android performance have not been tested. User review in Minecraft is the next gate. Do not begin flourish or attack animations until the weapon is approved.
+
+## Project-wide verification rule
+Static JSON/geometry checks, Blockbench application import, and Minecraft Bedrock runtime acceptance are separate gates. Never claim runtime success from static validation. Preserve approved models and historical passes. Batch work and conserve the user's message attempts; ask only for essential runtime feedback.
+
+For chronology see PROJECT_TIMELINE.md; for full design/technical history see PROJECT_MASTER_RECORD.md.
