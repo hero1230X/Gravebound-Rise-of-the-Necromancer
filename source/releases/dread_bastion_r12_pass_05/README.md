@@ -16,3 +16,10 @@ Recovery build based on the exact user-supplied Pass 04 MCADDON and approved Ful
 **Static validation only. Not Blockbench application-import verified. Not Minecraft Bedrock runtime verified.** Grip, placement, animation following, particle rendering, knockback response, Content Log and Android performance still require in-game verification.
 
 The complete editable source archive is delivered separately. This repository release record contains the human-readable audit and the text configuration corrections; binary model/texture assets are packaged in the source ZIP because the connected GitHub file-writing interface does not provide a binary release-asset upload operation.
+
+
+## Exact Pass 05 package checksums
+- MCADDON: `efdc776556a97903cf57b666cb574475eace9bfeea5085b63f78d64c82a5af46`
+- Behavior Pack MCPACK: `068f7ca7e2107819785080cf9211fb91cd93e8d21db69b413741d599ff93004b`
+- Resource Pack MCPACK: `5b70c2e84289fb803fae2f08cfa14d83b9cc38d4e60526b912a4729711a126e4`
+- Complete editable source ZIP: `5710722e257188c96a2241d7178945b5a2316177afd6c49126e6237e13721438`
