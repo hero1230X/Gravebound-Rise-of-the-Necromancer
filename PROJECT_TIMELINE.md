@@ -1,0 +1,126 @@
+# Gravebound — Project Timeline, File Index and Forward Plan
+Last consolidated: 2026-12-15
+Repository: https://github.com/hero1230X/Gravebound-Rise-of-the-Necromancer
+
+> **READ THIS FIRST BEFORE CONTINUING ANY PROJECT WORK.** This is the single chronological source of truth for recent work, the current active task, completed/approved work, rejected experiments, and next steps. Do not choose a workstream by looking at whichever old technical document happens to be open. Follow the **Current active work** section.
+
+## 1. Current active work — Dread Executioner animations
+
+**Active workstream: Dread Executioner — Blood Omen animation and presentation.**
+The user explicitly corrected the previous mistaken switch to Dread Bastion. Do not work on Bastion unless the user explicitly redirects.
+
+### Baseline to preserve
+- Entity: `gravebound:dread_executioner_champion_preview`.
+- Frozen Concept 30 body and atlas.
+- Separate Dread Executioner Halberd attachable; 44 visible cubes, approved UVs/texture, dynamic item-slot binding, two-hand grip arrangement and approved diagonal Z rotation `-31.09731°`.
+- Blood Omen palette: Executioner Crimson `#681D2B`, Blood Red `#A93643`, Pale Bloodlight `#E18A83`, Blackened Garnet `#21171D`.
+- Pass 03's stable presentation controllers, eight front/rear head locators and bounded weapon/body particles.
+- Existing 2.8-second cloth-only idle; only four cloth/mantle bones are animated.
+
+### Exact current state and next action
+Pass 03 is the latest recorded package baseline. Its documented animation is the restrained cloth-only idle. A proper attack animation and swing trail were explicitly deferred; the Pass 03 README says not to add the trail until a real attack animation is authored.
+
+**Next action:** inspect the actual Pass 01–03 animation, controller and attachable files plus the failure log; establish the next required Executioner animation from those sources and the user's latest direction; then implement that animation while preserving the frozen body and separate halberd. Do not substitute a Bastion animation task. Do not invent an animation sequence without first checking the source and the latest user-approved direction.
+
+After authoring, connect the animation to the correct controller/attack state, and only then design/attach a matching swing trail if the animation requires it. Validate static files, Blockbench application import and Bedrock runtime as separate gates. Runtime review must include hand grip, arm-following, weapon/head locator behaviour, particle readability/performance and Content Log. Pass 03 has not been Blockbench-import or Minecraft-runtime verified.
+
+**Correction to the previous pointer:** the active task is Executioner animation work. “Full halberd-head crimson coating” is not the current task directive and must not be used to divert the work away from animations.
+
+## 2. Recent chronological timeline
+
+### 2026-12-12 to 2026-12-14 — Bone Guard equipment and evolution work
+- Established the separate sword/shield attachable method and user-confirmed tests: Test 02 mainhand sword, Test 03 offhand shield, Test 04 dual sword+shield with animated arm-following.
+- Advanced Test 05 and Elite Test 06 were user-confirmed in the combined package; Elite sword flourish was explicitly confirmed.
+- Test 07 redesign was rejected. Test 08 Legion Captain and Test 09 armour refinements were documented as distinct design work.
+- Test 13 Cult Knight concept was approved/frozen: manufactured silver-white plate, dark blood-red cape/lappets, closed knight helm, teal skull chest heraldry, separate shield.
+- Test 14 integrated Cult Knight into the five-entity progression package. Static checks passed; it is **not runtime verified**. The reported 42 Content Log warnings remain undiagnosed.
+
+**File trail**
+- `source/docs/SKELETON_PARENT_OFFHAND_SHIELD_TEST_03.md`
+- `source/docs/SKELETON_PARENT_DUAL_ATTACHMENT_ANIMATION_TEST_04.md`
+- `source/docs/SKELETON_PARENT_ADVANCED_DUAL_ATTACHMENT_TEST_05.md`
+- `source/docs/SKELETON_PARENT_ELITE_DUAL_ATTACHMENT_FLIP_TEST_06.md`
+- `source/docs/ELITE_BONE_GUARD_REMODEL_TEST_07.md`
+- `source/docs/ELITE_BONE_GUARD_LEGION_CAPTAIN_TEST_08.md`
+- `source/docs/ELITE_BONE_GUARD_CAPTAIN_TEST_09.md`
+- `source/docs/ELITE_BONE_GUARD_CULT_KNIGHT_TEST_13.md`
+- `source/docs/ELITE_BONE_GUARD_CULT_KNIGHT_TEST_14.md`
+
+### 2026-12-15 — Dread Bastion R12 recovery and presentation passes
+- Pass 04 was a runtime-failed/rejected regression. Recovery notes preserve the actual causes and prevention rules.
+- Pass 05 archived source corrections, reproducible build/validation scripts, equipment geometry and static audit.
+- Pass 06 refined animation curves/keyframes and controller blends while preserving the approved body and equipment.
+- Pass 07 refined shield presentation and ward veil.
+- Pass 08 fixed the particle emitter lifetime component identifier. User reported the Bastion looked good and confirmed installation; do not overstate that as proof of every edge case.
+- Bastion remains a **separate, preserved workstream**, not the active task.
+
+**File trail**
+- `source/docs/DREAD_BASTION_CHAMPION_R12_BODY_LOCATORS_AND_MAGIC_DESIGN.md`
+- `source/docs/DREAD_BASTION_R12_EQUIPMENT_AUDIT.md`
+- `source/releases/dread_bastion_r12_pass_05/` — README, BP/RP source, compressed equipment geometry, particle files, build/package/restore/validation scripts, SHA256SUMS and static audit.
+- `source/releases/dread_bastion_r12_pass_06/` — animation/controller source, refinement specification, README, source notes, SHA256SUMS and static audit.
+- `source/releases/dread_bastion_r12_pass_07/` — change specification, patch script, README, source notes and static validation.
+- `source/releases/dread_bastion_r12_pass_08/` — README, particle fix and static audit.
+
+### 2026-12-15 — Dread Executioner Blood Omen presentation passes
+- Pass 01 archived the separate-halberd presentation baseline and restrained 2.8-second cloth-only idle. Body/atlas were preserved; weapon remained separate.
+- Pass 02 expanded Blood Omen body/weapon particles and locator-driven halberd-head presentation.
+- Pass 03 stabilized the body and weapon controllers, expanded the halberd-head locator layout to eight front/rear anchors, bounded particle counts and preserved the approved geometry, angle, grip and idle.
+- Pass 03 static validation: 58 production JSON files parsed; 34/34 assertions passed; archive CRCs passed; embedded BP/RP matched standalone packs byte-for-byte.
+- Pass 03 was **not** Blockbench application-import or Minecraft-runtime verified. Its README explicitly defers the swing trail until an actual attack animation exists.
+
+**File trail**
+- `source/releases/dread_executioner_presentation_pass_01/` — README, static audit and idle animation.
+- `source/releases/dread_executioner_blood_omen_pass_02/` — README, checksums, audit, controllers, attachable, locators and particles.
+- `source/releases/dread_executioner_blood_omen_pass_03/` — README, checksums, audit, controllers, attachable aliases, eight-anchor locator source and Blood Omen edge particle.
+- Start with the Pass 03 README and audit, then compare Pass 01/02 animation/controller files. Do not assume a later attack animation exists simply because a presentation pass exists.
+
+### 2026-12-15 — Repository documentation consolidation
+- Created `PROJECT_MASTER_RECORD.md` as the consolidated project design, technical history, decision and verification ledger.
+- Updated root `README.md` and `PROJECT_PROGRESS_2026-12-15.md` to point to the master record.
+- Added explicit current-workstream routing. This is now superseded by this timeline so there is one authoritative chronological source rather than multiple competing pointers.
+
+## 3. Current status by workstream
+
+| Workstream | Latest recorded state | What is next |
+|---|---|---|
+| **Dread Executioner** | Pass 03 Blood Omen baseline; static checks passed; not Blockbench/runtime verified | **Active:** inspect existing animation files and define/author next Executioner animation; connect it correctly; consider swing trail only after attack animation exists |
+| Dread Bastion | R12 Pass 08; separate approved maul/shield Champion; user-reported installation/visual acceptance | Leave untouched unless user reopens it or a specific runtime issue is raised |
+| Bone Guard | Tests 02–06 user-confirmed; Cult Knight Test 13 approved; Test 14 statically integrated | Android runtime test Test 14 and diagnose actual 42-warning Content Log |
+| Core RPG systems | Architecture and implementation history recorded in master record | Audit feature-by-feature; distinguish design, source implementation and runtime acceptance |
+| Source archive | Root v2.42.14 ZIP predates changelog history through v2.42.19 and later specialist work | Create a clearly versioned complete current source snapshot; preserve the historical v2.42.14 archive |
+
+## 4. Forward plan — ordered and gated
+
+1. **Executioner animation source review (active, first).** Read Pass 01–03 animation/controller/attachable files and the failure log. Identify exact current animation inventory, missing state and rig constraints.
+2. **Executioner animation implementation.** Author the next user-directed animation on the existing frozen Concept 30 skeleton. Keep the halberd separate and correctly attached. Do not modify the body or approved weapon mesh/angle to compensate for animation mistakes.
+3. **Animation integration and static audit.** Connect animation/controller/attachable references, validate identifiers, bones, keyframes, Molang, manifests, package structure and checksums.
+4. **Swing trail (deferred).** Add only after a real attack animation exists and its timing/weapon motion are established.
+5. **Executioner visual/runtime gates.** Blockbench import, Bedrock 1.26.70.x runtime, Android review, both-hand grip, head locators, particles and Content Log. Record user-confirmed results separately from assistant static checks.
+6. **Bone Guard Test 14 runtime follow-up.** Obtain the actual log and diagnose warnings rather than assuming they are harmless.
+7. **Source archive reconciliation.** Build a versioned full source snapshot incorporating later tracked changes and specialist release source. Do not overwrite the historical v2.42.14 archive.
+8. **Core RPG implementation/acceptance.** Continue the master record's pillar-by-pillar audit: persistent undead progression, eight soul lineages, mutations/resonance, 24 archetypes, five evolution stages, squads/War Table, spells/Grimoire, rituals, Graveworks, crypts, ranks, Lichdom and mobile UI.
+
+## 5. Non-negotiable continuity rules
+
+- “Start” or “continue” means continue the active **Dread Executioner animation** task unless the user explicitly names another workstream.
+- Never jump to Dread Bastion because its technical notes appear in the repository or because a previous assistant confused the names.
+- Never change frozen/approved geometry, texture, palette, proportions, weapon attachment architecture or user-confirmed models without explicit instruction or a demonstrated fault requiring a targeted fix.
+- Never treat an old pass, changelog or design proposal as the current task. Use this timeline's active-work section.
+- Preserve history: rejected experiments stay labelled rejected; completed passes remain archived; do not delete valid technical evidence just because it is not the active task.
+- Read `AGENTS.md` and `source/docs/ASSISTANT_FAILURE_LOG_AND_PREVENTION.md` before modifying assets.
+- Separate static validation, Blockbench import and Minecraft runtime testing. Never claim one gate proves another.
+- Every build delivery includes complete editable source ZIP, MCADDON, separate BP/RP MCPACKs when applicable, README/install notes, SHA-256 checksums and an honest audit/verification statement.
+- GitHub is the source of truth for editable source and documentation. Fetch current blob SHA before editing existing files; verify commits by fetching changed files again. Do not claim binary release assets are on GitHub unless actually uploaded.
+
+## 6. Repository guide / authoritative documents
+
+- **This file:** `PROJECT_TIMELINE.md` — chronology, active task, file map and next actions.
+- `PROJECT_MASTER_RECORD.md` — complete project vision, locked decisions, roster, technical history and system status.
+- `AGENTS.md` — mandatory engineering and delivery instructions.
+- `source/docs/ASSISTANT_FAILURE_LOG_AND_PREVENTION.md` — regression history and prevention rules.
+- `source/RELEASE_GATE.md` and `source/BUILD_INSTRUCTIONS.md` — release/build requirements.
+- `source/CHANGELOG_v2.42.0.md` through `source/CHANGELOG_v2.42.19.md` (only versions present in repository) — historical base-project changes.
+- `PROJECT_PROGRESS_2026-12-15.md` — short snapshot; defer to this timeline and the master record for details.
+
+**When records appear to disagree, use this priority:** latest explicit user instruction → this timeline's Current active work → relevant latest release README/audit → master record → older changelogs and historical experiment notes.
