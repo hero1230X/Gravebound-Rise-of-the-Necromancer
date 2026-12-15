@@ -13,8 +13,8 @@ Animation-only refinement on top of Pass 05. Approved R11/R12 body, 29-bone/401-
 Bedrock keyframe interpolation is treated as linear; easing is approximated with sampled keyframes rather than relying on an assumed spline mode.
 
 ## Validation
-54 static assertions passed; 0 failed. All 57 pack JSON files parse. Body/equipment geometry and texture assets are byte-identical to Pass 05. Nested package CRCs and JSON parse checks passed.
+154 static checks passed across two suites (100 comprehensive recovery checks + 54 animation-specific checks); 0 failed. All 57 pack JSON files parse. Body/equipment geometry and texture assets are byte-identical to Pass 05. Nested package CRCs and JSON parse checks passed.
 
 **Not Blockbench application-import tested. Not Minecraft Bedrock runtime tested.** Grip, maul ground contact, shield facing, cape motion and state blends still need in-game confirmation.
 
-The complete editable source ZIP and binary packages are delivered separately in ChatGPT because this GitHub connector does not provide binary release-asset upload.
+The complete editable source ZIP and binary release packages are delivered separately in ChatGPT because this GitHub connector does not provide binary release-asset upload.
