@@ -229,3 +229,11 @@ Repository: https://github.com/hero1230X/Gravebound-Rise-of-the-Necromancer
 - User requested a recheck. Found one packaging defect: BP dependency referenced RP 1.0.16 while RP was 1.0.17. Corrected BP dependency to 1.0.17 and rebuilt MCADDON, standalone BP/RP packs and source ZIP; regenerated SHA-256 manifest.
 - Recheck: 58 production JSON files parse; all four ZIP archives pass CRC; MCADDON embeds byte-identical standalone packs; BP/RP header/module/dependency versions synchronized at 1.0.17; all four checksums verify.
 - GitHub Pass08 README, static audit and checksum manifest updated and fetched back for verification. Runtime placement and hand grip remain untested.
+
+
+## 2026-12-15 — Dread Executioner Halberd Pass 09 coordinate-space correction
+- Deep source inspection found the weapon geometry was expressed in entity-space coordinates while being used as an attachable/item-local model. Pass08's pivot-only Z adjustment could not provide the intended translation because root rotation was solely around Z.
+- Pass09 converts all 66 cube origins, all cube pivots present, and all eight Blood Omen locator offsets to item-local coordinates by subtracting frozen rightItem anchor [1.85,19.2,-3.72]. Geometry now has root bone pivot [0,0,0], no external parent; rotation remains [0,0,-31.09731].
+- Preserves weapon design, dimensions, UVs, per-cube rotations, silhouette, texture, body geometry/atlas, separate item/attachable architecture and effect references. BP/RP 1.0.18; dependency synchronized.
+- Static checks: 58 production JSON files parse; manifest/dependency versions match; ZIP CRC and embedded-pack identity pass; all four SHA-256 values verify.
+- Pass09 is a candidate, not runtime-approved. Blockbench/Minecraft runtime, face clearance, two-hand contact, particles and Android performance remain untested. No animation until user approval.
