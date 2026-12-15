@@ -142,3 +142,15 @@ No Blockbench desktop/application import or Minecraft Bedrock launch was perform
 - Pass 03 BP SHA-256: ef83516b1a1ba19f8c55c414576e23b4eb981506ef826bec30ca11a3d38f3adf.
 
 Validation boundary: all JSON parses, geometry references resolve and nested package CRC checks pass. No Bedrock import/launch, Blockbench app import, Content Log recheck, particle render, shield grip, knockback or Android performance test has occurred.
+
+
+## 11. Presentation pass 04 — missing weapon slot and visual polish
+
+- Added `minecraft:wearable: {slot: slot.weapon.mainhand}` to the Bastion Maul item and `minecraft:wearable: {slot: slot.weapon.offhand}` to the Great Bulwark Shield item. Retained `minecraft:hand_equipped` for the maul and `minecraft:allow_off_hand` for the shield. The entity equipment loot table and zero-drop settings remain in place. Runtime slot population/rendering still needs confirmation.
+- Added a restrained, one-time cape settling animation during the initial planted setup. No idle bob or combat animation was introduced.
+- Added one restrained shield sigil pulse at `shield_front_ward`, kept distinct from the entity-AABB full-body veil and dedicated model-orb effects at eyes/chest.
+- Pass 04 MCADDON SHA-256: `c587f7f160a3642dc6fb4ce82e1a776adb0a8403447985425421b6c7af450647`.
+- Pass 04 RP SHA-256: `9d58f08481560433a5d1b3e7f0e44b4852cd82d774c7d9b9cac80550c27c436a`.
+- Pass 04 BP SHA-256: `e70c960f36b1898b3812f813cb60ace6b0a9f0f8adb541bb4e9075d819e8f658`.
+
+**Validation boundary:** JSON parsing, 14 geometry IDs, attachable/client geometry references, seven animation definitions, controller/effect/locator references, body/atlas preservation and ZIP CRC checks pass. No Minecraft runtime item equip, particle render, animation playback, shield alignment or Android performance test has been performed.
