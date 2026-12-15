@@ -29,3 +29,7 @@ Pass 05 replaces the unverified single-root item-slot binding with the user-conf
 
 ## Latest Dread Executioner weapon redesign
 Pass 06 replaces only the separate halberd mesh/texture with the user-approved extended crescent fantasy design. The release documentation, static audit, manifest version records and checksums are archived at [source/releases/dread_executioner_halberd_pass_06](source/releases/dread_executioner_halberd_pass_06/). Static checks passed; Blockbench import and Minecraft runtime still require user verification. Binary packages and complete editable source ZIP are delivered in the conversation, not uploaded to GitHub.
+
+
+## Pass 06 review — revision required
+User confirms the crescent curve is good and weapon is visible, but reports insufficient blade body/back and face clipping from the weapon being too close to the head. Pass 06 is not visually accepted. The next task is a thick, fully three-dimensional crescent blade with a visible rear face/spine and corrected weapon placement for head clearance and natural two-hand grip. Frozen body remains untouched. No new build has been produced; Pass 06 remains unchanged. See the latest task notes in PROJECT_TIMELINE.md.
