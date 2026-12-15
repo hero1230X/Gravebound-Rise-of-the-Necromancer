@@ -5,7 +5,7 @@ Bone Guard Standard → Advanced → Elite plus Dread Bastion Champion. Dread Ex
 
 ## Bone Guard — recovered Test14 source
 - User-provided archive: `Gravebound_Bone_Guard_Full_Progression_12_Cult_Knight_Test_14_Source.zip`, uploaded to repository root.
-- Extracted path: branch `automation/import-test14-source`, `source/imports/test14/`; commit `83917e144c33882beb92f971a75c5fe656980827`; PR #56 open/unmerged.
+- Extracted path: `source/imports/test14/` on `main`; PR #56 merged at `03871f1647e58855f33113146d9819a8e8b843b1`.
 - Contains five preview entities, 14 geometries, nine attachables, BP/RP manifests, item/loot definitions, textures, render controllers, and two Elite Test06 animation files (sword flip/catch and shield brace).
 - Test14 audit: 55 JSON files parsed, geometry/entity/attachable checks, pack version/dependency synchronization and nested MCADDON CRC pass. Static only; runtime not verified. 42 reported Content Log warnings remain undiagnosed.
 - Approved Elite is the Test13 Cult Knight: silver-white full plate, blood-red cape/front lappets, closed knightly helmet, teal skull chest and shield heraldry.
@@ -29,4 +29,11 @@ Frozen Concept30/native Blockbench source exists in Library. Intimidating idle e
 7. Deliver MCADDON, BP MCPACK, RP MCPACK, complete editable source ZIP, README/install notes and SHA-256 checksums.
 
 ## Current status
-Test14 source is extracted on a review branch; PR #56 is open/unmerged. The consolidated collection remains staging-only, not an installable package. Unified pack assembly and consolidated static audit have not yet been performed. Runtime is not verified.
+Test14 source is merged to `main` under `source/imports/test14/`. The consolidated collection remains staging-only, not an installable package. Unified pack assembly and consolidated static audit have not yet been performed. Runtime is not verified.
+
+
+## 2026-12-15 reconciliation checkpoint
+- R11 source archive and Equipment_01 source archive recovered from Library; R12 body-with-item-anchors geometry and approved atlas also recovered.
+- Exact parsed geometry comparison: the 29-bone / 401-cube body-with-item-anchors geometry equals the R11 source archive geometry object. Atlas SHA-256: `cba1750b4af57e66fb22a41d0be81a229bdfa1798a201ca92c7e86e7604a1f89`.
+- The 16 R12 locator maps are enumerated in `Dread_Bastion_R12_Locator_Audit.json`; they are not embedded in the inspected body-with-item-anchors JSON file. Do not claim the R12 locator geometry has been assembled until the maps are applied and revalidated.
+- Pass05 equipment attachable corrections, Pass06/07 animation/controller, and Pass08 particle hotfix remain to be assembled from their exact source files. The collection is still not installable.
