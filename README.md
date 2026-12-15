@@ -41,3 +41,7 @@ A partial collection of actual reusable model/equipment/animation source files i
 - Test14 Elite approval and animation scope documented: Cult Knight silver-white plate, blood-red cape/lappets, closed helm, teal skull heraldry; Elite Test06 sword flip/catch and shield-brace animation files included by Test14 audit. Static validation only; runtime not verified.
 - Dread Executioner remains excluded from this milestone. Frozen Concept30/native Blockbench sources exist in Library; intimidating idle exists in Pass04/05; Pass06 halberd is rejected pending thicker rear blade body and face clearance. No attack animations authored.
 - Updated collection README, MODEL_SOURCE_MATRIX and CONSOLIDATION_STATUS with exact Library source locations and recovery gates. No binary source extraction/reassembly or consolidated MCADDON build was performed in this turn. Workspace remains non-installable until exact current archives are recovered and merged.
+
+
+## Current project routing — 2026-12-15
+The active task is the Approved Legion consolidation: Bone Guard Standard, Advanced, Elite and Dread Bastion Champion. Test14 source has been extracted to branch `automation/import-test14-source`; [PR #56](https://github.com/hero1230X/Gravebound-Rise-of-the-Necromancer/pull/56) is open and unmerged. The collection is not yet an installable add-on. See [PROJECT_TIMELINE.md](PROJECT_TIMELINE.md) for current routing and the latest source recovery milestone.
