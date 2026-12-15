@@ -1,0 +1,17 @@
+{
+  "format_version":"1.10.0",
+  "particle_effect":{
+    "description":{"identifier":"gravebound:executioner_blood_omen_edge","basic_render_parameters":{"material":"particles_alpha","texture":"textures/particle/blood_omen_mote"}},
+    "components":{
+      "minecraft:particle_lifetime_expression":{"max_lifetime":0.72},
+      "minecraft:particle_initial_speed":0.002,
+      "minecraft:particle_motion_dynamic":{"linear_acceleration":[0,0.0005,0],"linear_drag_coefficient":1.35},
+      "minecraft:particle_appearance_billboard":{"size":[0.075,0.14],"facing_camera_mode":"lookat_xyz","uv":{"texture_width":32,"texture_height":32,"uv":[0,0],"uv_size":[32,32]}},
+      "minecraft:particle_appearance_tinting":{"color":{"gradient":{"0.0":[0.66,0.12,0.18,0.0],"0.16":[0.66,0.12,0.18,0.46],"0.72":[0.66,0.12,0.18,0.253],"1.0":[0.66,0.12,0.18,0.0]},"interpolant":"variable.particle_age/variable.particle_lifetime"}},
+      "minecraft:particle_initial_spin":{"rotation":"math.random(0,360)","rotation_rate":"math.random(-9,9)"},
+      "minecraft:emitter_rate_steady":{"spawn_rate":2.2,"max_particles":4},
+      "minecraft:emitter_lifetime_looping":{"active_time":1.35,"sleep_time":0.0},
+      "minecraft:emitter_shape_sphere":{"radius":0.055,"surface_only":false,"direction":[0,0,0]}
+    }
+  }
+}
