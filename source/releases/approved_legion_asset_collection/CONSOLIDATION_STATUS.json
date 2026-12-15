@@ -1,6 +1,6 @@
 {
   "collection": "Approved Legion Asset Collection",
-  "status": "TEST14_SOURCE_RECOVERED_REVIEW_BRANCH_OPEN_CONSOLIDATION_NOT_BUILT",
+  "status": "INTEGRATION_AND_PACKAGING_ONLY_BASTION_R12_PASS08_FROZEN",
   "current_scope": [
     "Bone Guard Standard",
     "Bone Guard Advanced",
@@ -59,11 +59,11 @@
     "minecraft_runtime": "NOT_TESTED"
   },
   "next_steps": [
-    "Compare the merged Test14 P11 Bastion body geometry to the reconstructed R12 body after stripping the 16 locator maps; require exact equality before substitution.",
-    "Apply the Pass05 copied-host-skeleton maul/shield build script and verify both exact Bastion anchors, every cube origin/pivot rebase, parent graphs and item/attachable/loot chains.",
-    "Apply Pass06 presentation animation/controller, Pass07 shield/veil refinement, and Pass08 looping-emitter correction to the Bastion preview client entity and particles.",
-    "Integrate only Test14 Bone Guard Standard/Advanced/Elite plus the verified R12 Bastion into one BP/RP; remove all Executioner definitions/assets from the release package.",
-    "Synchronize pack manifests/dependencies; run complete static audits and build MCADDON, separate BP/RP MCPACKs, complete editable source ZIP, README/install notes and SHA-256 checksums.",
+    "Locate and use the already completed, approved Dread Bastion R12 Pass08 deliverable as-is; do not redesign, rebuild, regenerate, or reapply any Bastion body/equipment/animation/particle passes.",
+    "Integrate Bone Guard Standard, Advanced and Elite from the merged Test14 source with the frozen R12 Pass08 Bastion BP/RP assets, preserving identifiers, models, textures, equipment, animations/controllers and particle behavior.",
+    "Compare source manifests, dependencies, identifiers and asset references; resolve only actual integration conflicts without altering approved model assets.",
+    "Exclude Dread Executioner from this four-model consolidation.",
+    "Run complete static audits and build MCADDON, separate BP/RP MCPACKs, complete editable source ZIP, README/install notes and SHA-256 checksums.",
     "Leave Blockbench and Minecraft Android runtime acceptance pending until tested; investigate the reported 42 Content Log warnings from the actual log."
   ],
   "r12_reconciliation": {
@@ -79,6 +79,9 @@
     "locators_applied_to_local_reconstruction": true,
     "reconstructed_geometry_sha256": "5a4e398c75ee09edc1c45b2de5a7355e4190e9ae42718c7eeb74d88571df95a3",
     "expected_geometry_sha256_match": true,
-    "locator_reconstruction_audit": "R12_BODY_RECONSTRUCTION_AUDIT.json"
+    "locator_reconstruction_audit": "R12_BODY_RECONSTRUCTION_AUDIT.json",
+    "purpose": "REDUNDANT_LOCAL_CROSS_CHECK_ONLY_NOT_A_NEW_BASTION_DEVELOPMENT_TASK",
+    "approved_bastion_status": "R12_PASS08_ALREADY_COMPLETED_AND_APPROVED_BEFORE_DREAD_EXECUTIONER_WORK",
+    "do_not_rebuild_or_reapply": true
   }
 }
