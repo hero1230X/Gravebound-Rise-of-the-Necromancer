@@ -41,3 +41,10 @@ For chronology, detailed decisions and routing, use [PROJECT_TIMELINE.md](PROJEC
 - BP/RP synchronized at 1.0.16. 58 JSON files parse; UV, frozen body texture hash, ZIP CRC and embedded pack identity checks pass.
 - Delivered MCADDON, BP/RP MCPACKs, full editable source ZIP, README, static audit and offline front/side/rear projections. See `source/releases/dread_executioner_halberd_pass_07/`.
 - NOT TESTED: Blockbench app import, Minecraft/Android runtime, grip/clearance, Content Log. Executioner weapon is still a review candidate; do not begin flourish/attack animations until user approval.
+
+
+## Latest active work — Dread Executioner Halberd Pass 08 (2026-12-15)
+- Pass07 rejected: crescent still crowds face. Root cause addressed as depth placement, not mesh silhouette.
+- Pass08 moves the whole separate halberd bone 2.28 units forward (negative Z), pivot `[1.85,19.2,-3.72]` → `[1.85,19.2,-6.0]`; preserves mesh (66 cubes), XY grip alignment, root rotation, body/atlas, host rig, locators and equipment chain. BP/RP 1.0.17.
+- Static JSON, ZIP CRC, embedded pack identity and SHA-256 checks pass. Deliverables: MCADDON, BP/RP MCPACKs, editable source ZIP and checksums.
+- Runtime clearance/grip NOT TESTED. Pass08 remains unapproved; wait for Android review before any animation work.
