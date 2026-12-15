@@ -88,7 +88,7 @@ Repository: https://github.com/hero1230X/Gravebound-Rise-of-the-Necromancer
 
 | Workstream | Latest recorded state | What is next |
 |---|---|---|
-| **Approved Legion consolidation** | **Active.** Test14 source extracted to review branch; PR #56 open/unmerged. Collection not installable yet. | Reconcile Test14 Standard/Advanced/Elite with approved Bastion R12 Pass08 source; assemble and audit unified packs. |
+| **Approved Legion consolidation** | **Active.** Test14 source merged to `main`; Bastion R11/R12 body lineage reconciled, but R12 locator/equipment/presentation assembly and unified pack build remain incomplete. | Apply 16 R12 locators; integrate Pass05 equipment and Pass06/07/08 presentation; build and audit unified packs. |
 | Bone Guard | Test14 archive static audit passed; Cult Knight Test13 design approved; 42 reported Content Log warnings undiagnosed. | Integrate Standard/Advanced/Elite into consolidated pack; later obtain actual log and runtime-test. |
 | Dread Bastion | Approved R12 Pass08 Champion body/equipment/presentation; user reported it looked good and confirmed installation. | Use R12 Pass08 as authoritative consolidation source; avoid unnecessary redesign. |
 | Dread Executioner | Pass06 halberd visual rejected pending thicker rear blade body and face clearance. Intimidating idle exists; attack animations not authored. | Paused/excluded from current consolidation. Resume only when user directs and weapon issue is addressed. |
