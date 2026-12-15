@@ -158,3 +158,19 @@ Validation boundary: all JSON parses, geometry references resolve and nested pac
 
 ## Pass 05 recovery record
 Pass 05 corrects the exact user-uploaded Pass 04 package without redesigning the approved R11/R12 Bastion. It restores all six Bone Guard enchanted aliases, converts Bastion maul/shield to mesh-first copied-host-skeleton attachables parented to Bastion's exact rightItem/leftItem anchors, rebases every cube origin and per-cube pivot, removes full knockback resistance, and corrects particle variable identifiers to the documented underscore forms. The 29-bone host skeleton and locators are copied exactly; R12 body and approved atlas remain unchanged. Maul/shield source mesh cube data is preserved under inverse anchor translation. Pack versions are [1,0,3] with synchronized BP dependency. Static audit: 57 JSON documents parsed, 100 assertions passed, final nested archive CRC/JSON checks passed. **Static only; not Blockbench application-import verified and not Minecraft runtime verified.** See `source/releases/dread_bastion_r12_pass_05/STATIC_AUDIT.md`.
+
+
+## Pass 06 — animation-only refinement
+
+Pass 06 changes animation keyframes and controller blend windows only. The approved R11/R12 host geometry, all 16 locators, maul and shield geometry, equipment atlas, body atlas, item definitions, attachables, anchors, physics and particle definitions are unchanged from Pass 05.
+
+- Maul plant/lift: 11 sampled smoothstep keys per channel; durations and endpoint transforms unchanged.
+- Shield settle: 7 sampled smoothstep keys per channel; endpoint transform unchanged.
+- Cape: smaller damped two-stage settle, ending neutral at 2.2 seconds; no looping sway.
+- Controller: 0.16-second intro blend and 0.10-second ward-state blends.
+- No movement was added to the body, limbs, torso, or feet. The idle remains a nearly motionless sentinel pose.
+
+Static audit passed 54 assertions; all 57 pack JSON files parse; body/equipment geometry and both texture atlases are byte-identical to Pass 05; packaged CRCs and nested JSON parse. This is not Blockbench or Bedrock runtime verification. In-game weapon grip, shield facing, maul contact and transition appearance remain unverified.
+
+Pass 06 animation SHA-256: `c6b7c0ed6d5aae6f14dd6bf701a394b5e1bb812f75c3ab903990959c48f4390a`.
+Pass 06 controller SHA-256: `ec52d7de1a4d500f642d2067db293ded207b5b598ba66a5a9ef3d064cc31db8a`.
