@@ -268,3 +268,7 @@ This document records recurring assistant mistakes from the Gravebound model/equ
    - BP/RP header and module versions advanced to [1,0,3], with exact BP -> RP dependency alignment.
    - Static validation: 57 pack JSON files parsed; 100 assertions passed, 0 failed; R12 body and atlases preserved; original maul/shield meshes byte-identical before rebase; copied skeletons and parent graphs valid; final outer MCADDON and nested MCPACK CRC/JSON checks passed; complete source ZIP CRC passed.
    - **Pass 05 is STATIC VALIDATION PASSED only. NOT Blockbench application-import verified and NOT Minecraft runtime verified.** In-game hand grip, shield clearance, planted maul contact, animated hand-following, particles, knockback response, Content Log and Android performance remain unverified. Require screenshots and Content Log from the exact Pass 05 package before further transform edits.
+
+
+29. **Assumed animation curves could use unsupported spline interpolation.** Pass 06 review confirmed the Bedrock animation reference describes linear interpolation between keyframes. Using an unverified `catmullrom`/spline setting would introduce an unsupported or uncertain animation property.
+   - Prevention: approximate eased motion with additional, time-sampled keyframes using linear segments. Preserve known start/end transforms, keep the Bastion's sentinel idle motionless, and verify the final animation JSON. State clearly that smoothness is a static design intention until observed in Minecraft.
