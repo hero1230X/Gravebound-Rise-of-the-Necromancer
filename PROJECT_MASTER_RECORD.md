@@ -571,7 +571,7 @@ Pass 04 adds the first authored animation layer: `animation.gravebound.dread_exe
 
 ## Dread Executioner Pass 06 — user-approved crescent halberd redesign (2026-12-15)
 - Pass 05 runtime feedback: weapon now appears in the hand, but its attacking head is obscured by/inside the chest or seems absent. User approved a longer, more fantastical sweeping crescent halberd direction.
-- Pass 06 replaces only the separate halberd mesh and texture with a 57-cube extended dark-forged polearm: large crescent execution blade, hooked tip, rear counter-spike, reinforced socket, pale steel edge, oxblood haft inlay and restrained violet rune detailing.
+- Pass 06 replaces only the separate halberd mesh and texture with a 61-cube extended dark-forged polearm: large crescent execution blade, hooked tip, rear counter-spike, reinforced socket, pale steel edge, oxblood haft inlay and restrained violet rune detailing.
 - Frozen body geometry/texture, exact 32-bone copied host skeleton, mesh-first parented item bone, rightItem anchor [1.85,19.2,-3.72], weapon rotation [0,0,-31.09731], eight Blood Omen locators, equipment chain and animation assets preserved.
 - BP/RP header/module/dependency versions synchronized at 1.0.15. Static checks passed: JSON, geometry/anchor/locator preservation, archive CRC, duplicate-entry, nested BP/RP byte identity and checksums.
 - Not Blockbench-import or Bedrock-runtime verified. The new weapon's in-game blade clearance and natural two-hand hold require user confirmation. Pass 06 binary packages/source archive are delivered in chat; GitHub release folder contains documentation/manifests/checksums only.
