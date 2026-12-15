@@ -237,3 +237,14 @@ Repository: https://github.com/hero1230X/Gravebound-Rise-of-the-Necromancer
 - Preserves weapon design, dimensions, UVs, per-cube rotations, silhouette, texture, body geometry/atlas, separate item/attachable architecture and effect references. BP/RP 1.0.18; dependency synchronized.
 - Static checks: 58 production JSON files parse; manifest/dependency versions match; ZIP CRC and embedded-pack identity pass; all four SHA-256 values verify.
 - Pass09 is a candidate, not runtime-approved. Blockbench/Minecraft runtime, face clearance, two-hand contact, particles and Android performance remain untested. No animation until user approval.
+
+
+
+## 2026-12-16 — Dread Executioner Halberd Pass 10 attachment and locator correction
+- User rejected Pass09 in-game because the weapon remained stuck in the head. Deeper source recheck found Pass09's geometry was a hybrid: a root bone with neither binding nor parent, plus 32 empty copied body-skeleton bones. It was not either documented Bedrock attachable architecture. Pass09 also incorrectly subtracted the entity rightItem anchor from eight locator offsets that were already weapon-bone-local.
+- Pass10 uses documented model binding: the sole weapon root has binding q.item_slot_to_bone_name(context.item_slot), geometry format 1.16.0, and no copied body skeleton. The entity's rightItem bone is a child of dread_right_hand at [1.85,19.2,-3.72]; the item is equipped in slot.weapon.mainhand.
+- Restored all eight Blood Omen locators to their original weapon-local offsets. Retained all 66 cube origins, dimensions, UVs, per-cube pivots/rotations, root rotation [0,0,-31.09731], weapon texture, item/attachable identifiers, and frozen body geometry/texture. No weapon silhouette or body redesign.
+- Coordinate check: inverse-transforming the frozen left-hand anchor [-1.95,12.9,-3.72] into weapon-local space gives approximately [-0.00000037,-7.35730929,0]; lateral distance from the shaft centreline is below 0.000001 model units. Restored locator positions transform onto the blade region. A 3D oriented-box separating-axis check found zero intersections between all weapon cubes and head, jaw, or antler cubes in the intended static pose.
+- BP/RP/dependency synchronized at 1.0.19. 58 production JSON files parse; single-root binding, 66-cube preservation, locator count, pack references, archive CRC and all four SHA-256 values pass.
+- Deliverables: Pass10 MCADDON, standalone BP/RP MCPACKs, complete editable source ZIP and checksum manifest. See source/releases/dread_executioner_halberd_pass_10/.
+- NOT TESTED: Blockbench GUI import, Minecraft runtime, actual engine-side attachment rendering, particle runtime, Content Log, or Android performance. Pass10 is a structurally and mathematically checked candidate, not runtime-approved. No idle/flourish/attack animation work until the user approves the weapon.
