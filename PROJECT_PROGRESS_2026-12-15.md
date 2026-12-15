@@ -30,5 +30,5 @@ Static JSON/geometry/reference/ZIP checks, Blockbench application import and Min
 
 For full specifications, history, exact IDs/anchors/hashes, known risks and next actions, use [the Master Project Record](PROJECT_MASTER_RECORD.md).
 
-## Active task pointer (2026-12-15)
-**Current workstream: Dread Executioner — Blood Omen, Pass 03 baseline.** Immediate next task: verify/refine the faint crimson coating across the entire halberd attacking head in target-version Bedrock; keep the shaft/grip clear. Preserve frozen Concept 30 body, separate halberd, approved angle/grip, eight front/rear locators and stable controllers. Do not confuse this with Dread Bastion, which is a separate preserved Champion workstream. See [CURRENT_WORKSTREAM.md](CURRENT_WORKSTREAM.md) for detailed acceptance checks.
+## Current task pointer (2026-12-15)
+Read [PROJECT_TIMELINE.md](PROJECT_TIMELINE.md) before continuing. The active workstream is **Dread Executioner — Blood Omen animation and presentation**. Pass 03 is the baseline; the next step is to inspect its animation/controller sources and define the next Executioner animation. Do not switch to Dread Bastion unless explicitly redirected.
