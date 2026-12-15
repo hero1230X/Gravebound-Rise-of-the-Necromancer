@@ -625,9 +625,8 @@ A real asset collection now exists at `source/releases/approved_legion_asset_col
 - Status remains source integration in progress; no consolidated MCADDON/MCPACK/source ZIP has been created, and no new runtime verification has occurred. Test14's 42 reported Content Log warnings remain unresolved.
 
 
-## 2026-12-15 — R12 Bastion body locator reconstruction
-- Reconstructed the R12 body by applying the 16 locator maps from the exact locator audit to the recovered 29-bone / 401-cube approved body-with-item-anchors geometry.
-- Exact SHA-256 match to the locator audit's expected corrected geometry: `5a4e398c75ee09edc1c45b2de5a7355e4190e9ae42718c7eeb74d88571df95a3` (739,827 bytes). Removing locator maps reproduces the approved R11 body geometry object exactly.
-- Added `source/releases/approved_legion_asset_collection/R12_BODY_RECONSTRUCTION_AUDIT.json`. This audit record does not itself contain the 739KB geometry asset; the geometry remains a local working asset until it is incorporated by the consolidated builder.
-- Pass05 equipment and particle sources, Pass06 animation/controller, Pass07 patch, and Pass08 corrected Warding Veil particle source were located in the repository. They remain to be applied and validated together with Test14 Standard/Advanced/Elite.
-- No consolidated package, Blockbench import or new Minecraft runtime verification has been completed.
+## 2026-12-15 — Consolidation correction: Bastion R12 already finished
+- Dread Bastion R12 Pass08 was already the approved, completed endpoint before work moved to Dread Executioner. Its body, separate maul/shield, animations/controllers, Warding Veil and particle correction are not open development tasks.
+- The later local locator-hash cross-check was redundant verification only. It did not constitute a new Bastion build, and the audit file is not a replacement for the existing completed Pass08 deliverable.
+- The only Bastion task in this workstream is to integrate its frozen completed R12 Pass08 assets into the four-model Legion package alongside Bone Guard Standard/Advanced/Elite. Do not modify the approved Bastion model or reapply its passes.
+- No consolidated package has yet been built.
