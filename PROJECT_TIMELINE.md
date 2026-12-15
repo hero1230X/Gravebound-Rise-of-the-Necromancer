@@ -25,8 +25,17 @@ The user explicitly corrected the previous mistaken switch to Dread Bastion. Do 
 - Recovered the user's animation direction: intimidating idle, halberd flourish and heavy overhead execution.
 - Recorded the two-hand grip rig anchors and constraints in `source/docs/DREAD_EXECUTIONER_ANIMATION_PLAN.md`.
 
+### Animation milestone A completed — Pass 04 (static only)
+- Added a separate 2.8-second intimidating idle layer with restrained torso breathing, neck counter-motion and a lowered, watchful head angle.
+- Kept the original cloth idle unchanged and run both through the existing stable presentation controller.
+- Kept both arms/hands and the halberd static in the approved ready grip; no geometry, texture, UV, pivot, attachable, locator or particle changes.
+- BP/RP versions and dependency advanced together to 1.0.13.
+- 58 production JSON files parsed; 32-bone / 410-cube body and 44-cube halberd preserved; all new animation bones resolve; archive CRC and nested-pack byte equality passed.
+- Package hashes are in `source/releases/dread_executioner_animation_pass_04/SHA256SUMS.txt` and delivered artifact set.
+- Blockbench import and Minecraft runtime are NOT tested. Pass 04 is an animation implementation checkpoint, not visual approval.
+
 ### Exact current state and next action
-**Active milestone: author the Executioner's intimidating idle first**, preserving the existing cloth idle and keeping arms/hands/halberd in the approved two-hand ready pose. Then author the separate halberd flourish, followed by the heavy overhead execution. Do not add a swing trail until the attack path and timing are established. Preserve the preview entity's non-combat behaviour; do not invent melee AI or damage logic.
+**Next: user runtime review of Pass 04's intimidating idle** on Bedrock 1.26.70.x / Android. Confirm whether the head angle and breathing read as intimidating, remain subtle, and do not disturb the held halberd. Record any Content Log warnings. After this checkpoint, author the separate halberd flourish; then author the heavy overhead execution with the support hand tracking the haft. Defer the swing trail until the overhead attack path is established. Preserve the preview entity's non-combat behaviour; do not invent melee AI or damage logic.
 
 The separate-halberd attachment and support-hand relationship must remain correct through all motion. The exact rig inventory and pivot coordinates are in `source/docs/DREAD_EXECUTIONER_ANIMATION_PLAN.md`. Validate static JSON, Blockbench import and Bedrock runtime as separate gates. Pass 03 itself has not been Blockbench-import or Minecraft-runtime verified.
 
