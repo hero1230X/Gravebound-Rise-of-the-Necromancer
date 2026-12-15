@@ -1,7 +1,7 @@
 {
   "milestone": "Dread Bastion R12 body reconstruction",
   "date": "2026-12-15",
-  "status": "LOCAL_SOURCE_RECONSTRUCTION_STATIC_HASH_VERIFIED_NOT_YET_INTEGRATED",
+  "status": "REDUNDANT_CROSS_CHECK_ONLY",
   "source_inputs": {
     "body_with_item_anchors": "Dread_Bastion_body_with_item_anchors.geo.json",
     "approved_baseline_archive": "Dread_Bastion_Refinement_11_Source.zip",
@@ -46,8 +46,11 @@
     "minecraft_runtime": "NOT_TESTED"
   },
   "limitations": [
-    "The reconstructed geometry is a verified local working asset but has not yet been integrated into the four-model Behavior/Resource Pack build.",
-    "The Test14 P11 Bastion body must be compared against this reconstructed R12 geometry with locator maps stripped before replacing it.",
-    "Pass05 equipment, Pass06/07 presentation and Pass08 particle hotfix must be applied to the consolidated source before packaging."
-  ]
+    "This file records only an extra local geometry hash cross-check.",
+    "It is not the full completed Bastion R12 Pass08 package or source archive.",
+    "Do not replace the existing approved Bastion model/equipment/animation/particle assets with this cross-check reconstruction."
+  ],
+  "purpose": "This audit was created during consolidation by mistake as a redundant geometry hash cross-check. It does NOT represent a new Bastion build, does NOT supersede the already completed and approved R12 Pass08 deliverable, and MUST NOT be used as a reason to rebuild or reapply Bastion passes.",
+  "approved_status": "DREAD_BASTION_R12_PASS08_ALREADY_COMPLETED_AND_APPROVED_BEFORE_DREAD_EXECUTIONER_WORK",
+  "integration_instruction": "Use the existing frozen R12 Pass08 BP/RP assets as-is. Consolidation only; no Bastion redesign or pass reapplication."
 }
