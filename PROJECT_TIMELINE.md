@@ -88,30 +88,30 @@ Repository: https://github.com/hero1230X/Gravebound-Rise-of-the-Necromancer
 
 | Workstream | Latest recorded state | What is next |
 |---|---|---|
-| **Dread Executioner** | Pass 03 Blood Omen baseline; static checks passed; not Blockbench/runtime verified | **Active:** inspect existing animation files and define/author next Executioner animation; connect it correctly; consider swing trail only after attack animation exists |
-| Dread Bastion | R12 Pass 08; separate approved maul/shield Champion; user-reported installation/visual acceptance | Leave untouched unless user reopens it or a specific runtime issue is raised |
-| Bone Guard | Tests 02–06 user-confirmed; Cult Knight Test 13 approved; Test 14 statically integrated | Android runtime test Test 14 and diagnose actual 42-warning Content Log |
-| Core RPG systems | Architecture and implementation history recorded in master record | Audit feature-by-feature; distinguish design, source implementation and runtime acceptance |
-| Source archive | Root v2.42.14 ZIP predates changelog history through v2.42.19 and later specialist work | Create a clearly versioned complete current source snapshot; preserve the historical v2.42.14 archive |
+| **Approved Legion consolidation** | **Active.** Test14 source extracted to review branch; PR #56 open/unmerged. Collection not installable yet. | Reconcile Test14 Standard/Advanced/Elite with approved Bastion R12 Pass08 source; assemble and audit unified packs. |
+| Bone Guard | Test14 archive static audit passed; Cult Knight Test13 design approved; 42 reported Content Log warnings undiagnosed. | Integrate Standard/Advanced/Elite into consolidated pack; later obtain actual log and runtime-test. |
+| Dread Bastion | Approved R12 Pass08 Champion body/equipment/presentation; user reported it looked good and confirmed installation. | Use R12 Pass08 as authoritative consolidation source; avoid unnecessary redesign. |
+| Dread Executioner | Pass06 halberd visual rejected pending thicker rear blade body and face clearance. Intimidating idle exists; attack animations not authored. | Paused/excluded from current consolidation. Resume only when user directs and weapon issue is addressed. |
+| Core RPG systems | Architecture and implementation history recorded in master record. | Audit feature-by-feature; distinguish design, source implementation and runtime acceptance. |
+| Source archive | Root v2.42.14 ZIP predates changelog history through v2.42.19 and later specialist work. | Create a clearly versioned complete current source snapshot; preserve historical v2.42.14 archive. |
 
 ## 4. Forward plan — ordered and gated
 
-1. **Executioner animation source review (active, first).** Read Pass 01–03 animation/controller/attachable files and the failure log. Identify exact current animation inventory, missing state and rig constraints.
-2. **Executioner animation implementation.** Author the next user-directed animation on the existing frozen Concept 30 skeleton. Keep the halberd separate and correctly attached. Do not modify the body or approved weapon mesh/angle to compensate for animation mistakes.
-3. **Animation integration and static audit.** Connect animation/controller/attachable references, validate identifiers, bones, keyframes, Molang, manifests, package structure and checksums.
-4. **Swing trail (deferred).** Add only after a real attack animation exists and its timing/weapon motion are established.
-5. **Executioner visual/runtime gates.** Blockbench import, Bedrock 1.26.70.x runtime, Android review, both-hand grip, head locators, particles and Content Log. Record user-confirmed results separately from assistant static checks.
-6. **Bone Guard Test 14 runtime follow-up.** Obtain the actual log and diagnose warnings rather than assuming they are harmless.
-7. **Source archive reconciliation.** Build a versioned full source snapshot incorporating later tracked changes and specialist release source. Do not overwrite the historical v2.42.14 archive.
+1. **Integrate Test14 Bone Guard assets.** Use the recovered Test14 source on branch `automation/import-test14-source`; include Standard, Advanced and Elite only. Keep Executioner excluded.
+2. **Reconcile Dread Bastion R12.** Use approved R12 Pass08 body, equipment, presentation animation/controller and Warding Veil sources. Compare against Test14's P11 copy; do not assume they are identical.
+3. **Assemble unified BP/RP.** Synchronize manifests and dependencies; resolve every geometry, texture, attachable, item, loot, render-controller, animation and controller reference.
+4. **Run consolidated static audit.** Validate JSON, geometry, skeletons, anchors, UVs, identifiers, animation bones, Molang, dependencies, archive CRCs and embedded-pack byte identity.
+5. **Package milestone.** Produce MCADDON, separate BP/RP MCPACKs, complete editable source ZIP, README/install notes, SHA-256 checksums and honest verification report.
+6. **Runtime gate.** User tests on Android Bedrock; inspect the actual Content Log and diagnose the reported 42 warnings. Static validation does not prove runtime correctness.
+7. **Executioner (paused).** Do not add it to this consolidation. Later fix halberd rear body/face clearance, then resume idle review, flourish and overhead execution in that order; defer trail until attack motion exists.
 8. **Core RPG implementation/acceptance.** Continue the master record's pillar-by-pillar audit: persistent undead progression, eight soul lineages, mutations/resonance, 24 archetypes, five evolution stages, squads/War Table, spells/Grimoire, rituals, Graveworks, crypts, ranks, Lichdom and mobile UI.
 
 ## 5. Non-negotiable continuity rules
 
-- “Start” or “continue” means continue the active **Dread Executioner animation** task unless the user explicitly names another workstream.
-- Never jump to Dread Bastion because its technical notes appear in the repository or because a previous assistant confused the names.
+- “Start” or “continue” means follow the current active workstream stated at the top of this timeline. The active workstream changes only when the user directs it.
+- Do not switch workstreams based on an old document or stale task pointer. This timeline's current-active section governs routing.
 - Never change frozen/approved geometry, texture, palette, proportions, weapon attachment architecture or user-confirmed models without explicit instruction or a demonstrated fault requiring a targeted fix.
-- Never treat an old pass, changelog or design proposal as the current task. Use this timeline's active-work section.
-- Preserve history: rejected experiments stay labelled rejected; completed passes remain archived; do not delete valid technical evidence just because it is not the active task.
+- Preserve history: rejected experiments stay labelled rejected; completed passes remain archived; superseded conclusions are explicitly corrected rather than silently erased.
 - Read `AGENTS.md` and `source/docs/ASSISTANT_FAILURE_LOG_AND_PREVENTION.md` before modifying assets.
 - Separate static validation, Blockbench import and Minecraft runtime testing. Never claim one gate proves another.
 - Every build delivery includes complete editable source ZIP, MCADDON, separate BP/RP MCPACKs when applicable, README/install notes, SHA-256 checksums and an honest audit/verification statement.
