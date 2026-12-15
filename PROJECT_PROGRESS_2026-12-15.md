@@ -35,3 +35,7 @@ Read [PROJECT_TIMELINE.md](PROJECT_TIMELINE.md) before continuing. Active workst
 
 ## Current task pointer — 2026-12-15 update
 Pass 04's intimidating idle remains implemented, but its halberd attachment failed in the user's runtime test (weapon underground). Pass 05 repairs the attachment using the exact Executioner 32-bone copied skeleton and `rightItem` anchor `[1.85,19.2,-3.72]`, with mesh-first parenting and exact cube-origin/pivot rebasing. BP/RP/dependency are 1.0.14. Static validation passed; Blockbench import and Minecraft runtime are NOT verified. Test Pass 05 before proceeding to flourish. User message conservation is mandatory: batch work and avoid redundant messages/questions.
+
+
+## Current task pointer — 2026-12-15 Pass 06
+The user reported Pass 05's halberd now appears in the hand, but the head is obscured by/inside the chest or seems absent. User approved a longer fantasy crescent halberd. Pass 06 replaces only the separate weapon mesh/texture; frozen Executioner body, copied host skeleton, rightItem anchor, weapon orientation, locators and equipment chain are preserved. Static validation passed; Blockbench import and Minecraft runtime are NOT verified. Next action: user imports Pass 06 and checks front/side/rear blade clearance and natural right-hand/left-hand grip, plus Content Log. Do not proceed to flourish until weapon presentation is accepted.
