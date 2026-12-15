@@ -37,3 +37,7 @@ Test14 source is merged to `main` under `source/imports/test14/`. The consolidat
 - Exact parsed geometry comparison: the 29-bone / 401-cube body-with-item-anchors geometry equals the R11 source archive geometry object. Atlas SHA-256: `cba1750b4af57e66fb22a41d0be81a229bdfa1798a201ca92c7e86e7604a1f89`.
 - The 16 R12 locator maps are enumerated in `Dread_Bastion_R12_Locator_Audit.json`; they are not embedded in the inspected body-with-item-anchors JSON file. Do not claim the R12 locator geometry has been assembled until the maps are applied and revalidated.
 - Pass05 equipment attachable corrections, Pass06/07 animation/controller, and Pass08 particle hotfix remain to be assembled from their exact source files. The collection is still not installable.
+
+
+## R12 body reconstruction audit
+The 16 locator maps were applied locally to the approved body-with-item-anchors source. The reconstructed file's SHA-256 matches the expected R12 geometry hash exactly (`5a4e398c75ee09edc1c45b2de5a7355e4190e9ae42718c7eeb74d88571df95a3`); the geometry remains 29 bones / 401 visible cubes and stripping locators reproduces the R11 baseline. See `R12_BODY_RECONSTRUCTION_AUDIT.json`. This is a local source reconstruction, not a Blockbench or Minecraft runtime test, and not yet a consolidated pack asset.
