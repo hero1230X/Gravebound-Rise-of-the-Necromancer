@@ -1,6 +1,6 @@
 from pathlib import Path
 import argparse,json,zipfile,hashlib,copy,re,io,sys
-ROOT=Path(__file__).resolve().parent.parent.parent
+ROOT=Path(__file__).resolve().parent.parent
 parser=argparse.ArgumentParser(description='Static validation for Dread Bastion R12 Pass 05')
 parser.add_argument('--bp-dir',type=Path,default=ROOT/'Behavior_Pack')
 parser.add_argument('--rp-dir',type=Path,default=ROOT/'Resource_Pack')
