@@ -1,6 +1,6 @@
 # Timeline and active task routing
 
-**Read [PROJECT_TIMELINE.md](PROJECT_TIMELINE.md) before starting any work.** It is the single chronological source of truth and defines the active task: Dread Executioner — Blood Omen animation and presentation. Do not use a stale pointer or jump to Dread Bastion unless the user explicitly redirects. This master record remains the detailed reference for project architecture, locked decisions and technical history.
+**Read [PROJECT_TIMELINE.md](PROJECT_TIMELINE.md) before starting any work.** The active task is Dread Executioner animation development. Source audit is complete: Pass 03 contains only cloth idle; frozen Concept 30 rig is 32 bones / 410 cubes; user-approved animation goals are intimidating idle, halberd flourish and heavy overhead execution. See [DREAD_EXECUTIONER_ANIMATION_PLAN.md](source/docs/DREAD_EXECUTIONER_ANIMATION_PLAN.md) for the exact rig findings and implementation order. Do not switch to Dread Bastion unless explicitly redirected.
 
 ---
 
@@ -550,3 +550,7 @@ After each meaningful decision or build:
 8. Do not label the project “fully complete” until every required system and acceptance gate has evidence.
 
 **This record is comprehensive as a project map and consolidated decision/status ledger, but it does not replace the exact source files, technical audits, full failure log, or future runtime acceptance evidence. Where a detailed linked document contains exact hashes, transforms, costs or implementation specifics, that document remains the authoritative record.**
+
+
+## Dread Executioner animation source audit — 2026-12-15
+The active animation plan is documented in `source/docs/DREAD_EXECUTIONER_ANIMATION_PLAN.md`. Pass 03 contains only the 2.8-second cloth-only idle. The frozen Concept 30 body rig is 32 bones / 410 cubes; Pass 03 geometry matches the archived Concept 30 geometry exactly at parsed-object level. Main-hand `rightItem` pivot is [1.85, 19.2, -3.72]; support-hand pivot is [-1.95, 12.9, -3.72]. The user's approved animation identity is intimidating idle, halberd flourish and heavy overhead execution. Author in that order; preserve the separate halberd and two-hand grip; defer swing trail until attack motion exists. See the timeline for milestone status.
