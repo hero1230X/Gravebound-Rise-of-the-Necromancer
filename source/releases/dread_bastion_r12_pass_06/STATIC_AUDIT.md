@@ -1,6 +1,7 @@
 # Pass 06 Static Audit
 
-- 54 assertions passed; 0 failed.
+- 100 comprehensive recovery assertions passed; 0 failed.
+- 54 animation-specific assertions passed; 0 failed.
 - 57 JSON documents parsed.
 - Approved body remains 29 bones / 401 visible cubes / 16 locators.
 - Bastion body geometry, maul mesh, shield mesh, body atlas and equipment atlas are byte-identical to Pass 05.
