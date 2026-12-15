@@ -583,3 +583,7 @@ Pass 04 adds the first authored animation layer: `animation.gravebound.dread_exe
 - Inspect exact Pass 06 mesh, host hand anchors, pivots and front/side/rear views before changing transforms. No arbitrary offsets. Frozen body/armour/texture stay untouched; weapon remains a separate attachable.
 - Required acceptance: blade depth reads as a real three-dimensional weapon; no head/face clipping; both hands contact the haft naturally; weapon clears ground and remains stable during idle; Content Log and Android runtime reviewed. Do not proceed to flourish or execution animation until user accepts the weapon.
 - Documentation-only feedback update. No source geometry, texture, package or checksum was changed; Pass 06 remains the latest delivered build.
+
+
+## Approved Legion Asset Collection — GitHub staging (2026-12-15)
+A real asset collection now exists at `source/releases/approved_legion_asset_collection/`. It contains six Bone Guard Standard/Advanced/Elite sword/shield attachable definitions, Dread Bastion preview entity definition, Bastion maul/shield geometry, Bastion Pass 06 presentation animation/controller, and Pass 08 ward particle. Files were copied by Git blob identity and key files fetched back for verification. This is **partial source staging, not an installable add-on**: complete current body geometry/textures and referenced Bone Guard equipment geometry are not yet assembled there. Executioner attack animations are not included; weapon refinement remains pending. Do not claim full model-set integration or runtime validation.
