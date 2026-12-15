@@ -25,3 +25,11 @@ Files are copied by Git blob identity from their existing repository release ass
 
 ## Approved Legion model and animation asset staging
 A partial collection of actual reusable model/equipment/animation source files is staged at [source/releases/approved_legion_asset_collection](source/releases/approved_legion_asset_collection/). It includes Bone Guard Standard/Advanced/Elite equipment attachable definitions and Dread Bastion geometry/effects/presentation animation assets. It is explicitly not yet a complete installable add-on; see its README for missing body geometry/textures and verification limits. Dread Executioner attack animations are not included because they have not been authored.
+
+
+### 2026-12-15 — Consolidated approved-legion source audit and build gate
+- Began the actual Standard → Advanced → Elite → Dread Bastion Champion consolidation in source/releases/approved_legion_asset_collection/.
+- Added CONSOLIDATION_STATUS.json and MODEL_SOURCE_MATRIX.md; revised README with exact included files, missing authoritative sources and validation gates.
+- Inspected candidate crypt_guardian_champion_bastion geometry (11 bones, 68 cubes) and confirmed it is NOT the approved Dread Bastion R12 body (29 bones, 401 visible cubes). It was deliberately not substituted.
+- The workspace currently includes the previously staged six Bone Guard equipment attachable definitions and Bastion preview entity, maul/shield geometry, Pass 06 presentation animation/controller and Pass 08 ward particle. The authoritative Bone Guard bodies/textures/equipment geometry and Bastion R12 body/texture are not present in the tracked GitHub source tree. Therefore no installable consolidated MCADDON was fabricated. Executioner remains excluded pending halberd correction; its attack animations are not authored.
+- This milestone is a source audit and staging update, not pack integration or runtime validation. Next hard dependency: recover/add the exact approved source geometry and texture files, then integrate manifests/dependencies and validate the complete packs.
