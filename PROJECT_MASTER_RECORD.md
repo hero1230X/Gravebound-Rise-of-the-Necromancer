@@ -668,3 +668,9 @@ Pass07 was rejected by the user because the crescent still crowded the Execution
 
 ### Pass 08 recheck — package metadata correction
 A user-requested recheck found the initial BP manifest dependency still pointed to RP 1.0.16 despite the RP being 1.0.17. This was corrected to 1.0.17 and all Pass08 packages/source ZIP/checksums were rebuilt. Recheck confirms 58 JSON files parse, ZIP CRCs pass, MCADDON nested packs match standalone packs byte-for-byte, BP/RP header/module/dependency versions are synchronized at 1.0.17, and all SHA-256 entries verify. Runtime face clearance/grip remains untested.
+
+
+## Dread Executioner Halberd Pass 09 — coordinate-space correction candidate (2026-12-15)
+Deep inspection corrected the Pass08 diagnosis: the attachable geometry was expressed in absolute entity-space coordinates while being rendered as an item attached at rightItem. Pass08's pivot-only Z change could not provide the intended translation because root rotation was around Z only. Pass09 subtracts frozen rightItem anchor [1.85,19.2,-3.72] from 66 cube origins, all cube pivots present, and eight Blood Omen locator offsets. Geometry root is now named root at [0,0,0], no external parent; root rotation remains [0,0,-31.09731].
+
+The 66-cube design, dimensions, UVs, rotations, silhouette, texture, body geometry/atlas, item identifiers and separate-asset architecture are preserved. BP/RP/dependency synchronized at 1.0.18. Static JSON, archive CRC, embedded-pack identity and SHA-256 checks pass. Runtime/Blockbench import, face clearance, two-hand grip, particle alignment and Android performance remain untested. Do not author attacks/flourishes until user approves.
