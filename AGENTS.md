@@ -82,6 +82,15 @@ The proven approach is Microsoft's **copied-host-skeleton / parented item bone**
 7. For visual/runtime changes, require an actual Minecraft Bedrock smoke test on the target version and inspect Content Log. If the assistant cannot run Minecraft, explicitly mark runtime as unverified and ask for the user's observed result before claiming success.
 8. Deliver a concise change list, validation evidence, known limitations, and one clear test command per code block.
 
+## 5A. Milestone documentation is mandatory
+After every completed milestone, before starting the next one:
+1. Update `PROJECT_TIMELINE.md` with what was completed, exact files changed, validation level and the next action.
+2. Update `PROJECT_MASTER_RECORD.md` with durable technical findings and changed status.
+3. Update `PROJECT_PROGRESS_2026-12-15.md` with the short current pointer.
+4. Update the relevant specialist plan, release README and audit/checksum records.
+5. Fetch each changed GitHub file again and verify the committed content. Never rely on a successful commit response alone.
+6. Preserve older passes as immutable history; do not rewrite them to pretend later work existed earlier.
+
 ## 6. Collaboration rules
 - Execute direct instructions without repeated stalling, filler, or unnecessary questions.
 - Do not generate concept images when the user asked for model/package editing. Image generations are limited and must not be wasted.
