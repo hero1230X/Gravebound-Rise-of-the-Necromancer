@@ -24,3 +24,7 @@ See `MODEL_SOURCE_MATRIX.md` and `CONSOLIDATION_STATUS.json`.
 
 ## 2026-12-15 source reconciliation checkpoint
 The approved R11 Bastion source archive, Equipment_01 source archive, 512x512 body atlas and body-with-item-anchors geometry were recovered from Library and inspected. The body-with-item-anchors geometry parses to 29 bones / 401 cubes and is exactly equal to the Bastion geometry in the R11 source archive. The separate R12 locator audit defines 16 invisible locator maps and confirms the approved R12 extension. The inspected body-with-item-anchors file itself does not contain those locator maps. The R12 Pass08 binary pack/source archive is not stored in the GitHub text-only release folder; its exact locators, copied-skeleton equipment, presentation animation/controller and particle hotfix still need to be assembled from source inputs before pack integration.
+
+
+## R12 body reconstruction checkpoint
+The 16 invisible locator maps have been applied locally to the approved 29-bone / 401-cube Bastion body. The resulting file's SHA-256 exactly matches the R12 Locator Audit expected value `5a4e398c75ee09edc1c45b2de5a7355e4190e9ae42718c7eeb74d88571df95a3`; stripping locators reproduces the approved R11 geometry. See `R12_BODY_RECONSTRUCTION_AUDIT.json`. The geometry is not yet integrated into a consolidated pack. Pass05 equipment, Pass06/07 presentation and Pass08 particle sources are located in GitHub and remain to be applied.
