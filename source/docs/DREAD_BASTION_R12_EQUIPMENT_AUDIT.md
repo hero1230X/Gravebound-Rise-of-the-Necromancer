@@ -127,3 +127,18 @@ No Blockbench desktop/application import or Minecraft Bedrock launch was perform
 - Pass 02 ZIP SHA-256: 132d562339bce9f08f2d0bc340638052423fb88133e551087a68fdf21efd773e.
 - Integrated preview MCADDON SHA-256: c8fcf02b8874ce26d33eef68487226c83201712d32fbd2fd2a98da94335656b0.
 - This is static packaging only. No Blockbench application import, Minecraft import/launch, particle render verification, Content Log check or Android performance test has occurred. The glyph-based travelling ward is an initial particle approximation, not a continuous mesh shield or emissive material.
+
+
+## 10. Presentation pass 03 — distinct model magic, full-body shield veil, and fault corrections
+
+- Corrected the pass 02 conceptual mistake. The shield ward is not a series of particles at eyes/chest/pauldrons/boots. It now uses minecraft:emitter_shape_entity_aabb with surface_only true to distribute faint, sparse motes around the entire entity collision volume. It is intentionally separate from the model's built-in glow.
+- Added gravebound:bastion_model_orb, a separate brighter/smaller shifting orb effect at the dedicated eye and chest-pulse locators. Existing inbuilt glow details remain unchanged.
+- The planted guard shield hold shifts leftItem down by 1.25 model units. This is a cautious correction only; grip, facing, clipping and the final wrist pose need Bedrock screenshots.
+- The Bastion preview now enables gravity and collision and adds full melee knockback resistance (minecraft:knockback_resistance.value = 1.0).
+- Added enchanted material/texture aliases to Bastion shield, Bastion maul and Executioner halberd attachables to satisfy the built-in controller.render.item_default alias lookups.
+- Corrected six Bone Guard attachable geometry references and moved their six equipment geometry files under models/entity/bone_guard/equipment/ for geometry discovery.
+- Pass 03 MCADDON SHA-256: 88c7ef4120156c4e9aabd5010cf9b0187cdbe60247fcd678907b5c24bc81ea29.
+- Pass 03 RP SHA-256: 88c3a97db2b6840b2820cc49417c387ad2b7fda5d980426b79876e9f3c13780d.
+- Pass 03 BP SHA-256: ef83516b1a1ba19f8c55c414576e23b4eb981506ef826bec30ca11a3d38f3adf.
+
+Validation boundary: all JSON parses, geometry references resolve and nested package CRC checks pass. No Bedrock import/launch, Blockbench app import, Content Log recheck, particle render, shield grip, knockback or Android performance test has occurred.
