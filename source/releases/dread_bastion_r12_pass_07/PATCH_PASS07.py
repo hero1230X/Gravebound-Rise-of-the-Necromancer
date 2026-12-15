@@ -7,7 +7,7 @@ ROOT = Path(__file__).resolve().parents[3]
 BP, RP = ROOT / "Behavior_Pack", ROOT / "Resource_Pack"
 
 def read(p): return json.loads(p.read_text())
-def write(p, d): p.write_text(json.dumps(d, indent=2) + "\\n")
+def write(p, d): p.write_text(json.dumps(d, indent=2) + "\n")
 
 # Tower shield: retain all original cubes and UVs; scale about the lowest edge.
 p = RP / "models/entity/dread_bastion/dread_bastion_bulwark_shield.geo.json"
