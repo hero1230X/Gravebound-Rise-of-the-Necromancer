@@ -1,7 +1,7 @@
 # Executioner Blood Omen Pass 02 — Static Audit
 
 - Production JSON files parsed: 58
-- Assertions passed: 28/28
+- Assertions passed: 29/29
 - Blockbench application import: NOT TESTED.
 - Minecraft Bedrock runtime: NOT TESTED.
 - Static validation confirms structure/references, not visual placement or engine acceptance.
