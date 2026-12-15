@@ -28,4 +28,13 @@ The approved R11 Bastion source archive, Equipment_01 source archive, 512x512 bo
 
 ## R12 body reconstruction cross-check (redundant; not a development task)
 A local locator-hash cross-check matched the expected R12 locator audit hash. This was performed unnecessarily during consolidation after the Bastion R12 Pass08 work was already complete. It is not a replacement for the approved R12 deliverable and does not create any requirement to rebuild or reapply Bastion passes. Preserve the frozen Pass08 model and equipment, animations/controllers, Warding Veil and particle correction unchanged.
-\n\n## 2026-12-15 — Release 1.0.12 complete (static gate)\n- Source inputs: exact Test14 archive and exact Dread Bastion R12 Pass08 source archive.\n- Release scope: Bone Guard Standard, Advanced, Elite Cult Knight, Dread Bastion Champion. Dread Executioner excluded.\n- Pass08 preservation: all 21 Bastion production assets byte-identical to source; body geometry and atlas hashes match approved values.\n- Validation: 52 production JSON parsed; 21,257 static checks passed; zero failures; 12 geometry files; 4 entities/client entities; 8 items/attachables; 4 loot tables; all asset references resolved; pack CRC and embedded pack equality passed.\n- Version 1.0.12; BP/RP manifests/dependency synchronized.\n- Runtime and Blockbench import not tested. The reported 42 Content Log warnings remain undiagnosed pending the actual log.\n- See `RELEASE_README.md`, `STATIC_AUDIT.md`, `PACKAGE_SHA256SUMS.txt` and `BUILD_NOTES.md`.\n
+
+
+## 2026-12-15 — Release 1.0.12 complete (static gate)
+- Source inputs: exact Test14 archive and exact Dread Bastion R12 Pass08 source archive.
+- Release scope: Bone Guard Standard, Advanced, Elite Cult Knight, Dread Bastion Champion. Dread Executioner excluded.
+- Pass08 preservation: all 21 Bastion production assets byte-identical to source; body geometry and atlas hashes match approved values.
+- Validation: 52 production JSON parsed; 21,257 static checks passed; zero failures; 12 geometry files; 4 entities/client entities; 8 items/attachables; 4 loot tables; all asset references resolved; pack CRC and embedded pack equality passed.
+- Version 1.0.12; BP/RP manifests/dependency synchronized.
+- Runtime and Blockbench import not tested. The reported 42 Content Log warnings remain undiagnosed pending the actual log.
+- See `RELEASE_README.md`, `STATIC_AUDIT.md`, `PACKAGE_SHA256SUMS.txt` and `BUILD_NOTES.md`.
