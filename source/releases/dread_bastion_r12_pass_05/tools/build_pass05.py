@@ -1,6 +1,6 @@
 from pathlib import Path
 import argparse, json, zipfile, hashlib, shutil, os, copy, math, sys
-ROOT=Path(__file__).resolve().parent.parent.parent
+ROOT=Path(__file__).resolve().parent.parent
 parser=argparse.ArgumentParser(description="Apply Gravebound Dread Bastion R12 Pass 05 recovery corrections")
 parser.add_argument("--bp-dir",type=Path,default=ROOT/"Behavior_Pack")
 parser.add_argument("--rp-dir",type=Path,default=ROOT/"Resource_Pack")
