@@ -243,3 +243,14 @@ Static verification: 27 JSON files parsed; 6 geometries; 346 total geometry bone
 - The approved Bastion body geometry, atlas and equipment meshes are byte-identical to pass 03. Static checks: 14 geometry identifiers indexed; all attachable/client geometry refs resolve; 7 animation definitions and controller/effect/locator refs resolve; JSON and ZIP CRC checks pass.
 - Pass 04 MCADDON SHA-256: c587f7f160a3642dc6fb4ce82e1a776adb0a8403447985425421b6c7af450647. RP: 9d58f08481560433a5d1b3e7f0e44b4852cd82d774c7d9b9cac80550c27c436a. BP: e70c960f36b1898b3812f813cb60ace6b0a9f0f8adb541bb4e9075d819e8f658.
 - Not Minecraft runtime tested; do not claim weapon equip, shield grip, animation or particle rendering confirmed.
+
+
+## 8. Mandatory runtime-regression gate (added after Pass 04 failure)
+- Treat the user's runtime Content Log and screenshots as authoritative evidence. A prior static pass or a prior release-note claim is not proof that the delivered archive contains the fix.
+- For every attachable referencing `controller.render.item_default`, assert required material/texture aliases exist in that exact attachable. Never infer alias presence from a sibling attachable or render-controller file.
+- Lint every particle Molang expression against the target Bedrock particle context/version. Do not assume variable case changes fix unknown-variable errors.
+- Knockback resistance is gameplay behaviour: never set it to 1.0 merely to stop excessive launch if the preview is expected to move when hit. Test the intended response in Minecraft.
+- Equipment transforms are runtime-dependent. Static AABB calculations are preliminary only; require front/side/rear in-game inspection, separate main/offhand assignment tests, and animated-arm follow tests before claiming correct placement.
+- Compare attachables to the immutable user-confirmed Test 04 copied-host-skeleton / parented-item-bone implementation before modifying any Bone Guard attachment path.
+- A release is not runtime-passed until the exact delivered archive is imported, the Content Log is checked, and the user confirms the relevant in-game behaviour. Record failures and reject the affected pass rather than masking them with another version number.
+- See failure log entry 44 for the Pass 04 regression and concrete prevention checks.
