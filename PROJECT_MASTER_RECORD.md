@@ -567,3 +567,11 @@ Pass 04 adds the first authored animation layer: `animation.gravebound.dread_exe
 - BP/RP header/module/dependency versions advanced together from 1.0.13 to 1.0.14 under existing pack UUIDs.
 - Static checks passed on final nested packages: JSON parse, 32-bone copied skeleton + mesh, parent resolution and acyclic graph, 44 cubes, identifier/reference chain, manifest/dependency alignment, ZIP CRC and embedded BP/RP byte equality. Hashes are in `source/releases/dread_executioner_animation_pass_05/SHA256SUMS.txt`.
 - Blockbench application import and Minecraft Bedrock runtime are NOT verified. Do not call the underground weapon issue fixed until the user tests Pass 05 and confirms hand grip, support hand, ground clearance, particle placement and Content Log.
+
+
+## Dread Executioner Pass 06 — user-approved crescent halberd redesign (2026-12-15)
+- Pass 05 runtime feedback: weapon now appears in the hand, but its attacking head is obscured by/inside the chest or seems absent. User approved a longer, more fantastical sweeping crescent halberd direction.
+- Pass 06 replaces only the separate halberd mesh and texture with a 57-cube extended dark-forged polearm: large crescent execution blade, hooked tip, rear counter-spike, reinforced socket, pale steel edge, oxblood haft inlay and restrained violet rune detailing.
+- Frozen body geometry/texture, exact 32-bone copied host skeleton, mesh-first parented item bone, rightItem anchor [1.85,19.2,-3.72], weapon rotation [0,0,-31.09731], eight Blood Omen locators, equipment chain and animation assets preserved.
+- BP/RP header/module/dependency versions synchronized at 1.0.15. Static checks passed: JSON, geometry/anchor/locator preservation, archive CRC, duplicate-entry, nested BP/RP byte identity and checksums.
+- Not Blockbench-import or Bedrock-runtime verified. The new weapon's in-game blade clearance and natural two-hand hold require user confirmation. Pass 06 binary packages/source archive are delivered in chat; GitHub release folder contains documentation/manifests/checksums only.
