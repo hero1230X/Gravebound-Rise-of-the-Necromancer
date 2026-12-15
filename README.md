@@ -21,3 +21,7 @@ The Dread Bastion presentation animation/controller are included. No Dread Execu
 ## Verification status
 
 Files are copied by Git blob identity from their existing repository release assets; this does not constitute a new Bedrock pack build, dependency integration, Blockbench import, or Minecraft runtime test. Do not import this folder as an add-on. A complete consolidated add-on still requires the authoritative latest progression source package and the missing body geometry/texture assets to be assembled and audited together.
+
+
+## Approved Legion model and animation asset staging
+A partial collection of actual reusable model/equipment/animation source files is staged at [source/releases/approved_legion_asset_collection](source/releases/approved_legion_asset_collection/). It includes Bone Guard Standard/Advanced/Elite equipment attachable definitions and Dread Bastion geometry/effects/presentation animation assets. It is explicitly not yet a complete installable add-on; see its README for missing body geometry/textures and verification limits. Dread Executioner attack animations are not included because they have not been authored.
