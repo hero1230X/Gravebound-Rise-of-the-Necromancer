@@ -92,3 +92,7 @@ Fetch and verify every edited GitHub file after commit. Preserve prior pass file
 
 ## Pass 06 — Reforged crescent halberd
 User approved the sweeping crescent fantasy-halberd direction after reporting the Pass 05 weapon appeared in the hand but its head was obscured by/inside the chest. Pass 06 replaces only the separate weapon mesh and texture; frozen body, copied skeleton, right-hand anchor, weapon rotation, Blood Omen locators and equipment chain remain unchanged. Static validation passed. Runtime visual acceptance remains pending; verify blade clearance and natural two-hand grip before proceeding to flourish or attack animations.
+
+
+## Pass 06 review — blade construction and placement defects (2026-12-15)
+User feedback: crescent curve is approved and weapon is visible, but the blade lacks a substantial back/body and reads like a curved outline; weapon is too close to the head and glitches with the face. Pass 06 is not accepted. Next revision: inspect actual mesh/pivots/host anchors; construct a genuinely thick, broad forged crescent with visible rear face and spine; move/repose the separate weapon to clear the face while retaining natural right-hand and left-hand support. Keep body/armour frozen. No guessed offsets. Verify front/side/rear and Android runtime before flourish/overhead execution work.
