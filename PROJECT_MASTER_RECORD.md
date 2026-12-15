@@ -1,6 +1,6 @@
-## 0. Active workstream pointer — read before continuing
+# Timeline and active task routing
 
-**Active task: Dread Executioner — Blood Omen presentation.** Continue from `source/releases/dread_executioner_blood_omen_pass_03/` and the dedicated `CURRENT_WORKSTREAM.md`. The immediate unresolved task is target-version in-game verification/refinement of the faint crimson coating across the entire halberd attacking head, keeping shaft/grip clear. Preserve the frozen Concept 30 body, separate 44-cube halberd attachable, approved -31.09731° orientation, two-hand grip, eight front/rear head locators and Pass 03 stable controllers. Do not start Dread Bastion work unless the user explicitly redirects. Dread Bastion is a separate defensive Champion with its own frozen R11/R12 body, maul and shield. See `CURRENT_WORKSTREAM.md` for exact acceptance checks and disambiguation.
+**Read [PROJECT_TIMELINE.md](PROJECT_TIMELINE.md) before starting any work.** It is the single chronological source of truth and defines the active task: Dread Executioner — Blood Omen animation and presentation. Do not use a stale pointer or jump to Dread Bastion unless the user explicitly redirects. This master record remains the detailed reference for project architecture, locked decisions and technical history.
 
 ---
 
