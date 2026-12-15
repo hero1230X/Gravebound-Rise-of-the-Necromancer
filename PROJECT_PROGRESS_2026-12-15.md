@@ -48,3 +48,8 @@ For chronology, detailed decisions and routing, use [PROJECT_TIMELINE.md](PROJEC
 - Pass08 moves the whole separate halberd bone 2.28 units forward (negative Z), pivot `[1.85,19.2,-3.72]` → `[1.85,19.2,-6.0]`; preserves mesh (66 cubes), XY grip alignment, root rotation, body/atlas, host rig, locators and equipment chain. BP/RP 1.0.17.
 - Static JSON, ZIP CRC, embedded pack identity and SHA-256 checks pass. Deliverables: MCADDON, BP/RP MCPACKs, editable source ZIP and checksums.
 - Runtime clearance/grip NOT TESTED. Pass08 remains unapproved; wait for Android review before any animation work.
+
+
+## Pass 08 recheck correction
+- Recheck found initial BP dependency metadata mismatch (1.0.16 vs RP 1.0.17); corrected and rebuilt all Pass08 packages and source ZIP.
+- 58 production JSON files parse; archive CRCs and embedded-pack identity pass; BP/RP header/module/dependency versions synchronized at 1.0.17; all checksums verify. Runtime appearance remains untested.
