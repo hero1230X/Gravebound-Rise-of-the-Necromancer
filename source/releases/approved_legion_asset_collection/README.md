@@ -1,20 +1,17 @@
 # Approved Legion Asset Collection
 
-This is the working consolidation workspace for the approved Bone Guard Standard → Advanced → Elite progression and the Dread Bastion Champion. Dread Executioner is intentionally outside this milestone until its halberd is visually corrected and accepted.
+This is the consolidation workspace for Bone Guard Standard → Advanced → Elite and Dread Bastion Champion. Dread Executioner is excluded from this milestone pending halberd correction; no Executioner attack animations are to be included.
 
-## Included real source assets
-- Bone Guard Standard, Advanced and Elite sword/shield attachable definitions (six files).
-- Dread Bastion preview entity definition.
-- Dread Bastion maul and Bulwark Shield geometry.
-- Dread Bastion Pass 06 presentation animation and animation controller.
-- Dread Bastion Pass 08 Warding Veil particle.
+## Confirmed canonical source locations
+- Bone Guard P01 v1.1 source archive: Library folder `/Gravebound/Bone Guard Full Progression 01/`. This is an early baseline. Test14 is based on P11, and the exact P11/Test14 source ZIP still needs to be recovered; do not substitute P01 without byte-level comparison.
+- Dread Bastion approved R11 body, 512×512 atlas and source archive: Library folder `/Gravebound/Dread Bastion/Approved/`.
+- Dread Bastion maul, shield, item/attachable definitions, equipment atlas and source archive: Library folder `/Gravebound/Dread Bastion/Approved/Equipment_01/`.
+- Dread Executioner frozen Concept30/native Blockbench source: Library folder `/Gravebound/Dread Executioner/` (excluded for now).
 
-## Current state
-**Partial source staging only — not an installable add-on.** The exact approved Bone Guard body geometries/textures and sword/shield geometry source files are not present in the tracked GitHub source tree. The authoritative Dread Bastion R12 body geometry and texture are also not present as tracked source files. The attachable definitions alone cannot render the missing models. Dread Executioner source is not part of this milestone; its weapon still needs a substantial rear blade body and face clearance. No Executioner attack animations are included.
+## GitHub assets already staged
+Six Bone Guard sword/shield attachable definitions; Bastion preview entity; Bastion maul/shield geometry; Bastion Pass06 presentation animation/controller; Pass08 Warding Veil particle.
 
-Do not substitute similarly named generic crypt-guardian geometry: the available crypt_guardian_champion_bastion file is 11 bones/68 cubes, not the approved Dread Bastion R12 body (29 bones/401 visible cubes).
+## Status
+**Not an installable add-on yet.** Canonical Bastion source is present in the Library but has not been merged into this GitHub collection. The exact P11/Test14 source archive must be recovered for current Standard/Advanced/Elite models and textures. Test14's approved Elite Cult Knight and Elite sword flip/catch/shield-brace animation assets are documented. Bastion's R12 source package must be used for current body locators, equipment and presentation. Executioner attack animations are excluded.
 
-See MODEL_SOURCE_MATRIX.md and CONSOLIDATION_STATUS.json for exact per-model status and the build gate.
-
-## Verification
-The copied source files are present in GitHub and their blob identities match the originating release files. JSON integration, pack assembly, MCADDON build, Blockbench import and Minecraft runtime validation have not been completed. This folder is not directly importable into Minecraft.
+See `MODEL_SOURCE_MATRIX.md` and `CONSOLIDATION_STATUS.json`.
