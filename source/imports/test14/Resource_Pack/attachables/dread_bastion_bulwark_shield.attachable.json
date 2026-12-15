@@ -1,0 +1,21 @@
+{
+  "format_version": "1.20.30",
+  "minecraft:attachable": {
+    "description": {
+      "identifier": "gravebound:dread_bastion_bulwark_shield",
+      "materials": {
+        "default": "entity_alphatest"
+      },
+      "textures": {
+        "default": "textures/entity/dread_bastion_equipment/dread_bastion_equipment"
+      },
+      "geometry": {
+        "default": "geometry.gravebound.dread_bastion_bulwark_shield"
+      },
+      "render_controllers": [
+        "controller.render.gravebound_equipment"
+      ],
+      "item": "gravebound:dread_bastion_bulwark_shield"
+    }
+  }
+}

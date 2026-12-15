@@ -1,0 +1,21 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "gravebound:dread_executioner_champion_preview",
+      "materials": {
+        "default": "entity_alphatest"
+      },
+      "textures": {
+        "default": "textures/entity/dread_executioner/base"
+      },
+      "geometry": {
+        "default": "geometry.gravebound.dread_executioner_champion_base"
+      },
+      "render_controllers": [
+        "controller.render.gravebound_dread_executioner_champion"
+      ],
+      "enable_attachables": true
+    }
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "gravebound:bone_guard_advanced_preview",
+      "min_engine_version": "1.26.70",
+      "materials": {
+        "default": "entity"
+      },
+      "textures": {
+        "default": "textures/entity/bone_guard/tier_i_advanced"
+      },
+      "geometry": {
+        "default": "geometry.gravebound.bone_guard_t1_advanced"
+      },
+      "render_controllers": [
+        "controller.render.gravebound_bone_guard"
+      ],
+      "enable_attachables": true
+    }
+  }
+}
