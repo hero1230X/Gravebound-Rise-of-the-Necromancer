@@ -1,0 +1,20 @@
+{
+  "geometry_identifier": "geometry.gravebound.dread_executioner_halberd",
+  "host_bone": "root",
+  "visible_cube_count": 44,
+  "binding": "q.item_slot_to_bone_name(context.item_slot)",
+  "rotation": [0, 0, -31.09731],
+  "front_locators": {
+    "blood_edge_upper": [4.8, 10.25, -1.58],
+    "blood_edge_outer": [6.05, 8.95, -1.58],
+    "blood_edge_mid": [3.75, 8.25, -1.58],
+    "blood_edge_lower": [1.35, 6.85, -1.58]
+  },
+  "rear_locators": {
+    "blood_edge_upper_rear": [4.8, 10.25, -0.62],
+    "blood_edge_outer_rear": [6.05, 8.95, -0.62],
+    "blood_edge_mid_rear": [3.75, 8.25, -0.62],
+    "blood_edge_lower_rear": [1.35, 6.85, -0.62]
+  },
+  "note": "Locator-only extension. Visible cubes, UVs, weapon texture, orientation and item-slot binding are preserved."
+}
