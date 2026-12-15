@@ -59,11 +59,11 @@
     "minecraft_runtime": "NOT_TESTED"
   },
   "next_steps": [
-    "Integrate only Bone Guard Standard/Advanced/Elite from the merged Test14 source; exclude its Executioner preview from the release build.",
-    "Assemble the approved R12 Bastion body by applying the 16 locator maps from the exact R12 Locator Audit to the verified 29-bone/401-cube R11-equivalent body source.",
-    "Recover/apply the Pass05 copied-skeleton maul and shield attachable source and Pass06/07 presentation animation/controller source; apply the Pass08 looping-emitter hotfix.",
-    "Merge BP/RP references and manifests, preserving exact entity/item/attachable identifiers and synchronized dependency versions.",
-    "Run complete static audits and build MCADDON, separate BP/RP MCPACKs, complete editable source ZIP, README/install notes and SHA-256 checksums.",
+    "Compare the merged Test14 P11 Bastion body geometry to the reconstructed R12 body after stripping the 16 locator maps; require exact equality before substitution.",
+    "Apply the Pass05 copied-host-skeleton maul/shield build script and verify both exact Bastion anchors, every cube origin/pivot rebase, parent graphs and item/attachable/loot chains.",
+    "Apply Pass06 presentation animation/controller, Pass07 shield/veil refinement, and Pass08 looping-emitter correction to the Bastion preview client entity and particles.",
+    "Integrate only Test14 Bone Guard Standard/Advanced/Elite plus the verified R12 Bastion into one BP/RP; remove all Executioner definitions/assets from the release package.",
+    "Synchronize pack manifests/dependencies; run complete static audits and build MCADDON, separate BP/RP MCPACKs, complete editable source ZIP, README/install notes and SHA-256 checksums.",
     "Leave Blockbench and Minecraft Android runtime acceptance pending until tested; investigate the reported 42 Content Log warnings from the actual log."
   ],
   "r12_reconciliation": {
@@ -74,7 +74,11 @@
     "visible_cubes": 401,
     "locator_audit": "Dread_Bastion_R12_Locator_Audit.json",
     "locator_count": 16,
-    "locator_maps_present_in_materialized_body_file": false,
-    "runtime": "NOT_TESTED"
+    "locator_maps_present_in_materialized_body_file": true,
+    "runtime": "NOT_TESTED",
+    "locators_applied_to_local_reconstruction": true,
+    "reconstructed_geometry_sha256": "5a4e398c75ee09edc1c45b2de5a7355e4190e9ae42718c7eeb74d88571df95a3",
+    "expected_geometry_sha256_match": true,
+    "locator_reconstruction_audit": "R12_BODY_RECONSTRUCTION_AUDIT.json"
   }
 }
