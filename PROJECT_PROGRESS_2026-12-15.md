@@ -43,3 +43,7 @@ The user reported Pass 05's halberd now appears in the hand, but the head is obs
 
 ## Latest Pass 06 user feedback — correction queued
 The user likes the crescent curve and confirms the weapon is visible, but reports the blade lacks a substantial back/body and looks like a curved outline; it also sits too close to the Executioner's head and glitches with his face. Pass 06 is not visually accepted. Next: inspect exact weapon geometry and host anchors; add a solid thick blade body with a visible rear face/spine while preserving the approved crescent silhouette; adjust placement for face clearance and a natural two-hand hold. Frozen body stays untouched. No new build was produced for this feedback update; Pass 06 remains unchanged. Do not proceed to attack animations before visual acceptance.
+
+
+## GitHub asset staging milestone
+Created `source/releases/approved_legion_asset_collection/` with actual reusable source assets: Bone Guard Standard/Advanced/Elite sword/shield attachable definitions, Dread Bastion preview entity definition, Bastion maul and shield geometry, Bastion presentation animation/controller, and ward particle. The files are copied from existing Git blobs and key paths were fetched back successfully. This is a partial staging collection, not a complete add-on: full approved body geometry/textures and referenced Bone Guard equipment geometries still need to be assembled. Executioner animations are intentionally not included because they are not authored and the weapon is still under visual revision.
