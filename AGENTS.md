@@ -235,3 +235,11 @@ Static verification: 27 JSON files parsed; 6 geometries; 346 total geometry bone
 - Bastion preview now has full melee knockback resistance and gravity/collision enabled. Do not call this runtime-confirmed until the user tests it in Bedrock.
 - Define enchanted aliases on attachables using controller.render.item_default. Ensure Bone Guard attachables reference exact geometry identifiers and equipment geometry files are under models/entity/ so the client geometry loader discovers them.
 - Pass 03 static checks pass; no Blockbench application import or Minecraft runtime test has been performed. See the Pass 03 README and hashes in the working artifact bundle.
+
+
+## Dread Bastion R12 presentation pass 04
+- User reported the Bastion spawned without his weapon. Pass 04 explicitly declares `minecraft:wearable` on the custom maul (`slot.weapon.mainhand`) and shield (`slot.weapon.offhand`), retaining `minecraft:hand_equipped` for the maul and offhand compatibility for the shield. This is a static item-slot configuration correction; actual spawn equipment still needs Bedrock runtime confirmation.
+- Pass 04 adds a restrained one-shot cape settle during the initial planted-weapon setup, adds a subtle shield-sigil pulse at `shield_front_ward`, and slightly improves the sparse full-body AABB veil's readability. Model-orb effects remain separate from shield magic and built-in body glow.
+- The approved Bastion body geometry, atlas and equipment meshes are byte-identical to pass 03. Static checks: 14 geometry identifiers indexed; all attachable/client geometry refs resolve; 7 animation definitions and controller/effect/locator refs resolve; JSON and ZIP CRC checks pass.
+- Pass 04 MCADDON SHA-256: c587f7f160a3642dc6fb4ce82e1a776adb0a8403447985425421b6c7af450647. RP: 9d58f08481560433a5d1b3e7f0e44b4852cd82d774c7d9b9cac80550c27c436a. BP: e70c960f36b1898b3812f813cb60ace6b0a9f0f8adb541bb4e9075d819e8f658.
+- Not Minecraft runtime tested; do not claim weapon equip, shield grip, animation or particle rendering confirmed.
