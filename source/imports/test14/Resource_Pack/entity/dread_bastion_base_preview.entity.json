@@ -1,0 +1,21 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "gravebound:dread_bastion_base_preview",
+      "materials": {
+        "default": "entity_alphatest"
+      },
+      "textures": {
+        "default": "textures/entity/dread_bastion_base"
+      },
+      "geometry": {
+        "default": "geometry.gravebound.dread_bastion_base"
+      },
+      "render_controllers": [
+        "controller.render.gravebound_dread_bastion_base"
+      ],
+      "enable_attachables": true
+    }
+  }
+}

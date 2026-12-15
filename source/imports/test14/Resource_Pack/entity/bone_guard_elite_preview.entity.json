@@ -1,0 +1,30 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "gravebound:bone_guard_elite_preview",
+      "min_engine_version": "1.26.70",
+      "materials": {
+        "default": "entity"
+      },
+      "textures": {
+        "default": "textures/entity/bone_guard/tier_i_elite"
+      },
+      "geometry": {
+        "default": "geometry.gravebound.bone_guard_t1_elite"
+      },
+      "render_controllers": [
+        "controller.render.gravebound_bone_guard"
+      ],
+      "enable_attachables": true,
+      "animations": {
+        "elite_shield_brace": "animation.gravebound.elite_test06.shield_brace"
+      },
+      "scripts": {
+        "animate": [
+          "elite_shield_brace"
+        ]
+      }
+    }
+  }
+}

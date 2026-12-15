@@ -1,0 +1,21 @@
+{
+  "format_version": "1.20.30",
+  "minecraft:attachable": {
+    "description": {
+      "identifier": "gravebound:bone_guard_advanced_sword",
+      "materials": {
+        "default": "entity"
+      },
+      "textures": {
+        "default": "textures/entity/bone_guard/tier_i_advanced"
+      },
+      "geometry": {
+        "default": "geometry.gravebound.bone_guard_t1_advanced_sword"
+      },
+      "render_controllers": [
+        "controller.render.gravebound_equipment"
+      ],
+      "item": "gravebound:bone_guard_advanced_sword"
+    }
+  }
+}

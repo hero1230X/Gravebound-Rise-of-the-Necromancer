@@ -1,0 +1,16 @@
+{
+  "pools": [
+    {
+      "rolls": 1,
+      "entries": [
+        { "type": "item", "name": "gravebound:bone_guard_standard_sword", "weight": 1 }
+      ]
+    },
+    {
+      "rolls": 1,
+      "entries": [
+        { "type": "item", "name": "gravebound:bone_guard_standard_shield", "weight": 1 }
+      ]
+    }
+  ]
+}
