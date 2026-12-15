@@ -25,3 +25,7 @@ Static validation is not Minecraft runtime verification. See the master record a
 ## Latest Dread Executioner attachment repair
 
 Pass 05 replaces the unverified single-root item-slot binding with the user-confirmed copied-host-skeleton / parented-item-bone method. The exact release audit, manifests and checksums are archived at [source/releases/dread_executioner_animation_pass_05](source/releases/dread_executioner_animation_pass_05/). Pass 05 is statically validated; Blockbench import and Minecraft runtime still require user verification.
+
+
+## Latest Dread Executioner weapon redesign
+Pass 06 replaces only the separate halberd mesh/texture with the user-approved extended crescent fantasy design. The release documentation, static audit, manifest version records and checksums are archived at [source/releases/dread_executioner_halberd_pass_06](source/releases/dread_executioner_halberd_pass_06/). Static checks passed; Blockbench import and Minecraft runtime still require user verification. Binary packages and complete editable source ZIP are delivered in the conversation, not uploaded to GitHub.
