@@ -1,0 +1,21 @@
+{
+  "attachable": "gravebound:dread_executioner_halberd",
+  "particle_effect": "gravebound:executioner_blood_omen_edge",
+  "animation_controller": "controller.animation.gravebound.executioner_halberd_blood_omen",
+  "aliases": [
+    "blood_edge_upper",
+    "blood_edge_outer",
+    "blood_edge_mid",
+    "blood_edge_lower",
+    "blood_edge_upper_rear",
+    "blood_edge_outer_rear",
+    "blood_edge_mid_rear",
+    "blood_edge_lower_rear"
+  ],
+  "particle_budget": {
+    "spawn_rate_per_anchor": 1.1,
+    "max_particles_per_anchor": 2,
+    "anchor_count": 8,
+    "maximum_weapon_particles": 16
+  }
+}
