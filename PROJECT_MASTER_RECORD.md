@@ -623,3 +623,11 @@ A real asset collection now exists at `source/releases/approved_legion_asset_col
 - SHA-256 checkpoints: R11 source ZIP `243adc59b92be52e3596eb35b0cf89a0cd4ec7c049053883346d9cfee05a0d5a`; Equipment_01 source ZIP `29fdde017f240946100f8d8fd7f29634909691d48fe0e4ce95407580543c9acb`; body atlas `cba1750b4af57e66fb22a41d0be81a229bdfa1798a201ca92c7e86e7604a1f89`.
 - Remaining blocker: the inspected body-with-item-anchors file does not contain the 16 R12 locator maps; the separate locator audit is the exact source for them. The Pass08 binary pack/source archive is not present in GitHub text records. The exact R12 copied-skeleton maul/shield, Pass06/07 animation/controller, and Pass08 ward-particle source must be assembled from their immutable inputs and pass records before a unified pack can be built.
 - Status remains source integration in progress; no consolidated MCADDON/MCPACK/source ZIP has been created, and no new runtime verification has occurred. Test14's 42 reported Content Log warnings remain unresolved.
+
+
+## 2026-12-15 — R12 Bastion body locator reconstruction
+- Reconstructed the R12 body by applying the 16 locator maps from the exact locator audit to the recovered 29-bone / 401-cube approved body-with-item-anchors geometry.
+- Exact SHA-256 match to the locator audit's expected corrected geometry: `5a4e398c75ee09edc1c45b2de5a7355e4190e9ae42718c7eeb74d88571df95a3` (739,827 bytes). Removing locator maps reproduces the approved R11 body geometry object exactly.
+- Added `source/releases/approved_legion_asset_collection/R12_BODY_RECONSTRUCTION_AUDIT.json`. This audit record does not itself contain the 739KB geometry asset; the geometry remains a local working asset until it is incorporated by the consolidated builder.
+- Pass05 equipment and particle sources, Pass06 animation/controller, Pass07 patch, and Pass08 corrected Warding Veil particle source were located in the repository. They remain to be applied and validated together with Test14 Standard/Advanced/Elite.
+- No consolidated package, Blockbench import or new Minecraft runtime verification has been completed.
