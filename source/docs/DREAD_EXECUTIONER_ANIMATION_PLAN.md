@@ -88,3 +88,7 @@ Fetch and verify every edited GitHub file after commit. Preserve prior pass file
 - Pass 04 runtime report: user observed the halberd underground. Exact Pass 04 source inspection found the one-bone root + dynamic item-slot binding, not a copied host skeleton. The host's exact `rightItem` is parented to `dread_right_hand`, pivot `[1.85,19.2,-3.72]`.
 - Pass 05 uses a mesh-first attachable bone parented to copied `rightItem`, the exact 32-bone host skeleton, and anchor-relative rebasing of every cube origin and explicit cube pivot. Preserve weapon bone rotation `[0,0,-31.09731]`; preserve eight local blade locators and all approved mesh/texture data. This is a source-level correction, not runtime acceptance.
 - Before flourish or attack authoring, the user must confirm the halberd is seated in the right hand, supported by the left hand, above ground, follows idle, and has no Content Log errors. Do not use arbitrary offsets if it remains wrong; inspect runtime screenshots and exact logs first.
+
+
+## Pass 06 — Reforged crescent halberd
+User approved the sweeping crescent fantasy-halberd direction after reporting the Pass 05 weapon appeared in the hand but its head was obscured by/inside the chest. Pass 06 replaces only the separate weapon mesh and texture; frozen body, copied skeleton, right-hand anchor, weapon rotation, Blood Omen locators and equipment chain remain unchanged. Static validation passed. Runtime visual acceptance remains pending; verify blade clearance and natural two-hand grip before proceeding to flourish or attack animations.
