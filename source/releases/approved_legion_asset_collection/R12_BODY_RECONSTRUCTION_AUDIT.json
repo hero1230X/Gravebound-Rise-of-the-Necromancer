@@ -1,0 +1,53 @@
+{
+  "milestone": "Dread Bastion R12 body reconstruction",
+  "date": "2026-12-15",
+  "status": "LOCAL_SOURCE_RECONSTRUCTION_STATIC_HASH_VERIFIED_NOT_YET_INTEGRATED",
+  "source_inputs": {
+    "body_with_item_anchors": "Dread_Bastion_body_with_item_anchors.geo.json",
+    "approved_baseline_archive": "Dread_Bastion_Refinement_11_Source.zip",
+    "locator_audit": "Dread_Bastion_R12_Locator_Audit.json",
+    "body_atlas": "dread_bastion_base_atlas.png",
+    "r11_source_zip_sha256": "243adc59b92be52e3596eb35b0cf89a0cd4ec7c049053883346d9cfee05a0d5a",
+    "body_atlas_sha256": "cba1750b4af57e66fb22a41d0be81a229bdfa1798a201ca92c7e86e7604a1f89"
+  },
+  "reconstruction": {
+    "output_filename": "dread_bastion_base_r12.geo.json",
+    "bones": 29,
+    "visible_cubes": 401,
+    "locators_applied": 16,
+    "geometry_identifier": "geometry.gravebound.dread_bastion_base",
+    "sha256": "5a4e398c75ee09edc1c45b2de5a7355e4190e9ae42718c7eeb74d88571df95a3",
+    "matches_locator_audit_expected_sha256": true,
+    "after_stripping_locators_equals_approved_r11_geometry": true,
+    "rightItem": {
+      "pivot": [
+        7.55,
+        11.25,
+        -2.72
+      ],
+      "parent": "bastion_right_gauntlet"
+    },
+    "leftItem": {
+      "pivot": [
+        -7.55,
+        11.25,
+        -2.72
+      ],
+      "parent": "bastion_left_gauntlet"
+    }
+  },
+  "validation": {
+    "json_parse": "PASS",
+    "bone_count": "PASS",
+    "visible_cube_count": "PASS",
+    "locator_count": "PASS",
+    "expected_sha256": "PASS",
+    "blockbench_import": "NOT_TESTED",
+    "minecraft_runtime": "NOT_TESTED"
+  },
+  "limitations": [
+    "The reconstructed geometry is a verified local working asset but has not yet been integrated into the four-model Behavior/Resource Pack build.",
+    "The Test14 P11 Bastion body must be compared against this reconstructed R12 geometry with locator maps stripped before replacing it.",
+    "Pass05 equipment, Pass06/07 presentation and Pass08 particle hotfix must be applied to the consolidated source before packaging."
+  ]
+}
