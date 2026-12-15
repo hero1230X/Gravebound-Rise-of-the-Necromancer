@@ -1,39 +1,31 @@
 # Gravebound — Project Progress Snapshot
 Updated: 2026-12-15
 
-This is a project-state record, not a claim that every listed feature is complete or runtime-tested.
+**Canonical detailed record:** [PROJECT_MASTER_RECORD.md](PROJECT_MASTER_RECORD.md). This snapshot is intentionally concise; the master record contains the consolidated project vision, locked decisions, species/roster history, technical milestones, build status, verification boundaries and open-work checklist.
 
-## Project direction
-Gravebound is a dark-fantasy necromancy RPG add-on for Minecraft Bedrock. Its planned pillars include persistent individual undead progression, eight soul lineages, mutations/resonance, a 24-archetype legion, tactical squads and War Table command, spells, independent ritual progression, functional graveworks, crypt exploration, hostile encounters, Lichdom and a mobile-friendly nine-slot interface.
+## Current project direction
+Gravebound is a dark-fantasy necromancy RPG add-on for Minecraft Bedrock 1.26.70.x, developed for Android-first use. Core pillars include persistent individual undead progression, eight soul lineages, mutations/resonance, a 24-archetype legion, five evolution stages, tactical squads/War Table, spells/Grimoire, four ritual tiers, five Graveworks, crypt exploration, seven Necromancer ranks and Lichdom.
 
-## Visual standard
-- Overall visual language: The Abyssal Legion.
-- Core palette: cold grey-white bone, near-black obsidian armour, dark violet cloth, cold gunmetal and restrained arcane accents.
-- Each undead species has its own colour identity; magic colours are lineage-specific.
-- Evolution tiers are Standard → Advanced → Elite → Champion → Legendary. Higher tiers should be genuine evolved forms, not recolours.
+## Locked architecture and art direction
+- Evolution: Standard → Advanced → Elite → Champion → Legendary; creature tier is independent of Necromancer rank.
+- Champion evolution requires complete previews and a permanent player-selected doctrine; Bone Guard begins as balanced general-purpose frontline infantry.
+- Two persistent mutation slots; lower tiers remain strategically relevant; species-specific evolution, not recolours.
+- Overall visual identity: The Abyssal Legion — cold grey-white bone, near-black obsidian, dark violet cloth, cold gunmetal and deliberate lineage-specific arcane colours.
+- Preserve approved/frozen models and user-confirmed checkpoints.
 
-## Dread Bastion — Champion
-- Approved body baseline: Refinement 11 / Armoured Warlord. Preserve its broad obsidian/gunmetal segmented armour, bronze restraint, multi-spired crown helm, Warding Teal eye slits and chest ward, spiked pauldrons and split violet cloth.
-- Equipment is separate from the body: Great Bulwark Shield (left hand) and Bastion Maul (right hand).
-- R12 is a locator-only extension; visible body geometry, texture and equipment anchors are intended to remain unchanged.
-- Pass 05 corrected Bone Guard enchanted aliases, Bastion equipment binding architecture and the knockback-resistance issue; particle Molang variables were corrected.
-- Pass 08 corrected the particle emitter component identifier to `minecraft:emitter_lifetime_looping`.
-- User reported the Bastion looked great and confirmed installation. The exact in-game visual state is user-confirmed, not independently reproducible in this repository record.
-- Do not redesign the approved body or equipment without explicit direction.
+## Current creature work
+- **Bone Guard:** copied-host-skeleton / parented-item-bone attachment method is user-confirmed through Test 04 dual sword+shield with animated arm-following. Advanced Test 05 and Elite Test 06 were also user-confirmed in the combined package. Test 13 Cult Knight design is approved/frozen; Test 14 integrates it into the five-entity progression package and is statically validated but NOT runtime verified. The reported 42 Content Log warnings remain undiagnosed.
+- **Dread Bastion:** approved R11 Armoured Warlord body/R12 locator rig, separate Great Bulwark Shield and Bastion Maul, Warding Teal presentation. Pass 08 corrected the particle emitter identifier. User reported the Bastion looked great and confirmed installation; do not infer every technical edge case was tested.
+- **Dread Executioner:** frozen Concept 30 body, separate diagonal two-handed halberd, Blood Omen crimson presentation. Pass 03 is the latest package: stable controllers, eight paired front/rear blade locators, body aura and bounded weapon particles. Static validation: 58 production JSON files, 34/34 assertions, archive CRC and embedded-pack byte checks passed. NOT Blockbench-import or Minecraft-runtime verified.
+- **Low-tier remodels:** the first v2.42.14 Skeletal Thrall / Crypt Stalker / Crypt Guardian batch is explicitly superseded/rejected. The master record documents the intended redesign targets. Skeletal Thrall Gravebound Warden proposal is not yet approved.
 
-## Dread Executioner — Champion
-- Approved body: Concept 30. Preserve its body model and atlas.
-- Weapon: separate Dread Executioner Halberd attachable, held diagonally in a two-handed pose. Approved rotation: -31.09731°. Weapon is a single main-hand item; the other hand supports the shaft.
-- Pass 01: tightened weapon culling bounds and added restrained cloth-only looping idle; body/weapon separation retained.
-- Pass 02: introduced Blood Omen crimson aura and blade-head effects, but its presentation controllers cycled states unnecessarily and weapon effect anchors covered only the front side.
-- Pass 03: replaced cycling with stable single-state controllers; expanded blade-head anchors to eight front/rear locators; retained the separate attachable, grip, body and approved weapon orientation. Body aura cap is 20; weapon effect is capped at two particles per anchor, eight anchors total.
-- Pass 03 static record: 58 production JSON files parsed, 34/34 assertions passed, package CRC checks passed, and embedded BP/RP matched standalone packs.
-- Pass 03 is not Blockbench-app-import-tested or Minecraft-runtime-tested. The AABB-based body aura may extend beyond the visible body silhouette because the collision width is wider than the model.
+## Repository and release status
+- Root README now links to the master project record, contributor instructions, build instructions, release gate and failure log.
+- The top-level source archive is named v2.42.14; tracked changelog history reaches v2.42.19 and separate later specialist work. Do not describe the top-level ZIP as the complete latest source snapshot.
+- Specialist binary packages/source ZIPs are not assumed to be stored as GitHub release assets. See each release folder and its SHA/audit record.
+- Always deliver complete editable source ZIP, MCADDON, separate BP/RP packs when applicable, README, checksums and audit for each build.
 
-## Engineering and delivery rules
-- Preserve approved/frozen designs. Do not silently redesign.
-- Inspect actual source and logs before fixing reported faults.
-- Distinguish static validation, Blockbench import and Minecraft runtime validation.
-- For every build, deliver complete editable source ZIP, MCADDON, separate BP/RP packages when applicable, README, and SHA-256 checksums. Verify files and links before claiming delivery.
-- Commit text/config/source documentation to GitHub when feasible. Binary packages and source archives are delivered separately; do not claim they are stored in GitHub unless actually uploaded as repository assets.
-- Avoid claiming runtime success based on JSON parsing or static assertions.
+## Verification discipline
+Static JSON/geometry/reference/ZIP checks, Blockbench application import and Minecraft Android runtime acceptance are separate gates. Record exact Bedrock version, device, Content Log and observed behaviour. Never claim runtime success from static validation alone.
+
+For full specifications, history, exact IDs/anchors/hashes, known risks and next actions, use [the Master Project Record](PROJECT_MASTER_RECORD.md).
