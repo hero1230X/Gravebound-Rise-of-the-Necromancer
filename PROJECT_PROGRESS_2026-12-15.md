@@ -32,3 +32,6 @@ For full specifications, history, exact IDs/anchors/hashes, known risks and next
 
 ## Current task pointer (2026-12-15)
 Read [PROJECT_TIMELINE.md](PROJECT_TIMELINE.md) before continuing. Active workstream: **Dread Executioner animation development**. Pass 04 intimidating idle is implemented and statically validated; Blockbench/runtime not tested. Next: user review of idle in Bedrock, then halberd flourish and heavy overhead execution. See [DREAD_EXECUTIONER_ANIMATION_PLAN.md](source/docs/DREAD_EXECUTIONER_ANIMATION_PLAN.md) and [Pass 04 release](source/releases/dread_executioner_animation_pass_04/). Preserve frozen Concept 30 and the separate two-hand halberd.
+
+## Current task pointer — 2026-12-15 update
+Pass 04's intimidating idle remains implemented, but its halberd attachment failed in the user's runtime test (weapon underground). Pass 05 repairs the attachment using the exact Executioner 32-bone copied skeleton and `rightItem` anchor `[1.85,19.2,-3.72]`, with mesh-first parenting and exact cube-origin/pivot rebasing. BP/RP/dependency are 1.0.14. Static validation passed; Blockbench import and Minecraft runtime are NOT verified. Test Pass 05 before proceeding to flourish. User message conservation is mandatory: batch work and avoid redundant messages/questions.
