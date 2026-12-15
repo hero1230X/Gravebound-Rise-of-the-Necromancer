@@ -1,0 +1,23 @@
+{
+  "format_version": "1.20.30",
+  "minecraft:attachable": {
+    "description": {
+      "identifier": "gravebound:dread_executioner_halberd",
+      "materials": {"default": "entity_alphatest"},
+      "textures": {"default": "textures/entity/dread_executioner/halberd"},
+      "geometry": {"default": "geometry.gravebound.dread_executioner_halberd"},
+      "render_controllers": ["controller.render.gravebound_equipment"],
+      "item": "gravebound:dread_executioner_halberd",
+      "particle_effects": {
+        "blood_edge_upper": "gravebound:executioner_blood_omen_edge",
+        "blood_edge_outer": "gravebound:executioner_blood_omen_edge",
+        "blood_edge_mid": "gravebound:executioner_blood_omen_edge",
+        "blood_edge_lower": "gravebound:executioner_blood_omen_edge"
+      },
+      "animations": {
+        "blood_omen_edge": "controller.animation.gravebound.executioner_halberd_blood_omen"
+      },
+      "scripts": {"animate": ["blood_omen_edge"]}
+    }
+  }
+}
