@@ -1,0 +1,13 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "Gravebound — Bone Guard Progression & Champions (RP)",
+    "description": "Five Bone Guard progression models with independent equipment attachables and textures.",
+    "uuid": "62f9217b-3e8a-42d4-8af5-7ee5d680ad74",
+    "version": [1, 0, 13],
+    "min_engine_version": [1, 26, 70]
+  },
+  "modules": [
+    {"type": "resources", "uuid": "fb5681a3-858f-446c-96e2-79615459807c", "version": [1, 0, 13]}
+  ]
+}
