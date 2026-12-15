@@ -651,3 +651,12 @@ The approved four-entity Legion milestone is now assembled. Bone Guard Standard,
 
 ### Verification boundary / next gate
 Static validation passed. Blockbench application import and Minecraft Bedrock runtime are NOT TESTED. The user's reported 42 Content Log warnings remain undiagnosed pending the actual log. Next step is user-side Android import/runtime testing; do not claim runtime success based on this audit.
+
+
+## Dread Executioner Halberd Pass 07 — weapon-only review candidate (2026-12-15)
+- Exact Pass06 source ZIP recovered from Library: `Gravebound_Dread_Executioner_Halberd_Pass_06_Source.zip`. Pass06 remains immutable.
+- Pass07 preserves the approved crescent silhouette and shaft/grip. Only the blade arc is shifted (local +1.5 X, -1.0 Y); one throat bridge and four enlarged/deepened backing plates are added. Final weapon geometry: 66 cubes.
+- Frozen data: Executioner body geometry and atlas; copied host skeleton; rightItem parent/pivot `[1.85,19.2,-3.72]`; weapon root rotation `[0,0,-31.09731]`; left support hand anchor; eight Blood Omen locators; texture atlas; BP/RP item/attachable/loot chain; particles/controllers/animations.
+- Pack version 1.0.16. Static validation covers 58 production JSON files, geometry bone/parent/pivot/rotation, UV bounds, unchanged body texture SHA-256, ZIP CRC and exact nested BP/RP byte identity. See `source/releases/dread_executioner_halberd_pass_07/`.
+- Review candidate only. No Blockbench app import or Minecraft Bedrock runtime test. The source ZIP includes corrected production geometry JSON and texture plus historical Pass01 native project; it does not claim a Pass07 native `.bbmodel`. User can import the corrected Bedrock geometry into Blockbench.
+- No animation work is authorized until user approves the weapon. Next required gate: Android import/runtime review of front/side/rear clearance, natural two-hand grip and Content Log.
