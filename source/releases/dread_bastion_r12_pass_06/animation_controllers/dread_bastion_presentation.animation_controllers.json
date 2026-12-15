@@ -1,0 +1,89 @@
+{
+  "format_version": "1.10.0",
+  "animation_controllers": {
+    "controller.animation.dread_bastion.presentation": {
+      "initial_state": "default",
+      "states": {
+        "default": {
+          "animations": [
+            "maul_plant",
+            "shield_guard_settle",
+            "cape_settle"
+          ],
+          "transitions": [
+            {
+              "ward_cycle": "query.all_animations_finished"
+            }
+          ],
+          "blend_transition": 0.16
+        },
+        "ward_cycle": {
+          "animations": [
+            "idle_bastion_planted",
+            "shield_guard_hold"
+          ],
+          "particle_effects": [
+            {
+              "effect": "shield_pulse",
+              "locator": "shield_front_ward"
+            },
+            {
+              "effect": "ward_veil"
+            },
+            {
+              "effect": "model_orb",
+              "locator": "ward_eye_left"
+            },
+            {
+              "effect": "model_orb",
+              "locator": "ward_eye_right"
+            },
+            {
+              "effect": "model_orb",
+              "locator": "chest_pulse"
+            }
+          ],
+          "transitions": [
+            {
+              "ward_cycle_alt": "query.anim_time > 1.2"
+            }
+          ],
+          "blend_transition": 0.1
+        },
+        "ward_cycle_alt": {
+          "animations": [
+            "idle_bastion_planted",
+            "shield_guard_hold"
+          ],
+          "particle_effects": [
+            {
+              "effect": "shield_pulse",
+              "locator": "shield_front_ward"
+            },
+            {
+              "effect": "ward_veil"
+            },
+            {
+              "effect": "model_orb",
+              "locator": "ward_eye_left"
+            },
+            {
+              "effect": "model_orb",
+              "locator": "ward_eye_right"
+            },
+            {
+              "effect": "model_orb",
+              "locator": "chest_pulse"
+            }
+          ],
+          "transitions": [
+            {
+              "ward_cycle": "query.anim_time > 1.2"
+            }
+          ],
+          "blend_transition": 0.1
+        }
+      }
+    }
+  }
+}
