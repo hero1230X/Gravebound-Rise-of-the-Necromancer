@@ -96,3 +96,10 @@ User approved the sweeping crescent fantasy-halberd direction after reporting th
 
 ## Pass 06 review — blade construction and placement defects (2026-12-15)
 User feedback: crescent curve is approved and weapon is visible, but the blade lacks a substantial back/body and reads like a curved outline; weapon is too close to the head and glitches with the face. Pass 06 is not accepted. Next revision: inspect actual mesh/pivots/host anchors; construct a genuinely thick, broad forged crescent with visible rear face and spine; move/repose the separate weapon to clear the face while retaining natural right-hand and left-hand support. Keep body/armour frozen. No guessed offsets. Verify front/side/rear and Android runtime before flourish/overhead execution work.
+
+
+## Pass 07 — weapon-only correction review candidate (2026-12-15)
+- Exact Pass06 source recovered and preserved. Pass07 retains the crescent silhouette and two-hand shaft/grip; blade arc moved local +1.5 X / -1.0 Y to increase separation from the face. One throat bridge and four broad/deep backing plates added. Weapon geometry: 66 cubes.
+- Frozen: body/atlas, copied host skeleton, `rightItem` pivot `[1.85,19.2,-3.72]`, root rotation `[0,0,-31.09731]`, left support-hand anchor, eight Blood Omen locators, particle/controller/animation assets and equipment identifiers.
+- Static package checks pass. Blockbench import and Bedrock runtime are not tested. The updated geometry JSON is authoritative; the bundled native Blockbench file is historical Pass01, not a Pass07 native project.
+- The weapon remains unapproved. Required next gate: user-side Android import and front/side/rear checks for face/head clearance, natural two-hand grip and Content Log. Do not proceed to flourish, overhead execution or swing trails until explicit weapon approval.
