@@ -1,0 +1,8407 @@
+{
+  "format_version": "1.12.0",
+  "minecraft:geometry": [
+    {
+      "description": {
+        "identifier": "geometry.gravebound.crypt_king_evolution_standard",
+        "texture_width": 128,
+        "texture_height": 128,
+        "visible_bounds_width": 6.9,
+        "visible_bounds_height": 6.9,
+        "visible_bounds_offset": [
+          0,
+          1.67,
+          0
+        ]
+      },
+      "bones": [
+        {
+          "name": "root",
+          "pivot": [
+            0,
+            0,
+            0
+          ],
+          "cubes": []
+        },
+        {
+          "name": "throne_ribcage",
+          "pivot": [
+            0,
+            18,
+            0
+          ],
+          "cubes": []
+        },
+        {
+          "name": "regal_skull",
+          "pivot": [
+            0,
+            31,
+            -2
+          ],
+          "parent": "throne_ribcage",
+          "cubes": []
+        },
+        {
+          "name": "crown_arch",
+          "pivot": [
+            0,
+            35,
+            0
+          ],
+          "parent": "regal_skull",
+          "cubes": []
+        },
+        {
+          "name": "upper_arm_l",
+          "pivot": [
+            10,
+            25,
+            0
+          ],
+          "parent": "throne_ribcage",
+          "cubes": []
+        },
+        {
+          "name": "upper_arm_r",
+          "pivot": [
+            -10,
+            25,
+            0
+          ],
+          "parent": "throne_ribcage",
+          "cubes": []
+        },
+        {
+          "name": "lower_arm_l",
+          "pivot": [
+            8,
+            15,
+            2
+          ],
+          "parent": "throne_ribcage",
+          "cubes": []
+        },
+        {
+          "name": "lower_arm_r",
+          "pivot": [
+            -8,
+            15,
+            2
+          ],
+          "parent": "throne_ribcage",
+          "cubes": []
+        },
+        {
+          "name": "royal_pillar_l",
+          "pivot": [
+            5,
+            9,
+            0
+          ],
+          "cubes": []
+        },
+        {
+          "name": "royal_pillar_r",
+          "pivot": [
+            -5,
+            9,
+            0
+          ],
+          "cubes": []
+        },
+        {
+          "name": "mantle_spines",
+          "pivot": [
+            0,
+            23,
+            5
+          ],
+          "parent": "throne_ribcage",
+          "cubes": []
+        },
+        {
+          "name": "legion_cuirass",
+          "parent": "throne_ribcage",
+          "pivot": [
+            0,
+            0,
+            0
+          ],
+          "cubes": [
+            {
+              "origin": [
+                -7.5,
+                14.22,
+                -15.2
+              ],
+              "size": [
+                15.0,
+                10.56,
+                3.0
+              ],
+              "uv": {
+                "north": {
+                  "uv": [
+                    0,
+                    0
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "south": {
+                  "uv": [
+                    0,
+                    0
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "east": {
+                  "uv": [
+                    0,
+                    0
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "west": {
+                  "uv": [
+                    0,
+                    0
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "up": {
+                  "uv": [
+                    0,
+                    0
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "down": {
+                  "uv": [
+                    0,
+                    0
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                }
+              }
+            },
+            {
+              "origin": [
+                -4.65,
+                16.54,
+                -15.4
+              ],
+              "size": [
+                9.3,
+                5.91,
+                0.7
+              ],
+              "uv": {
+                "north": {
+                  "uv": [
+                    0,
+                    32
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "south": {
+                  "uv": [
+                    0,
+                    32
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "east": {
+                  "uv": [
+                    0,
+                    32
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "west": {
+                  "uv": [
+                    0,
+                    32
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "up": {
+                  "uv": [
+                    0,
+                    32
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "down": {
+                  "uv": [
+                    0,
+                    32
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                }
+              }
+            },
+            {
+              "origin": [
+                -1.4,
+                18.1,
+                -15.8
+              ],
+              "size": [
+                2.8,
+                2.8,
+                0.78
+              ],
+              "uv": {
+                "north": {
+                  "uv": [
+                    96,
+                    32
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "south": {
+                  "uv": [
+                    96,
+                    32
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "east": {
+                  "uv": [
+                    96,
+                    32
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "west": {
+                  "uv": [
+                    96,
+                    32
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "up": {
+                  "uv": [
+                    96,
+                    32
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "down": {
+                  "uv": [
+                    96,
+                    32
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "legion_pauldron_-1",
+          "parent": "throne_ribcage",
+          "pivot": [
+            0,
+            0,
+            0
+          ],
+          "cubes": [
+            {
+              "origin": [
+                -12.84,
+                18.42,
+                -2.25
+              ],
+              "size": [
+                6.48,
+                6.96,
+                4.5
+              ],
+              "uv": {
+                "north": {
+                  "uv": [
+                    32,
+                    0
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "south": {
+                  "uv": [
+                    32,
+                    0
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "east": {
+                  "uv": [
+                    32,
+                    0
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "west": {
+                  "uv": [
+                    32,
+                    0
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "up": {
+                  "uv": [
+                    32,
+                    0
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "down": {
+                  "uv": [
+                    32,
+                    0
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                }
+              }
+            },
+            {
+              "origin": [
+                -11.41,
+                20.65,
+                -2.43
+              ],
+              "size": [
+                3.63,
+                2.51,
+                0.6
+              ],
+              "uv": {
+                "north": {
+                  "uv": [
+                    32,
+                    96
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "south": {
+                  "uv": [
+                    32,
+                    96
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "east": {
+                  "uv": [
+                    32,
+                    96
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "west": {
+                  "uv": [
+                    32,
+                    96
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "up": {
+                  "uv": [
+                    32,
+                    96
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "down": {
+                  "uv": [
+                    32,
+                    96
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "legion_pauldron_1",
+          "parent": "throne_ribcage",
+          "pivot": [
+            0,
+            0,
+            0
+          ],
+          "cubes": [
+            {
+              "origin": [
+                6.36,
+                18.42,
+                -2.25
+              ],
+              "size": [
+                6.48,
+                6.96,
+                4.5
+              ],
+              "uv": {
+                "north": {
+                  "uv": [
+                    32,
+                    0
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "south": {
+                  "uv": [
+                    32,
+                    0
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "east": {
+                  "uv": [
+                    32,
+                    0
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "west": {
+                  "uv": [
+                    32,
+                    0
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "up": {
+                  "uv": [
+                    32,
+                    0
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "down": {
+                  "uv": [
+                    32,
+                    0
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                }
+              }
+            },
+            {
+              "origin": [
+                7.79,
+                20.65,
+                -2.43
+              ],
+              "size": [
+                3.63,
+                2.51,
+                0.6
+              ],
+              "uv": {
+                "north": {
+                  "uv": [
+                    32,
+                    96
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "south": {
+                  "uv": [
+                    32,
+                    96
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "east": {
+                  "uv": [
+                    32,
+                    96
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "west": {
+                  "uv": [
+                    32,
+                    96
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "up": {
+                  "uv": [
+                    32,
+                    96
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "down": {
+                  "uv": [
+                    32,
+                    96
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "legion_standard_crest",
+          "parent": "crown_arch",
+          "pivot": [
+            0,
+            0,
+            0
+          ],
+          "cubes": [
+            {
+              "origin": [
+                -4.92,
+                46.0,
+                -5.72
+              ],
+              "size": [
+                9.84,
+                1.3,
+                1.8
+              ],
+              "uv": {
+                "north": {
+                  "uv": [
+                    0,
+                    32
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "south": {
+                  "uv": [
+                    0,
+                    32
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "east": {
+                  "uv": [
+                    0,
+                    32
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "west": {
+                  "uv": [
+                    0,
+                    32
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "up": {
+                  "uv": [
+                    0,
+                    32
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "down": {
+                  "uv": [
+                    0,
+                    32
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                }
+              }
+            },
+            {
+              "origin": [
+                -1.0,
+                47.0,
+                -5.72
+              ],
+              "size": [
+                2.0,
+                3.3,
+                1.6
+              ],
+              "uv": {
+                "north": {
+                  "uv": [
+                    96,
+                    32
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "south": {
+                  "uv": [
+                    96,
+                    32
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "east": {
+                  "uv": [
+                    96,
+                    32
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "west": {
+                  "uv": [
+                    96,
+                    32
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "up": {
+                  "uv": [
+                    96,
+                    32
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "down": {
+                  "uv": [
+                    96,
+                    32
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "legion_standard_mantle",
+          "parent": "mantle_spines",
+          "pivot": [
+            0,
+            0,
+            0
+          ],
+          "cubes": [
+            {
+              "origin": [
+                -7.2,
+                16.97,
+                11.7
+              ],
+              "size": [
+                14.4,
+                8.24,
+                1.6
+              ],
+              "uv": {
+                "north": {
+                  "uv": [
+                    0,
+                    64
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "south": {
+                  "uv": [
+                    0,
+                    64
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "east": {
+                  "uv": [
+                    0,
+                    64
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "west": {
+                  "uv": [
+                    0,
+                    64
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "up": {
+                  "uv": [
+                    0,
+                    64
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "down": {
+                  "uv": [
+                    0,
+                    64
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                }
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "description": {
+        "identifier": "geometry.gravebound.crypt_king_evolution_spectral_ascendant",
+        "texture_width": 128,
+        "texture_height": 128,
+        "visible_bounds_width": 6.9,
+        "visible_bounds_height": 6.9,
+        "visible_bounds_offset": [
+          0,
+          1.67,
+          0
+        ]
+      },
+      "bones": [
+        {
+          "name": "root",
+          "pivot": [
+            0,
+            0,
+            0
+          ],
+          "cubes": []
+        },
+        {
+          "name": "throne_ribcage",
+          "pivot": [
+            0,
+            18,
+            0
+          ],
+          "cubes": []
+        },
+        {
+          "name": "regal_skull",
+          "pivot": [
+            0,
+            31,
+            -2
+          ],
+          "parent": "throne_ribcage",
+          "cubes": []
+        },
+        {
+          "name": "crown_arch",
+          "pivot": [
+            0,
+            35,
+            0
+          ],
+          "parent": "regal_skull",
+          "cubes": []
+        },
+        {
+          "name": "upper_arm_l",
+          "pivot": [
+            10,
+            25,
+            0
+          ],
+          "parent": "throne_ribcage",
+          "cubes": []
+        },
+        {
+          "name": "upper_arm_r",
+          "pivot": [
+            -10,
+            25,
+            0
+          ],
+          "parent": "throne_ribcage",
+          "cubes": []
+        },
+        {
+          "name": "lower_arm_l",
+          "pivot": [
+            8,
+            15,
+            2
+          ],
+          "parent": "throne_ribcage",
+          "cubes": []
+        },
+        {
+          "name": "lower_arm_r",
+          "pivot": [
+            -8,
+            15,
+            2
+          ],
+          "parent": "throne_ribcage",
+          "cubes": []
+        },
+        {
+          "name": "royal_pillar_l",
+          "pivot": [
+            5,
+            9,
+            0
+          ],
+          "cubes": []
+        },
+        {
+          "name": "royal_pillar_r",
+          "pivot": [
+            -5,
+            9,
+            0
+          ],
+          "cubes": []
+        },
+        {
+          "name": "mantle_spines",
+          "pivot": [
+            0,
+            23,
+            5
+          ],
+          "parent": "throne_ribcage",
+          "cubes": []
+        },
+        {
+          "name": "legion_cuirass",
+          "parent": "throne_ribcage",
+          "pivot": [
+            0,
+            0,
+            0
+          ],
+          "cubes": [
+            {
+              "origin": [
+                -8.4,
+                13.59,
+                -15.56
+              ],
+              "size": [
+                16.8,
+                11.83,
+                3.36
+              ],
+              "uv": {
+                "north": {
+                  "uv": [
+                    0,
+                    0
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "south": {
+                  "uv": [
+                    0,
+                    0
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "east": {
+                  "uv": [
+                    0,
+                    0
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "west": {
+                  "uv": [
+                    0,
+                    0
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "up": {
+                  "uv": [
+                    0,
+                    0
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "down": {
+                  "uv": [
+                    0,
+                    0
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                }
+              }
+            },
+            {
+              "origin": [
+                -5.21,
+                16.19,
+                -15.76
+              ],
+              "size": [
+                10.42,
+                6.62,
+                0.78
+              ],
+              "uv": {
+                "north": {
+                  "uv": [
+                    0,
+                    32
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "south": {
+                  "uv": [
+                    0,
+                    32
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "east": {
+                  "uv": [
+                    0,
+                    32
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "west": {
+                  "uv": [
+                    0,
+                    32
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "up": {
+                  "uv": [
+                    0,
+                    32
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "down": {
+                  "uv": [
+                    0,
+                    32
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                }
+              }
+            },
+            {
+              "origin": [
+                -1.57,
+                17.93,
+                -16.16
+              ],
+              "size": [
+                3.14,
+                3.14,
+                0.88
+              ],
+              "uv": {
+                "north": {
+                  "uv": [
+                    96,
+                    32
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "south": {
+                  "uv": [
+                    96,
+                    32
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "east": {
+                  "uv": [
+                    96,
+                    32
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "west": {
+                  "uv": [
+                    96,
+                    32
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "up": {
+                  "uv": [
+                    96,
+                    32
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "down": {
+                  "uv": [
+                    96,
+                    32
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "legion_pauldron_-1",
+          "parent": "throne_ribcage",
+          "pivot": [
+            0,
+            0,
+            0
+          ],
+          "cubes": [
+            {
+              "origin": [
+                -13.23,
+                18.0,
+                -2.52
+              ],
+              "size": [
+                7.26,
+                7.8,
+                5.04
+              ],
+              "uv": {
+                "north": {
+                  "uv": [
+                    32,
+                    0
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "south": {
+                  "uv": [
+                    32,
+                    0
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "east": {
+                  "uv": [
+                    32,
+                    0
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "west": {
+                  "uv": [
+                    32,
+                    0
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "up": {
+                  "uv": [
+                    32,
+                    0
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "down": {
+                  "uv": [
+                    32,
+                    0
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                }
+              }
+            },
+            {
+              "origin": [
+                -11.63,
+                20.5,
+                -2.7
+              ],
+              "size": [
+                4.06,
+                2.81,
+                0.67
+              ],
+              "uv": {
+                "north": {
+                  "uv": [
+                    32,
+                    96
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "south": {
+                  "uv": [
+                    32,
+                    96
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "east": {
+                  "uv": [
+                    32,
+                    96
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "west": {
+                  "uv": [
+                    32,
+                    96
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "up": {
+                  "uv": [
+                    32,
+                    96
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "down": {
+                  "uv": [
+                    32,
+                    96
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "legion_pauldron_1",
+          "parent": "throne_ribcage",
+          "pivot": [
+            0,
+            0,
+            0
+          ],
+          "cubes": [
+            {
+              "origin": [
+                5.97,
+                18.0,
+                -2.52
+              ],
+              "size": [
+                7.26,
+                7.8,
+                5.04
+              ],
+              "uv": {
+                "north": {
+                  "uv": [
+                    32,
+                    0
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "south": {
+                  "uv": [
+                    32,
+                    0
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "east": {
+                  "uv": [
+                    32,
+                    0
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "west": {
+                  "uv": [
+                    32,
+                    0
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "up": {
+                  "uv": [
+                    32,
+                    0
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "down": {
+                  "uv": [
+                    32,
+                    0
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                }
+              }
+            },
+            {
+              "origin": [
+                7.57,
+                20.5,
+                -2.7
+              ],
+              "size": [
+                4.06,
+                2.81,
+                0.67
+              ],
+              "uv": {
+                "north": {
+                  "uv": [
+                    32,
+                    96
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "south": {
+                  "uv": [
+                    32,
+                    96
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "east": {
+                  "uv": [
+                    32,
+                    96
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "west": {
+                  "uv": [
+                    32,
+                    96
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "up": {
+                  "uv": [
+                    32,
+                    96
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "down": {
+                  "uv": [
+                    32,
+                    96
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "legion_spectral_fin_-1",
+          "parent": "mantle_spines",
+          "pivot": [
+            0,
+            0,
+            0
+          ],
+          "cubes": [
+            {
+              "origin": [
+                -13.0,
+                21.9,
+                12.0
+              ],
+              "size": [
+                2.0,
+                11.2,
+                1.7
+              ],
+              "uv": {
+                "north": {
+                  "uv": [
+                    96,
+                    32
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "south": {
+                  "uv": [
+                    96,
+                    32
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "east": {
+                  "uv": [
+                    96,
+                    32
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "west": {
+                  "uv": [
+                    96,
+                    32
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "up": {
+                  "uv": [
+                    96,
+                    32
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "down": {
+                  "uv": [
+                    96,
+                    32
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                }
+              },
+              "rotation": [
+                0.0,
+                0.0,
+                -20.0
+              ],
+              "pivot": [
+                -12.0,
+                27.5,
+                12.85
+              ]
+            },
+            {
+              "origin": [
+                -14.0,
+                26.9,
+                12.0
+              ],
+              "size": [
+                1.8,
+                8.96,
+                1.5
+              ],
+              "uv": {
+                "north": {
+                  "uv": [
+                    32,
+                    96
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "south": {
+                  "uv": [
+                    32,
+                    96
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "east": {
+                  "uv": [
+                    32,
+                    96
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "west": {
+                  "uv": [
+                    32,
+                    96
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "up": {
+                  "uv": [
+                    32,
+                    96
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "down": {
+                  "uv": [
+                    32,
+                    96
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                }
+              },
+              "rotation": [
+                0.0,
+                0.0,
+                22.0
+              ],
+              "pivot": [
+                -13.1,
+                31.38,
+                12.75
+              ]
+            }
+          ]
+        },
+        {
+          "name": "legion_spectral_fin_1",
+          "parent": "mantle_spines",
+          "pivot": [
+            0,
+            0,
+            0
+          ],
+          "cubes": [
+            {
+              "origin": [
+                13.0,
+                21.9,
+                12.0
+              ],
+              "size": [
+                2.0,
+                11.2,
+                1.7
+              ],
+              "uv": {
+                "north": {
+                  "uv": [
+                    96,
+                    32
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "south": {
+                  "uv": [
+                    96,
+                    32
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "east": {
+                  "uv": [
+                    96,
+                    32
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "west": {
+                  "uv": [
+                    96,
+                    32
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "up": {
+                  "uv": [
+                    96,
+                    32
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "down": {
+                  "uv": [
+                    96,
+                    32
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                }
+              },
+              "rotation": [
+                0.0,
+                0.0,
+                20.0
+              ],
+              "pivot": [
+                14.0,
+                27.5,
+                12.85
+              ]
+            },
+            {
+              "origin": [
+                14.0,
+                26.9,
+                12.0
+              ],
+              "size": [
+                1.8,
+                8.96,
+                1.5
+              ],
+              "uv": {
+                "north": {
+                  "uv": [
+                    32,
+                    96
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "south": {
+                  "uv": [
+                    32,
+                    96
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "east": {
+                  "uv": [
+                    32,
+                    96
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "west": {
+                  "uv": [
+                    32,
+                    96
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "up": {
+                  "uv": [
+                    32,
+                    96
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "down": {
+                  "uv": [
+                    32,
+                    96
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                }
+              },
+              "rotation": [
+                0.0,
+                0.0,
+                -22.0
+              ],
+              "pivot": [
+                14.9,
+                31.38,
+                12.75
+              ]
+            }
+          ]
+        },
+        {
+          "name": "legion_spectral_halo",
+          "parent": "crown_arch",
+          "pivot": [
+            0,
+            0,
+            0
+          ],
+          "cubes": [
+            {
+              "origin": [
+                -7.39,
+                51.0,
+                13.0
+              ],
+              "size": [
+                1.2,
+                7.0,
+                1.2
+              ],
+              "uv": {
+                "north": {
+                  "uv": [
+                    96,
+                    32
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "south": {
+                  "uv": [
+                    96,
+                    32
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "east": {
+                  "uv": [
+                    96,
+                    32
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "west": {
+                  "uv": [
+                    96,
+                    32
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "up": {
+                  "uv": [
+                    96,
+                    32
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "down": {
+                  "uv": [
+                    96,
+                    32
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                }
+              }
+            },
+            {
+              "origin": [
+                6.19,
+                51.0,
+                13.0
+              ],
+              "size": [
+                1.2,
+                7.0,
+                1.2
+              ],
+              "uv": {
+                "north": {
+                  "uv": [
+                    96,
+                    32
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "south": {
+                  "uv": [
+                    96,
+                    32
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "east": {
+                  "uv": [
+                    96,
+                    32
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "west": {
+                  "uv": [
+                    96,
+                    32
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "up": {
+                  "uv": [
+                    96,
+                    32
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "down": {
+                  "uv": [
+                    96,
+                    32
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                }
+              }
+            },
+            {
+              "origin": [
+                -7.39,
+                56.8,
+                13.0
+              ],
+              "size": [
+                14.78,
+                1.2,
+                1.2
+              ],
+              "uv": {
+                "north": {
+                  "uv": [
+                    32,
+                    96
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "south": {
+                  "uv": [
+                    32,
+                    96
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "east": {
+                  "uv": [
+                    32,
+                    96
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "west": {
+                  "uv": [
+                    32,
+                    96
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "up": {
+                  "uv": [
+                    32,
+                    96
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "down": {
+                  "uv": [
+                    32,
+                    96
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                }
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "description": {
+        "identifier": "geometry.gravebound.crypt_king_evolution_spectral_exalted",
+        "texture_width": 128,
+        "texture_height": 128,
+        "visible_bounds_width": 6.9,
+        "visible_bounds_height": 6.9,
+        "visible_bounds_offset": [
+          0,
+          1.67,
+          0
+        ]
+      },
+      "bones": [
+        {
+          "name": "root",
+          "pivot": [
+            0,
+            0,
+            0
+          ],
+          "cubes": []
+        },
+        {
+          "name": "throne_ribcage",
+          "pivot": [
+            0,
+            18,
+            0
+          ],
+          "cubes": []
+        },
+        {
+          "name": "regal_skull",
+          "pivot": [
+            0,
+            31,
+            -2
+          ],
+          "parent": "throne_ribcage",
+          "cubes": []
+        },
+        {
+          "name": "crown_arch",
+          "pivot": [
+            0,
+            35,
+            0
+          ],
+          "parent": "regal_skull",
+          "cubes": []
+        },
+        {
+          "name": "upper_arm_l",
+          "pivot": [
+            10,
+            25,
+            0
+          ],
+          "parent": "throne_ribcage",
+          "cubes": []
+        },
+        {
+          "name": "upper_arm_r",
+          "pivot": [
+            -10,
+            25,
+            0
+          ],
+          "parent": "throne_ribcage",
+          "cubes": []
+        },
+        {
+          "name": "lower_arm_l",
+          "pivot": [
+            8,
+            15,
+            2
+          ],
+          "parent": "throne_ribcage",
+          "cubes": []
+        },
+        {
+          "name": "lower_arm_r",
+          "pivot": [
+            -8,
+            15,
+            2
+          ],
+          "parent": "throne_ribcage",
+          "cubes": []
+        },
+        {
+          "name": "royal_pillar_l",
+          "pivot": [
+            5,
+            9,
+            0
+          ],
+          "cubes": []
+        },
+        {
+          "name": "royal_pillar_r",
+          "pivot": [
+            -5,
+            9,
+            0
+          ],
+          "cubes": []
+        },
+        {
+          "name": "mantle_spines",
+          "pivot": [
+            0,
+            23,
+            5
+          ],
+          "parent": "throne_ribcage",
+          "cubes": []
+        },
+        {
+          "name": "legion_cuirass",
+          "parent": "throne_ribcage",
+          "pivot": [
+            0,
+            0,
+            0
+          ],
+          "cubes": [
+            {
+              "origin": [
+                -9.6,
+                12.74,
+                -16.04
+              ],
+              "size": [
+                19.2,
+                13.52,
+                3.84
+              ],
+              "uv": {
+                "north": {
+                  "uv": [
+                    0,
+                    0
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "south": {
+                  "uv": [
+                    0,
+                    0
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "east": {
+                  "uv": [
+                    0,
+                    0
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "west": {
+                  "uv": [
+                    0,
+                    0
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "up": {
+                  "uv": [
+                    0,
+                    0
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "down": {
+                  "uv": [
+                    0,
+                    0
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                }
+              }
+            },
+            {
+              "origin": [
+                -5.95,
+                15.72,
+                -16.24
+              ],
+              "size": [
+                11.9,
+                7.57,
+                0.9
+              ],
+              "uv": {
+                "north": {
+                  "uv": [
+                    0,
+                    32
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "south": {
+                  "uv": [
+                    0,
+                    32
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "east": {
+                  "uv": [
+                    0,
+                    32
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "west": {
+                  "uv": [
+                    0,
+                    32
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "up": {
+                  "uv": [
+                    0,
+                    32
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "down": {
+                  "uv": [
+                    0,
+                    32
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                }
+              }
+            },
+            {
+              "origin": [
+                -1.79,
+                17.71,
+                -16.64
+              ],
+              "size": [
+                3.58,
+                3.58,
+                1.0
+              ],
+              "uv": {
+                "north": {
+                  "uv": [
+                    96,
+                    32
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "south": {
+                  "uv": [
+                    96,
+                    32
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "east": {
+                  "uv": [
+                    96,
+                    32
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "west": {
+                  "uv": [
+                    96,
+                    32
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "up": {
+                  "uv": [
+                    96,
+                    32
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "down": {
+                  "uv": [
+                    96,
+                    32
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "legion_pauldron_-1",
+          "parent": "throne_ribcage",
+          "pivot": [
+            0,
+            0,
+            0
+          ],
+          "cubes": [
+            {
+              "origin": [
+                -13.75,
+                17.45,
+                -2.88
+              ],
+              "size": [
+                8.29,
+                8.91,
+                5.76
+              ],
+              "uv": {
+                "north": {
+                  "uv": [
+                    32,
+                    0
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "south": {
+                  "uv": [
+                    32,
+                    0
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "east": {
+                  "uv": [
+                    32,
+                    0
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "west": {
+                  "uv": [
+                    32,
+                    0
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "up": {
+                  "uv": [
+                    32,
+                    0
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "down": {
+                  "uv": [
+                    32,
+                    0
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                }
+              }
+            },
+            {
+              "origin": [
+                -11.92,
+                20.3,
+                -3.06
+              ],
+              "size": [
+                4.64,
+                3.21,
+                0.77
+              ],
+              "uv": {
+                "north": {
+                  "uv": [
+                    32,
+                    96
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "south": {
+                  "uv": [
+                    32,
+                    96
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "east": {
+                  "uv": [
+                    32,
+                    96
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "west": {
+                  "uv": [
+                    32,
+                    96
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "up": {
+                  "uv": [
+                    32,
+                    96
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "down": {
+                  "uv": [
+                    32,
+                    96
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "legion_pauldron_1",
+          "parent": "throne_ribcage",
+          "pivot": [
+            0,
+            0,
+            0
+          ],
+          "cubes": [
+            {
+              "origin": [
+                5.45,
+                17.45,
+                -2.88
+              ],
+              "size": [
+                8.29,
+                8.91,
+                5.76
+              ],
+              "uv": {
+                "north": {
+                  "uv": [
+                    32,
+                    0
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "south": {
+                  "uv": [
+                    32,
+                    0
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "east": {
+                  "uv": [
+                    32,
+                    0
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "west": {
+                  "uv": [
+                    32,
+                    0
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "up": {
+                  "uv": [
+                    32,
+                    0
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "down": {
+                  "uv": [
+                    32,
+                    0
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                }
+              }
+            },
+            {
+              "origin": [
+                7.28,
+                20.3,
+                -3.06
+              ],
+              "size": [
+                4.64,
+                3.21,
+                0.77
+              ],
+              "uv": {
+                "north": {
+                  "uv": [
+                    32,
+                    96
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "south": {
+                  "uv": [
+                    32,
+                    96
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "east": {
+                  "uv": [
+                    32,
+                    96
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "west": {
+                  "uv": [
+                    32,
+                    96
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "up": {
+                  "uv": [
+                    32,
+                    96
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "down": {
+                  "uv": [
+                    32,
+                    96
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "legion_spectral_fin_-1",
+          "parent": "mantle_spines",
+          "pivot": [
+            0,
+            0,
+            0
+          ],
+          "cubes": [
+            {
+              "origin": [
+                -13.0,
+                21.9,
+                12.0
+              ],
+              "size": [
+                2.0,
+                12.8,
+                1.7
+              ],
+              "uv": {
+                "north": {
+                  "uv": [
+                    96,
+                    32
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "south": {
+                  "uv": [
+                    96,
+                    32
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "east": {
+                  "uv": [
+                    96,
+                    32
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "west": {
+                  "uv": [
+                    96,
+                    32
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "up": {
+                  "uv": [
+                    96,
+                    32
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "down": {
+                  "uv": [
+                    96,
+                    32
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                }
+              },
+              "rotation": [
+                0.0,
+                0.0,
+                -20.0
+              ],
+              "pivot": [
+                -12.0,
+                28.3,
+                12.85
+              ]
+            },
+            {
+              "origin": [
+                -14.0,
+                26.9,
+                12.0
+              ],
+              "size": [
+                1.8,
+                10.24,
+                1.5
+              ],
+              "uv": {
+                "north": {
+                  "uv": [
+                    32,
+                    96
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "south": {
+                  "uv": [
+                    32,
+                    96
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "east": {
+                  "uv": [
+                    32,
+                    96
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "west": {
+                  "uv": [
+                    32,
+                    96
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "up": {
+                  "uv": [
+                    32,
+                    96
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "down": {
+                  "uv": [
+                    32,
+                    96
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                }
+              },
+              "rotation": [
+                0.0,
+                0.0,
+                22.0
+              ],
+              "pivot": [
+                -13.1,
+                32.02,
+                12.75
+              ]
+            }
+          ]
+        },
+        {
+          "name": "legion_spectral_fin_1",
+          "parent": "mantle_spines",
+          "pivot": [
+            0,
+            0,
+            0
+          ],
+          "cubes": [
+            {
+              "origin": [
+                13.0,
+                21.9,
+                12.0
+              ],
+              "size": [
+                2.0,
+                12.8,
+                1.7
+              ],
+              "uv": {
+                "north": {
+                  "uv": [
+                    96,
+                    32
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "south": {
+                  "uv": [
+                    96,
+                    32
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "east": {
+                  "uv": [
+                    96,
+                    32
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "west": {
+                  "uv": [
+                    96,
+                    32
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "up": {
+                  "uv": [
+                    96,
+                    32
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "down": {
+                  "uv": [
+                    96,
+                    32
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                }
+              },
+              "rotation": [
+                0.0,
+                0.0,
+                20.0
+              ],
+              "pivot": [
+                14.0,
+                28.3,
+                12.85
+              ]
+            },
+            {
+              "origin": [
+                14.0,
+                26.9,
+                12.0
+              ],
+              "size": [
+                1.8,
+                10.24,
+                1.5
+              ],
+              "uv": {
+                "north": {
+                  "uv": [
+                    32,
+                    96
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "south": {
+                  "uv": [
+                    32,
+                    96
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "east": {
+                  "uv": [
+                    32,
+                    96
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "west": {
+                  "uv": [
+                    32,
+                    96
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "up": {
+                  "uv": [
+                    32,
+                    96
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "down": {
+                  "uv": [
+                    32,
+                    96
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                }
+              },
+              "rotation": [
+                0.0,
+                0.0,
+                -22.0
+              ],
+              "pivot": [
+                14.9,
+                32.02,
+                12.75
+              ]
+            }
+          ]
+        },
+        {
+          "name": "legion_spectral_halo",
+          "parent": "crown_arch",
+          "pivot": [
+            0,
+            0,
+            0
+          ],
+          "cubes": [
+            {
+              "origin": [
+                -8.45,
+                51.0,
+                13.0
+              ],
+              "size": [
+                1.2,
+                7.0,
+                1.2
+              ],
+              "uv": {
+                "north": {
+                  "uv": [
+                    96,
+                    32
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "south": {
+                  "uv": [
+                    96,
+                    32
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "east": {
+                  "uv": [
+                    96,
+                    32
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "west": {
+                  "uv": [
+                    96,
+                    32
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "up": {
+                  "uv": [
+                    96,
+                    32
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "down": {
+                  "uv": [
+                    96,
+                    32
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                }
+              }
+            },
+            {
+              "origin": [
+                7.25,
+                51.0,
+                13.0
+              ],
+              "size": [
+                1.2,
+                7.0,
+                1.2
+              ],
+              "uv": {
+                "north": {
+                  "uv": [
+                    96,
+                    32
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "south": {
+                  "uv": [
+                    96,
+                    32
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "east": {
+                  "uv": [
+                    96,
+                    32
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "west": {
+                  "uv": [
+                    96,
+                    32
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "up": {
+                  "uv": [
+                    96,
+                    32
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "down": {
+                  "uv": [
+                    96,
+                    32
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                }
+              }
+            },
+            {
+              "origin": [
+                -8.45,
+                56.8,
+                13.0
+              ],
+              "size": [
+                16.9,
+                1.2,
+                1.2
+              ],
+              "uv": {
+                "north": {
+                  "uv": [
+                    32,
+                    96
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "south": {
+                  "uv": [
+                    32,
+                    96
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "east": {
+                  "uv": [
+                    32,
+                    96
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "west": {
+                  "uv": [
+                    32,
+                    96
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "up": {
+                  "uv": [
+                    32,
+                    96
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "down": {
+                  "uv": [
+                    32,
+                    96
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "legion_exalted_overcrest",
+          "parent": "crown_arch",
+          "pivot": [
+            0,
+            0,
+            0
+          ],
+          "cubes": [
+            {
+              "origin": [
+                -15.6,
+                50.0,
+                12.0
+              ],
+              "size": [
+                31.2,
+                1.4,
+                1.8
+              ],
+              "uv": {
+                "north": {
+                  "uv": [
+                    32,
+                    96
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "south": {
+                  "uv": [
+                    32,
+                    96
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "east": {
+                  "uv": [
+                    32,
+                    96
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "west": {
+                  "uv": [
+                    32,
+                    96
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "up": {
+                  "uv": [
+                    32,
+                    96
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "down": {
+                  "uv": [
+                    32,
+                    96
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                }
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "description": {
+        "identifier": "geometry.gravebound.crypt_king_evolution_royal_ascendant",
+        "texture_width": 128,
+        "texture_height": 128,
+        "visible_bounds_width": 6.9,
+        "visible_bounds_height": 6.9,
+        "visible_bounds_offset": [
+          0,
+          1.67,
+          0
+        ]
+      },
+      "bones": [
+        {
+          "name": "root",
+          "pivot": [
+            0,
+            0,
+            0
+          ],
+          "cubes": []
+        },
+        {
+          "name": "throne_ribcage",
+          "pivot": [
+            0,
+            18,
+            0
+          ],
+          "cubes": []
+        },
+        {
+          "name": "regal_skull",
+          "pivot": [
+            0,
+            31,
+            -2
+          ],
+          "parent": "throne_ribcage",
+          "cubes": []
+        },
+        {
+          "name": "crown_arch",
+          "pivot": [
+            0,
+            35,
+            0
+          ],
+          "parent": "regal_skull",
+          "cubes": []
+        },
+        {
+          "name": "upper_arm_l",
+          "pivot": [
+            10,
+            25,
+            0
+          ],
+          "parent": "throne_ribcage",
+          "cubes": []
+        },
+        {
+          "name": "upper_arm_r",
+          "pivot": [
+            -10,
+            25,
+            0
+          ],
+          "parent": "throne_ribcage",
+          "cubes": []
+        },
+        {
+          "name": "lower_arm_l",
+          "pivot": [
+            8,
+            15,
+            2
+          ],
+          "parent": "throne_ribcage",
+          "cubes": []
+        },
+        {
+          "name": "lower_arm_r",
+          "pivot": [
+            -8,
+            15,
+            2
+          ],
+          "parent": "throne_ribcage",
+          "cubes": []
+        },
+        {
+          "name": "royal_pillar_l",
+          "pivot": [
+            5,
+            9,
+            0
+          ],
+          "cubes": []
+        },
+        {
+          "name": "royal_pillar_r",
+          "pivot": [
+            -5,
+            9,
+            0
+          ],
+          "cubes": []
+        },
+        {
+          "name": "mantle_spines",
+          "pivot": [
+            0,
+            23,
+            5
+          ],
+          "parent": "throne_ribcage",
+          "cubes": []
+        },
+        {
+          "name": "legion_cuirass",
+          "parent": "throne_ribcage",
+          "pivot": [
+            0,
+            0,
+            0
+          ],
+          "cubes": [
+            {
+              "origin": [
+                -8.4,
+                13.59,
+                -15.56
+              ],
+              "size": [
+                16.8,
+                11.83,
+                3.36
+              ],
+              "uv": {
+                "north": {
+                  "uv": [
+                    0,
+                    0
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "south": {
+                  "uv": [
+                    0,
+                    0
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "east": {
+                  "uv": [
+                    0,
+                    0
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "west": {
+                  "uv": [
+                    0,
+                    0
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "up": {
+                  "uv": [
+                    0,
+                    0
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "down": {
+                  "uv": [
+                    0,
+                    0
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                }
+              }
+            },
+            {
+              "origin": [
+                -5.21,
+                16.19,
+                -15.76
+              ],
+              "size": [
+                10.42,
+                6.62,
+                0.78
+              ],
+              "uv": {
+                "north": {
+                  "uv": [
+                    32,
+                    32
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "south": {
+                  "uv": [
+                    32,
+                    32
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "east": {
+                  "uv": [
+                    32,
+                    32
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "west": {
+                  "uv": [
+                    32,
+                    32
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "up": {
+                  "uv": [
+                    32,
+                    32
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "down": {
+                  "uv": [
+                    32,
+                    32
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                }
+              }
+            },
+            {
+              "origin": [
+                -1.57,
+                17.93,
+                -16.16
+              ],
+              "size": [
+                3.14,
+                3.14,
+                0.88
+              ],
+              "uv": {
+                "north": {
+                  "uv": [
+                    64,
+                    32
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "south": {
+                  "uv": [
+                    64,
+                    32
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "east": {
+                  "uv": [
+                    64,
+                    32
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "west": {
+                  "uv": [
+                    64,
+                    32
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "up": {
+                  "uv": [
+                    64,
+                    32
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "down": {
+                  "uv": [
+                    64,
+                    32
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "legion_pauldron_-1",
+          "parent": "throne_ribcage",
+          "pivot": [
+            0,
+            0,
+            0
+          ],
+          "cubes": [
+            {
+              "origin": [
+                -13.23,
+                18.0,
+                -2.52
+              ],
+              "size": [
+                7.26,
+                7.8,
+                5.04
+              ],
+              "uv": {
+                "north": {
+                  "uv": [
+                    32,
+                    0
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "south": {
+                  "uv": [
+                    32,
+                    0
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "east": {
+                  "uv": [
+                    32,
+                    0
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "west": {
+                  "uv": [
+                    32,
+                    0
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "up": {
+                  "uv": [
+                    32,
+                    0
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "down": {
+                  "uv": [
+                    32,
+                    0
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                }
+              }
+            },
+            {
+              "origin": [
+                -11.63,
+                20.5,
+                -2.7
+              ],
+              "size": [
+                4.06,
+                2.81,
+                0.67
+              ],
+              "uv": {
+                "north": {
+                  "uv": [
+                    96,
+                    96
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "south": {
+                  "uv": [
+                    96,
+                    96
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "east": {
+                  "uv": [
+                    96,
+                    96
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "west": {
+                  "uv": [
+                    96,
+                    96
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "up": {
+                  "uv": [
+                    96,
+                    96
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "down": {
+                  "uv": [
+                    96,
+                    96
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "legion_pauldron_1",
+          "parent": "throne_ribcage",
+          "pivot": [
+            0,
+            0,
+            0
+          ],
+          "cubes": [
+            {
+              "origin": [
+                5.97,
+                18.0,
+                -2.52
+              ],
+              "size": [
+                7.26,
+                7.8,
+                5.04
+              ],
+              "uv": {
+                "north": {
+                  "uv": [
+                    32,
+                    0
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "south": {
+                  "uv": [
+                    32,
+                    0
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "east": {
+                  "uv": [
+                    32,
+                    0
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "west": {
+                  "uv": [
+                    32,
+                    0
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "up": {
+                  "uv": [
+                    32,
+                    0
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "down": {
+                  "uv": [
+                    32,
+                    0
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                }
+              }
+            },
+            {
+              "origin": [
+                7.57,
+                20.5,
+                -2.7
+              ],
+              "size": [
+                4.06,
+                2.81,
+                0.67
+              ],
+              "uv": {
+                "north": {
+                  "uv": [
+                    96,
+                    96
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "south": {
+                  "uv": [
+                    96,
+                    96
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "east": {
+                  "uv": [
+                    96,
+                    96
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "west": {
+                  "uv": [
+                    96,
+                    96
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "up": {
+                  "uv": [
+                    96,
+                    96
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "down": {
+                  "uv": [
+                    96,
+                    96
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "legion_royal_crown",
+          "parent": "crown_arch",
+          "pivot": [
+            0,
+            0,
+            0
+          ],
+          "cubes": [
+            {
+              "origin": [
+                -6.72,
+                46.0,
+                -5.72
+              ],
+              "size": [
+                13.44,
+                1.8,
+                2.0
+              ],
+              "uv": {
+                "north": {
+                  "uv": [
+                    32,
+                    32
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "south": {
+                  "uv": [
+                    32,
+                    32
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "east": {
+                  "uv": [
+                    32,
+                    32
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "west": {
+                  "uv": [
+                    32,
+                    32
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "up": {
+                  "uv": [
+                    32,
+                    32
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "down": {
+                  "uv": [
+                    32,
+                    32
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                }
+              }
+            },
+            {
+              "origin": [
+                -1.4,
+                47.2,
+                -5.72
+              ],
+              "size": [
+                2.8,
+                5.2,
+                1.8
+              ],
+              "uv": {
+                "north": {
+                  "uv": [
+                    96,
+                    96
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "south": {
+                  "uv": [
+                    96,
+                    96
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "east": {
+                  "uv": [
+                    96,
+                    96
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "west": {
+                  "uv": [
+                    96,
+                    96
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "up": {
+                  "uv": [
+                    96,
+                    96
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "down": {
+                  "uv": [
+                    96,
+                    96
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                }
+              }
+            },
+            {
+              "origin": [
+                -5.38,
+                47.0,
+                -5.72
+              ],
+              "size": [
+                1.6,
+                3.5,
+                1.5
+              ],
+              "uv": {
+                "north": {
+                  "uv": [
+                    32,
+                    32
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "south": {
+                  "uv": [
+                    32,
+                    32
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "east": {
+                  "uv": [
+                    32,
+                    32
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "west": {
+                  "uv": [
+                    32,
+                    32
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "up": {
+                  "uv": [
+                    32,
+                    32
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "down": {
+                  "uv": [
+                    32,
+                    32
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                }
+              }
+            },
+            {
+              "origin": [
+                3.78,
+                47.0,
+                -5.72
+              ],
+              "size": [
+                1.6,
+                3.5,
+                1.5
+              ],
+              "uv": {
+                "north": {
+                  "uv": [
+                    32,
+                    32
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "south": {
+                  "uv": [
+                    32,
+                    32
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "east": {
+                  "uv": [
+                    32,
+                    32
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "west": {
+                  "uv": [
+                    32,
+                    32
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "up": {
+                  "uv": [
+                    32,
+                    32
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "down": {
+                  "uv": [
+                    32,
+                    32
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "legion_royal_mantle",
+          "parent": "mantle_spines",
+          "pivot": [
+            0,
+            0,
+            0
+          ],
+          "cubes": [
+            {
+              "origin": [
+                -10.42,
+                16.54,
+                11.8
+              ],
+              "size": [
+                20.83,
+                11.92,
+                1.8
+              ],
+              "uv": {
+                "north": {
+                  "uv": [
+                    32,
+                    0
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "south": {
+                  "uv": [
+                    32,
+                    0
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "east": {
+                  "uv": [
+                    32,
+                    0
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "west": {
+                  "uv": [
+                    32,
+                    0
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "up": {
+                  "uv": [
+                    32,
+                    0
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "down": {
+                  "uv": [
+                    32,
+                    0
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                }
+              }
+            },
+            {
+              "origin": [
+                -7.5,
+                16.54,
+                13.5
+              ],
+              "size": [
+                15.0,
+                1.2,
+                1.0
+              ],
+              "uv": {
+                "north": {
+                  "uv": [
+                    96,
+                    96
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "south": {
+                  "uv": [
+                    96,
+                    96
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "east": {
+                  "uv": [
+                    96,
+                    96
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "west": {
+                  "uv": [
+                    96,
+                    96
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "up": {
+                  "uv": [
+                    96,
+                    96
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "down": {
+                  "uv": [
+                    96,
+                    96
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                }
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "description": {
+        "identifier": "geometry.gravebound.crypt_king_evolution_royal_exalted",
+        "texture_width": 128,
+        "texture_height": 128,
+        "visible_bounds_width": 6.9,
+        "visible_bounds_height": 6.9,
+        "visible_bounds_offset": [
+          0,
+          1.67,
+          0
+        ]
+      },
+      "bones": [
+        {
+          "name": "root",
+          "pivot": [
+            0,
+            0,
+            0
+          ],
+          "cubes": []
+        },
+        {
+          "name": "throne_ribcage",
+          "pivot": [
+            0,
+            18,
+            0
+          ],
+          "cubes": []
+        },
+        {
+          "name": "regal_skull",
+          "pivot": [
+            0,
+            31,
+            -2
+          ],
+          "parent": "throne_ribcage",
+          "cubes": []
+        },
+        {
+          "name": "crown_arch",
+          "pivot": [
+            0,
+            35,
+            0
+          ],
+          "parent": "regal_skull",
+          "cubes": []
+        },
+        {
+          "name": "upper_arm_l",
+          "pivot": [
+            10,
+            25,
+            0
+          ],
+          "parent": "throne_ribcage",
+          "cubes": []
+        },
+        {
+          "name": "upper_arm_r",
+          "pivot": [
+            -10,
+            25,
+            0
+          ],
+          "parent": "throne_ribcage",
+          "cubes": []
+        },
+        {
+          "name": "lower_arm_l",
+          "pivot": [
+            8,
+            15,
+            2
+          ],
+          "parent": "throne_ribcage",
+          "cubes": []
+        },
+        {
+          "name": "lower_arm_r",
+          "pivot": [
+            -8,
+            15,
+            2
+          ],
+          "parent": "throne_ribcage",
+          "cubes": []
+        },
+        {
+          "name": "royal_pillar_l",
+          "pivot": [
+            5,
+            9,
+            0
+          ],
+          "cubes": []
+        },
+        {
+          "name": "royal_pillar_r",
+          "pivot": [
+            -5,
+            9,
+            0
+          ],
+          "cubes": []
+        },
+        {
+          "name": "mantle_spines",
+          "pivot": [
+            0,
+            23,
+            5
+          ],
+          "parent": "throne_ribcage",
+          "cubes": []
+        },
+        {
+          "name": "legion_cuirass",
+          "parent": "throne_ribcage",
+          "pivot": [
+            0,
+            0,
+            0
+          ],
+          "cubes": [
+            {
+              "origin": [
+                -9.6,
+                12.74,
+                -16.04
+              ],
+              "size": [
+                19.2,
+                13.52,
+                3.84
+              ],
+              "uv": {
+                "north": {
+                  "uv": [
+                    0,
+                    0
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "south": {
+                  "uv": [
+                    0,
+                    0
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "east": {
+                  "uv": [
+                    0,
+                    0
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "west": {
+                  "uv": [
+                    0,
+                    0
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "up": {
+                  "uv": [
+                    0,
+                    0
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "down": {
+                  "uv": [
+                    0,
+                    0
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                }
+              }
+            },
+            {
+              "origin": [
+                -5.95,
+                15.72,
+                -16.24
+              ],
+              "size": [
+                11.9,
+                7.57,
+                0.9
+              ],
+              "uv": {
+                "north": {
+                  "uv": [
+                    32,
+                    32
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "south": {
+                  "uv": [
+                    32,
+                    32
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "east": {
+                  "uv": [
+                    32,
+                    32
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "west": {
+                  "uv": [
+                    32,
+                    32
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "up": {
+                  "uv": [
+                    32,
+                    32
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "down": {
+                  "uv": [
+                    32,
+                    32
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                }
+              }
+            },
+            {
+              "origin": [
+                -1.79,
+                17.71,
+                -16.64
+              ],
+              "size": [
+                3.58,
+                3.58,
+                1.0
+              ],
+              "uv": {
+                "north": {
+                  "uv": [
+                    64,
+                    32
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "south": {
+                  "uv": [
+                    64,
+                    32
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "east": {
+                  "uv": [
+                    64,
+                    32
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "west": {
+                  "uv": [
+                    64,
+                    32
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "up": {
+                  "uv": [
+                    64,
+                    32
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "down": {
+                  "uv": [
+                    64,
+                    32
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "legion_pauldron_-1",
+          "parent": "throne_ribcage",
+          "pivot": [
+            0,
+            0,
+            0
+          ],
+          "cubes": [
+            {
+              "origin": [
+                -13.75,
+                17.45,
+                -2.88
+              ],
+              "size": [
+                8.29,
+                8.91,
+                5.76
+              ],
+              "uv": {
+                "north": {
+                  "uv": [
+                    32,
+                    0
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "south": {
+                  "uv": [
+                    32,
+                    0
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "east": {
+                  "uv": [
+                    32,
+                    0
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "west": {
+                  "uv": [
+                    32,
+                    0
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "up": {
+                  "uv": [
+                    32,
+                    0
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "down": {
+                  "uv": [
+                    32,
+                    0
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                }
+              }
+            },
+            {
+              "origin": [
+                -11.92,
+                20.3,
+                -3.06
+              ],
+              "size": [
+                4.64,
+                3.21,
+                0.77
+              ],
+              "uv": {
+                "north": {
+                  "uv": [
+                    96,
+                    96
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "south": {
+                  "uv": [
+                    96,
+                    96
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "east": {
+                  "uv": [
+                    96,
+                    96
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "west": {
+                  "uv": [
+                    96,
+                    96
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "up": {
+                  "uv": [
+                    96,
+                    96
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "down": {
+                  "uv": [
+                    96,
+                    96
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "legion_pauldron_1",
+          "parent": "throne_ribcage",
+          "pivot": [
+            0,
+            0,
+            0
+          ],
+          "cubes": [
+            {
+              "origin": [
+                5.45,
+                17.45,
+                -2.88
+              ],
+              "size": [
+                8.29,
+                8.91,
+                5.76
+              ],
+              "uv": {
+                "north": {
+                  "uv": [
+                    32,
+                    0
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "south": {
+                  "uv": [
+                    32,
+                    0
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "east": {
+                  "uv": [
+                    32,
+                    0
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "west": {
+                  "uv": [
+                    32,
+                    0
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "up": {
+                  "uv": [
+                    32,
+                    0
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "down": {
+                  "uv": [
+                    32,
+                    0
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                }
+              }
+            },
+            {
+              "origin": [
+                7.28,
+                20.3,
+                -3.06
+              ],
+              "size": [
+                4.64,
+                3.21,
+                0.77
+              ],
+              "uv": {
+                "north": {
+                  "uv": [
+                    96,
+                    96
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "south": {
+                  "uv": [
+                    96,
+                    96
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "east": {
+                  "uv": [
+                    96,
+                    96
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "west": {
+                  "uv": [
+                    96,
+                    96
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "up": {
+                  "uv": [
+                    96,
+                    96
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "down": {
+                  "uv": [
+                    96,
+                    96
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "legion_royal_crown",
+          "parent": "crown_arch",
+          "pivot": [
+            0,
+            0,
+            0
+          ],
+          "cubes": [
+            {
+              "origin": [
+                -7.68,
+                46.0,
+                -5.72
+              ],
+              "size": [
+                15.36,
+                1.8,
+                2.0
+              ],
+              "uv": {
+                "north": {
+                  "uv": [
+                    32,
+                    32
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "south": {
+                  "uv": [
+                    32,
+                    32
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "east": {
+                  "uv": [
+                    32,
+                    32
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "west": {
+                  "uv": [
+                    32,
+                    32
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "up": {
+                  "uv": [
+                    32,
+                    32
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "down": {
+                  "uv": [
+                    32,
+                    32
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                }
+              }
+            },
+            {
+              "origin": [
+                -1.4,
+                47.2,
+                -5.72
+              ],
+              "size": [
+                2.8,
+                5.2,
+                1.8
+              ],
+              "uv": {
+                "north": {
+                  "uv": [
+                    96,
+                    96
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "south": {
+                  "uv": [
+                    96,
+                    96
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "east": {
+                  "uv": [
+                    96,
+                    96
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "west": {
+                  "uv": [
+                    96,
+                    96
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "up": {
+                  "uv": [
+                    96,
+                    96
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "down": {
+                  "uv": [
+                    96,
+                    96
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                }
+              }
+            },
+            {
+              "origin": [
+                -6.14,
+                47.0,
+                -5.72
+              ],
+              "size": [
+                1.6,
+                3.5,
+                1.5
+              ],
+              "uv": {
+                "north": {
+                  "uv": [
+                    32,
+                    32
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "south": {
+                  "uv": [
+                    32,
+                    32
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "east": {
+                  "uv": [
+                    32,
+                    32
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "west": {
+                  "uv": [
+                    32,
+                    32
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "up": {
+                  "uv": [
+                    32,
+                    32
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "down": {
+                  "uv": [
+                    32,
+                    32
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                }
+              }
+            },
+            {
+              "origin": [
+                4.54,
+                47.0,
+                -5.72
+              ],
+              "size": [
+                1.6,
+                3.5,
+                1.5
+              ],
+              "uv": {
+                "north": {
+                  "uv": [
+                    32,
+                    32
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "south": {
+                  "uv": [
+                    32,
+                    32
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "east": {
+                  "uv": [
+                    32,
+                    32
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "west": {
+                  "uv": [
+                    32,
+                    32
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "up": {
+                  "uv": [
+                    32,
+                    32
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "down": {
+                  "uv": [
+                    32,
+                    32
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "legion_royal_mantle",
+          "parent": "mantle_spines",
+          "pivot": [
+            0,
+            0,
+            0
+          ],
+          "cubes": [
+            {
+              "origin": [
+                -11.9,
+                16.12,
+                11.8
+              ],
+              "size": [
+                23.81,
+                15.57,
+                1.8
+              ],
+              "uv": {
+                "north": {
+                  "uv": [
+                    32,
+                    0
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "south": {
+                  "uv": [
+                    32,
+                    0
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "east": {
+                  "uv": [
+                    32,
+                    0
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "west": {
+                  "uv": [
+                    32,
+                    0
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "up": {
+                  "uv": [
+                    32,
+                    0
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "down": {
+                  "uv": [
+                    32,
+                    0
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                }
+              }
+            },
+            {
+              "origin": [
+                -8.57,
+                16.12,
+                13.5
+              ],
+              "size": [
+                17.14,
+                1.2,
+                1.0
+              ],
+              "uv": {
+                "north": {
+                  "uv": [
+                    96,
+                    96
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "south": {
+                  "uv": [
+                    96,
+                    96
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "east": {
+                  "uv": [
+                    96,
+                    96
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "west": {
+                  "uv": [
+                    96,
+                    96
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "up": {
+                  "uv": [
+                    96,
+                    96
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "down": {
+                  "uv": [
+                    96,
+                    96
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "legion_exalted_overcrest",
+          "parent": "crown_arch",
+          "pivot": [
+            0,
+            0,
+            0
+          ],
+          "cubes": [
+            {
+              "origin": [
+                -15.6,
+                50.0,
+                12.0
+              ],
+              "size": [
+                31.2,
+                1.4,
+                1.8
+              ],
+              "uv": {
+                "north": {
+                  "uv": [
+                    96,
+                    96
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "south": {
+                  "uv": [
+                    96,
+                    96
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "east": {
+                  "uv": [
+                    96,
+                    96
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "west": {
+                  "uv": [
+                    96,
+                    96
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "up": {
+                  "uv": [
+                    96,
+                    96
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "down": {
+                  "uv": [
+                    96,
+                    96
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                }
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "description": {
+        "identifier": "geometry.gravebound.crypt_king_evolution_corrupted_ascendant",
+        "texture_width": 128,
+        "texture_height": 128,
+        "visible_bounds_width": 6.9,
+        "visible_bounds_height": 6.9,
+        "visible_bounds_offset": [
+          0,
+          1.67,
+          0
+        ]
+      },
+      "bones": [
+        {
+          "name": "root",
+          "pivot": [
+            0,
+            0,
+            0
+          ],
+          "cubes": []
+        },
+        {
+          "name": "throne_ribcage",
+          "pivot": [
+            0,
+            18,
+            0
+          ],
+          "cubes": []
+        },
+        {
+          "name": "regal_skull",
+          "pivot": [
+            0,
+            31,
+            -2
+          ],
+          "parent": "throne_ribcage",
+          "cubes": []
+        },
+        {
+          "name": "crown_arch",
+          "pivot": [
+            0,
+            35,
+            0
+          ],
+          "parent": "regal_skull",
+          "cubes": []
+        },
+        {
+          "name": "upper_arm_l",
+          "pivot": [
+            10,
+            25,
+            0
+          ],
+          "parent": "throne_ribcage",
+          "cubes": []
+        },
+        {
+          "name": "upper_arm_r",
+          "pivot": [
+            -10,
+            25,
+            0
+          ],
+          "parent": "throne_ribcage",
+          "cubes": []
+        },
+        {
+          "name": "lower_arm_l",
+          "pivot": [
+            8,
+            15,
+            2
+          ],
+          "parent": "throne_ribcage",
+          "cubes": []
+        },
+        {
+          "name": "lower_arm_r",
+          "pivot": [
+            -8,
+            15,
+            2
+          ],
+          "parent": "throne_ribcage",
+          "cubes": []
+        },
+        {
+          "name": "royal_pillar_l",
+          "pivot": [
+            5,
+            9,
+            0
+          ],
+          "cubes": []
+        },
+        {
+          "name": "royal_pillar_r",
+          "pivot": [
+            -5,
+            9,
+            0
+          ],
+          "cubes": []
+        },
+        {
+          "name": "mantle_spines",
+          "pivot": [
+            0,
+            23,
+            5
+          ],
+          "parent": "throne_ribcage",
+          "cubes": []
+        },
+        {
+          "name": "legion_cuirass",
+          "parent": "throne_ribcage",
+          "pivot": [
+            0,
+            0,
+            0
+          ],
+          "cubes": [
+            {
+              "origin": [
+                -8.4,
+                13.59,
+                -15.56
+              ],
+              "size": [
+                16.8,
+                11.83,
+                3.36
+              ],
+              "uv": {
+                "north": {
+                  "uv": [
+                    0,
+                    0
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "south": {
+                  "uv": [
+                    0,
+                    0
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "east": {
+                  "uv": [
+                    0,
+                    0
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "west": {
+                  "uv": [
+                    0,
+                    0
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "up": {
+                  "uv": [
+                    0,
+                    0
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "down": {
+                  "uv": [
+                    0,
+                    0
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                }
+              }
+            },
+            {
+              "origin": [
+                -5.21,
+                16.19,
+                -15.76
+              ],
+              "size": [
+                10.42,
+                6.62,
+                0.78
+              ],
+              "uv": {
+                "north": {
+                  "uv": [
+                    0,
+                    32
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "south": {
+                  "uv": [
+                    0,
+                    32
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "east": {
+                  "uv": [
+                    0,
+                    32
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "west": {
+                  "uv": [
+                    0,
+                    32
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "up": {
+                  "uv": [
+                    0,
+                    32
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "down": {
+                  "uv": [
+                    0,
+                    32
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                }
+              }
+            },
+            {
+              "origin": [
+                -1.57,
+                17.93,
+                -16.16
+              ],
+              "size": [
+                3.14,
+                3.14,
+                0.88
+              ],
+              "uv": {
+                "north": {
+                  "uv": [
+                    64,
+                    96
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "south": {
+                  "uv": [
+                    64,
+                    96
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "east": {
+                  "uv": [
+                    64,
+                    96
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "west": {
+                  "uv": [
+                    64,
+                    96
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "up": {
+                  "uv": [
+                    64,
+                    96
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "down": {
+                  "uv": [
+                    64,
+                    96
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "legion_pauldron_-1",
+          "parent": "throne_ribcage",
+          "pivot": [
+            0,
+            0,
+            0
+          ],
+          "cubes": [
+            {
+              "origin": [
+                -13.23,
+                18.0,
+                -2.52
+              ],
+              "size": [
+                7.26,
+                7.8,
+                5.04
+              ],
+              "uv": {
+                "north": {
+                  "uv": [
+                    32,
+                    0
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "south": {
+                  "uv": [
+                    32,
+                    0
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "east": {
+                  "uv": [
+                    32,
+                    0
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "west": {
+                  "uv": [
+                    32,
+                    0
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "up": {
+                  "uv": [
+                    32,
+                    0
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "down": {
+                  "uv": [
+                    32,
+                    0
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                }
+              }
+            },
+            {
+              "origin": [
+                -11.63,
+                20.5,
+                -2.7
+              ],
+              "size": [
+                4.06,
+                2.81,
+                0.67
+              ],
+              "uv": {
+                "north": {
+                  "uv": [
+                    96,
+                    96
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "south": {
+                  "uv": [
+                    96,
+                    96
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "east": {
+                  "uv": [
+                    96,
+                    96
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "west": {
+                  "uv": [
+                    96,
+                    96
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "up": {
+                  "uv": [
+                    96,
+                    96
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "down": {
+                  "uv": [
+                    96,
+                    96
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "legion_pauldron_1",
+          "parent": "throne_ribcage",
+          "pivot": [
+            0,
+            0,
+            0
+          ],
+          "cubes": [
+            {
+              "origin": [
+                5.97,
+                18.0,
+                -2.52
+              ],
+              "size": [
+                7.26,
+                7.8,
+                5.04
+              ],
+              "uv": {
+                "north": {
+                  "uv": [
+                    32,
+                    0
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "south": {
+                  "uv": [
+                    32,
+                    0
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "east": {
+                  "uv": [
+                    32,
+                    0
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "west": {
+                  "uv": [
+                    32,
+                    0
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "up": {
+                  "uv": [
+                    32,
+                    0
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "down": {
+                  "uv": [
+                    32,
+                    0
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                }
+              }
+            },
+            {
+              "origin": [
+                7.57,
+                20.5,
+                -2.7
+              ],
+              "size": [
+                4.06,
+                2.81,
+                0.67
+              ],
+              "uv": {
+                "north": {
+                  "uv": [
+                    96,
+                    96
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "south": {
+                  "uv": [
+                    96,
+                    96
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "east": {
+                  "uv": [
+                    96,
+                    96
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "west": {
+                  "uv": [
+                    96,
+                    96
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "up": {
+                  "uv": [
+                    96,
+                    96
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "down": {
+                  "uv": [
+                    96,
+                    96
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "legion_corrupt_horn_-1",
+          "parent": "crown_arch",
+          "pivot": [
+            0,
+            0,
+            0
+          ],
+          "cubes": [
+            {
+              "origin": [
+                -9.0,
+                47.0,
+                -5.72
+              ],
+              "size": [
+                2.0,
+                8.96,
+                2.0
+              ],
+              "uv": {
+                "north": {
+                  "uv": [
+                    0,
+                    32
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "south": {
+                  "uv": [
+                    0,
+                    32
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "east": {
+                  "uv": [
+                    0,
+                    32
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "west": {
+                  "uv": [
+                    0,
+                    32
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "up": {
+                  "uv": [
+                    0,
+                    32
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "down": {
+                  "uv": [
+                    0,
+                    32
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                }
+              },
+              "rotation": [
+                0.0,
+                0.0,
+                -24.0
+              ],
+              "pivot": [
+                -8.0,
+                51.48,
+                -4.72
+              ]
+            }
+          ]
+        },
+        {
+          "name": "legion_corrupt_shoulder_spike_-1",
+          "parent": "upper_arm_r",
+          "pivot": [
+            0,
+            0,
+            0
+          ],
+          "cubes": [
+            {
+              "origin": [
+                -13.5,
+                23.9,
+                1.0
+              ],
+              "size": [
+                1.8,
+                6.72,
+                1.8
+              ],
+              "uv": {
+                "north": {
+                  "uv": [
+                    64,
+                    96
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "south": {
+                  "uv": [
+                    64,
+                    96
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "east": {
+                  "uv": [
+                    64,
+                    96
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "west": {
+                  "uv": [
+                    64,
+                    96
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "up": {
+                  "uv": [
+                    64,
+                    96
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "down": {
+                  "uv": [
+                    64,
+                    96
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                }
+              },
+              "rotation": [
+                0.0,
+                0.0,
+                20.0
+              ],
+              "pivot": [
+                -12.6,
+                27.26,
+                1.9
+              ]
+            }
+          ]
+        },
+        {
+          "name": "legion_corrupt_horn_1",
+          "parent": "crown_arch",
+          "pivot": [
+            0,
+            0,
+            0
+          ],
+          "cubes": [
+            {
+              "origin": [
+                9.0,
+                47.0,
+                -5.72
+              ],
+              "size": [
+                2.0,
+                8.96,
+                2.0
+              ],
+              "uv": {
+                "north": {
+                  "uv": [
+                    0,
+                    32
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "south": {
+                  "uv": [
+                    0,
+                    32
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "east": {
+                  "uv": [
+                    0,
+                    32
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "west": {
+                  "uv": [
+                    0,
+                    32
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "up": {
+                  "uv": [
+                    0,
+                    32
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "down": {
+                  "uv": [
+                    0,
+                    32
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                }
+              },
+              "rotation": [
+                0.0,
+                0.0,
+                24.0
+              ],
+              "pivot": [
+                10.0,
+                51.48,
+                -4.72
+              ]
+            }
+          ]
+        },
+        {
+          "name": "legion_corrupt_shoulder_spike_1",
+          "parent": "upper_arm_l",
+          "pivot": [
+            0,
+            0,
+            0
+          ],
+          "cubes": [
+            {
+              "origin": [
+                13.5,
+                23.9,
+                1.0
+              ],
+              "size": [
+                1.8,
+                6.72,
+                1.8
+              ],
+              "uv": {
+                "north": {
+                  "uv": [
+                    64,
+                    96
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "south": {
+                  "uv": [
+                    64,
+                    96
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "east": {
+                  "uv": [
+                    64,
+                    96
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "west": {
+                  "uv": [
+                    64,
+                    96
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "up": {
+                  "uv": [
+                    64,
+                    96
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "down": {
+                  "uv": [
+                    64,
+                    96
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                }
+              },
+              "rotation": [
+                0.0,
+                0.0,
+                -20.0
+              ],
+              "pivot": [
+                14.4,
+                27.26,
+                1.9
+              ]
+            }
+          ]
+        },
+        {
+          "name": "legion_corrupt_crown",
+          "parent": "crown_arch",
+          "pivot": [
+            0,
+            0,
+            0
+          ],
+          "cubes": [
+            {
+              "origin": [
+                -2.0,
+                48.0,
+                -5.72
+              ],
+              "size": [
+                4.0,
+                3.5,
+                1.8
+              ],
+              "uv": {
+                "north": {
+                  "uv": [
+                    0,
+                    64
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "south": {
+                  "uv": [
+                    0,
+                    64
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "east": {
+                  "uv": [
+                    0,
+                    64
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "west": {
+                  "uv": [
+                    0,
+                    64
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "up": {
+                  "uv": [
+                    0,
+                    64
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "down": {
+                  "uv": [
+                    0,
+                    64
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                }
+              }
+            },
+            {
+              "origin": [
+                -1.1,
+                48.9,
+                -6.22
+              ],
+              "size": [
+                2.2,
+                2.2,
+                0.62
+              ],
+              "uv": {
+                "north": {
+                  "uv": [
+                    64,
+                    96
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "south": {
+                  "uv": [
+                    64,
+                    96
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "east": {
+                  "uv": [
+                    64,
+                    96
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "west": {
+                  "uv": [
+                    64,
+                    96
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "up": {
+                  "uv": [
+                    64,
+                    96
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "down": {
+                  "uv": [
+                    64,
+                    96
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                }
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "description": {
+        "identifier": "geometry.gravebound.crypt_king_evolution_corrupted_exalted",
+        "texture_width": 128,
+        "texture_height": 128,
+        "visible_bounds_width": 6.9,
+        "visible_bounds_height": 6.9,
+        "visible_bounds_offset": [
+          0,
+          1.67,
+          0
+        ]
+      },
+      "bones": [
+        {
+          "name": "root",
+          "pivot": [
+            0,
+            0,
+            0
+          ],
+          "cubes": []
+        },
+        {
+          "name": "throne_ribcage",
+          "pivot": [
+            0,
+            18,
+            0
+          ],
+          "cubes": []
+        },
+        {
+          "name": "regal_skull",
+          "pivot": [
+            0,
+            31,
+            -2
+          ],
+          "parent": "throne_ribcage",
+          "cubes": []
+        },
+        {
+          "name": "crown_arch",
+          "pivot": [
+            0,
+            35,
+            0
+          ],
+          "parent": "regal_skull",
+          "cubes": []
+        },
+        {
+          "name": "upper_arm_l",
+          "pivot": [
+            10,
+            25,
+            0
+          ],
+          "parent": "throne_ribcage",
+          "cubes": []
+        },
+        {
+          "name": "upper_arm_r",
+          "pivot": [
+            -10,
+            25,
+            0
+          ],
+          "parent": "throne_ribcage",
+          "cubes": []
+        },
+        {
+          "name": "lower_arm_l",
+          "pivot": [
+            8,
+            15,
+            2
+          ],
+          "parent": "throne_ribcage",
+          "cubes": []
+        },
+        {
+          "name": "lower_arm_r",
+          "pivot": [
+            -8,
+            15,
+            2
+          ],
+          "parent": "throne_ribcage",
+          "cubes": []
+        },
+        {
+          "name": "royal_pillar_l",
+          "pivot": [
+            5,
+            9,
+            0
+          ],
+          "cubes": []
+        },
+        {
+          "name": "royal_pillar_r",
+          "pivot": [
+            -5,
+            9,
+            0
+          ],
+          "cubes": []
+        },
+        {
+          "name": "mantle_spines",
+          "pivot": [
+            0,
+            23,
+            5
+          ],
+          "parent": "throne_ribcage",
+          "cubes": []
+        },
+        {
+          "name": "legion_cuirass",
+          "parent": "throne_ribcage",
+          "pivot": [
+            0,
+            0,
+            0
+          ],
+          "cubes": [
+            {
+              "origin": [
+                -9.6,
+                12.74,
+                -16.04
+              ],
+              "size": [
+                19.2,
+                13.52,
+                3.84
+              ],
+              "uv": {
+                "north": {
+                  "uv": [
+                    0,
+                    0
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "south": {
+                  "uv": [
+                    0,
+                    0
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "east": {
+                  "uv": [
+                    0,
+                    0
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "west": {
+                  "uv": [
+                    0,
+                    0
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "up": {
+                  "uv": [
+                    0,
+                    0
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "down": {
+                  "uv": [
+                    0,
+                    0
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                }
+              }
+            },
+            {
+              "origin": [
+                -5.95,
+                15.72,
+                -16.24
+              ],
+              "size": [
+                11.9,
+                7.57,
+                0.9
+              ],
+              "uv": {
+                "north": {
+                  "uv": [
+                    0,
+                    32
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "south": {
+                  "uv": [
+                    0,
+                    32
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "east": {
+                  "uv": [
+                    0,
+                    32
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "west": {
+                  "uv": [
+                    0,
+                    32
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "up": {
+                  "uv": [
+                    0,
+                    32
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "down": {
+                  "uv": [
+                    0,
+                    32
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                }
+              }
+            },
+            {
+              "origin": [
+                -1.79,
+                17.71,
+                -16.64
+              ],
+              "size": [
+                3.58,
+                3.58,
+                1.0
+              ],
+              "uv": {
+                "north": {
+                  "uv": [
+                    64,
+                    96
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "south": {
+                  "uv": [
+                    64,
+                    96
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "east": {
+                  "uv": [
+                    64,
+                    96
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "west": {
+                  "uv": [
+                    64,
+                    96
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "up": {
+                  "uv": [
+                    64,
+                    96
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "down": {
+                  "uv": [
+                    64,
+                    96
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "legion_pauldron_-1",
+          "parent": "throne_ribcage",
+          "pivot": [
+            0,
+            0,
+            0
+          ],
+          "cubes": [
+            {
+              "origin": [
+                -13.75,
+                17.45,
+                -2.88
+              ],
+              "size": [
+                8.29,
+                8.91,
+                5.76
+              ],
+              "uv": {
+                "north": {
+                  "uv": [
+                    32,
+                    0
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "south": {
+                  "uv": [
+                    32,
+                    0
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "east": {
+                  "uv": [
+                    32,
+                    0
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "west": {
+                  "uv": [
+                    32,
+                    0
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "up": {
+                  "uv": [
+                    32,
+                    0
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "down": {
+                  "uv": [
+                    32,
+                    0
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                }
+              }
+            },
+            {
+              "origin": [
+                -11.92,
+                20.3,
+                -3.06
+              ],
+              "size": [
+                4.64,
+                3.21,
+                0.77
+              ],
+              "uv": {
+                "north": {
+                  "uv": [
+                    96,
+                    96
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "south": {
+                  "uv": [
+                    96,
+                    96
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "east": {
+                  "uv": [
+                    96,
+                    96
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "west": {
+                  "uv": [
+                    96,
+                    96
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "up": {
+                  "uv": [
+                    96,
+                    96
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "down": {
+                  "uv": [
+                    96,
+                    96
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "legion_pauldron_1",
+          "parent": "throne_ribcage",
+          "pivot": [
+            0,
+            0,
+            0
+          ],
+          "cubes": [
+            {
+              "origin": [
+                5.45,
+                17.45,
+                -2.88
+              ],
+              "size": [
+                8.29,
+                8.91,
+                5.76
+              ],
+              "uv": {
+                "north": {
+                  "uv": [
+                    32,
+                    0
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "south": {
+                  "uv": [
+                    32,
+                    0
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "east": {
+                  "uv": [
+                    32,
+                    0
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "west": {
+                  "uv": [
+                    32,
+                    0
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "up": {
+                  "uv": [
+                    32,
+                    0
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "down": {
+                  "uv": [
+                    32,
+                    0
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                }
+              }
+            },
+            {
+              "origin": [
+                7.28,
+                20.3,
+                -3.06
+              ],
+              "size": [
+                4.64,
+                3.21,
+                0.77
+              ],
+              "uv": {
+                "north": {
+                  "uv": [
+                    96,
+                    96
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "south": {
+                  "uv": [
+                    96,
+                    96
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "east": {
+                  "uv": [
+                    96,
+                    96
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "west": {
+                  "uv": [
+                    96,
+                    96
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "up": {
+                  "uv": [
+                    96,
+                    96
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "down": {
+                  "uv": [
+                    96,
+                    96
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "legion_corrupt_horn_-1",
+          "parent": "crown_arch",
+          "pivot": [
+            0,
+            0,
+            0
+          ],
+          "cubes": [
+            {
+              "origin": [
+                -9.0,
+                47.0,
+                -5.72
+              ],
+              "size": [
+                2.0,
+                10.24,
+                2.0
+              ],
+              "uv": {
+                "north": {
+                  "uv": [
+                    0,
+                    32
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "south": {
+                  "uv": [
+                    0,
+                    32
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "east": {
+                  "uv": [
+                    0,
+                    32
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "west": {
+                  "uv": [
+                    0,
+                    32
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "up": {
+                  "uv": [
+                    0,
+                    32
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "down": {
+                  "uv": [
+                    0,
+                    32
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                }
+              },
+              "rotation": [
+                0.0,
+                0.0,
+                -24.0
+              ],
+              "pivot": [
+                -8.0,
+                52.12,
+                -4.72
+              ]
+            }
+          ]
+        },
+        {
+          "name": "legion_corrupt_shoulder_spike_-1",
+          "parent": "upper_arm_r",
+          "pivot": [
+            0,
+            0,
+            0
+          ],
+          "cubes": [
+            {
+              "origin": [
+                -13.5,
+                23.9,
+                1.0
+              ],
+              "size": [
+                1.8,
+                7.68,
+                1.8
+              ],
+              "uv": {
+                "north": {
+                  "uv": [
+                    64,
+                    96
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "south": {
+                  "uv": [
+                    64,
+                    96
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "east": {
+                  "uv": [
+                    64,
+                    96
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "west": {
+                  "uv": [
+                    64,
+                    96
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "up": {
+                  "uv": [
+                    64,
+                    96
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "down": {
+                  "uv": [
+                    64,
+                    96
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                }
+              },
+              "rotation": [
+                0.0,
+                0.0,
+                20.0
+              ],
+              "pivot": [
+                -12.6,
+                27.74,
+                1.9
+              ]
+            }
+          ]
+        },
+        {
+          "name": "legion_corrupt_horn_1",
+          "parent": "crown_arch",
+          "pivot": [
+            0,
+            0,
+            0
+          ],
+          "cubes": [
+            {
+              "origin": [
+                9.0,
+                47.0,
+                -5.72
+              ],
+              "size": [
+                2.0,
+                10.24,
+                2.0
+              ],
+              "uv": {
+                "north": {
+                  "uv": [
+                    0,
+                    32
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "south": {
+                  "uv": [
+                    0,
+                    32
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "east": {
+                  "uv": [
+                    0,
+                    32
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "west": {
+                  "uv": [
+                    0,
+                    32
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "up": {
+                  "uv": [
+                    0,
+                    32
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "down": {
+                  "uv": [
+                    0,
+                    32
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                }
+              },
+              "rotation": [
+                0.0,
+                0.0,
+                24.0
+              ],
+              "pivot": [
+                10.0,
+                52.12,
+                -4.72
+              ]
+            }
+          ]
+        },
+        {
+          "name": "legion_corrupt_shoulder_spike_1",
+          "parent": "upper_arm_l",
+          "pivot": [
+            0,
+            0,
+            0
+          ],
+          "cubes": [
+            {
+              "origin": [
+                13.5,
+                23.9,
+                1.0
+              ],
+              "size": [
+                1.8,
+                7.68,
+                1.8
+              ],
+              "uv": {
+                "north": {
+                  "uv": [
+                    64,
+                    96
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "south": {
+                  "uv": [
+                    64,
+                    96
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "east": {
+                  "uv": [
+                    64,
+                    96
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "west": {
+                  "uv": [
+                    64,
+                    96
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "up": {
+                  "uv": [
+                    64,
+                    96
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "down": {
+                  "uv": [
+                    64,
+                    96
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                }
+              },
+              "rotation": [
+                0.0,
+                0.0,
+                -20.0
+              ],
+              "pivot": [
+                14.4,
+                27.74,
+                1.9
+              ]
+            }
+          ]
+        },
+        {
+          "name": "legion_corrupt_crown",
+          "parent": "crown_arch",
+          "pivot": [
+            0,
+            0,
+            0
+          ],
+          "cubes": [
+            {
+              "origin": [
+                -2.0,
+                48.0,
+                -5.72
+              ],
+              "size": [
+                4.0,
+                3.5,
+                1.8
+              ],
+              "uv": {
+                "north": {
+                  "uv": [
+                    0,
+                    64
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "south": {
+                  "uv": [
+                    0,
+                    64
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "east": {
+                  "uv": [
+                    0,
+                    64
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "west": {
+                  "uv": [
+                    0,
+                    64
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "up": {
+                  "uv": [
+                    0,
+                    64
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "down": {
+                  "uv": [
+                    0,
+                    64
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                }
+              }
+            },
+            {
+              "origin": [
+                -1.1,
+                48.9,
+                -6.22
+              ],
+              "size": [
+                2.2,
+                2.2,
+                0.62
+              ],
+              "uv": {
+                "north": {
+                  "uv": [
+                    64,
+                    96
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "south": {
+                  "uv": [
+                    64,
+                    96
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "east": {
+                  "uv": [
+                    64,
+                    96
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "west": {
+                  "uv": [
+                    64,
+                    96
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "up": {
+                  "uv": [
+                    64,
+                    96
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "down": {
+                  "uv": [
+                    64,
+                    96
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "legion_exalted_overcrest",
+          "parent": "crown_arch",
+          "pivot": [
+            0,
+            0,
+            0
+          ],
+          "cubes": [
+            {
+              "origin": [
+                -15.6,
+                50.0,
+                12.0
+              ],
+              "size": [
+                31.2,
+                1.4,
+                1.8
+              ],
+              "uv": {
+                "north": {
+                  "uv": [
+                    96,
+                    96
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "south": {
+                  "uv": [
+                    96,
+                    96
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "east": {
+                  "uv": [
+                    96,
+                    96
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "west": {
+                  "uv": [
+                    96,
+                    96
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "up": {
+                  "uv": [
+                    96,
+                    96
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                },
+                "down": {
+                  "uv": [
+                    96,
+                    96
+                  ],
+                  "uv_size": [
+                    32,
+                    32
+                  ]
+                }
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "format_version": "1.26.60",
+  "minecraft:item": {
+    "description": {
+      "identifier": "gravebound:sovereign_soul",
+      "menu_category": {
+        "category": "items"
+      }
+    },
+    "components": {
+      "minecraft:icon": {
+        "textures": {
+          "default": "gravebound:sovereign_soul"
+        }
+      },
+      "minecraft:display_name": {
+        "value": "item.gravebound:sovereign_soul.name"
+      },
+      "minecraft:max_stack_size": 64
+    }
+  }
+}

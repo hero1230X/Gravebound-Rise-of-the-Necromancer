@@ -1,0 +1,55 @@
+{
+  "format_version": "1.20.20",
+  "sound_definitions": {
+    "gravebound.spell_cast": {
+      "category": "neutral",
+      "sounds": [
+        {
+          "name": "sounds/gravebound/spell_cast",
+          "volume": 0.85,
+          "pitch": 0.99
+        }
+      ]
+    },
+    "gravebound.spell_impact": {
+      "category": "neutral",
+      "sounds": [
+        {
+          "name": "sounds/gravebound/spell_impact",
+          "volume": 0.95,
+          "pitch": 0.98
+        }
+      ]
+    },
+    "gravebound.ritual_bind": {
+      "category": "neutral",
+      "sounds": [
+        {
+          "name": "sounds/gravebound/ritual_bind",
+          "volume": 0.9,
+          "pitch": 0.9
+        }
+      ]
+    },
+    "gravebound.ward": {
+      "category": "neutral",
+      "sounds": [
+        {
+          "name": "sounds/gravebound/ward",
+          "volume": 0.75,
+          "pitch": 1
+        }
+      ]
+    },
+    "gravebound.wraith_step": {
+      "category": "neutral",
+      "sounds": [
+        {
+          "name": "sounds/gravebound/wraith_step",
+          "volume": 0.8,
+          "pitch": 1.03
+        }
+      ]
+    }
+  }
+}

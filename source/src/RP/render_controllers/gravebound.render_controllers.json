@@ -1,0 +1,425 @@
+{
+  "format_version": "1.8.0",
+  "render_controllers": {
+    "controller.render.gravebound": {
+      "arrays": {
+        "geometries": {
+          "Array.gravebound_models": [
+            "Geometry.default",
+            "Geometry.elite",
+            "Geometry.champion",
+            "Geometry.legendary",
+            "Geometry.default",
+            "Geometry.default",
+            "Geometry.default",
+            "Geometry.default",
+            "Geometry.default",
+            "Geometry.default",
+            "Geometry.champion_ravager",
+            "Geometry.champion_oathbreaker",
+            "Geometry.champion_bastion",
+            "Geometry.champion_grave_sentinel",
+            "Geometry.champion_veil_stalker",
+            "Geometry.champion_riftblade",
+            "Geometry.champion_soul_sniper",
+            "Geometry.champion_bone_ballista",
+            "Geometry.champion_grave_cantor",
+            "Geometry.champion_soul_shepherd",
+            "Geometry.champion_harbinger",
+            "Geometry.champion_plague_oracle",
+            "Geometry.champion",
+            "Geometry.champion",
+            "Geometry.champion",
+            "Geometry.champion",
+            "Geometry.champion",
+            "Geometry.champion",
+            "Geometry.champion",
+            "Geometry.champion",
+            "Geometry.legendary_ravager",
+            "Geometry.legendary_oathbreaker",
+            "Geometry.legendary_bastion",
+            "Geometry.legendary_grave_sentinel",
+            "Geometry.legendary_veil_stalker",
+            "Geometry.legendary_riftblade",
+            "Geometry.legendary_soul_sniper",
+            "Geometry.legendary_bone_ballista",
+            "Geometry.legendary_grave_cantor",
+            "Geometry.legendary_soul_shepherd",
+            "Geometry.legendary_harbinger",
+            "Geometry.legendary_plague_oracle"
+          ]
+        },
+        "textures": {
+          "Array.gravebound_skins": [
+            "Texture.default",
+            "Texture.elite",
+            "Texture.champion",
+            "Texture.legendary",
+            "Texture.default",
+            "Texture.default",
+            "Texture.default",
+            "Texture.default",
+            "Texture.default",
+            "Texture.default",
+            "Texture.champion",
+            "Texture.champion",
+            "Texture.champion",
+            "Texture.champion",
+            "Texture.champion",
+            "Texture.champion",
+            "Texture.champion",
+            "Texture.champion",
+            "Texture.champion",
+            "Texture.champion",
+            "Texture.champion",
+            "Texture.champion",
+            "Texture.champion",
+            "Texture.champion",
+            "Texture.champion",
+            "Texture.champion",
+            "Texture.champion",
+            "Texture.champion",
+            "Texture.champion",
+            "Texture.champion",
+            "Texture.legendary",
+            "Texture.legendary",
+            "Texture.legendary",
+            "Texture.legendary",
+            "Texture.legendary",
+            "Texture.legendary",
+            "Texture.legendary",
+            "Texture.legendary",
+            "Texture.legendary",
+            "Texture.legendary",
+            "Texture.legendary",
+            "Texture.legendary"
+          ]
+        }
+      },
+      "geometry": "Array.gravebound_models[math.clamp(query.variant, 0.0, 41.0)]",
+      "materials": [
+        {
+          "*": "Material.default"
+        }
+      ],
+      "textures": [
+        "Array.gravebound_skins[math.clamp(query.variant, 0.0, 41.0)]"
+      ]
+    },
+    "controller.render.gravebound_evolution": {
+      "arrays": {
+        "geometries": {
+          "Array.gravebound_evolution_models": [
+            "Geometry.evolution_standard",
+            "Geometry.evolution_spectral_ascendant",
+            "Geometry.evolution_royal_ascendant",
+            "Geometry.evolution_corrupted_ascendant",
+            "Geometry.evolution_spectral_exalted",
+            "Geometry.evolution_royal_exalted",
+            "Geometry.evolution_corrupted_exalted"
+          ]
+        },
+        "textures": {
+          "Array.gravebound_evolution_skins": [
+            "Texture.evolution_standard",
+            "Texture.evolution_spectral",
+            "Texture.evolution_royal",
+            "Texture.evolution_corrupted",
+            "Texture.evolution_spectral",
+            "Texture.evolution_royal",
+            "Texture.evolution_corrupted"
+          ]
+        }
+      },
+      "geometry": "Array.gravebound_evolution_models[math.clamp(query.mark_variant, 0.0, 6.0)]",
+      "materials": [
+        {
+          "*": "Material.default"
+        }
+      ],
+      "textures": [
+        "Array.gravebound_evolution_skins[math.clamp(query.mark_variant, 0.0, 6.0)]"
+      ]
+    },
+    "controller.render.gravebound_bone_archer_base": {
+      "arrays": {
+        "geometries": {
+          "Array.gravebound_models": [
+            "Geometry.default",
+            "Geometry.elite",
+            "Geometry.champion",
+            "Geometry.legendary",
+            "Geometry.default",
+            "Geometry.default",
+            "Geometry.default",
+            "Geometry.default",
+            "Geometry.default",
+            "Geometry.default",
+            "Geometry.champion_ravager",
+            "Geometry.champion_oathbreaker",
+            "Geometry.champion_bastion",
+            "Geometry.champion_grave_sentinel",
+            "Geometry.champion_veil_stalker",
+            "Geometry.champion_riftblade",
+            "Geometry.champion_soul_sniper",
+            "Geometry.champion_bone_ballista",
+            "Geometry.champion_grave_cantor",
+            "Geometry.champion_soul_shepherd",
+            "Geometry.champion_harbinger",
+            "Geometry.champion_plague_oracle",
+            "Geometry.champion",
+            "Geometry.champion",
+            "Geometry.champion",
+            "Geometry.champion",
+            "Geometry.champion",
+            "Geometry.champion",
+            "Geometry.champion",
+            "Geometry.champion",
+            "Geometry.legendary_ravager",
+            "Geometry.legendary_oathbreaker",
+            "Geometry.legendary_bastion",
+            "Geometry.legendary_grave_sentinel",
+            "Geometry.legendary_veil_stalker",
+            "Geometry.legendary_riftblade",
+            "Geometry.legendary_soul_sniper",
+            "Geometry.legendary_bone_ballista",
+            "Geometry.legendary_grave_cantor",
+            "Geometry.legendary_soul_shepherd",
+            "Geometry.legendary_harbinger",
+            "Geometry.legendary_plague_oracle"
+          ]
+        },
+        "textures": {
+          "Array.gravebound_skins": [
+            "Texture.default",
+            "Texture.elite",
+            "Texture.champion",
+            "Texture.legendary",
+            "Texture.default",
+            "Texture.default",
+            "Texture.default",
+            "Texture.default",
+            "Texture.default",
+            "Texture.default",
+            "Texture.champion",
+            "Texture.champion",
+            "Texture.champion",
+            "Texture.champion",
+            "Texture.champion",
+            "Texture.champion",
+            "Texture.champion",
+            "Texture.champion",
+            "Texture.champion",
+            "Texture.champion",
+            "Texture.champion",
+            "Texture.champion",
+            "Texture.champion",
+            "Texture.champion",
+            "Texture.champion",
+            "Texture.champion",
+            "Texture.champion",
+            "Texture.champion",
+            "Texture.champion",
+            "Texture.champion",
+            "Texture.legendary",
+            "Texture.legendary",
+            "Texture.legendary",
+            "Texture.legendary",
+            "Texture.legendary",
+            "Texture.legendary",
+            "Texture.legendary",
+            "Texture.legendary",
+            "Texture.legendary",
+            "Texture.legendary",
+            "Texture.legendary",
+            "Texture.legendary"
+          ]
+        }
+      },
+      "geometry": "Array.gravebound_models[math.clamp(query.variant, 0.0, 41.0)]",
+      "materials": [
+        {
+          "*": "Material.default"
+        }
+      ],
+      "textures": [
+        "query.mark_variant > 0.0 ? Texture.invisible : (query.variant == 0.0 ? Texture.standard_model : Array.gravebound_skins[math.clamp(query.variant, 0.0, 41.0)])"
+      ]
+    },
+    "controller.render.gravebound_bone_archer_evolution": {
+      "arrays": {
+        "geometries": {
+          "Array.gravebound_evolution_models": [
+            "Geometry.evolution_standard",
+            "Geometry.evolution_spectral_ascendant",
+            "Geometry.evolution_royal_ascendant",
+            "Geometry.evolution_corrupted_ascendant",
+            "Geometry.evolution_spectral_exalted",
+            "Geometry.evolution_royal_exalted",
+            "Geometry.evolution_corrupted_exalted"
+          ]
+        },
+        "textures": {
+          "Array.gravebound_evolution_skins": [
+            "Texture.invisible",
+            "Texture.evolution_spectral",
+            "Texture.evolution_royal",
+            "Texture.evolution_corrupted",
+            "Texture.evolution_spectral",
+            "Texture.evolution_royal",
+            "Texture.evolution_corrupted"
+          ]
+        }
+      },
+      "geometry": "Array.gravebound_evolution_models[math.clamp(query.mark_variant, 0.0, 6.0)]",
+      "materials": [
+        {
+          "*": "Material.default"
+        }
+      ],
+      "textures": [
+        "Array.gravebound_evolution_skins[math.clamp(query.mark_variant, 0.0, 6.0)]"
+      ]
+    },
+    "controller.render.gravebound_full_body_base": {
+      "arrays": {
+        "geometries": {
+          "Array.gravebound_models": [
+            "Geometry.default",
+            "Geometry.elite",
+            "Geometry.champion",
+            "Geometry.legendary",
+            "Geometry.default",
+            "Geometry.default",
+            "Geometry.default",
+            "Geometry.default",
+            "Geometry.default",
+            "Geometry.default",
+            "Geometry.champion_ravager",
+            "Geometry.champion_oathbreaker",
+            "Geometry.champion_bastion",
+            "Geometry.champion_grave_sentinel",
+            "Geometry.champion_veil_stalker",
+            "Geometry.champion_riftblade",
+            "Geometry.champion_soul_sniper",
+            "Geometry.champion_bone_ballista",
+            "Geometry.champion_grave_cantor",
+            "Geometry.champion_soul_shepherd",
+            "Geometry.champion_harbinger",
+            "Geometry.champion_plague_oracle",
+            "Geometry.champion",
+            "Geometry.champion",
+            "Geometry.champion",
+            "Geometry.champion",
+            "Geometry.champion",
+            "Geometry.champion",
+            "Geometry.champion",
+            "Geometry.champion",
+            "Geometry.legendary_ravager",
+            "Geometry.legendary_oathbreaker",
+            "Geometry.legendary_bastion",
+            "Geometry.legendary_grave_sentinel",
+            "Geometry.legendary_veil_stalker",
+            "Geometry.legendary_riftblade",
+            "Geometry.legendary_soul_sniper",
+            "Geometry.legendary_bone_ballista",
+            "Geometry.legendary_grave_cantor",
+            "Geometry.legendary_soul_shepherd",
+            "Geometry.legendary_harbinger",
+            "Geometry.legendary_plague_oracle"
+          ]
+        },
+        "textures": {
+          "Array.gravebound_skins": [
+            "Texture.default",
+            "Texture.elite",
+            "Texture.champion",
+            "Texture.legendary",
+            "Texture.default",
+            "Texture.default",
+            "Texture.default",
+            "Texture.default",
+            "Texture.default",
+            "Texture.default",
+            "Texture.champion",
+            "Texture.champion",
+            "Texture.champion",
+            "Texture.champion",
+            "Texture.champion",
+            "Texture.champion",
+            "Texture.champion",
+            "Texture.champion",
+            "Texture.champion",
+            "Texture.champion",
+            "Texture.champion",
+            "Texture.champion",
+            "Texture.champion",
+            "Texture.champion",
+            "Texture.champion",
+            "Texture.champion",
+            "Texture.champion",
+            "Texture.champion",
+            "Texture.champion",
+            "Texture.champion",
+            "Texture.legendary",
+            "Texture.legendary",
+            "Texture.legendary",
+            "Texture.legendary",
+            "Texture.legendary",
+            "Texture.legendary",
+            "Texture.legendary",
+            "Texture.legendary",
+            "Texture.legendary",
+            "Texture.legendary",
+            "Texture.legendary",
+            "Texture.legendary"
+          ]
+        }
+      },
+      "geometry": "Array.gravebound_models[math.clamp(query.variant, 0.0, 41.0)]",
+      "materials": [
+        {
+          "*": "Material.default"
+        }
+      ],
+      "textures": [
+        "query.mark_variant > 0.0 ? Texture.invisible : Array.gravebound_skins[math.clamp(query.variant, 0.0, 41.0)]"
+      ]
+    },
+    "controller.render.gravebound_full_body_evolution": {
+      "arrays": {
+        "geometries": {
+          "Array.gravebound_evolution_models": [
+            "Geometry.evolution_standard",
+            "Geometry.evolution_spectral_ascendant",
+            "Geometry.evolution_royal_ascendant",
+            "Geometry.evolution_corrupted_ascendant",
+            "Geometry.evolution_spectral_exalted",
+            "Geometry.evolution_royal_exalted",
+            "Geometry.evolution_corrupted_exalted"
+          ]
+        },
+        "textures": {
+          "Array.gravebound_evolution_skins": [
+            "Texture.invisible",
+            "Texture.evolution_spectral",
+            "Texture.evolution_royal",
+            "Texture.evolution_corrupted",
+            "Texture.evolution_spectral",
+            "Texture.evolution_royal",
+            "Texture.evolution_corrupted"
+          ]
+        }
+      },
+      "geometry": "Array.gravebound_evolution_models[math.clamp(query.mark_variant, 0.0, 6.0)]",
+      "materials": [
+        {
+          "*": "Material.default"
+        }
+      ],
+      "textures": [
+        "Array.gravebound_evolution_skins[math.clamp(query.mark_variant, 0.0, 6.0)]"
+      ]
+    }
+  }
+}

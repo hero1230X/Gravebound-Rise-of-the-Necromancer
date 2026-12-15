@@ -1,0 +1,29 @@
+{
+  "format_version": "1.21.100",
+  "minecraft:recipe_shaped": {
+    "description": {
+      "identifier": "gravebound:grave_boots"
+    },
+    "tags": [
+      "crafting_table"
+    ],
+    "pattern": [
+      "B B",
+      "B B"
+    ],
+    "key": {
+      "B": {
+        "item": "gravebound:bound_bone"
+      }
+    },
+    "result": {
+      "item": "gravebound:grave_boots",
+      "count": 1
+    },
+    "unlock": [
+      {
+        "item": "gravebound:bound_bone"
+      }
+    ]
+  }
+}

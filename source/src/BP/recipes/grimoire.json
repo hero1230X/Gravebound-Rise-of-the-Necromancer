@@ -1,0 +1,39 @@
+{
+  "format_version": "1.21.100",
+  "minecraft:recipe_shaped": {
+    "description": {
+      "identifier": "gravebound:grimoire"
+    },
+    "tags": [
+      "crafting_table"
+    ],
+    "pattern": [
+      " E ",
+      "BKB",
+      " P "
+    ],
+    "key": {
+      "E": {
+        "item": "minecraft:book"
+      },
+      "B": {
+        "item": "gravebound:bound_bone"
+      },
+      "K": {
+        "item": "gravebound:grave_key"
+      },
+      "P": {
+        "item": "minecraft:paper"
+      }
+    },
+    "result": {
+      "item": "gravebound:necromancers_grimoire",
+      "count": 1
+    },
+    "unlock": [
+      {
+        "item": "minecraft:book"
+      }
+    ]
+  }
+}

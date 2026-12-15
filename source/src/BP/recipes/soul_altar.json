@@ -1,0 +1,36 @@
+{
+  "format_version": "1.21.100",
+  "minecraft:recipe_shaped": {
+    "description": {
+      "identifier": "gravebound:soul_altar"
+    },
+    "tags": [
+      "crafting_table"
+    ],
+    "pattern": [
+      "OBO",
+      "BAB",
+      "OBO"
+    ],
+    "key": {
+      "O": {
+        "item": "minecraft:obsidian"
+      },
+      "B": {
+        "item": "gravebound:bound_bone"
+      },
+      "A": {
+        "item": "minecraft:amethyst_shard"
+      }
+    },
+    "result": {
+      "item": "gravebound:soul_altar",
+      "count": 1
+    },
+    "unlock": [
+      {
+        "item": "minecraft:obsidian"
+      }
+    ]
+  }
+}

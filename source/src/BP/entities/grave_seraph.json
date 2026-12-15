@@ -1,0 +1,547 @@
+{
+  "format_version": "1.20.0",
+  "minecraft:entity": {
+    "description": {
+      "identifier": "gravebound:grave_seraph",
+      "is_spawnable": true,
+      "is_summonable": true,
+      "is_experimental": false
+    },
+    "component_groups": {
+      "gravebound:elite": {
+        "minecraft:health": {
+          "value": 428,
+          "max": 428
+        },
+        "minecraft:attack": {
+          "damage": 30
+        },
+        "minecraft:movement": {
+          "value": 0.333
+        },
+        "minecraft:variant": {
+          "value": 1
+        }
+      },
+      "gravebound:champion": {
+        "minecraft:health": {
+          "value": 564,
+          "max": 564
+        },
+        "minecraft:attack": {
+          "damage": 37
+        },
+        "minecraft:movement": {
+          "value": 0.346
+        },
+        "minecraft:variant": {
+          "value": 2
+        }
+      },
+      "gravebound:legendary": {
+        "minecraft:health": {
+          "value": 760,
+          "max": 760
+        },
+        "minecraft:attack": {
+          "damage": 46
+        },
+        "minecraft:movement": {
+          "value": 0.365
+        },
+        "minecraft:variant": {
+          "value": 3
+        }
+      },
+      "gravebound:champion_grave_cantor": {
+        "minecraft:health": {
+          "value": 564,
+          "max": 564
+        },
+        "minecraft:attack": {
+          "damage": 37
+        },
+        "minecraft:movement": {
+          "value": 0.346
+        },
+        "minecraft:variant": {
+          "value": 18
+        }
+      },
+      "gravebound:legendary_grave_cantor": {
+        "minecraft:health": {
+          "value": 760,
+          "max": 760
+        },
+        "minecraft:attack": {
+          "damage": 46
+        },
+        "minecraft:movement": {
+          "value": 0.365
+        },
+        "minecraft:variant": {
+          "value": 38
+        }
+      },
+      "gravebound:champion_soul_shepherd": {
+        "minecraft:health": {
+          "value": 564,
+          "max": 564
+        },
+        "minecraft:attack": {
+          "damage": 37
+        },
+        "minecraft:movement": {
+          "value": 0.346
+        },
+        "minecraft:variant": {
+          "value": 19
+        }
+      },
+      "gravebound:legendary_soul_shepherd": {
+        "minecraft:health": {
+          "value": 760,
+          "max": 760
+        },
+        "minecraft:attack": {
+          "damage": 46
+        },
+        "minecraft:movement": {
+          "value": 0.365
+        },
+        "minecraft:variant": {
+          "value": 39
+        }
+      },
+      "gravebound:follow_owner": {
+        "minecraft:behavior.follow_owner": {
+          "priority": 4,
+          "speed_multiplier": 1.45,
+          "start_distance": 3.2,
+          "stop_distance": 2.5,
+          "can_teleport": false,
+          "max_distance": 64
+        }
+      },
+      "gravebound:visual_spectral_ascendant": {
+        "minecraft:mark_variant": {
+          "value": 1
+        }
+      },
+      "gravebound:visual_royal_ascendant": {
+        "minecraft:mark_variant": {
+          "value": 2
+        }
+      },
+      "gravebound:visual_corrupted_ascendant": {
+        "minecraft:mark_variant": {
+          "value": 3
+        }
+      },
+      "gravebound:visual_spectral_exalted": {
+        "minecraft:mark_variant": {
+          "value": 4
+        }
+      },
+      "gravebound:visual_royal_exalted": {
+        "minecraft:mark_variant": {
+          "value": 5
+        }
+      },
+      "gravebound:visual_corrupted_exalted": {
+        "minecraft:mark_variant": {
+          "value": 6
+        }
+      },
+      "gravebound:hunting_mode": {
+        "minecraft:behavior.nearest_attackable_target": {
+          "priority": 2,
+          "must_see": false,
+          "reselect_targets": true,
+          "within_radius": 36,
+          "entity_types": [
+            {
+              "filters": {
+                "any_of": [
+                  {
+                    "test": "is_family",
+                    "subject": "other",
+                    "value": "monster"
+                  },
+                  {
+                    "test": "has_tag",
+                    "subject": "other",
+                    "value": "gb_player_marked_prey"
+                  },
+                  {
+                    "test": "has_tag",
+                    "subject": "other",
+                    "value": "gb_hunt_prey"
+                  }
+                ]
+              },
+              "max_dist": 36
+            }
+          ]
+        }
+      }
+    },
+    "components": {
+      "minecraft:type_family": {
+        "family": [
+          "gravebound",
+          "undead",
+          "gravebound_allied"
+        ]
+      },
+      "minecraft:health": {
+        "value": 310,
+        "max": 310
+      },
+      "minecraft:attack": {
+        "damage": 25
+      },
+      "minecraft:collision_box": {
+        "width": 1.85,
+        "height": 2.2
+      },
+      "minecraft:movement": {
+        "value": 0.32
+      },
+      "minecraft:physics": {},
+      "minecraft:pushable": {
+        "is_pushable": true,
+        "is_pushable_by_piston": true
+      },
+      "minecraft:follow_range": {
+        "value": 40
+      },
+      "minecraft:fire_immune": {},
+      "minecraft:behavior.float": {
+        "priority": 0
+      },
+      "minecraft:behavior.nearest_attackable_target": {
+        "priority": 2,
+        "must_see": false,
+        "reselect_targets": true,
+        "within_radius": 36,
+        "entity_types": [
+          {
+            "filters": {
+              "any_of": [
+                {
+                  "test": "is_family",
+                  "subject": "other",
+                  "value": "monster"
+                },
+                {
+                  "test": "has_tag",
+                  "subject": "other",
+                  "value": "gb_player_marked_prey"
+                }
+              ]
+            },
+            "max_dist": 36
+          }
+        ]
+      },
+      "minecraft:behavior.melee_attack": {
+        "priority": 3,
+        "speed_multiplier": 1.18,
+        "track_target": true
+      },
+      "minecraft:behavior.look_at_player": {
+        "priority": 8,
+        "target_distance": 12,
+        "probability": 0.04
+      },
+      "minecraft:behavior.random_look_around": {
+        "priority": 9
+      },
+      "minecraft:can_fly": {},
+      "minecraft:movement.fly": {},
+      "minecraft:navigation.fly": {
+        "can_path_from_air": true
+      },
+      "minecraft:behavior.random_fly": {
+        "priority": 6,
+        "xz_dist": 7,
+        "y_dist": 4,
+        "y_offset": 1,
+        "avoid_damage_blocks": true
+      },
+      "minecraft:persistent": {},
+      "minecraft:tameable": {},
+      "minecraft:mark_variant": {
+        "value": 0
+      }
+    },
+    "events": {
+      "gravebound:set_elite": {
+        "remove": {
+          "component_groups": [
+            "gravebound:champion",
+            "gravebound:legendary",
+            "gravebound:champion_grave_cantor",
+            "gravebound:legendary_grave_cantor",
+            "gravebound:champion_soul_shepherd",
+            "gravebound:legendary_soul_shepherd"
+          ]
+        },
+        "add": {
+          "component_groups": [
+            "gravebound:elite"
+          ]
+        }
+      },
+      "gravebound:set_champion": {
+        "remove": {
+          "component_groups": [
+            "gravebound:elite",
+            "gravebound:legendary",
+            "gravebound:champion_grave_cantor",
+            "gravebound:legendary_grave_cantor",
+            "gravebound:champion_soul_shepherd",
+            "gravebound:legendary_soul_shepherd"
+          ]
+        },
+        "add": {
+          "component_groups": [
+            "gravebound:champion"
+          ]
+        }
+      },
+      "gravebound:set_legendary": {
+        "remove": {
+          "component_groups": [
+            "gravebound:elite",
+            "gravebound:champion",
+            "gravebound:champion_grave_cantor",
+            "gravebound:legendary_grave_cantor",
+            "gravebound:champion_soul_shepherd",
+            "gravebound:legendary_soul_shepherd"
+          ]
+        },
+        "add": {
+          "component_groups": [
+            "gravebound:legendary"
+          ]
+        }
+      },
+      "gravebound:appearance_champion_grave_cantor": {
+        "remove": {
+          "component_groups": [
+            "gravebound:elite",
+            "gravebound:champion",
+            "gravebound:legendary",
+            "gravebound:champion_grave_cantor",
+            "gravebound:legendary_grave_cantor",
+            "gravebound:champion_soul_shepherd",
+            "gravebound:legendary_soul_shepherd"
+          ]
+        },
+        "add": {
+          "component_groups": [
+            "gravebound:champion_grave_cantor"
+          ]
+        }
+      },
+      "gravebound:appearance_legendary_grave_cantor": {
+        "remove": {
+          "component_groups": [
+            "gravebound:elite",
+            "gravebound:champion",
+            "gravebound:legendary",
+            "gravebound:champion_grave_cantor",
+            "gravebound:legendary_grave_cantor",
+            "gravebound:champion_soul_shepherd",
+            "gravebound:legendary_soul_shepherd"
+          ]
+        },
+        "add": {
+          "component_groups": [
+            "gravebound:legendary_grave_cantor"
+          ]
+        }
+      },
+      "gravebound:appearance_champion_soul_shepherd": {
+        "remove": {
+          "component_groups": [
+            "gravebound:elite",
+            "gravebound:champion",
+            "gravebound:legendary",
+            "gravebound:champion_grave_cantor",
+            "gravebound:legendary_grave_cantor",
+            "gravebound:champion_soul_shepherd",
+            "gravebound:legendary_soul_shepherd"
+          ]
+        },
+        "add": {
+          "component_groups": [
+            "gravebound:champion_soul_shepherd"
+          ]
+        }
+      },
+      "gravebound:appearance_legendary_soul_shepherd": {
+        "remove": {
+          "component_groups": [
+            "gravebound:elite",
+            "gravebound:champion",
+            "gravebound:legendary",
+            "gravebound:champion_grave_cantor",
+            "gravebound:legendary_grave_cantor",
+            "gravebound:champion_soul_shepherd",
+            "gravebound:legendary_soul_shepherd"
+          ]
+        },
+        "add": {
+          "component_groups": [
+            "gravebound:legendary_soul_shepherd"
+          ]
+        }
+      },
+      "gravebound:enable_follow_owner": {
+        "add": {
+          "component_groups": [
+            "gravebound:follow_owner"
+          ]
+        }
+      },
+      "gravebound:disable_follow_owner": {
+        "remove": {
+          "component_groups": [
+            "gravebound:follow_owner"
+          ]
+        }
+      },
+      "gravebound:set_visual_spectral_ascendant": {
+        "remove": {
+          "component_groups": [
+            "gravebound:visual_spectral_ascendant",
+            "gravebound:visual_royal_ascendant",
+            "gravebound:visual_corrupted_ascendant",
+            "gravebound:visual_spectral_exalted",
+            "gravebound:visual_royal_exalted",
+            "gravebound:visual_corrupted_exalted"
+          ]
+        },
+        "add": {
+          "component_groups": [
+            "gravebound:visual_spectral_ascendant"
+          ]
+        }
+      },
+      "gravebound:set_visual_royal_ascendant": {
+        "remove": {
+          "component_groups": [
+            "gravebound:visual_spectral_ascendant",
+            "gravebound:visual_royal_ascendant",
+            "gravebound:visual_corrupted_ascendant",
+            "gravebound:visual_spectral_exalted",
+            "gravebound:visual_royal_exalted",
+            "gravebound:visual_corrupted_exalted"
+          ]
+        },
+        "add": {
+          "component_groups": [
+            "gravebound:visual_royal_ascendant"
+          ]
+        }
+      },
+      "gravebound:set_visual_corrupted_ascendant": {
+        "remove": {
+          "component_groups": [
+            "gravebound:visual_spectral_ascendant",
+            "gravebound:visual_royal_ascendant",
+            "gravebound:visual_corrupted_ascendant",
+            "gravebound:visual_spectral_exalted",
+            "gravebound:visual_royal_exalted",
+            "gravebound:visual_corrupted_exalted"
+          ]
+        },
+        "add": {
+          "component_groups": [
+            "gravebound:visual_corrupted_ascendant"
+          ]
+        }
+      },
+      "gravebound:set_visual_spectral_exalted": {
+        "remove": {
+          "component_groups": [
+            "gravebound:visual_spectral_ascendant",
+            "gravebound:visual_royal_ascendant",
+            "gravebound:visual_corrupted_ascendant",
+            "gravebound:visual_spectral_exalted",
+            "gravebound:visual_royal_exalted",
+            "gravebound:visual_corrupted_exalted"
+          ]
+        },
+        "add": {
+          "component_groups": [
+            "gravebound:visual_spectral_exalted"
+          ]
+        }
+      },
+      "gravebound:set_visual_royal_exalted": {
+        "remove": {
+          "component_groups": [
+            "gravebound:visual_spectral_ascendant",
+            "gravebound:visual_royal_ascendant",
+            "gravebound:visual_corrupted_ascendant",
+            "gravebound:visual_spectral_exalted",
+            "gravebound:visual_royal_exalted",
+            "gravebound:visual_corrupted_exalted"
+          ]
+        },
+        "add": {
+          "component_groups": [
+            "gravebound:visual_royal_exalted"
+          ]
+        }
+      },
+      "gravebound:set_visual_corrupted_exalted": {
+        "remove": {
+          "component_groups": [
+            "gravebound:visual_spectral_ascendant",
+            "gravebound:visual_royal_ascendant",
+            "gravebound:visual_corrupted_ascendant",
+            "gravebound:visual_spectral_exalted",
+            "gravebound:visual_royal_exalted",
+            "gravebound:visual_corrupted_exalted"
+          ]
+        },
+        "add": {
+          "component_groups": [
+            "gravebound:visual_corrupted_exalted"
+          ]
+        }
+      },
+      "gravebound:visual_standard": {
+        "remove": {
+          "component_groups": [
+            "gravebound:visual_spectral_ascendant",
+            "gravebound:visual_royal_ascendant",
+            "gravebound:visual_corrupted_ascendant",
+            "gravebound:visual_spectral_exalted",
+            "gravebound:visual_royal_exalted",
+            "gravebound:visual_corrupted_exalted"
+          ]
+        }
+      },
+      "gravebound:enable_hunting": {
+        "add": {
+          "component_groups": [
+            "gravebound:hunting_mode"
+          ]
+        }
+      },
+      "gravebound:disable_hunting": {
+        "remove": {
+          "component_groups": [
+            "gravebound:hunting_mode"
+          ]
+        }
+      }
+    }
+  }
+}

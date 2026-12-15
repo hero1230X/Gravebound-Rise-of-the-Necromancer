@@ -1,0 +1,33 @@
+{
+  "format_version": "1.21.100",
+  "minecraft:recipe_shaped": {
+    "description": {
+      "identifier": "gravebound:bone_blade"
+    },
+    "tags": [
+      "crafting_table"
+    ],
+    "pattern": [
+      " B ",
+      " B ",
+      " I "
+    ],
+    "key": {
+      "B": {
+        "item": "gravebound:bound_bone"
+      },
+      "I": {
+        "item": "minecraft:iron_ingot"
+      }
+    },
+    "result": {
+      "item": "gravebound:bone_blade",
+      "count": 1
+    },
+    "unlock": [
+      {
+        "item": "gravebound:bound_bone"
+      }
+    ]
+  }
+}
