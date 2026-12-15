@@ -1,0 +1,74 @@
+{
+  "collection": "Approved Legion Asset Collection",
+  "purpose": "Consolidation workspace for approved Bone Guard progression and Dread Bastion Champion; Dread Executioner excluded until weapon acceptance.",
+  "status": "PARTIAL_SOURCE_STAGING_NOT_INSTALLABLE",
+  "targets": [
+    {
+      "model": "Bone Guard Standard",
+      "body_geometry": "MISSING_FROM_TRACKED_GITHUB_SOURCE",
+      "body_texture": "MISSING_FROM_TRACKED_GITHUB_SOURCE",
+      "equipment_definitions": "INCLUDED",
+      "equipment_geometry": "MISSING_FROM_TRACKED_GITHUB_SOURCE",
+      "animations": "NOT_SEPARATELY_VERIFIED"
+    },
+    {
+      "model": "Bone Guard Advanced",
+      "body_geometry": "MISSING_FROM_TRACKED_GITHUB_SOURCE",
+      "body_texture": "MISSING_FROM_TRACKED_GITHUB_SOURCE",
+      "equipment_definitions": "INCLUDED",
+      "equipment_geometry": "MISSING_FROM_TRACKED_GITHUB_SOURCE",
+      "animations": "NOT_SEPARATELY_VERIFIED"
+    },
+    {
+      "model": "Bone Guard Elite",
+      "body_geometry": "MISSING_FROM_TRACKED_GITHUB_SOURCE",
+      "body_texture": "MISSING_FROM_TRACKED_GITHUB_SOURCE",
+      "equipment_definitions": "INCLUDED",
+      "equipment_geometry": "MISSING_FROM_TRACKED_GITHUB_SOURCE",
+      "animations": "NOT_SEPARATELY_VERIFIED"
+    },
+    {
+      "model": "Dread Bastion Champion",
+      "body_geometry": "AUTHORITATIVE_R12_SOURCE_NOT_FOUND_IN_TRACKED_GITHUB_TREE",
+      "body_texture": "AUTHORITATIVE_R12_SOURCE_NOT_FOUND_IN_TRACKED_GITHUB_TREE",
+      "equipment_geometry": "MAUL_AND_BULWARK_SHIELD_INCLUDED",
+      "presentation_animation": "INCLUDED_PASS_06",
+      "animation_controller": "INCLUDED_PASS_06",
+      "ward_veil_particle": "INCLUDED_PASS_08",
+      "preview_entity_definition": "INCLUDED"
+    },
+    {
+      "model": "Dread Executioner Champion",
+      "body_geometry": "FROZEN_SOURCE_NOT_YET_STAGED",
+      "weapon": "PASS_06_REQUIRES_THICKER_BLADE_AND_FACE_CLEARANCE_REVISION",
+      "animations": "EXCLUDED_PENDING_WEAPON_ACCEPTANCE"
+    }
+  ],
+  "included_files": [
+    "BP/entities/dread_bastion_base_preview.json",
+    "RP/attachables/bone_guard_standard_sword.json",
+    "RP/attachables/bone_guard_standard_shield.json",
+    "RP/attachables/bone_guard_advanced_sword.json",
+    "RP/attachables/bone_guard_advanced_shield.json",
+    "RP/attachables/bone_guard_elite_sword.json",
+    "RP/attachables/bone_guard_elite_shield.json",
+    "RP/models/entity/dread_bastion/dread_bastion_bulwark_shield.geo.json.gz",
+    "RP/models/entity/dread_bastion/dread_bastion_maul.geo.json.gz",
+    "animations/dread_bastion_presentation.animation.json",
+    "animation_controllers/dread_bastion_presentation.animation_controllers.json",
+    "particles/bastion_ward_veil.particle.json"
+  ],
+  "validation": {
+    "git_blob_identity": "VERIFIED_FOR_COPIED_ASSETS",
+    "json_schema_integration": "NOT_RUN",
+    "pack_manifest_integration": "NOT_RUN",
+    "mcaddon_build": "NOT_BUILT",
+    "blockbench_import": "NOT_TESTED",
+    "minecraft_runtime": "NOT_TESTED"
+  },
+  "next_required_inputs": [
+    "Approved Bone Guard Standard/Advanced/Elite body geometry and textures, plus sword/shield geometry source files.",
+    "Authoritative Dread Bastion R12 body geometry and texture source files.",
+    "Frozen Dread Executioner body geometry and texture source files."
+  ]
+}
