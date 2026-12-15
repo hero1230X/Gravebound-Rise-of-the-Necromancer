@@ -1,74 +1,45 @@
 {
   "collection": "Approved Legion Asset Collection",
-  "purpose": "Consolidation workspace for approved Bone Guard progression and Dread Bastion Champion; Dread Executioner excluded until weapon acceptance.",
-  "status": "PARTIAL_SOURCE_STAGING_NOT_INSTALLABLE",
-  "targets": [
-    {
-      "model": "Bone Guard Standard",
-      "body_geometry": "MISSING_FROM_TRACKED_GITHUB_SOURCE",
-      "body_texture": "MISSING_FROM_TRACKED_GITHUB_SOURCE",
-      "equipment_definitions": "INCLUDED",
-      "equipment_geometry": "MISSING_FROM_TRACKED_GITHUB_SOURCE",
-      "animations": "NOT_SEPARATELY_VERIFIED"
-    },
-    {
-      "model": "Bone Guard Advanced",
-      "body_geometry": "MISSING_FROM_TRACKED_GITHUB_SOURCE",
-      "body_texture": "MISSING_FROM_TRACKED_GITHUB_SOURCE",
-      "equipment_definitions": "INCLUDED",
-      "equipment_geometry": "MISSING_FROM_TRACKED_GITHUB_SOURCE",
-      "animations": "NOT_SEPARATELY_VERIFIED"
-    },
-    {
-      "model": "Bone Guard Elite",
-      "body_geometry": "MISSING_FROM_TRACKED_GITHUB_SOURCE",
-      "body_texture": "MISSING_FROM_TRACKED_GITHUB_SOURCE",
-      "equipment_definitions": "INCLUDED",
-      "equipment_geometry": "MISSING_FROM_TRACKED_GITHUB_SOURCE",
-      "animations": "NOT_SEPARATELY_VERIFIED"
-    },
-    {
-      "model": "Dread Bastion Champion",
-      "body_geometry": "AUTHORITATIVE_R12_SOURCE_NOT_FOUND_IN_TRACKED_GITHUB_TREE",
-      "body_texture": "AUTHORITATIVE_R12_SOURCE_NOT_FOUND_IN_TRACKED_GITHUB_TREE",
-      "equipment_geometry": "MAUL_AND_BULWARK_SHIELD_INCLUDED",
-      "presentation_animation": "INCLUDED_PASS_06",
-      "animation_controller": "INCLUDED_PASS_06",
-      "ward_veil_particle": "INCLUDED_PASS_08",
-      "preview_entity_definition": "INCLUDED"
-    },
-    {
-      "model": "Dread Executioner Champion",
-      "body_geometry": "FROZEN_SOURCE_NOT_YET_STAGED",
-      "weapon": "PASS_06_REQUIRES_THICKER_BLADE_AND_FACE_CLEARANCE_REVISION",
-      "animations": "EXCLUDED_PENDING_WEAPON_ACCEPTANCE"
-    }
+  "status": "SOURCE_RECONCILIATION_IN_PROGRESS_NOT_INSTALLABLE",
+  "confirmed_sources": {
+    "bone_guard_base": "Library folder /Gravebound/Bone Guard Full Progression 01 contains a complete editable source archive v1.1 and an MCADDON. This is the early P01 baseline, not proof of current P11/Test14 state.",
+    "bone_guard_test14": "Test 14 audit confirms the exact approved Elite Cult Knight integration was built from the P11 source archive; Test14 audit and approval record are present in Library and repository, but the matching full P11/Test14 source ZIP was not located in the inspected Library listings during this pass.",
+    "bastion_body": "Authoritative approved Dread Bastion R11 body geometry, 512x512 atlas, equipment geometry, attachables, equipment atlas and R11 source archive are present in Library under /Gravebound/Dread Bastion/Approved and /Gravebound/Dread Bastion/Approved/Equipment_01.",
+    "bastion_r12": "R12 body locator/presentation and equipment passes are documented in Library and GitHub; Pass 05/06/07/08 sources/packages are in Library. R12 body geometry derives from the approved R11 source with only locator maps added; R12 audit confirms stripping locator maps reproduces original geometry exactly.",
+    "executioner": "Frozen Concept30 body source and native Blockbench file are in Library under /Gravebound/Dread Executioner. Pass 06 weapon is user-rejected pending thicker rear blade body and face clearance. No attack animations authored."
+  },
+  "included_github_files": [
+    "Bone Guard Standard/Advanced/Elite sword/shield attachable definitions",
+    "Dread Bastion preview entity definition",
+    "Dread Bastion maul and Bulwark Shield geometry",
+    "Dread Bastion Pass 06 presentation animation/controller",
+    "Dread Bastion Pass 08 Warding Veil particle"
   ],
-  "included_files": [
-    "BP/entities/dread_bastion_base_preview.json",
-    "RP/attachables/bone_guard_standard_sword.json",
-    "RP/attachables/bone_guard_standard_shield.json",
-    "RP/attachables/bone_guard_advanced_sword.json",
-    "RP/attachables/bone_guard_advanced_shield.json",
-    "RP/attachables/bone_guard_elite_sword.json",
-    "RP/attachables/bone_guard_elite_shield.json",
-    "RP/models/entity/dread_bastion/dread_bastion_bulwark_shield.geo.json.gz",
-    "RP/models/entity/dread_bastion/dread_bastion_maul.geo.json.gz",
-    "animations/dread_bastion_presentation.animation.json",
-    "animation_controllers/dread_bastion_presentation.animation_controllers.json",
-    "particles/bastion_ward_veil.particle.json"
+  "not_yet_integrated": [
+    "Authoritative Bone Guard current P11/Test14 body geometries and textures",
+    "Authoritative current Standard/Advanced/Elite equipment mesh geometries and textures",
+    "Dread Bastion R12 body geometry and 512x512 atlas in the consolidation folder",
+    "Dread Bastion maul/shield atlas and item/attachable definitions integrated with current host pack",
+    "Final unified manifests, dependencies, client entities, BP entities, loot tables, render controllers and animation wiring"
   ],
+  "animation_scope": {
+    "bone_guard_elite": "Test14 adds Test06 sword flip/catch and shield brace animation assets; static integration audited, runtime not verified.",
+    "dread_bastion": "Presentation animation/controller Pass06 and Warding Veil particle Pass08 staged; exact complete animation list should be merged from the latest R12 package source before pack assembly.",
+    "dread_executioner": "Intimidating idle exists in Pass04/05; user says not to include attack animations because none have been authored and halberd needs revision."
+  },
   "validation": {
-    "git_blob_identity": "VERIFIED_FOR_COPIED_ASSETS",
-    "json_schema_integration": "NOT_RUN",
-    "pack_manifest_integration": "NOT_RUN",
-    "mcaddon_build": "NOT_BUILT",
+    "source_inventory": "PARTIAL",
+    "binary_source_recovery": "NOT_PERFORMED_IN_THIS_TURN",
+    "full_pack_assembly": "NOT_BUILT",
+    "static_validation": "NOT_RUN_FOR_CONSOLIDATED_PACK",
     "blockbench_import": "NOT_TESTED",
     "minecraft_runtime": "NOT_TESTED"
   },
-  "next_required_inputs": [
-    "Approved Bone Guard Standard/Advanced/Elite body geometry and textures, plus sword/shield geometry source files.",
-    "Authoritative Dread Bastion R12 body geometry and texture source files.",
-    "Frozen Dread Executioner body geometry and texture source files."
+  "next_steps": [
+    "Recover exact current P11/Test14 source archive and latest Dread Bastion R12 source archive from Library.",
+    "Merge only authoritative approved model/texture/equipment assets and approved animation assets; preserve frozen model bytes and identifiers.",
+    "Build unified BP/RP and dependency manifests, resolve every geometry/texture/animation/item/loot reference.",
+    "Run full JSON, geometry, UV, skeleton, identifier, animation-bone, dependency, archive CRC and byte-identity audits.",
+    "Create MCADDON, BP MCPACK, RP MCPACK, editable source ZIP, README and SHA-256 manifest; do not include Executioner attacks."
   ]
 }
