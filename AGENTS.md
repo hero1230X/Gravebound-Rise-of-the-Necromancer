@@ -306,3 +306,11 @@ Static verification: 27 JSON files parsed; 6 geometries; 346 total geometry bone
 - Static validation: 100 comprehensive recovery checks + 54 animation-specific checks passed, 0 failures. This is not Blockbench or Bedrock runtime verification.
 - Pass 06 pack version [1,0,4]. Exact package/source checksums and animation files are recorded in `source/releases/dread_bastion_r12_pass_06/`.
 - Runtime review is still required for maul planted contact, hand grip, shield facing, cape motion, controller blends, and Content Log cleanliness.
+
+
+## 6A. Message conservation — mandatory collaboration rule
+- The user has limited message attempts. Conserve them as a hard project constraint.
+- Batch independent inspections, edits, validation, packaging, documentation and GitHub updates into one work cycle whenever practical.
+- Do as much useful work as possible before replying; avoid progress-only messages, repeated explanations, redundant confirmations, unnecessary questions and asking the user to approve safe intermediate steps.
+- Ask only when an essential user decision or runtime observation is genuinely required. If a runtime test is required, provide all relevant commands and checks together in one concise test request.
+- Deliver one complete response with artifacts, checksums, exact validation status, limitations and the single next required user action. Never sacrifice accuracy or verification to appear fast.
