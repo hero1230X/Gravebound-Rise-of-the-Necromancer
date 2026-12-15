@@ -1,0 +1,27 @@
+{
+  "header": {
+    "version": [
+      1,
+      0,
+      15
+    ]
+  },
+  "modules": [
+    {
+      "version": [
+        1,
+        0,
+        15
+      ]
+    }
+  ],
+  "dependencies": [
+    {
+      "version": [
+        1,
+        0,
+        15
+      ]
+    }
+  ]
+}
