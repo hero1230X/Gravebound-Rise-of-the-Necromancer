@@ -39,3 +39,7 @@ Pass 04's intimidating idle remains implemented, but its halberd attachment fail
 
 ## Current task pointer — 2026-12-15 Pass 06
 The user reported Pass 05's halberd now appears in the hand, but the head is obscured by/inside the chest or seems absent. User approved a longer fantasy crescent halberd. Pass 06 replaces only the separate weapon mesh/texture; frozen Executioner body, copied host skeleton, rightItem anchor, weapon orientation, locators and equipment chain are preserved. Static validation passed; Blockbench import and Minecraft runtime are NOT verified. Next action: user imports Pass 06 and checks front/side/rear blade clearance and natural right-hand/left-hand grip, plus Content Log. Do not proceed to flourish until weapon presentation is accepted.
+
+
+## Latest Pass 06 user feedback — correction queued
+The user likes the crescent curve and confirms the weapon is visible, but reports the blade lacks a substantial back/body and looks like a curved outline; it also sits too close to the Executioner's head and glitches with his face. Pass 06 is not visually accepted. Next: inspect exact weapon geometry and host anchors; add a solid thick blade body with a visible rear face/spine while preserving the approved crescent silhouette; adjust placement for face clearance and a natural two-hand hold. Frozen body stays untouched. No new build was produced for this feedback update; Pass 06 remains unchanged. Do not proceed to attack animations before visual acceptance.
