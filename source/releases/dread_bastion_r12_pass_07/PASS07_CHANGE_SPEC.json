@@ -1,0 +1,82 @@
+{
+  "pass": "Dread Bastion R12 Presentation Pass 07",
+  "version": [
+    1,
+    0,
+    5
+  ],
+  "baseline": "Pass 05 source archive / Pass 06 presentation",
+  "body": "Frozen; unchanged. R12 geometry and atlas preserved.",
+  "shield": {
+    "geometry": "geometry.gravebound.dread_bastion_bulwark_shield",
+    "cubes": 27,
+    "scale": {
+      "x": 1.18,
+      "y": 2.45,
+      "z": 1
+    },
+    "scale_pivot": {
+      "x": -7.55,
+      "y": 1.89,
+      "z": "unchanged"
+    },
+    "lowest_edge_preserved": true,
+    "visible_bounds": {
+      "width": 2.85,
+      "height": 3.8,
+      "offset": [
+        0,
+        1.85,
+        0
+      ]
+    },
+    "texture_uvs": "preserved"
+  },
+  "maul": {
+    "action": "single planted-guard settle",
+    "duration_seconds": 0.72,
+    "endpoint_rotation": [
+      0,
+      0,
+      180
+    ],
+    "endpoint_position": [
+      0,
+      -1.03,
+      0
+    ],
+    "idle": "static head-down planted hold",
+    "repeated_lift_cycle": false
+  },
+  "ward_veil": {
+    "emitter": "minecraft:emitter_lifetime_loop",
+    "active_time": 1.28,
+    "sleep_time": 0,
+    "rate_per_second": 22,
+    "max_particles": 36,
+    "particle_lifetime": 1.35,
+    "shape": "minecraft:emitter_shape_entity_aabb",
+    "surface_only": true,
+    "direction": "outwards",
+    "billboard_size": [
+      "0.052 + variable.particle_random_1*0.026",
+      "0.052 + variable.particle_random_1*0.026"
+    ],
+    "peak_alpha": 0.38,
+    "tint": "#58BFA8"
+  },
+  "shield_pulse": {
+    "billboard_size": [
+      0.09,
+      0.12
+    ],
+    "peak_alpha": 0.46
+  },
+  "validation": {
+    "static_json": true,
+    "archive_crc": true,
+    "body_geometry_unchanged": true,
+    "blockbench_import": false,
+    "bedrock_runtime": false
+  }
+}
