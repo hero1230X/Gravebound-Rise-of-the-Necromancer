@@ -26,3 +26,7 @@ If automatic equipment fails while the body appears:
 Inspect front/side/rear, right-hand grip, left-hand support, ground clearance, particle locator alignment and Content Log.
 
 **Static validation passed. Blockbench application import and Minecraft runtime are NOT tested.** Do not call the weapon fixed until the user confirms its in-game position.
+
+
+## Artifact storage note
+This GitHub release folder tracks the release documentation, audit, checksums and synchronized manifests. The complete editable BP/RP source tree and installable binary packages are delivered as the Pass 05 source ZIP and package files in the ChatGPT conversation; the GitHub connector does not upload binary release assets. Do not treat this documentation folder alone as the complete editable source archive.
