@@ -74,7 +74,7 @@
     "visible_cubes": 401,
     "locator_audit": "Dread_Bastion_R12_Locator_Audit.json",
     "locator_count": 16,
-    "locator_maps_present_in_materialized_body_file": true,
+    "locator_maps_present_in_materialized_body_file": false,
     "runtime": "NOT_TESTED",
     "locators_applied_to_local_reconstruction": true,
     "reconstructed_geometry_sha256": "5a4e398c75ee09edc1c45b2de5a7355e4190e9ae42718c7eeb74d88571df95a3",
