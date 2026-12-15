@@ -1,10 +1,6 @@
-# CURRENT WORKSTREAM ROUTING — READ FIRST
+# PROJECT CONTINUITY — READ THE TIMELINE FIRST
 
-- The active creature task is **Dread Executioner — Blood Omen presentation**, continuing from Pass 03. Immediate next task: verify/refine faint crimson coating across the entire halberd attacking head; keep shaft/grip clear.
-- Do **not** switch to Dread Bastion merely because its technical instructions appear later in this file. Bastion is a separate, preserved Champion workstream. Work on it only when the user explicitly asks.
-- Executioner baseline is frozen Concept 30 body + separate two-handed halberd attachable, approved -31.09731° angle, 44 visible halberd cubes, eight front/rear head locators, stable Pass 03 controllers and existing cloth-only idle.
-- See `CURRENT_WORKSTREAM.md` for exact current status, acceptance checks and task routing.
-- When the user says “continue” or “start” without naming a different stream, continue the Executioner task above.
+Before every task, read [PROJECT_TIMELINE.md](PROJECT_TIMELINE.md). It is the single chronological source of truth for recent work, active task, file map and next steps. The active workstream is **Dread Executioner — Blood Omen animation and presentation**. Do not switch to Dread Bastion unless the user explicitly redirects. Follow the timeline's priority rule when older notes or release documents appear to point elsewhere.
 
 ---
 
