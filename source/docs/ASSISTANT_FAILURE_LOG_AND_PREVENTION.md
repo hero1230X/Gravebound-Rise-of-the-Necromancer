@@ -228,3 +228,10 @@ This document records recurring assistant mistakes from the Gravebound model/equ
    - Bastion previously had gravity and collision disabled and no knockback resistance. For the immovable preview guardian, enable physics collision/gravity and set minecraft:knockback_resistance to 1.0. Verify this in-game; static configuration is not a runtime test.
    - Lowered the planted shield attachment 1.25 model units as a conservative correction without remodeling the approved shield or body. Confirm grip, orientation and clipping from front/side/rear screenshots before further adjustment.
    - Pass 03 static JSON, geometry-reference and ZIP CRC checks pass. No Minecraft import/launch, Content Log recheck, particle rendering or Android performance test has yet occurred.
+
+
+43. Dread Bastion Pass 04 — missing custom equipment and animation/effect refinement.
+   - A custom item in a mob equipment loot table must expose its intended equipment slot. The previous Bastion maul and shield item definitions did not declare `minecraft:wearable`, so the loot table could not reliably equip them into the intended mainhand/offhand slots. Add mainhand wearable to maul and offhand wearable to shield; retain `minecraft:hand_equipped` and `minecraft:allow_off_hand` as appropriate. Confirm in-game; do not call static config a runtime fix.
+   - Keep the shield sigil pulse as its own subtle effect at `shield_front_ward`; keep full-body veil as AABB surface motes; keep eye/chest model orbs separate. Never conflate these three visual channels.
+   - Add only a one-time restrained cape settling motion during initial setup. Do not add looping body sway, breathing bob or combat abilities to the fortress-like Champion idle.
+   - Pass 04 preserves approved body/atlas/equipment meshes byte-for-byte and passes JSON, geometry ID/reference, animation/effect/locator reference and ZIP CRC checks. Runtime item equip, particle/animation rendering, shield grip and Android performance remain unverified.
