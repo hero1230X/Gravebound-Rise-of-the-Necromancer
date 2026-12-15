@@ -280,3 +280,9 @@ This document records recurring assistant mistakes from the Gravebound model/equ
 - Pass 05 replaces the dynamic single-root binding with the proven Test 02–04 method: first-listed 44-cube mesh bone parented to `rightItem`, exact 32-bone Executioner host skeleton appended with host cubes removed, mesh bone pivot equal to the actual anchor `[1.85,19.2,-3.72]`, and every cube origin plus explicit per-cube pivot rebased by that exact vector. Preserve mesh rotation `[0,0,-31.09731]`, sizes, UVs, cube rotations and weapon texture. Keep the eight weapon locator offsets grip-relative on the mesh bone; do not apply cube-space translation to bone-local locator offsets.
 - Pass 05 static checks and packaging passed; Minecraft runtime and Blockbench import remain unverified. User confirmation is required before calling the underground-weapon issue fixed.
 - Prevention: for each new host, use that exact host skeleton and anchor. Never copy Bone Guard pivots to Executioner. Never treat JSON parsing or archive integrity as proof of in-game hand placement.
+
+
+## Pass 06 user-reported visual defects — prevent repeat
+- User confirmed the weapon is visible and likes its crescent curve, but reports no substantial rear/back surface (reads as a curved outline) and face/head clipping because it is held too close to the Executioner's head.
+- Prevention: do not treat a front silhouette or cube count as proof of a complete 3D blade. Inspect front, side, rear and three-quarter views; confirm blade thickness, back-face coverage, spine continuity and socket transition. Check clearance against the actual frozen head/face volume, not just the hand anchor. Validate both hand contacts after any pose adjustment.
+- Never solve clipping with a guessed global translation. Inspect actual Pass 06 geometry, host skeleton, anchors and pivots first. Keep the approved crescent profile and frozen body. Require user visual/runtime acceptance before starting attack animations.
