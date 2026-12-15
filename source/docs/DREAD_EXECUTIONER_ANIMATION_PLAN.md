@@ -1,6 +1,6 @@
 # Dread Executioner — Animation Development Plan
 Updated: 2026-12-15
-Status: Source audit complete; animation authoring is the active work.
+Status: Source audit complete; Animation milestone A (intimidating idle) implemented in Pass 04 and statically validated; runtime review pending.
 
 ## User-approved animation identity
 The Dread Executioner Champion animation set must communicate:
@@ -72,3 +72,13 @@ After each completed milestone, update:
 - `PROJECT_PROGRESS_2026-12-15.md` (short pointer),
 - this animation plan and the relevant release README/audit.
 Fetch and verify every edited GitHub file after commit. Preserve prior pass files as immutable historical checkpoints.
+
+
+## Pass 04 milestone A record — 2026-12-15
+- Added `animation.gravebound.dread_executioner_intimidating_idle`, 2.8-second loop, in the Pass 04 animation source.
+- Added restrained torso breathing, neck counter-motion and lowered watchful head angle; original cloth idle is unchanged and runs concurrently.
+- Both arms/hands and halberd remain in the approved ready pose.
+- BP/RP/dependency version: 1.0.13.
+- Static validation: 58 JSON parsed; 32 body bones / 410 cubes; 44 halberd cubes; new animation bone references resolve; controller and entity aliases connected; package CRC and nested BP/RP equality passed.
+- Pass 04 is not Blockbench-import or Minecraft-runtime verified. The animation's visual read and Android performance need user review.
+- Next: review intimidating idle in-game; then implement halberd flourish; then heavy overhead execution; swing trail only after attack motion is established.
