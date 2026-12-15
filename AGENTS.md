@@ -227,3 +227,11 @@ Static verification: 27 JSON files parsed; 6 geometries; 346 total geometry bone
 - Body / presentation ZIP SHA-256: a010ff96bea23007a712fdd1126c849f01be06177448e4db7bf7948c426c6b4b.
 - Weapon presentation ZIP SHA-256: e8fc4a21c4f15e485a5f89eeb9ec9d979f47c8e5e370fe3540d73e03968697b2.
 - Presentation pass 02 ZIP SHA-256: 132d562339bce9f08f2d0bc340638052423fb88133e551087a68fdf21efd773e. Integrated preview .mcaddon SHA-256: c8fcf02b8874ce26d33eef68487226c83201712d32fbd2fd2a98da94335656b0.\n- See source/docs/DREAD_BASTION_CHAMPION_R12_BODY_LOCATORS_AND_MAGIC_DESIGN.md and source/docs/DREAD_BASTION_R12_EQUIPMENT_AUDIT.md.
+
+
+## Dread Bastion R12 presentation pass 03 — corrective build
+- Keep three channels separate: approved built-in model glow, dedicated tiny shifting model-orb particles at eye/chest locators, and the shield's faint full-body veil. The veil uses an entity-AABB surface emitter; do not attach it only to selected armor/body locators or reuse model-orb particles for it.
+- Pass 03 lowers the planted shield attachment (leftItem) by 1.25 model units as a conservative correction; body geometry and shield mesh remain unchanged. Runtime grip/facing still require screenshots.
+- Bastion preview now has full melee knockback resistance and gravity/collision enabled. Do not call this runtime-confirmed until the user tests it in Bedrock.
+- Define enchanted aliases on attachables using controller.render.item_default. Ensure Bone Guard attachables reference exact geometry identifiers and equipment geometry files are under models/entity/ so the client geometry loader discovers them.
+- Pass 03 static checks pass; no Blockbench application import or Minecraft runtime test has been performed. See the Pass 03 README and hashes in the working artifact bundle.
