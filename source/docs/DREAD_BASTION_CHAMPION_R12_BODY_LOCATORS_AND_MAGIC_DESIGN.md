@@ -190,3 +190,24 @@ Validation boundary: JSON parse, geometry-reference resolution and ZIP CRC check
 - Hashes: MCADDON `c587f7f160a3642dc6fb4ce82e1a776adb0a8403447985425421b6c7af450647`; RP `9d58f08481560433a5d1b3e7f0e44b4852cd82d774c7d9b9cac80550c27c436a`; BP `e70c960f36b1898b3812f813cb60ace6b0a9f0f8adb541bb4e9075d819e8f658`.
 
 Validation boundary: all JSON parses; all 14 geometry IDs and attachable/client geometry refs resolve; seven animation definitions and controller/effect/locator refs resolve; package CRCs pass. Approved body geometry and texture are byte-identical to pass 03. No Minecraft runtime or Blockbench app import test has been performed.
+
+
+## Presentation Pass 06 — restrained animation refinement
+
+**Status: STATIC VALIDATION PASSED (54 assertions); NOT BLOCKBENCH APP-IMPORT VERIFIED; NOT MINECRAFT RUNTIME VERIFIED.**
+
+Pass 06 refines only the existing preview animation/controller files. The approved R11 body, R12 locator-only geometry, 29-bone rig, 401 visible cubes, 16 locators, body atlas, equipment atlas, separate maul mesh and separate shield mesh remain byte-identical to Pass 05.
+
+- Maul plant and reverse lift use 11 sampled smoothstep keyframes per channel. Original durations (1.55s / 1.45s) and exact endpoint transforms are preserved.
+- Shield guard settle uses 7 sampled smoothstep keyframes per channel. Its existing final rotation and translation are unchanged.
+- Cape settling is now a smaller damped two-stage movement, returning to the neutral pose at 2.2s. It does not loop.
+- Controller state changes use short blend windows (0.16s for the intro transition; 0.10s for ward-cycle state changes).
+- The champion idle remains static: no breathing, body bob, torso sway, foot shifts, or repeating limb movement.
+- Existing shield pulse, full-body veil, and independent eye/chest model-orb effects are unchanged.
+
+Bedrock keyframe interpolation is treated as linear; the easing is approximated with denser sampled keys rather than an assumed spline mode. Static validation confirms all keyframes are ordered, animation references resolve, endpoint transforms are preserved, and no body-bone animation channels were added.
+
+Animation JSON SHA-256: `c6b7c0ed6d5aae6f14dd6bf701a394b5e1bb812f75c3ab903990959c48f4390a`.
+Controller JSON SHA-256: `ec52d7de1a4d500f642d2067db293ded207b5b598ba66a5a9ef3d064cc31db8a`.
+
+No Blockbench import or Bedrock runtime test was performed. The actual grip, planted contact, shield facing, cape motion and state blending remain subject to in-game inspection.
