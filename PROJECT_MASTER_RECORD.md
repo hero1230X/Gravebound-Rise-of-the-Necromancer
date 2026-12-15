@@ -587,3 +587,11 @@ Pass 04 adds the first authored animation layer: `animation.gravebound.dread_exe
 
 ## Approved Legion Asset Collection — GitHub staging (2026-12-15)
 A real asset collection now exists at `source/releases/approved_legion_asset_collection/`. It contains six Bone Guard Standard/Advanced/Elite sword/shield attachable definitions, Dread Bastion preview entity definition, Bastion maul/shield geometry, Bastion Pass 06 presentation animation/controller, and Pass 08 ward particle. Files were copied by Git blob identity and key files fetched back for verification. This is **partial source staging, not an installable add-on**: complete current body geometry/textures and referenced Bone Guard equipment geometry are not yet assembled there. Executioner attack animations are not included; weapon refinement remains pending. Do not claim full model-set integration or runtime validation.
+
+
+### 2026-12-15 — Consolidated approved-legion source audit and build gate
+- Began the actual Standard → Advanced → Elite → Dread Bastion Champion consolidation in source/releases/approved_legion_asset_collection/.
+- Added CONSOLIDATION_STATUS.json and MODEL_SOURCE_MATRIX.md; revised README with exact included files, missing authoritative sources and validation gates.
+- Inspected candidate crypt_guardian_champion_bastion geometry (11 bones, 68 cubes) and confirmed it is NOT the approved Dread Bastion R12 body (29 bones, 401 visible cubes). It was deliberately not substituted.
+- The workspace currently includes the previously staged six Bone Guard equipment attachable definitions and Bastion preview entity, maul/shield geometry, Pass 06 presentation animation/controller and Pass 08 ward particle. The authoritative Bone Guard bodies/textures/equipment geometry and Bastion R12 body/texture are not present in the tracked GitHub source tree. Therefore no installable consolidated MCADDON was fabricated. Executioner remains excluded pending halberd correction; its attack animations are not authored.
+- This milestone is a source audit and staging update, not pack integration or runtime validation. Next hard dependency: recover/add the exact approved source geometry and texture files, then integrate manifests/dependencies and validate the complete packs.
