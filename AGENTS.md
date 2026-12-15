@@ -1,6 +1,6 @@
 # PROJECT CONTINUITY — READ THE TIMELINE FIRST
 
-Before every task, read [PROJECT_TIMELINE.md](PROJECT_TIMELINE.md). It is the single chronological source of truth for recent work, active task, file map and next steps. The active workstream is **Dread Executioner — Blood Omen animation and presentation**. Do not switch to Dread Bastion unless the user explicitly redirects. Follow the timeline's priority rule when older notes or release documents appear to point elsewhere.
+Before every task, read [PROJECT_TIMELINE.md](PROJECT_TIMELINE.md). It is the single chronological source of truth for recent work, active task, file map and next steps. The active workstream is **Approved Legion consolidation — Bone Guard Standard, Advanced, Elite and the frozen Dread Bastion R12 Pass08**. Dread Executioner is excluded from this milestone. Follow the timeline's priority rule when older notes or release documents appear to point elsewhere.
 
 ---
 
