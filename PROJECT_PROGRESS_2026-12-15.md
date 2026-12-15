@@ -29,3 +29,6 @@ Gravebound is a dark-fantasy necromancy RPG add-on for Minecraft Bedrock 1.26.70
 Static JSON/geometry/reference/ZIP checks, Blockbench application import and Minecraft Android runtime acceptance are separate gates. Record exact Bedrock version, device, Content Log and observed behaviour. Never claim runtime success from static validation alone.
 
 For full specifications, history, exact IDs/anchors/hashes, known risks and next actions, use [the Master Project Record](PROJECT_MASTER_RECORD.md).
+
+## Active task pointer (2026-12-15)
+**Current workstream: Dread Executioner — Blood Omen, Pass 03 baseline.** Immediate next task: verify/refine the faint crimson coating across the entire halberd attacking head in target-version Bedrock; keep the shaft/grip clear. Preserve frozen Concept 30 body, separate halberd, approved angle/grip, eight front/rear locators and stable controllers. Do not confuse this with Dread Bastion, which is a separate preserved Champion workstream. See [CURRENT_WORKSTREAM.md](CURRENT_WORKSTREAM.md) for detailed acceptance checks.
