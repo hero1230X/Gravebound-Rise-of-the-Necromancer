@@ -1,0 +1,18 @@
+PASS 07 STATIC VALIDATION
+
+PASS — 27 shield cubes retained.
+PASS — shield silhouette height exceeds 28 model units.
+PASS — shield lowest edge preserved at source Y=1.89.
+PASS — approved R12 body geometry unchanged after locator normalization.
+PASS — full-body veil uses looping emitter, steady rate, capped at 36 particles and entity-AABB surface emission.
+PASS — veil peak alpha increased to 0.38.
+PASS — maul idle is a static planted head-down hold.
+PASS — BP/RP manifest versions synchronized at 1.0.5.
+PASS — all pack JSON parsed.
+PASS — BP archive CRC.
+PASS — RP archive CRC.
+PASS — mcaddon archive CRC.
+PASS — source ZIP CRC.
+PASS — nested BP/RP archives inside mcaddon CRC.
+
+LIMITATION — Static validation only. No Blockbench application import or Minecraft Bedrock runtime test was performed. Particle visibility, shield/maul grip, clipping and Android performance require in-game verification.
