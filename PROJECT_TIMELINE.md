@@ -4,40 +4,31 @@ Repository: https://github.com/hero1230X/Gravebound-Rise-of-the-Necromancer
 
 > **READ THIS FIRST BEFORE CONTINUING ANY PROJECT WORK.** This is the single chronological source of truth for recent work, the current active task, completed/approved work, rejected experiments, and next steps. Do not choose a workstream by looking at whichever old technical document happens to be open. Follow the **Current active work** section.
 
-## 1. Current active work — Dread Executioner animations
+## 1. Current active work — Approved Legion source consolidation
 
-**Active workstream: Dread Executioner — Blood Omen animation and presentation.**
-The user explicitly corrected the previous mistaken switch to Dread Bastion. Do not work on Bastion unless the user explicitly redirects.
+**Active workstream: consolidate the approved Bone Guard progression through Dread Bastion Champion.** This is the latest explicit user direction and supersedes older task pointers naming Dread Executioner as active. Do not switch workstreams unless the user directs it.
 
-### Baseline to preserve
-- Entity: `gravebound:dread_executioner_champion_preview`.
-- Frozen Concept 30 body and atlas.
-- Separate Dread Executioner Halberd attachable; 44 visible cubes, approved UVs/texture, dynamic item-slot binding, two-hand grip arrangement and approved diagonal Z rotation `-31.09731°`.
-- Blood Omen palette: Executioner Crimson `#681D2B`, Blood Red `#A93643`, Pale Bloodlight `#E18A83`, Blackened Garnet `#21171D`.
-- Pass 03's stable presentation controllers, eight front/rear head locators and bounded weapon/body particles.
-- Existing 2.8-second cloth-only idle; only four cloth/mantle bones are animated.
+### Required scope
+- Bone Guard Standard
+- Bone Guard Advanced
+- Bone Guard Elite — approved Test 13 Cult Knight design integrated by Test 14, including the Test06 sword flip/catch and shield-brace animation assets
+- Dread Bastion Champion — use the approved R12 body/equipment/presentation source (R11 body lineage plus R12 locators and Pass 08 corrections)
+- Exclude Dread Executioner from this milestone. The Test14 source archive contains its preview assets, but the user specifically asked to consolidate only through Bastion; its halberd still needs a thicker rear blade body and face clearance, and its attack animations are not authored.
 
-### Source-review milestone completed (2026-12-15)
-- Read `AGENTS.md`, the assistant failure log and Pass 01–03 release notes/audits/controllers.
-- Retrieved and inspected the Pass 03 source ZIP from the Library; SHA-256 `c337c31b7ff54219aad156122975bda6d1c8b021b1a3d6601bc6f7e20706cf28`.
-- Inspected the frozen Concept 30 geometry: 32 bones, 410 cubes; the Pass 03 body geometry matches the archived Concept 30 geometry exactly at parsed-object level.
-- Confirmed the only authored body animation is the 2.8-second cloth-only idle. No flourish, overhead execution or attack trail exists in Pass 03.
-- Recovered the user's animation direction: intimidating idle, halberd flourish and heavy overhead execution.
-- Recorded the two-hand grip rig anchors and constraints in `source/docs/DREAD_EXECUTIONER_ANIMATION_PLAN.md`.
+### Latest source recovery state
+- The exact user-provided Test14 source ZIP has now been extracted by GitHub Actions to branch `automation/import-test14-source`, commit `83917e144c33882beb92f971a75c5fe656980827`.
+- PR #56 is open and unmerged: https://github.com/hero1230X/Gravebound-Rise-of-the-Necromancer/pull/56.
+- The extracted source includes five preview entities, 14 geometry files, nine attachables, BP/RP manifests, item/loot definitions, textures, render controllers and two Elite Test06 animations. The archive's audit reports 55 JSON files parsed and CRC pass, but static-only; runtime is not verified.
+- This corrects the earlier “P11/Test14 archive not found” conclusion. Do not ask the user to upload it again.
 
-### Animation milestone A completed — Pass 04 (static only)
-- Added a separate 2.8-second intimidating idle layer with restrained torso breathing, neck counter-motion and a lowered, watchful head angle.
-- Kept the original cloth idle unchanged and run both through the existing stable presentation controller.
-- Kept both arms/hands and the halberd static in the approved ready grip; no geometry, texture, UV, pivot, attachable, locator or particle changes.
-- BP/RP versions and dependency advanced together to 1.0.13.
-- 58 production JSON files parsed; 32-bone / 410-cube body and 44-cube halberd preserved; all new animation bones resolve; archive CRC and nested-pack byte equality passed.
-- Package hashes are in `source/releases/dread_executioner_animation_pass_04/SHA256SUMS.txt` and delivered artifact set.
-- Blockbench import and Minecraft runtime are NOT tested. Pass 04 is an animation implementation checkpoint, not visual approval.
+### Remaining source integration gates
+1. Reconcile the Test14 Bone Guard Standard/Advanced/Elite assets with their approved production references and keep only the first three Bone Guard tiers from this package.
+2. Use the approved Dread Bastion R12 Pass 08 source, not an assumed P11-equivalent, and compare the Bastion files before merging. Test14's audit only establishes byte identity to its P11 baseline.
+3. Assemble a unified BP/RP with synchronized manifests/dependencies and all model, texture, attachable, item, loot, render-controller and animation references resolved.
+4. Run full static audits and create MCADDON, separate BP/RP MCPACKs, complete editable source ZIP, README/install notes and SHA-256 checksums.
+5. Keep static validation, Blockbench import and Minecraft Android runtime as separate verification gates. Test14's 42 reported Content Log warnings remain unresolved until the actual log is examined.
 
-### Exact current state and next action
-**Next: user runtime review of Pass 04's intimidating idle** on Bedrock 1.26.70.x / Android. Confirm whether the head angle and breathing read as intimidating, remain subtle, and do not disturb the held halberd. Record any Content Log warnings. After this checkpoint, author the separate halberd flourish; then author the heavy overhead execution with the support hand tracking the haft. Defer the swing trail until the overhead attack path is established. Preserve the preview entity's non-combat behaviour; do not invent melee AI or damage logic.
-
-The separate-halberd attachment and support-hand relationship must remain correct through all motion. The exact rig inventory and pivot coordinates are in `source/docs/DREAD_EXECUTIONER_ANIMATION_PLAN.md`. Validate static JSON, Blockbench import and Bedrock runtime as separate gates. Pass 03 itself has not been Blockbench-import or Minecraft-runtime verified.
+**Current deliverable status:** PR #56 contains the extracted Test14 source but is not merged; the approved-legion collection remains a staging workspace, not an installable consolidated add-on. No unified package has been built or runtime tested.
 
 ## 2. Recent chronological timeline
 
@@ -182,3 +173,14 @@ The separate-halberd attachment and support-hand relationship must remain correc
 - Test14 Elite approval and animation scope documented: Cult Knight silver-white plate, blood-red cape/lappets, closed helm, teal skull heraldry; Elite Test06 sword flip/catch and shield-brace animation files included by Test14 audit. Static validation only; runtime not verified.
 - Dread Executioner remains excluded from this milestone. Frozen Concept30/native Blockbench sources exist in Library; intimidating idle exists in Pass04/05; Pass06 halberd is rejected pending thicker rear blade body and face clearance. No attack animations authored.
 - Updated collection README, MODEL_SOURCE_MATRIX and CONSOLIDATION_STATUS with exact Library source locations and recovery gates. No binary source extraction/reassembly or consolidated MCADDON build was performed in this turn. Workspace remains non-installable until exact current archives are recovered and merged.
+
+
+### 2026-12-15 — Test 14 source archive recovered and extracted from GitHub upload
+- User uploaded `Gravebound_Bone_Guard_Full_Progression_12_Cult_Knight_Test_14_Source.zip` to the repository root because direct ChatGPT attachment upload was unavailable. The exact GitHub blob was confirmed (blob SHA `9e1ad85dc7767f4cb662e8f03b00567f1162c220`; ZIP signature and base64 payload confirmed).
+- Added a GitHub Actions extraction workflow and successfully extracted the archive into branch `automation/import-test14-source`, commit `83917e144c33882beb92f971a75c5fe656980827`. The extraction step passed. A workflow attempt to create a PR was blocked by the repository's Actions permission, but a PR was then successfully opened through the GitHub integration: [PR #56](https://github.com/hero1230X/Gravebound-Rise-of-the-Necromancer/pull/56). PR remains open/unmerged; do not describe these extracted files as merged into main.
+- The extracted source tree contains 87 entries (65 changed files; 142,703 additions in PR #56), including BP/RP manifests, five preview entity definitions, item/loot definitions, client entities, nine attachables, 14 geometry files, textures, render controllers, the Elite Test06 sword flip/catch and shield-brace animations, README and Test14 audit.
+- Test14 audit records 55 JSON files parsed, 14 geometries, five BP/client entity matches, nine attachable/item chains, synchronized pack version 1.0.11, and nested MCADDON pack CRC pass. It explicitly says STATIC VALIDATION ONLY; Bedrock runtime was not launched. The user's previously reported 42 Content Log warnings remain undiagnosed.
+- This corrects earlier timeline statements that the exact P11/Test14 archive was not located: it is now recovered from the user's GitHub upload and extracted. Earlier investigation notes remain valid as historical records of what was known at that time, but their “still missing” conclusion is superseded.
+- Scope for the current consolidation remains Bone Guard Standard → Advanced → Elite plus Dread Bastion Champion. Executioner is excluded even though the full Test14 base archive includes an Executioner preview/model; the user asked to consolidate only through Bastion while the Executioner weapon remains under revision and attack animations are not authored.
+- Important source distinction: Test14 audit says Standard, Advanced, Dread Bastion and Executioner assets are byte-identical to its P11 baseline. That does NOT establish that the Bastion asset is the later approved R12 presentation/equipment source. Continue to use the R12 Pass 08 source as authoritative for the Bastion Champion, and compare/reconcile before replacing it with any P11 copy.
+- PR #56 makes extracted source reviewable on GitHub. It is not yet merged into main; no unified four-model MCADDON, separate MCPACKs, or complete editable consolidation ZIP has been built. No new Bedrock runtime test has occurred.
