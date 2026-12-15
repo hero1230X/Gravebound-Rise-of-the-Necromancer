@@ -166,3 +166,16 @@ Role-specific abilities are designed later as part of the complete Bone Guard ev
 **STATIC VALIDATION PASSED — NOT BLOCKBENCH IMPORT VERIFIED OR MINECRAFT RUNTIME VERIFIED.**
 
 The R12 presentation package contains the corrected host geometry, 16 invisible locators, the separate maul-presentation animation prototype, controller and client-entity patch. It now includes low-count shield-pulse and ward-veil particle systems plus a custom glyph texture. No custom emissive material or continuous geometric forcefield is included. The maul and shield remain separate attachables. No Blockbench application import or Minecraft Bedrock runtime test was performed.
+
+
+## Presentation pass 03 — separation and corrective fixes
+
+- The earlier pass 02 implementation was wrong for the user's intended visual distinction: it emitted glyph effects at a sequence of body locators, making the shield magic appear only at selected spots and conflating it with model magic.
+- Pass 03 separates model magic (small, brighter shifting orbs at the dedicated eye and chest-pulse locators, independent of the approved inbuilt glow) from shield magic (a faint, low-count particle veil emitted from the entity AABB surface to distribute around the full body). No shield veil is emitted at the eyes/chest/pauldrons/boots as discrete locator glyphs.
+- The shield's planted showcase hold receives a conservative -1.25 model-unit leftItem position offset. Shield geometry and R12 body geometry/atlas are unchanged. Runtime alignment is not yet verified.
+- Bastion preview physics now enables gravity and collision and sets full melee knockback resistance (1.0) to prevent hit-launch behavior.
+- Bastion shield, maul and Executioner halberd attachables now define the enchanted aliases expected by controller.render.item_default.
+- Six Bone Guard attachables now use exact geometry IDs; the six equipment geometry files are moved under models/entity/bone_guard/equipment/ for geometry discovery.
+- Pass 03 artifact hashes: MCADDON 88c7ef4120156c4e9aabd5010cf9b0187cdbe60247fcd678907b5c24bc81ea29; RP 88c3a97db2b6840b2820cc49417c387ad2b7fda5d980426b79876e9f3c13780d; BP ef83516b1a1ba19f8c55c414576e23b4eb981506ef826bec30ca11a3d38f3adf.
+
+Validation boundary: JSON parse, geometry-reference resolution and ZIP CRC checks pass. Not Minecraft runtime tested, not Blockbench application-import verified, and not Content Log / particle / knockback / shield-grip / Android performance verified. See Dread_Bastion_R12_Presentation_Pass_03_README.md in the delivered artifact bundle.
