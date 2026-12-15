@@ -664,3 +664,7 @@ Static validation passed. Blockbench application import and Minecraft Bedrock ru
 
 ## Dread Executioner Halberd Pass 08 — position-only review candidate (2026-12-15)
 Pass07 was rejected by the user because the crescent still crowded the Executioner's face. The corrective hypothesis is depth placement: move the entire attached weapon forward relative to the frozen body, not reshape the crescent or enlarge it. Pass08 changes only the separate weapon mesh bone pivot Z from -3.72 to -6.0 (2.28 units forward). X/Y pivot and rotation remain unchanged, preserving the shaft's two-hand alignment in the front plane. Weapon mesh remains 66 cubes; body geometry/texture, host rig, rightItem and left-hand anchors, Blood Omen locators and equipment chain are untouched. BP/RP version 1.0.17. Static package checks and checksums passed. Runtime face clearance and hand grip remain unverified; do not proceed to animation until user approves.
+
+
+### Pass 08 recheck — package metadata correction
+A user-requested recheck found the initial BP manifest dependency still pointed to RP 1.0.16 despite the RP being 1.0.17. This was corrected to 1.0.17 and all Pass08 packages/source ZIP/checksums were rebuilt. Recheck confirms 58 JSON files parse, ZIP CRCs pass, MCADDON nested packs match standalone packs byte-for-byte, BP/RP header/module/dependency versions are synchronized at 1.0.17, and all SHA-256 entries verify. Runtime face clearance/grip remains untested.
