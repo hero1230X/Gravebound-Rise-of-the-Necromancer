@@ -28,8 +28,8 @@ Frozen Concept30/native Blockbench source exists in Library. Intimidating idle e
 6. Static validation, Blockbench import and Bedrock runtime are separate gates.
 7. Deliver MCADDON, BP MCPACK, RP MCPACK, complete editable source ZIP, README/install notes and SHA-256 checksums.
 
-## Current status
-Test14 source is merged to `main` under `source/imports/test14/`. The consolidated collection remains staging-only, not an installable package. Unified pack assembly and consolidated static audit have not yet been performed. Runtime is not verified.
+## Current status — release 1.0.12 built
+The four-model Approved Legion package is assembled and statically validated. Bone Guard Standard/Advanced/Elite come from Test14; Dread Bastion is the frozen R12 Pass08 source. Dread Executioner is excluded. The complete editable source ZIP and MCADDON/BP/RP packages were delivered in the conversation. Runtime and Blockbench import remain untested.
 
 
 ## 2026-12-15 reconciliation checkpoint
@@ -41,4 +41,22 @@ Test14 source is merged to `main` under `source/imports/test14/`. The consolidat
 
 ## R12 body reconstruction audit — redundant cross-check only
 The hash check is supplementary bookkeeping only. It is not a new model build, not the authoritative Pass08 deliverable and not a requirement to modify the Bastion. Preserve the already completed and approved R12 Pass08 assets unchanged.
-\n\n## Release 1.0.12 source matrix and package record\n| Release asset | Authoritative input | Treatment |\n|---|---|---|\n| Bone Guard Standard | Test14 source ZIP | Preserved from Test14 |\n| Bone Guard Advanced | Test14 source ZIP | Preserved from Test14 |\n| Bone Guard Elite Cult Knight | Test14 source ZIP | Preserved, including Test06 sword flip/catch and shield brace |\n| Dread Bastion Champion | R12 Pass08 source ZIP | 21 production files copied byte-for-byte; frozen |\n| Dread Executioner | None | Excluded from installable release |\n\n- Final version: `1.0.12`; four entities, eight items/attachables, four loot tables, 12 geometries, 52 production JSON files.\n- Static audit: 21,257 checks passed, zero failures.\n- MCADDON SHA-256: `8627327d283e10d1cb12d95d5f6d7db87c46007564f1098fc7add8b9f920c6e3`.\n- BP MCPACK SHA-256: `7f2936e1809aa812fd9fb517d67f800ddf0ae458e50419a2e40a2d94544ba281`.\n- RP MCPACK SHA-256: `2a6070ab6075957dd9e62606ad531c1956449050a6c5c7790478c69720f01380`.\n- Complete source ZIP SHA-256: `10138e4f0ddb3e13224bcd23612bdb6a5f8bc3c52a547d51978ca2ebdc5ac01a`.\n- Source archives and exact build recipe are included in the delivered source ZIP.\n- Blockbench import and Minecraft runtime: NOT TESTED; 42 reported Content Log warnings remain undiagnosed.\n
+
+
+## Release 1.0.12 source matrix and package record
+| Release asset | Authoritative input | Treatment |
+|---|---|---|
+| Bone Guard Standard | Test14 source ZIP | Preserved from Test14 |
+| Bone Guard Advanced | Test14 source ZIP | Preserved from Test14 |
+| Bone Guard Elite Cult Knight | Test14 source ZIP | Preserved, including Test06 sword flip/catch and shield brace |
+| Dread Bastion Champion | R12 Pass08 source ZIP | 21 production files copied byte-for-byte; frozen |
+| Dread Executioner | None | Excluded from installable release |
+
+- Final version: `1.0.12`; four entities, eight items/attachables, four loot tables, 12 geometries, 52 production JSON files.
+- Static audit: 21,257 checks passed, zero failures.
+- MCADDON SHA-256: `8627327d283e10d1cb12d95d5f6d7db87c46007564f1098fc7add8b9f920c6e3`.
+- BP MCPACK SHA-256: `7f2936e1809aa812fd9fb517d67f800ddf0ae458e50419a2e40a2d94544ba281`.
+- RP MCPACK SHA-256: `2a6070ab6075957dd9e62606ad531c1956449050a6c5c7790478c69720f01380`.
+- Complete source ZIP SHA-256: `10138e4f0ddb3e13224bcd23612bdb6a5f8bc3c52a547d51978ca2ebdc5ac01a`.
+- Source archives and exact build recipe are included in the delivered source ZIP.
+- Blockbench import and Minecraft runtime: NOT TESTED; 42 reported Content Log warnings remain undiagnosed.
