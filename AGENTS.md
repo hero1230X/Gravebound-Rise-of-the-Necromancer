@@ -1,3 +1,13 @@
+# CURRENT WORKSTREAM ROUTING — READ FIRST
+
+- The active creature task is **Dread Executioner — Blood Omen presentation**, continuing from Pass 03. Immediate next task: verify/refine faint crimson coating across the entire halberd attacking head; keep shaft/grip clear.
+- Do **not** switch to Dread Bastion merely because its technical instructions appear later in this file. Bastion is a separate, preserved Champion workstream. Work on it only when the user explicitly asks.
+- Executioner baseline is frozen Concept 30 body + separate two-handed halberd attachable, approved -31.09731° angle, 44 visible halberd cubes, eight front/rear head locators, stable Pass 03 controllers and existing cloth-only idle.
+- See `CURRENT_WORKSTREAM.md` for exact current status, acceptance checks and task routing.
+- When the user says “continue” or “start” without naming a different stream, continue the Executioner task above.
+
+---
+
 # Gravebound — mandatory assistant / contributor instructions
 
 These rules are mandatory. Read this file and `source/docs/ASSISTANT_FAILURE_LOG_AND_PREVENTION.md` before changing models, attachables, manifests, packaging, or approved creature designs.
