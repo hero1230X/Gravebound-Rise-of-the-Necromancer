@@ -33,3 +33,11 @@ For chronology, detailed decisions and routing, use [PROJECT_TIMELINE.md](PROJEC
 - 21 Bastion production assets copied byte-identically from Pass08; R12 body and atlas hashes match approved values.
 - 52 JSON files parsed; 25 integration assertions plus 21,232 deep geometry/UV/atlas/preservation assertions passed; zero failures. BP/RP manifests and dependency synchronized at 1.0.12; outer/nested archives verified.
 - Deliverables and SHA-256 values are recorded in the collection release folder. Minecraft runtime and Blockbench import remain untested; 42 reported Content Log warnings remain undiagnosed.
+
+
+## Latest active work — Dread Executioner Halberd Pass 07 (2026-12-15)
+- Recovered exact Pass06 source ZIP from Library; retained Pass06 as immutable baseline.
+- Built weapon-only Pass07 candidate: crescent arc repositioned outboard/down, reinforced throat bridge, four backing plates; 66 weapon cubes. Frozen body/atlas, host rig, rightItem/hand anchors, root rotation, eight Blood Omen locators and equipment/effect/animation references preserved.
+- BP/RP synchronized at 1.0.16. 58 JSON files parse; UV, frozen body texture hash, ZIP CRC and embedded pack identity checks pass.
+- Delivered MCADDON, BP/RP MCPACKs, full editable source ZIP, README, static audit and offline front/side/rear projections. See `source/releases/dread_executioner_halberd_pass_07/`.
+- NOT TESTED: Blockbench app import, Minecraft/Android runtime, grip/clearance, Content Log. Executioner weapon is still a review candidate; do not begin flourish/attack animations until user approval.
