@@ -23,3 +23,13 @@ The complete editable source archive is delivered separately. This repository re
 - Behavior Pack MCPACK: `068f7ca7e2107819785080cf9211fb91cd93e8d21db69b413741d599ff93004b`
 - Resource Pack MCPACK: `5b70c2e84289fb803fae2f08cfa14d83b9cc38d4e60526b912a4729711a126e4`
 - Complete editable source ZIP: `5710722e257188c96a2241d7178945b5a2316177afd6c49126e6237e13721438`
+
+
+## Archived geometry source files
+The Bastion maul and shield geometry sources are stored in this release folder as gzip-compressed JSON blobs (`.geo.json.gz`) to preserve exact binary blob bytes through GitHub's available interface. Restore them with:
+
+```sh
+python tools/restore_geometry.py
+```
+
+The complete source ZIP remains the easiest full editable handoff and includes the full BP/RP trees and immutable input checkpoints.
