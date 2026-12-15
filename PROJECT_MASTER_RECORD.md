@@ -1,3 +1,9 @@
+## 0. Active workstream pointer — read before continuing
+
+**Active task: Dread Executioner — Blood Omen presentation.** Continue from `source/releases/dread_executioner_blood_omen_pass_03/` and the dedicated `CURRENT_WORKSTREAM.md`. The immediate unresolved task is target-version in-game verification/refinement of the faint crimson coating across the entire halberd attacking head, keeping shaft/grip clear. Preserve the frozen Concept 30 body, separate 44-cube halberd attachable, approved -31.09731° orientation, two-hand grip, eight front/rear head locators and Pass 03 stable controllers. Do not start Dread Bastion work unless the user explicitly redirects. Dread Bastion is a separate defensive Champion with its own frozen R11/R12 body, maul and shield. See `CURRENT_WORKSTREAM.md` for exact acceptance checks and disambiguation.
+
+---
+
 # GRAVEBOUND — MASTER PROJECT RECORD
 **Project:** Gravebound: Rise of the Necromancer  
 **Repository:** https://github.com/hero1230X/Gravebound-Rise-of-the-Necromancer  
@@ -489,7 +495,7 @@ The user's environment is Android-only, Minecraft Bedrock 1.26.70.3 / current 26
 | Advanced Test 05 / Elite Test 06 | User-confirmed working in combined add-on | Runtime reported by user |
 | Elite Cult Knight Test 14 | Integrated, 55 JSON and static checks passed | Not runtime verified; 42 warnings unresolved |
 | Dread Bastion R12 | Approved body/equipment; Pass 08 delivered; user says looks great/installed | User-confirmed general result; not every technical edge case |
-| Dread Executioner Pass 03 | Latest Blood Omen presentation package; 58 JSON / 34 assertions; package CRC and byte checks passed | Not Blockbench-import or Minecraft-runtime verified |
+| Dread Executioner Pass 03 | ACTIVE workstream baseline; next: verify/refine faint crimson coating across the complete halberd attacking head; preserve Concept 30 and separate halberd | 58 JSON / 34 assertions; CRC and byte checks passed; not Blockbench-import or Minecraft-runtime verified |
 | Android v2.42.14 low-tier models | First-pass remodels superseded/rejected | Do not release as approved; redesign targets documented |
 | Latest top-level source ZIP | v2.42.14 named archive | Not a complete snapshot of v2.42.19 and later specialist work |
 
