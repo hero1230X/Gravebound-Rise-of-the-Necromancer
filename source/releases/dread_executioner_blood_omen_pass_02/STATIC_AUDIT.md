@@ -1,0 +1,35 @@
+# Executioner Blood Omen Pass 02 — Static Audit
+
+- Production JSON files parsed: 58
+- Assertions passed: 28/28
+- Blockbench application import: NOT TESTED.
+- Minecraft Bedrock runtime: NOT TESTED.
+- Static validation confirms structure/references, not visual placement or engine acceptance.
+
+- [x] all production JSON parses
+- [x] Concept 30 body geometry unchanged
+- [x] Concept 30 body atlas byte-identical
+- [x] halberd atlas byte-identical
+- [x] halberd retains all 44 cubes unchanged
+- [x] halberd retains approved diagonal rotation
+- [x] halberd retains dynamic item-slot binding
+- [x] four edge locators added without altering visible cubes
+- [x] body remains 32 bones and 410 cubes
+- [x] body controller references aura particle
+- [x] weapon controller has all four locator emitters
+- [x] attachable particle aliases resolve
+- [x] body aura particle identifier resolves
+- [x] edge particle identifier resolves
+- [x] body aura budget capped at 20 particles
+- [x] weapon edge emitters capped at four particles each
+- [x] BP/RP 1.0.11 dependencies synchronized
+- [x] BP, RP and MCADDON CRC valid
+- [x] MCADDON contains separate BP and RP
+- [x] embedded packs byte-match separate packs
+- [x] body idle animation alias preserved
+- [x] body presentation controller alias resolves
+- [x] body controller loops aura and idle
+- [x] weapon attachable controller alias resolves
+- [x] weapon controller locators map to declared attachable particle keys
+- [x] body aura emits across entity AABB surface
+- [x] weapon edge emitter remains a small locator-centred sphere
