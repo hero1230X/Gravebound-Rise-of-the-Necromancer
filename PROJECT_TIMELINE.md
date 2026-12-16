@@ -18,15 +18,16 @@ Repository: https://github.com/hero1230X/Gravebound-Rise-of-the-Necromancer
 ### Source and current milestone
 - Authoritative starting source: additive archive `Gravebound_Complete_Source_v2.42.14_plus_Dread_Executioner_Pass_13.zip` (16,297,167 bytes), Library file ID `file_00000000a710821185e5abbc9ff482d6`.
 - Pass 13 contains the separate Champion body and halberd assets. The original Pass 13 package remains preserved; do not overwrite it.
-- **Dread Lord Legendary Base Body Pass 01** has been created as a separate preview candidate: 51 bones / 524 cubes, including 19 added bones / 114 added cubes; 15% vertical and 10% horizontal scale increase; dedicated 512×512 atlas; static summon-only preview.
+- **Pass 01 is REJECTED by user after Blockbench inspection.** It retained Champion's torso/limbs and mainly overlaid rectangular armour; hands were not reliably visible due inherited arm/hand pivot placement. Its static cube/JSON checks did not evaluate visual quality. Do not use Pass01 as a base or ask the user to test it again. A fresh Pass02 body reconstruction is underway; current draft remains too blocky and is NOT ready for user review.
 - Preview identifier: `gravebound:dread_lord_legendary_preview`.
 - Summon: `/summon gravebound:dread_lord_legendary_preview`.
 - Pass 01 has offline JSON, hierarchy, cube, UV, texture, manifest/dependency and archive-integrity checks. The custom geometry diagnostic is not a Blockbench render.
 - Blockbench GUI import and Minecraft Bedrock runtime are **NOT TESTED**. No weapon, attack animation, Legendary ability or progression integration is claimed.
 
 ### Next steps
-1. Review and refine the body proportions and armour presentation in Blockbench.
-2. Keep the Legendary halberd separate and begin it only after the base body is accepted.
+1. Continue rebuilding Pass02 until the full body has convincing anatomy, complete visible hands, a clearly distinct Legendary silhouette and refined armour forms. Do not deliver the current blocky draft.
+2. Validate the complete model from front, three-quarter, side and rear, including Blockbench import and actual bone pivot relationships.
+3. Keep the Legendary halberd separate and begin it only after the base body is accepted.
 3. Add presentation animations and Blood Omen state effects after geometry approval.
 4. Add gameplay/abilities only after the visual and equipment baselines are accepted.
 5. Keep Android Bedrock runtime, Content Log, clipping and performance as separate acceptance gates.
@@ -282,3 +283,10 @@ Repository: https://github.com/hero1230X/Gravebound-Rise-of-the-Necromancer
 - Complete additive source archive built with the v2.42.14 baseline, Executioner Pass13, Approved Legion 1.0.12/R12 Champion, and Sovereign Pass01/Pass02.
 - Not tested: Blockbench import, Minecraft Bedrock runtime, grip/clipping, particle rendering, animation playback in retail client, Content Log or Android performance. Do not mark runtime-approved or merge into production evolution system yet.
 - Archive caveat: current complete ZIP is an additive collection of preserved baselines/workstreams, not a byte-for-byte snapshot of every later GitHub main-branch change.
+
+
+### 2026-12-16 — Pass01 rejected; clean body reconstruction started
+- User inspected Pass01 in Blockbench and reported missing hands and insufficient visual distinction from Champion. Pass01 is rejected; do not patch or present it as acceptable.
+- Root cause confirmed in builder: it retained Champion torso/limb geometry and overlaid box armour; existing hand/forearm hierarchy had inconsistent pivots. Static JSON/cube checks failed to catch visual defects.
+- Pass02 exploration retains only skull/jaw/antler identity and reconstructs body/limbs/hands/cloth. First structural draft still reads too blocky and is NOT ready for user review or runtime testing.
+- Required quality gate: complete hands clearly visible; genuinely redesigned anatomy and silhouette; visually refined armour; all four views checked; Blockbench GUI import before release.
