@@ -696,3 +696,36 @@ The Pass 13 MCADDON was added to a new additive source archive together with bot
 Integration checks: outer MCADDON and nested MCPACK CRCs pass; all 58 JSON files in the two Pass 13 packs parse; BP/RP versions and BP dependency UUID/version match at 1.0.22; required Executioner assets exist; checksums are recorded. Pass 13 includes the cloth idle, intimidating idle and static two-hand halberd guard pose. It does NOT include the halberd flourish or heavy overhead execution animation. Blockbench import, Minecraft runtime, actual in-game grip/clearance, particles, Content Log and Android performance remain unverified. This is source integration, not runtime approval.
 
 **Archive-baseline limitation:** the delivered additive archive is based on the 14,992,847-byte v2.42.14 source ZIP. The GitHub repository records later project/source changes beyond that ZIP; this archive must not be represented as a byte-for-byte snapshot of every later GitHub source-tree change. A fully current repository-wide source snapshot remains a separate consolidation task. Delivered archive: `Gravebound_Complete_Source_v2.42.14_plus_Dread_Executioner_Pass_13.zip` (16,297,167 bytes; SHA-256 `d8e7c09a343d79b7b6da5d56c94d49e90649c526f22ec68653d4bf15538160b1`).
+
+
+## Dread Bastion Legendary — Sovereign of the Last Gate (2026-12-16)
+
+The user approved the Sovereign of the Last Gate concept as the Legendary evolution of Dread Bastion Champion Path A. Identity: The Unbreached Sovereign, an Imperial fortress brought to life; a defensive formation anchor and battlefield guardian. Preserve the R12 Champion as frozen parent reference. Do not alter gravebound:dread_bastion_base_preview, geometry.gravebound.dread_bastion_base, the Champion's R12 body/atlas, Great Bulwark Shield, Bastion Maul, animations, effects or controllers.
+
+### Pass 01 historical checkpoint
+Pass01 created a distinct preview entity gravebound:dread_bastion_legendary_preview, new body geometry/atlas and separate Last Gate Aegis / Imperial Verdict attachables. It is preserved as an immutable first candidate in the complete source archive.
+
+### Pass 02 current model candidate
+- Name/title: Sovereign of the Last Gate / The Unbreached Sovereign.
+- Preview entity: gravebound:dread_bastion_legendary_preview.
+- Summon command: /summon gravebound:dread_bastion_legendary_preview.
+- BP/RP version: 1.0.14; declared minimum engine: [1,26,60] so it does not exclude the previously reported Bedrock 1.26.66.1 client. This declaration alone does not prove runtime compatibility.
+- Body: 40 bones / 457 cubes; retains the Champion host rig and introduces the Imperial Keystone, layered Last Gate crown, and open braced Citadel Mantle. Height measured from geometry cube extents: Champion 44.0475 units, Legendary 49.1502 (+11.58%).
+- Last Gate Aegis: separate off-hand attachable, 30 bones / 41 cubes.
+- Imperial Verdict: separate main-hand attachable, 30 bones / 43 cubes.
+- Both equipment meshes retain separate item geometries and parented mesh-first copied-host-skeleton architecture on the exact leftItem/rightItem anchors. They are not baked into the body.
+- Pass02 replaces the first rectangular-post Mantle with an open braced gate silhouette, facets the Imperial Keystone, refines the Crown of the Last Gate, reshapes the Aegis crest/lower point and gives Imperial Verdict a thicker volumetric hammer head.
+- The preview plays the one-shot Citadel Unfurl on spawn, then uses the showcase idle. Ability logic (Oath of the Unbreached, Raise the Last Gate, Imperial Reprisal, Dominion of the Last Gate) remains design-only and is not implemented.
+- Static checks: 18 BP/RP JSON files parse; bone names/parent graphs, cube UV bounds, animation references, equipment parent anchors, texture sizes, BP/RP dependency versions and nested ZIP byte identity pass.
+- Offline front/rear/side projection is included but is not a Minecraft screenshot or a full shaded render.
+
+### Verification boundary / release status
+Pass02 is a source-validated design candidate, not a final approved model or production evolution. Blockbench application import, retail Bedrock model/attachable rendering, hand grip, collision/face clearance, actual animation and particle playback, Content Log, Android performance and gameplay balance are not tested. Do not mark runtime approval or merge this preview into Approved Legion 1.0.12 until those gates are met. The approved Champion is unchanged.
+
+### Deliverables
+- Gravebound_Dread_Bastion_Legendary_Sovereign_Pass_02.mcaddon
+- Standalone BP/RP MCPACKs
+- Gravebound_Dread_Bastion_Legendary_Sovereign_Pass_02_Source.zip
+- Gravebound_Complete_Source_2026-12-16_with_Sovereign_Legendary_Pass_02.zip
+- Offline orthographic review, design record, static audit and SHA-256 manifest are included in the pass source.
+- Full archive is additive: it preserves v2.42.14 source baseline, Executioner Pass13, Approved Legion 1.0.12 including R12 Champion, and Sovereign Pass01/Pass02 as separate workstreams. It is not a byte-for-byte snapshot of every later change on current GitHub main.
