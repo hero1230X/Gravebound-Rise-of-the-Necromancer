@@ -89,3 +89,9 @@ For chronology see PROJECT_TIMELINE.md; for full design/technical history see PR
 - Pass16 adds a layered upper-chest foundation, angled clavicle transitions and side-seam connections. 40 bones / 293 cubes.
 - Offline JSON/hierarchy/cube/UV/texture/package checks pass. Previews are offline diagnostics only. Blockbench GUI import NOT TESTED; Minecraft runtime NOT TESTED.
 - Pass16 is NOT APPROVED; the chest still reads too slab-like and needs further surface/proportion refinement. Halberd remains separate.
+
+
+## Dread Lord Legendary Base Body Pass17 — LATEST ITERATION, NOT APPROVED
+- Replaced remaining broad torso masses with stepped upper-thorax, pectoral, lower-rib and waist volumes; added sloped lateral transitions.
+- 40 bones / 296 cubes. Offline JSON/hierarchy/cube/UV/texture/package checks pass. Preview remains an offline diagnostic only and still reads blocky.
+- Blockbench GUI import NOT TESTED; Minecraft runtime NOT TESTED. Halberd remains separate.
