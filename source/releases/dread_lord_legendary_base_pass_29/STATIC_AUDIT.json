@@ -1,28 +1,33 @@
 {
-  "candidate": "Dread Lord Legendary Base Body Pass29",
+  "candidate": "The Dread Lord — Legendary Base Body Pass29",
   "status": "SURGICAL REPAIR CANDIDATE — NOT APPROVED",
-  "based_on": "Pass27; Pass28 rejected and not used",
+  "baseline": "Pass27 immutable source archive; Pass28 rejected and not used",
   "geometry_identifier": "geometry.gravebound.dread_lord_legendary_base_pass29",
   "bone_count": 43,
-  "cube_count": 243,
+  "cube_count": 244,
   "changed_bones": [
     "dl_sovereign_waist"
   ],
-  "geometry_change": "Added exactly two dark pelvis bridge cubes to dl_sovereign_waist; all other Pass27 geometry retained.",
+  "added_cubes": 3,
+  "geometry_change": "Exactly three overlapping pelvis/hip under-armour cubes appended to dl_sovereign_waist. Every other Pass27 bone and all pre-existing waist cubes are unchanged.",
   "summon_command": "/summon gravebound:dread_lord_legendary_preview",
   "checks": {
+    "json_file_count": 63,
     "all_json_parse": "PASS",
     "unique_bone_names": "PASS",
     "parent_resolution": "PASS",
     "acyclic_parent_graph": "PASS",
-    "finite_positive_cubes": "PASS",
+    "finite_positive_cube_dimensions": "PASS",
     "uv_bounds": "PASS",
-    "texture_decode": "PASS",
-    "geometry_diff_scope": "PASS — one bone only",
-    "final_bp_rp_archive_crc": "PASS",
+    "source_model_geometry_match": "PASS",
+    "RP_geometry_reference": "PASS",
+    "BP_RP_dependency_uuid_version": "PASS",
+    "textures_decode": "PASS",
+    "strict_geometry_diff": "PASS — only three cubes appended to one bone",
+    "final_bp_rp_mcaddon_and_source_archive_crc": "PASS",
     "blockbench_gui_import": "NOT TESTED",
     "minecraft_runtime": "NOT TESTED"
   },
-  "preview_limitation": "Offline cuboid diagnostic; does not apply hierarchical bone transforms and is not a Blockbench or Minecraft render.",
+  "preview_limitation": "Offline cuboid diagnostic only; does not apply hierarchical bone transforms and is not a Blockbench or Minecraft render.",
   "equipment": "None; halberd remains separate and deferred."
 }
