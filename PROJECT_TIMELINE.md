@@ -18,7 +18,9 @@ Repository: https://github.com/hero1230X/Gravebound-Rise-of-the-Necromancer
 ### Source and current milestone
 - Authoritative starting source: additive archive `Gravebound_Complete_Source_v2.42.14_plus_Dread_Executioner_Pass_13.zip` (16,297,167 bytes), Library file ID `file_00000000a710821185e5abbc9ff482d6`.
 - Pass 13 contains the separate Champion body and halberd assets. The original Pass 13 package remains preserved; do not overwrite it.
-- **Pass 01 is REJECTED by user after Blockbench inspection.** It retained Champion's torso/limbs and mainly overlaid rectangular armour; hands were not reliably visible due inherited arm/hand pivot placement. Its static cube/JSON checks did not evaluate visual quality. Do not use Pass01 as a base or ask the user to test it again. A fresh Pass02 body reconstruction is underway; current draft remains too blocky and is NOT ready for user review.
+- Pass01 was rejected after Blockbench inspection; Pass02 was superseded as too blocky. Pass03–Pass23 remain historical iterations, with Pass23 preserved as an immutable source checkpoint.
+- **Pass26 is the latest body-only visual-test candidate**, rebuilt through Pass24–Pass26. It has 43 bones / 360 cubes, a rebuilt beast-skull volume, broadened tapered torso, segmented chest, shoulder/arm continuity, refined lower limbs and broad split rear mantle. The separate halberd remains deferred.
+- Pass26 passed offline JSON, hierarchy/acyclic graph, cube, UV, texture, geometry-reference, BP/RP dependency and nested package integrity checks. It is **NOT APPROVED** until reviewed in Blockbench. Blockbench GUI import and Minecraft runtime are NOT TESTED.
 - Preview identifier: `gravebound:dread_lord_legendary_preview`.
 - Summon: `/summon gravebound:dread_lord_legendary_preview`.
 - Pass 01 has offline JSON, hierarchy, cube, UV, texture, manifest/dependency and archive-integrity checks. The custom geometry diagnostic is not a Blockbench render.
@@ -339,3 +341,11 @@ Repository: https://github.com/hero1230X/Gravebound-Rise-of-the-Necromancer
 - Pass23 retains the Pass22 torso/chest/skull/gorget candidate, tapers thigh and greave cores through the knee and ankle, adds articulated knee caps and shaped toe caps, and reinforces the separate hands with knuckle guards and short skeletal claw tips.
 - Pass23 is latest: 43 bones / 339 cubes. Offline JSON, hierarchy, cube-size, UV, texture, pack-reference and ZIP integrity checks pass. The preview is an offline cuboid diagnostic only.
 - Pass23 is NOT APPROVED. Blockbench GUI import and Minecraft runtime are NOT TESTED. Halberd remains separate.
+
+
+### 2026-12-16 — Dread Lord Legendary Base Body Pass24–Pass26
+- Pass24 rebuilt the torso foundation and cuirass, widened the thorax, tapered the waist, bridged shoulder/arm gaps and added rear scapular armour and mantle depth. Pass25 refined the chest into paired sloped pectorals and segmented ribs, strengthened the shoulder/arm silhouette and rebuilt the rear mantle as broad split cloth panels. Pass26 rebuilt the oversized cranium into a more compact beast-skull structure while preserving the hinged jaw, antlers and facial/eye details, and corrected the overly broad lower-leg additions.
+- Pass26 candidate: 43 bones / 360 cubes. Summon: `/summon gravebound:dread_lord_legendary_preview`. No halberd or other equipment is attached.
+- Static checks: 63 JSON files parse; unique bone names, parent resolution/acyclic graph, finite positive cubes, UV bounds, texture decode, preview geometry reference, BP/RP UUID/version dependency, standalone MCPACK CRC and nested MCADDON CRC pass. Source archive contains the immutable Pass23 checkpoint and sequential rebuild scripts.
+- Pass26 is a **visual-test candidate, NOT APPROVED**. Offline cuboid previews are not Blockbench screenshots. Blockbench GUI import and Minecraft runtime remain NOT TESTED. Complete source ZIP, MCADDON, separate BP/RP MCPACKs and checksums are stored in Library. GitHub contains the release README/audit/checksum record; binary assets are not committed there.
+- Release record: `source/releases/dread_lord_legendary_base_pass_26/`.
