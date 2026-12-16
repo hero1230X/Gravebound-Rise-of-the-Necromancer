@@ -4,34 +4,47 @@ Repository: https://github.com/hero1230X/Gravebound-Rise-of-the-Necromancer
 
 > **READ THIS FIRST BEFORE CONTINUING ANY PROJECT WORK.** This is the single chronological source of truth for recent work, the current active task, completed/approved work, rejected experiments, and next steps. Do not choose a workstream by looking at whichever old technical document happens to be open. Follow the **Current active work** section.
 
-## 1. Current active work — Approved Legion source consolidation
+## 1. Current active work — Dread Executioner Legendary base-body modelling
 
-**Active workstream: consolidate the approved Bone Guard progression through Dread Bastion Champion.** This is the latest explicit user direction and supersedes older task pointers naming Dread Executioner as active. Do not switch workstreams unless the user directs it.
+**Active workstream: Dread Executioner Legendary — The Dread Lord.** The user explicitly redirected work to this Legendary design on 2026-12-16. This explicit direction supersedes the prior Approved Legion runtime-acceptance pointer. Do not switch back unless the user directs it.
 
-### Required scope
-- Bone Guard Standard
-- Bone Guard Advanced
-- Bone Guard Elite — approved Test 13 Cult Knight design integrated by Test 14, including the Test06 sword flip/catch and shield-brace animation assets
-- Dread Bastion Champion — use the approved R12 body/equipment/presentation source (R11 body lineage plus R12 locators and Pass 08 corrections)
-- Exclude Dread Executioner from this milestone. The Test14 source archive contains its preview assets, but the user specifically asked to consolidate only through Bastion; its halberd still needs a thicker rear blade body and face clearance, and its attack animations are not authored.
+### Required scope and order
+1. Build the complete Legendary base body first.
+2. Preserve the Pass 13 Champion's beast-skull identity, hinged jaw and recognizable branching antlers.
+3. Apply the approved Dread Lord direction: crown-integrated antlers, ornamental segmented armour, silver filigree primary / carved bone secondary / restrained crimson Blood Omen focal details, dark-violet hybrid split tabard and rear mantle.
+4. Keep the halberd as a separate equipment asset. Do not extract, attach, or redesign equipment during the base-body pass.
+5. Only after the body is reviewed should the separate Legendary halberd, animations, Blood Omen presentation and gameplay be developed.
 
-### Latest source recovery state
-- The exact user-provided Test14 source ZIP has now been extracted by GitHub Actions to branch `automation/import-test14-source`, commit `83917e144c33882beb92f971a75c5fe656980827`.
-- PR #56 was merged into `main` on 2026-12-15. Merge commit: `03871f1647e58855f33113146d9819a8e8b843b1`.
-- The extracted source includes five preview entities, 14 geometry files, nine attachables, BP/RP manifests, item/loot definitions, textures, render controllers and two Elite Test06 animations. The archive's audit reports 55 JSON files parsed and CRC pass, but static-only; runtime is not verified.
-- This corrects the earlier “P11/Test14 archive not found” conclusion. Do not ask the user to upload it again.
+### Source and current milestone
+- Authoritative starting source: additive archive `Gravebound_Complete_Source_v2.42.14_plus_Dread_Executioner_Pass_13.zip` (16,297,167 bytes), Library file ID `file_00000000a710821185e5abbc9ff482d6`.
+- Pass 13 contains the separate Champion body and halberd assets. The original Pass 13 package remains preserved; do not overwrite it.
+- **Dread Lord Legendary Base Body Pass 01** has been created as a separate preview candidate: 51 bones / 520 cubes, including 19 added bones / 110 added cubes; 15% vertical scale increase; dedicated 512×512 atlas; static summon-only preview.
+- Preview identifier: `gravebound:dread_lord_legendary_preview`.
+- Summon: `/summon gravebound:dread_lord_legendary_preview`.
+- Pass 01 has offline JSON, hierarchy, cube, UV, texture, manifest/dependency and archive-integrity checks. The custom geometry diagnostic is not a Blockbench render.
+- Blockbench GUI import and Minecraft Bedrock runtime are **NOT TESTED**. No weapon, attack animation, Legendary ability or progression integration is claimed.
 
-### Completed integration and remaining runtime gate
-1. Test14 Bone Guard Standard/Advanced/Elite source was integrated; only these three tiers were retained.
-2. The exact approved Dread Bastion R12 Pass08 source was recovered from Library and used unchanged; all 21 Bastion production assets compare byte-identically.
-3. Unified BP/RP manifests and dependencies are synchronized at 1.0.12; all four entity/client-entity, item/attachable, loot, geometry, texture, render-controller, animation and particle references resolve.
-4. Static audit passed: 52 production JSON files; 21,257 checks; zero failures. MCADDON, standalone MCPACKs, complete source ZIP and checksums were produced.
-5. Remaining gate: user-side Android Bedrock runtime and Content Log inspection. The reported 42 warnings remain undiagnosed.
+### Next steps
+1. Review and refine the body proportions and armour presentation in Blockbench.
+2. Keep the Legendary halberd separate and begin it only after the base body is accepted.
+3. Add presentation animations and Blood Omen state effects after geometry approval.
+4. Add gameplay/abilities only after the visual and equipment baselines are accepted.
+5. Keep Android Bedrock runtime, Content Log, clipping and performance as separate acceptance gates.
 
-
-**Current deliverable status:** Approved Legion 1.0.12 has been assembled and statically validated. MCADDON, separate BP/RP MCPACKs, complete editable source ZIP, README and SHA-256 checksums were built. Blockbench application import and Minecraft Android runtime remain untested; the reported 42 Content Log warnings remain undiagnosed.
+### Paused workstreams
+- **Approved Legion 1.0.12** remains assembled and statically validated; Android runtime acceptance and the reported 42 Content Log warnings remain outstanding. It is paused, not discarded.
+- **Dread Bastion Legendary — Sovereign of the Last Gate** remains a separate Pass02 candidate; do not alter it during Dread Lord work.
+- **Dread Executioner Pass 13 Champion** remains preserved as the source baseline; do not overwrite it.
 
 ## 2. Recent chronological timeline
+
+### 2026-12-16 — Dread Executioner Legendary: The Dread Lord, Base Body Pass 01
+- User approved the Dread Lord hybrid sovereign/beast direction, crown antlers, ornamental armour, hybrid mantle/tabard and the combined ornamentation hierarchy (silver filigree primary, bone ornamentation secondary, restrained crimson Blood Omen focal points).
+- User explicitly directed modelling to begin with the Legendary base body; equipment remains separate and is deferred.
+- Built Pass01 from the integrated Pass13 Champion source as a separate preview candidate. 51 bones / 520 cubes; 19 added bones / 110 added cubes; 15% vertical scale increase; dedicated 512×512 atlas; summon `/summon gravebound:dread_lord_legendary_preview`.
+- Offline JSON/hierarchy/UV/texture/manifest/dependency/package CRC checks passed. Blockbench GUI import and Bedrock runtime remain untested. No weapon, animation or gameplay is included.
+- Release record: `source/releases/dread_executioner_legendary_dread_lord_pass_01/`; design: `source/docs/DREAD_EXECUTIONER_LEGENDARY_DREAD_LORD_DESIGN.md`.
+
 
 ### 2026-12-12 to 2026-12-14 — Bone Guard equipment and evolution work
 - Established the separate sword/shield attachable method and user-confirmed tests: Test 02 mainhand sword, Test 03 offhand shield, Test 04 dual sword+shield with animated arm-following.
