@@ -107,6 +107,6 @@ For chronology see PROJECT_TIMELINE.md; for full design/technical history see PR
 - Pass19: stepped torso core, lateral rib contours, paired pectoral shells and segmented rib lames.
 - Pass20: brighter steel pectoral shells, inset plates, silver ridges, angled clavicle accents and engraved steel texture tile.
 - Pass21: modestly enlarged Champion-derived skull/jaw; tapered sloped layered pauldrons.
-- Pass22: restrained facial bone structure and paired gorget wings for neck-to-shoulder integration. 43 bones / 304 cubes.
+- Pass22: restrained facial bone structure and paired gorget wings for neck-to-shoulder integration. 43 bones / 307 cubes.
 - Offline JSON/hierarchy/cube/UV/texture/pack-reference/ZIP checks pass. Preview remains an offline cuboid diagnostic only.
 - Pass22 NOT APPROVED. Blockbench GUI import NOT TESTED; Minecraft runtime NOT TESTED. Halberd remains separate.
