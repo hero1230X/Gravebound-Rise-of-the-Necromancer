@@ -80,3 +80,12 @@ For chronology see PROJECT_TIMELINE.md; for full design/technical history see PR
 - Pass11 restores the full torso volume and rebuilds the chest surface with a continuous foundation, faceted pectorals, overlapping ribs and central sternum keel. Secondary cuirass overlays simplified; proven gorget proportions restored.
 - Pass11: 40 bones / 275 cubes. Offline JSON/hierarchy/cube-size/UV checks pass. Previews are offline diagnostics only.
 - Blockbench GUI import NOT TESTED; Minecraft runtime NOT TESTED. Halberd remains separate and deferred.
+
+
+## Dread Lord Legendary Base Body Pass12–Pass16 — CURRENT ITERATION, NOT APPROVED
+- Pass12–13 refined chest segmentation, shoulder mass, skull scale, gorget and arm articulation.
+- Pass14 fixed a major depth-placement error: chest/limb armour had been embedded behind body-core surfaces and was moved forward on the model's -Z front axis.
+- Pass15 replaced the monolithic torso mass with tapered overlapping volumes and rib contours, but exposed an upper-chest/gorget continuity gap.
+- Pass16 adds a layered upper-chest foundation, angled clavicle transitions and side-seam connections. 40 bones / 293 cubes.
+- Offline JSON/hierarchy/cube/UV/texture/package checks pass. Previews are offline diagnostics only. Blockbench GUI import NOT TESTED; Minecraft runtime NOT TESTED.
+- Pass16 is NOT APPROVED; the chest still reads too slab-like and needs further surface/proportion refinement. Halberd remains separate.
