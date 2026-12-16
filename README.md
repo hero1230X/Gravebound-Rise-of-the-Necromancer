@@ -49,3 +49,8 @@ The consolidated Pass02 source archive is an additive bundle of the v2.42.14 bas
 - Pass02 was superseded as too blocky. Pass03–Pass09 are subsequent clean-body iterations.
 - Pass09 is the current design iteration (40 bones / 281 cubes): faceted chest armour, sloped pauldrons, rebuilt leg armour, widened split tabard, separate hands and refined crown/head-neck integration. The Champion skull/jaw/antler identity is retained. Offline structural checks pass; Blockbench GUI import and Minecraft runtime are NOT TESTED. It is NOT APPROVED for release.
 - Keep the halberd separate until the base body is visually accepted.
+
+
+- Pass10 tested a narrower torso but exposed gaps and detached-looking chest plates in its offline preview; rejected as a visual direction.
+- Pass11 is the latest iteration (40 bones / 275 cubes): restores the full torso volume, adds a continuous chest foundation with faceted pectorals, overlapping ribs and a central sternum keel, simplifies secondary overlays and restores proven gorget proportions. Offline structural checks pass; previews are diagnostics only. Pass11 is NOT APPROVED. Blockbench GUI import and Minecraft runtime are NOT TESTED.
+- Keep the halberd separate until the base body is visually accepted.
