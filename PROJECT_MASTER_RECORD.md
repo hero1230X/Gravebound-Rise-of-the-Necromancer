@@ -1,6 +1,6 @@
 # Timeline and active task routing
 
-**Read [PROJECT_TIMELINE.md](PROJECT_TIMELINE.md) before starting any work.** The active task is Approved Legion 1.0.12 runtime acceptance: Bone Guard Standard, Advanced, Elite Cult Knight and the frozen Dread Bastion R12 Pass08. The four-model package is built and statically validated; Dread Executioner remains paused and excluded. See [PROJECT_TIMELINE.md](PROJECT_TIMELINE.md) for the Android test gate and current routing. Do not resume Executioner unless explicitly directed.
+**Read [PROJECT_TIMELINE.md](PROJECT_TIMELINE.md) before starting any work.** The active task is Dread Executioner Legendary — The Dread Lord, base-body modelling, explicitly directed by the user on 2026-12-16. Pass13 Champion remains the preserved source baseline; build the Legendary body first and keep equipment separate. Approved Legion 1.0.12 remains preserved and awaits Android runtime acceptance. See [PROJECT_TIMELINE.md](PROJECT_TIMELINE.md) for current routing.
 
 ---
 
@@ -729,3 +729,12 @@ Pass02 is a source-validated design candidate, not a final approved model or pro
 - Gravebound_Complete_Source_2026-12-16_with_Sovereign_Legendary_Pass_02.zip
 - Offline orthographic review, design record, static audit and SHA-256 manifest are included in the pass source.
 - Full archive is additive: it preserves v2.42.14 source baseline, Executioner Pass13, Approved Legion 1.0.12 including R12 Champion, and Sovereign Pass01/Pass02 as separate workstreams. It is not a byte-for-byte snapshot of every later change on current GitHub main.
+
+
+## Dread Executioner Legendary — The Dread Lord (2026-12-16)
+
+The user approved a Legendary direction combining regal sovereign and monstrous beast-warrior. Locked decisions: crown-integrated branching antlers; ornamental segmented armour; hybrid armoured shoulders / flowing rear mantle / split front tabard; silver filigree primary, carved bone secondary and restrained crimson Blood Omen focal details. Preserve the Champion beast skull, hinged jaw and antler identity. Target approximately 15–20% greater height while remaining proportionate. The Legendary halberd is a separate equipment asset and must not be fused into the body.
+
+**Base Body Pass01:** created as an additive static preview candidate from the Pass13 Champion source. 51 bones / 520 cubes, including 19 new bones / 110 new cubes; 15% vertical scale; dedicated 512×512 atlas. Preview: `gravebound:dread_lord_legendary_preview`; summon: `/summon gravebound:dread_lord_legendary_preview`. Offline structural, UV, texture, manifest/dependency and archive CRC checks passed. Blockbench GUI import and Minecraft runtime remain untested. No weapon, attack animation, abilities or progression integration are included.
+
+Design record: `source/docs/DREAD_EXECUTIONER_LEGENDARY_DREAD_LORD_DESIGN.md`. Pass01 release record: `source/releases/dread_executioner_legendary_dread_lord_pass_01/README.md`.
