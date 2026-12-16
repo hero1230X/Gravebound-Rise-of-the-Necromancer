@@ -1,0 +1,40 @@
+{
+  "design": "Blood Omen Sovereign — Legendary Champion",
+  "source": "Dread_Executioner_Champion_Body_WeaponSeparated.bbmodel",
+  "source_elements_preserved": 410,
+  "new_legendary_geometry_elements": 71,
+  "total_geometry_elements": 481,
+  "original_rig_groups_preserved": 32,
+  "new_geometry_bone_assignments": "All new elements assigned to existing relevant Champion bones; no new bones added.",
+  "weapon": "Remains separate; no weapon geometry merged into the body.",
+  "design_features": [
+    "antler-integrated crown frame and Blood Omen keystone",
+    "layered gorget and breastplate with central heart setting",
+    "asymmetrical execution/regal pauldrons",
+    "segmented upper-arm and forearm armour",
+    "heraldic belt and hip tassets",
+    "thigh, knee, greave and sabaton armour",
+    "reinforced rear mantle spine and clasps",
+    "dedicated 8-material legendary texture atlas"
+  ],
+  "static_checks": {
+    "original_geometry_uuids_preserved": true,
+    "original_group_count_preserved": true,
+    "new_geometry_all_outliner_owned_once": true,
+    "unique_element_uuids": true,
+    "texture_size": [
+      512,
+      512
+    ]
+  },
+  "not_performed": [
+    "Blockbench GUI import/render verification",
+    "animation playback verification",
+    "Minecraft Bedrock runtime verification"
+  ],
+  "status": "Substantial editable legendary design candidate; requires Blockbench visual and animation review before approval.",
+  "sha256": {
+    "Dread_Executioner_Blood_Omen_Sovereign_Legendary.bbmodel": "f49141d6e843513c4dc549af0f6ab81a18540259ee4c460d7598716fdd921caf",
+    "Dread_Executioner_Legendary_Champion_Texture.png": "f3e655c753c90151ad45c8b40f64f844fa457f62014dd86ee69c9deeac78fc8a"
+  }
+}
