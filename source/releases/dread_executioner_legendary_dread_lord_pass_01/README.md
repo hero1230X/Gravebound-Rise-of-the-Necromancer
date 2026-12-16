@@ -8,6 +8,6 @@ Pass01 starts from the preserved Dread Executioner Pass13 Champion. It adds a 15
 
 Deliverables: combined MCADDON, standalone BP/RP MCPACKs, complete editable source ZIP, Bedrock geometry JSON and matching texture, offline diagnostic previews, build/render scripts, README, static audit and SHA256SUMS.
 
-Static checks: 61 JSON files parsed; 51 bones / 520 cubes; unique bone names; parent references resolved; positive finite cube sizes; UVs within 512×512; BP/RP version/dependency match; all package/source ZIP CRC checks pass. The original Champion atlas pixel region y=0..191 is unchanged.
+Static checks: 61 JSON files parsed; 51 bones / 524 cubes; unique bone names; parent references resolved; positive finite cube sizes; UVs within 512×512; BP/RP version/dependency match; all package/source ZIP CRC checks pass. The original Champion atlas pixel region y=0..191 is unchanged.
 
 NOT TESTED: Blockbench GUI import, Minecraft Bedrock runtime, in-game clipping, animations, equipment grip, Content Log or Android performance. No Legendary abilities or gameplay are included.
