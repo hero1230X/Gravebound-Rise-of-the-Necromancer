@@ -18,7 +18,7 @@ Repository: https://github.com/hero1230X/Gravebound-Rise-of-the-Necromancer
 ### Source and current milestone
 - Authoritative starting source: additive archive `Gravebound_Complete_Source_v2.42.14_plus_Dread_Executioner_Pass_13.zip` (16,297,167 bytes), Library file ID `file_00000000a710821185e5abbc9ff482d6`.
 - Pass 13 contains the separate Champion body and halberd assets. The original Pass 13 package remains preserved; do not overwrite it.
-- **Dread Lord Legendary Base Body Pass 01** has been created as a separate preview candidate: 51 bones / 520 cubes, including 19 added bones / 110 added cubes; 15% vertical scale increase; dedicated 512×512 atlas; static summon-only preview.
+- **Dread Lord Legendary Base Body Pass 01** has been created as a separate preview candidate: 51 bones / 524 cubes, including 19 added bones / 114 added cubes; 15% vertical and 10% horizontal scale increase; dedicated 512×512 atlas; static summon-only preview.
 - Preview identifier: `gravebound:dread_lord_legendary_preview`.
 - Summon: `/summon gravebound:dread_lord_legendary_preview`.
 - Pass 01 has offline JSON, hierarchy, cube, UV, texture, manifest/dependency and archive-integrity checks. The custom geometry diagnostic is not a Blockbench render.
@@ -41,7 +41,7 @@ Repository: https://github.com/hero1230X/Gravebound-Rise-of-the-Necromancer
 ### 2026-12-16 — Dread Executioner Legendary: The Dread Lord, Base Body Pass 01
 - User approved the Dread Lord hybrid sovereign/beast direction, crown antlers, ornamental armour, hybrid mantle/tabard and the combined ornamentation hierarchy (silver filigree primary, bone ornamentation secondary, restrained crimson Blood Omen focal points).
 - User explicitly directed modelling to begin with the Legendary base body; equipment remains separate and is deferred.
-- Built Pass01 from the integrated Pass13 Champion source as a separate preview candidate. 51 bones / 520 cubes; 19 added bones / 110 added cubes; 15% vertical scale increase; dedicated 512×512 atlas; summon `/summon gravebound:dread_lord_legendary_preview`.
+- Built Pass01 from the integrated Pass13 Champion source as a separate preview candidate. 51 bones / 524 cubes; 19 added bones / 114 added cubes; 15% vertical and 10% horizontal scale increase; dedicated 512×512 atlas; summon `/summon gravebound:dread_lord_legendary_preview`.
 - Offline JSON/hierarchy/UV/texture/manifest/dependency/package CRC checks passed. Blockbench GUI import and Bedrock runtime remain untested. No weapon, animation or gameplay is included.
 - Release record: `source/releases/dread_executioner_legendary_dread_lord_pass_01/`; design: `source/docs/DREAD_EXECUTIONER_LEGENDARY_DREAD_LORD_DESIGN.md`.
 
