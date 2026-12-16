@@ -4,9 +4,9 @@
   "source": "Dread Executioner Halberd Pass13",
   "geometry_identifier": "geometry.gravebound.dread_lord_legendary_base",
   "bones": 51,
-  "cubes": 520,
+  "cubes": 524,
   "added_bones": 19,
-  "added_cubes": 110,
+  "added_cubes": 114,
   "vertical_scale": 1.15,
   "texture": "512x512 dedicated atlas",
   "json_files_parsed": 61,
@@ -24,5 +24,6 @@
   "minecraft_runtime": "NOT TESTED",
   "equipment": "separate halberd not attached in base-body pass",
   "summon_command": "/summon gravebound:dread_lord_legendary_preview",
-  "errors": []
+  "errors": [],
+  "horizontal_scale": 1.1
 }
