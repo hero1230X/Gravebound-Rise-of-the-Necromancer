@@ -755,3 +755,6 @@ Pass12–Pass16 are successive body-only visual iterations. Pass12 introduced pa
 
 
 Pass17 is the latest iteration: it replaces remaining broad torso masses with stepped upper-thorax, pectoral, lower-rib and waist volumes and sloped lateral transitions (40 bones / 296 cubes). Offline structural and package checks pass, but the offline hero preview still reads blocky. Pass17 is NOT APPROVED; Blockbench GUI import and Minecraft runtime are NOT TESTED. Halberd remains separate.
+
+
+Pass18 is the latest iteration (40 bones / 306 cubes): narrower faceted pectoral shells, vertical Blood Omen chest seal, refined pauldron crest rails and tabard hems, and subtle etched material-tile details. Offline structural and package checks pass, but the offline hero preview still reads too blocky. Pass18 is NOT APPROVED; Blockbench GUI import and Minecraft runtime are NOT TESTED. Halberd remains separate.
