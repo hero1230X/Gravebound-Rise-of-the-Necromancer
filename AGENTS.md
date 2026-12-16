@@ -23,6 +23,18 @@ These rules are mandatory. Read this file and `source/docs/ASSISTANT_FAILURE_LOG
 - Keep the Gravebound/Abyssal Legion visual direction: cold grey-white bone, near-black obsidian armour, dark violet cloth, cold gunmetal and deliberate lineage-specific arcane accents. Do not make grounded Bone Guard elites spectral/ethereal.
 - Evolution stages must be genuinely evolved when requested: distinct silhouette, geometry, armour/equipment craftsmanship and identity, not a recolour or recycled base.
 
+## 2A. Dread Executioner Legendary — The Dread Lord
+
+- The user-approved Legendary direction is a regal sovereign / monstrous beast-warrior hybrid, evolved directly from the Dread Executioner Champion.
+- Preserve the Champion's beast-skull identity, hinged jaw and recognizable branching antlers. Crown detailing must integrate around the antler bases and must not obscure the skull.
+- Approved armour: ornamental and segmented, not excessively bulky. Approved cloth: armoured shoulders plus flowing rear mantle and split front tabard.
+- Approved ornamentation hierarchy: silver filigree primary, carved bone secondary, restrained crimson Blood Omen focal markings. Palette remains near-black obsidian, cold silver/gunmetal, cold grey-white bone, dark violet and restrained crimson.
+- **Build order is mandatory: complete Legendary base body first; separate halberd/equipment afterward.** Never fuse the halberd into the body or start with equipment extraction.
+- Start from the preserved Dread Executioner Pass13 source archive. Build in a separate uniquely identified preview candidate; never overwrite Pass13 or the frozen Champion.
+- Height target is approximately 15–20% above Champion while remaining broad and proportionate. Check the complete silhouette from front, side and rear; do not equate cube count with visual quality.
+- Pass01 preview command: `/summon gravebound:dread_lord_legendary_preview`.
+- Static geometry diagnostics are not Blockbench screenshots or Bedrock runtime proof. Record Blockbench GUI import and Minecraft runtime as NOT TESTED until actually performed.
+
 ## 3. Equipment / attachable engineering
 - Treat each weapon and shield as a separate attachable asset unless the user explicitly asks otherwise. Do not bake held weapons into the creature body.
 - Before editing an attachable, inspect the full host client entity, geometry, bone hierarchy, item definition, wearable slot, loot/equipment table, attachable definition, render controller, textures, and manifests.
