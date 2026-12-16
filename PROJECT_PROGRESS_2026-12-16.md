@@ -61,8 +61,12 @@ For chronology see PROJECT_TIMELINE.md; for full design/technical history see PR
 - Root cause: Champion torso and limbs were retained and rectangular armour overlays were added; hand/forearm pivots were inconsistent. Existing static checks did not evaluate visual quality.
 - Pass01 is rejected and must not be patched forward or represented as approved.
 
-## Dread Lord Legendary Base Body Pass02 — IN PROGRESS, NOT READY
-- A clean geometry draft retains the Champion skull/jaw/antler identity and reconstructs torso, arms, hands, waist, legs and cloth.
-- Explicit palms, four finger segments and thumbs are present in the structural draft.
-- Current draft still looks too blocky; no user delivery/runtime test requested yet.
-- Next: refine anatomy and armour forms, improve silhouette, inspect all four views, then verify Blockbench import. Keep halberd separate.
+## Dread Lord Legendary Base Body Pass02 — SUPERSEDED
+- The first clean-body draft remained too blocky and was replaced by later iterations.
+
+## Dread Lord Legendary Base Body Pass06 — CURRENT DESIGN ITERATION, NOT APPROVED
+- Pass03–Pass06 progressively refine the independent Legendary body while preserving only the Champion skull/jaw/antler identity.
+- Pass06: 36 bones / 274 cubes; independent torso, armour, arms, hands, legs, tabard and mantle. Head assembly lowered and parented directly to root; inherited Champion neck cubes removed and compact gorget rebuilt.
+- Offline JSON, hierarchy, cube-size and UV checks pass. Offline preview is diagnostic only.
+- Blockbench GUI import NOT TESTED; Minecraft runtime NOT TESTED. Halberd remains separate and deferred.
+- Next: inspect and refine the silhouette/material read, then Blockbench GUI import. Do not claim acceptance or start equipment integration yet.
