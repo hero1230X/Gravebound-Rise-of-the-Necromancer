@@ -92,3 +92,8 @@ The consolidated Pass02 source archive is an additive bundle of the v2.42.14 bas
 - Candidate release record: `source/releases/dread_lord_legendary_base_pass_28/`.
 - 43 bones / 231 cubes; static validation passed. NOT APPROVED until Blockbench review; Minecraft runtime NOT TESTED.
 - Complete editable Pass28 source ZIP is archived in the Library. Package files are verified local deliverables; binary Library uploads were throttled.
+
+
+## Current Dread Lord modelling status — 2026-12-16
+
+Pass28 is rejected. Pass27 is the working baseline for surgical repairs only. Pass29 is the latest candidate: it preserves all Pass27 geometry except two dark pelvis/hip bridge cubes added to `dl_sovereign_waist` to close the lower-torso/hip discontinuity (43 bones / 243 cubes). Summon: `/summon gravebound:dread_lord_legendary_preview`. It is NOT APPROVED. The offline preview does not apply hierarchical bone transforms; Blockbench GUI import and Minecraft runtime are NOT TESTED. The halberd remains separate. See `source/releases/dread_lord_legendary_base_pass_29/README.md`.
