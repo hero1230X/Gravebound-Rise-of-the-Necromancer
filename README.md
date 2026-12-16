@@ -5,7 +5,8 @@ Repository source and project records for the Minecraft Bedrock add-on.
 ## Current workstreams (2026-12-16)
 
 - **Approved Legion 1.0.12:** Bone Guard Standard, Advanced, Elite Cult Knight and the frozen Dread Bastion R12 Champion. This remains the approved runtime package; no Legendary has been merged into it.
-- **Dread Executioner:** separate Executioner Champion / Pass13 source package is preserved as its own workstream. Its runtime grip/attachment approval and later flourish/overhead execution animation work remain separate gates.
+- **Dread Executioner Legendary — The Dread Lord:** user-directed active workstream. Legendary Base Body Pass01 is a separate static preview candidate built from Pass13; summon `/summon gravebound:dread_lord_legendary_preview`. Body first; halberd remains separate and is deferred. Blockbench import and Bedrock runtime are not tested.
+- **Dread Executioner Champion / Pass13:** preserved as the immutable source baseline; its separate-halberd runtime approval and later flourish/overhead execution animation remain separate gates.
 - **Dread Bastion Legendary:** user-approved concept, **Sovereign of the Last Gate**, implemented as a separate preview candidate in Pass02. Pass01 is retained as a historical checkpoint. Pass02 is statically validated but not Blockbench-imported or Minecraft-runtime-approved.
 
 ## Sovereign preview
@@ -30,3 +31,13 @@ The consolidated Pass02 source archive is an additive bundle of the v2.42.14 bas
 - Current progress snapshot: PROJECT_PROGRESS_2026-12-16.md
 - Sovereign design specification: source/docs/DREAD_BASTION_LEGENDARY_SOVEREIGN_DESIGN.md
 - Sovereign Pass02 static release record: source/releases/dread_bastion_legendary_sovereign_pass_02/README.md
+
+
+## Dread Lord Legendary preview
+
+- Entity: `gravebound:dread_lord_legendary_preview`
+- Summon: `/summon gravebound:dread_lord_legendary_preview`
+- Base Body Pass01: 51 bones / 520 cubes; 19 added bones / 110 added cubes; 15% vertical scale increase.
+- Pass01 is a static visual preview only. It has no Legendary halberd attachment, attack animations, combat AI, abilities or progression integration.
+- Offline static validation passed. Blockbench GUI import and Minecraft Bedrock runtime are not tested.
+- See `source/docs/DREAD_EXECUTIONER_LEGENDARY_DREAD_LORD_DESIGN.md` and `source/releases/dread_executioner_legendary_dread_lord_pass_01/README.md`.
