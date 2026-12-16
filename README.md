@@ -46,6 +46,6 @@ The consolidated Pass02 source archive is an additive bundle of the v2.42.14 bas
 ## Dread Lord Legendary modelling status
 
 - Pass01 was rejected after Blockbench inspection due missing/poorly presented hands and insufficient distinction from Champion. Do not use it as an accepted build.
-- Pass02 was superseded as too blocky. Pass03–Pass06 are subsequent clean-body iterations.
-- Pass06 is a design iteration (36 bones / 274 cubes) with the Champion skull/jaw/antler identity retained, body rebuilt, explicit hands and a corrected head/neck hierarchy. Offline structural checks pass; Blockbench GUI import and Minecraft runtime are NOT TESTED. It is NOT APPROVED for release.
+- Pass02 was superseded as too blocky. Pass03–Pass09 are subsequent clean-body iterations.
+- Pass09 is the current design iteration (40 bones / 281 cubes): faceted chest armour, sloped pauldrons, rebuilt leg armour, widened split tabard, separate hands and refined crown/head-neck integration. The Champion skull/jaw/antler identity is retained. Offline structural checks pass; Blockbench GUI import and Minecraft runtime are NOT TESTED. It is NOT APPROVED for release.
 - Keep the halberd separate until the base body is visually accepted.
