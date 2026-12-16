@@ -41,3 +41,10 @@ The consolidated Pass02 source archive is an additive bundle of the v2.42.14 bas
 - Pass01 is a static visual preview only. It has no Legendary halberd attachment, attack animations, combat AI, abilities or progression integration.
 - Offline static validation passed. Blockbench GUI import and Minecraft Bedrock runtime are not tested.
 - See `source/docs/DREAD_EXECUTIONER_LEGENDARY_DREAD_LORD_DESIGN.md` and `source/releases/dread_executioner_legendary_dread_lord_pass_01/README.md`.
+
+
+## Dread Lord Legendary modelling status
+
+- Pass01 was rejected after Blockbench inspection due missing/poorly presented hands and insufficient distinction from Champion. Do not use it as an accepted build.
+- Pass02 clean body reconstruction is in progress; its current draft is not ready for testing or release.
+- Preserve Champion skull/jaw/antler identity only; rebuild the rest of the body and keep the halberd separate.
