@@ -333,3 +333,9 @@ Repository: https://github.com/hero1230X/Gravebound-Rise-of-the-Necromancer
 - Pass21 modestly enlarged the Champion-derived skull/jaw and rebuilt pauldrons as tapered sloped layered shells. Pass22 added restrained cheekbone/brow/nasal/jaw facial structure and paired gorget wings to connect the neck into the shoulder line.
 - Pass22 is latest: 43 bones / 307 cubes. Offline JSON, hierarchy, cube-size, UV, texture, pack-reference and ZIP integrity checks pass. Preview renderer remains an offline cuboid diagnostic only.
 - Pass22 is NOT APPROVED. Blockbench GUI import and Minecraft runtime are NOT TESTED. The torso and head still need visual review; no halberd integration has started.
+
+
+### 2026-12-16 — Dread Lord Pass23 limb and hand articulation
+- Pass23 retains the Pass22 torso/chest/skull/gorget candidate, tapers thigh and greave cores through the knee and ankle, adds articulated knee caps and shaped toe caps, and reinforces the separate hands with knuckle guards and short skeletal claw tips.
+- Pass23 is latest: 43 bones / 339 cubes. Offline JSON, hierarchy, cube-size, UV, texture, pack-reference and ZIP integrity checks pass. The preview is an offline cuboid diagnostic only.
+- Pass23 is NOT APPROVED. Blockbench GUI import and Minecraft runtime are NOT TESTED. Halberd remains separate.
