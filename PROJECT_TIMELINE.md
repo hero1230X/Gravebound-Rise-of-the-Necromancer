@@ -1,5 +1,5 @@
 # Gravebound — Project Timeline, File Index and Forward Plan
-Last consolidated: 2026-12-15
+Last consolidated: 2026-12-16
 Repository: https://github.com/hero1230X/Gravebound-Rise-of-the-Necromancer
 
 > **READ THIS FIRST BEFORE CONTINUING ANY PROJECT WORK.** This is the single chronological source of truth for recent work, the current active task, completed/approved work, rejected experiments, and next steps. Do not choose a workstream by looking at whichever old technical document happens to be open. Follow the **Current active work** section.
@@ -349,3 +349,12 @@ Repository: https://github.com/hero1230X/Gravebound-Rise-of-the-Necromancer
 - Static checks: 63 JSON files parse; unique bone names, parent resolution/acyclic graph, finite positive cubes, UV bounds, texture decode, preview geometry reference, BP/RP UUID/version dependency, standalone MCPACK CRC and nested MCADDON CRC pass. Source archive contains the immutable Pass23 checkpoint and sequential rebuild scripts.
 - Pass26 is a **visual-test candidate, NOT APPROVED**. Offline cuboid previews are not Blockbench screenshots. Blockbench GUI import and Minecraft runtime remain NOT TESTED. Complete source ZIP, MCADDON, separate BP/RP MCPACKs and checksums are stored in Library. GitHub contains the release README/audit/checksum record; binary assets are not committed there.
 - Release record: `source/releases/dread_lord_legendary_base_pass_26/`.
+
+
+### 2026-12-16 — Dread Lord Pass26 rejected; Pass27 rebuilt
+- User rejected Pass26 for dangling white facial blocks, gaps between leg armour and poor overall refinement. Pass26 remains immutable history and is not an approved model.
+- Pass27 rebuilds the head from the preserved Champion beast-skull and hinged-jaw geometry, remapped to the Dread Lord atlas, removes the small facial/teeth fragments that read as hanging blocks, adds dark eye sockets and fitted cheek/muzzle forms, shifts antler roots into the crown region, and adds crown-root collars. The neck/gorget is widened into the skull and torso; torso/chest volumes and shoulder shells are reshaped; thighs, kneecaps, greaves and boots are rebuilt as overlapping continuous assemblies; detached hip/neck trim is removed.
+- Pass27: 43 bones / 241 cubes. BP/RP version 1.0.32. Preview summon: `/summon gravebound:dread_lord_legendary_preview`. No equipment/halberd integrated.
+- Static validation: 61 JSON files parse; unique bone names, parent resolution/acyclic graph, finite positive cubes, UV bounds, texture decode, BP/RP dependency UUID/version, preview geometry reference and ZIP CRC for both MCPACKs, nested MCADDON and complete source ZIP pass. Pass26 source checkpoint and Pass27 rebuild script are included in the source archive.
+- Pass27 remains a **candidate, NOT APPROVED**. Offline previews are cuboid diagnostics only. Blockbench GUI import and Minecraft runtime are NOT TESTED. Complete editable source ZIP, MCADDON, standalone BP/RP MCPACKs and checksums are stored in Library. GitHub has the release record; binary/source assets remain in Library, not committed as binary GitHub files.
+- Release record: `source/releases/dread_lord_legendary_base_pass_27/`.
