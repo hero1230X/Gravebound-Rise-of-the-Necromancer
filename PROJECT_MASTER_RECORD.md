@@ -784,7 +784,17 @@ Pass23 retains Pass22's torso, chest, skull and gorget, then tapers thigh/greave
 - Blockbench GUI import and Minecraft runtime are NOT TESTED. Pass28 is not approved until the exact geometry and texture are reviewed in Blockbench. Complete source ZIP with immutable Pass27 checkpoint and Pass28 build script is archived in Library. Binary package uploads were throttled by Library after the source ZIP succeeded; local package files are verified and delivered separately.
 
 
-## Dread Lord Legendary Base Body — Pass29
+## Dread Lord Legendary Base Body — Pass29 (surgical repair candidate)
+
+- Pass28 was explicitly rejected and was not used as a source. Pass27 was recovered from the Gravebound Library and is the immutable repair baseline, not an approved design.
+- Pass29 was built directly from Pass27. Exactly one existing bone changed: `dl_sovereign_waist`. Exactly three overlapping pelvis/hip under-armour cubes were added to bridge the waist, hip tassets and upper-thigh assemblies. Every other Pass27 bone and all pre-existing waist cubes are unchanged.
+- Geometry: 43 bones / 244 cubes; `geometry.gravebound.dread_lord_legendary_base_pass29`; BP/RP 1.0.34.
+- Summon: `/summon gravebound:dread_lord_legendary_preview`.
+- Static validation: 63 JSON files parse; hierarchy, cube dimensions, UVs, matching source/model geometry, RP geometry reference, BP/RP dependency, textures and package CRCs pass. Strict geometry diff confirms only three cubes appended to `dl_sovereign_waist`.
+- Offline cuboid previews are diagnostics only and do not apply hierarchical bone transforms. Blockbench GUI import and Minecraft runtime are NOT TESTED. Pass29 is NOT APPROVED until the user reviews it in Blockbench and in-game.
+- Complete editable source ZIP includes the immutable Pass27 source checkpoint and reproducible repair script. MCADDON and separate BP/RP MCPACKs are verified local deliverables; GitHub stores the release documentation/audit/checksums, not the binary packages.
+- Release record: `source/releases/dread_lord_legendary_base_pass_29/`.
+
 
 - Pass28 was explicitly rejected and was not used as a source.
 - Pass29 is a surgical repair candidate based directly on Pass27. Exactly one bone changed (`dl_sovereign_waist`), with two dark pelvis/hip bridge cubes added to close the lower-torso/hip discontinuity. All other Pass27 geometry is preserved.
