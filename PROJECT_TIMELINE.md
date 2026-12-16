@@ -248,3 +248,12 @@ Repository: https://github.com/hero1230X/Gravebound-Rise-of-the-Necromancer
 - BP/RP/dependency synchronized at 1.0.19. 58 production JSON files parse; single-root binding, 66-cube preservation, locator count, pack references, archive CRC and all four SHA-256 values pass.
 - Deliverables: Pass10 MCADDON, standalone BP/RP MCPACKs, complete editable source ZIP and checksum manifest. See source/releases/dread_executioner_halberd_pass_10/.
 - NOT TESTED: Blockbench GUI import, Minecraft runtime, actual engine-side attachment rendering, particle runtime, Content Log, or Android performance. Pass10 is a structurally and mathematically checked candidate, not runtime-approved. No idle/flourish/attack animation work until the user approves the weapon.
+
+
+## 2026-12-16 — Dread Executioner Pass 13 added to source archive
+- Built an additive source ZIP from the 2.42.14 full-source baseline and added the full Pass 13 MCADDON, standalone BP/RP MCPACKs and extracted editable BP/RP trees under `specialist_workstreams/dread_executioner_halberd_pass_13/`.
+- Preserved the base project's existing source files without overwriting production packs. Added README, static audit and SHA-256 manifest. Preview summon: `/summon gravebound:dread_executioner_champion_preview`.
+- Validation: outer and nested ZIP CRC pass; all 58 Pass 13 JSON files parse; BP/RP manifests and dependency match at 1.0.22; required model, texture, attachable, entity, item and equipment assets are present.
+- Pass 13 presentation includes cloth idle, intimidating idle and two-hand halberd guard. Flourish and overhead execution are not included. Blockbench import and Minecraft runtime remain unverified; do not call this runtime-approved.
+- Delivered: `Gravebound_Complete_Source_v2.42.14_plus_Dread_Executioner_Pass_13.zip`, 16,297,167 bytes, SHA-256 `d8e7c09a343d79b7b6da5d56c94d49e90649c526f22ec68653d4bf15538160b1`.
+- Baseline caveat: this archive adds Pass 13 to the older v2.42.14 complete-source baseline; it does not contain every later change tracked in the current GitHub source tree. A current repository-wide source snapshot is still outstanding.
