@@ -110,3 +110,10 @@ For chronology see PROJECT_TIMELINE.md; for full design/technical history see PR
 - Pass22: restrained facial bone structure and paired gorget wings for neck-to-shoulder integration. 43 bones / 307 cubes.
 - Offline JSON/hierarchy/cube/UV/texture/pack-reference/ZIP checks pass. Preview remains an offline cuboid diagnostic only.
 - Pass22 NOT APPROVED. Blockbench GUI import NOT TESTED; Minecraft runtime NOT TESTED. Halberd remains separate.
+
+
+## Dread Lord Legendary Base Body Pass23 — LATEST ITERATION, NOT APPROVED
+- Tapered thigh and greave cores through knee/ankle; articulated knee caps and shaped toe caps.
+- Strengthened separate hands with knuckle guards and short skeletal claw tips.
+- 43 bones / 339 cubes. Offline JSON/hierarchy/cube/UV/texture/pack-reference/ZIP checks pass. Preview is an offline cuboid diagnostic only.
+- Blockbench GUI import NOT TESTED; Minecraft runtime NOT TESTED. Halberd remains separate.
