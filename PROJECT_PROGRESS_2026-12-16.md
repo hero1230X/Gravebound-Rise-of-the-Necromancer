@@ -23,7 +23,8 @@
 
 ## Dread Lord Pass29 — 2026-12-16
 
-- Pass28 rejected; Pass27 retained as surgical-repair baseline, not approved.
-- Pass29 adds exactly two pelvis bridge cubes to one existing waist bone; no other model geometry changed.
-- 43 bones / 243 cubes. Static and strict geometry-diff checks pass. Not approved; Blockbench GUI import and Minecraft runtime not tested.
+- Pass28 rejected; Pass27 retained as the immutable surgical-repair baseline, not approved.
+- Pass29 adds exactly three overlapping pelvis/hip under-armour cubes to the existing `dl_sovereign_waist` bone to close the waist-to-hip/upper-thigh discontinuity. No other Pass27 geometry changed.
+- 43 bones / 244 cubes; BP/RP version 1.0.34. Summon: `/summon gravebound:dread_lord_legendary_preview`.
+- Static validation and strict one-bone geometry diff pass; archive CRCs and checksums verified. Pass29 is not approved. Blockbench GUI import and Minecraft runtime are not tested.
 - Release record: `source/releases/dread_lord_legendary_base_pass_29/`.
