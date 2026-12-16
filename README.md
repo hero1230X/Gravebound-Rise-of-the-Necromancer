@@ -64,3 +64,7 @@ The consolidated Pass02 source archive is an additive bundle of the v2.42.14 bas
 
 
 - Pass18 narrows/facets the pectoral shells, changes the chest focal plate to a vertical Blood Omen seal, refines pauldron crest rails and tabard hems, and adds subtle material-tile engraving (40 bones / 306 cubes). Offline structural/package checks pass, but the offline preview still reads too blocky. Pass18 is NOT APPROVED; Blockbench GUI import and Minecraft runtime are NOT TESTED. Halberd remains separate.
+
+
+- Pass19–Pass22 progressively rebuilt the torso, chest armour, skull presentation, pauldrons and neck transition. Pass19 introduced stepped torso masses and segmented ribs; Pass20 improved steel chest plates and material definition; Pass21 enlarged the beast skull/jaw modestly and refined pauldrons; Pass22 added facial bone structure and gorget wings (43 bones / 304 cubes).
+- Pass22 is the latest candidate, NOT APPROVED. Offline structural/packaging checks pass; previews are offline diagnostics only. Blockbench GUI import and Minecraft runtime are NOT TESTED. Halberd remains separate.
