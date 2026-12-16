@@ -32,3 +32,13 @@ For chronology see PROJECT_TIMELINE.md; for full design/technical history see PR
 - Includes the Champion preview and separate halberd; summon: `/summon gravebound:dread_executioner_champion_preview`.
 - Pass 13 is not runtime-approved. Flourish and overhead execution are not included; Android/Bedrock and Blockbench validation remain outstanding.
 - Important: the archive is v2.42.14 baseline plus Pass 13, not a snapshot of every later GitHub source-tree change. Do not label it the latest repository-wide complete source snapshot.
+
+
+## Dread Bastion Legendary — Sovereign of the Last Gate, Pass 02
+- Concept approved; first separate Legendary model candidate implemented. Pass01 preserved historically; Pass02 is current candidate.
+- Preview: gravebound:dread_bastion_legendary_preview; summon: /summon gravebound:dread_bastion_legendary_preview.
+- BP/RP 1.0.14, min engine [1,26,60].
+- Body 40 bones / 457 cubes; Aegis 30 / 41; Imperial Verdict 30 / 43. Height is +11.58% over Champion by static geometry measurement.
+- Static geometry/UV/hierarchy/animation/item/attachable/manifest/package checks pass.
+- New abilities remain design-only. Not Blockbench-imported or Bedrock-runtime-tested; no grip, clipping, particle, Content Log or Android acceptance claims.
+- Complete additive source ZIP includes v2.42.14 baseline, Executioner Pass13, Approved Legion 1.0.12/R12 Champion, Sovereign Pass01 and Pass02. Caveat: not a full snapshot of every later GitHub main-branch change.
