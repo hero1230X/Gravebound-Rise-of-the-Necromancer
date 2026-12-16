@@ -95,3 +95,9 @@ For chronology see PROJECT_TIMELINE.md; for full design/technical history see PR
 - Replaced remaining broad torso masses with stepped upper-thorax, pectoral, lower-rib and waist volumes; added sloped lateral transitions.
 - 40 bones / 296 cubes. Offline JSON/hierarchy/cube/UV/texture/package checks pass. Preview remains an offline diagnostic only and still reads blocky.
 - Blockbench GUI import NOT TESTED; Minecraft runtime NOT TESTED. Halberd remains separate.
+
+
+## Dread Lord Legendary Base Body Pass18 — LATEST ITERATION, NOT APPROVED
+- Narrower faceted pectoral shells; vertical Blood Omen chest seal; refined pauldron crest rails and split-tabard hems; subtle material-tile engraving.
+- 40 bones / 306 cubes. Offline JSON/hierarchy/cube/UV/texture/package checks pass. Hero preview remains offline diagnostic only and still reads too blocky.
+- Blockbench GUI import NOT TESTED; Minecraft runtime NOT TESTED. Halberd remains separate.
