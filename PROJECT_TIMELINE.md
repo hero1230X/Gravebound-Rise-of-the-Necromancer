@@ -359,8 +359,9 @@ Repository: https://github.com/hero1230X/Gravebound-Rise-of-the-Necromancer
 
 
 ### 2026-12-16 — Dread Lord Legendary Base Body Pass29 (surgical repair)
-- Pass28 was explicitly rejected by the user and was not used as a source.
-- Pass29 was built directly from Pass27. Only `dl_sovereign_waist` changed: exactly two dark pelvis/hip bridge cubes were added to close the lower-torso/hip discontinuity. All other Pass27 geometry was preserved. Result: 43 bones / 243 cubes.
-- Strict geometry diff passed: one changed bone only. JSON, hierarchy, cube, UV, texture and final archive integrity checks passed.
-- Candidate remains NOT APPROVED. Offline cuboid previews do not apply hierarchical bone transforms; Blockbench GUI import and Minecraft runtime are NOT TESTED.
-- Release record: `source/releases/dread_lord_legendary_base_pass_29/`. Summon: `/summon gravebound:dread_lord_legendary_preview`. Halberd remains separate.
+- Pass28 was explicitly rejected and was not used as a source. Pass27 was recovered from the Gravebound Library and retained as the immutable repair baseline; it is not approved.
+- Pass29 was built directly from Pass27. Exactly one bone changed: `dl_sovereign_waist`. Exactly three overlapping pelvis/hip under-armour cubes were added to bridge the waist, hip tassets and upper-thigh assemblies. All other Pass27 geometry is byte-for-byte structurally unchanged.
+- Pass29: 43 bones / 244 cubes; geometry ID `geometry.gravebound.dread_lord_legendary_base_pass29`; BP/RP version 1.0.34. Summon: `/summon gravebound:dread_lord_legendary_preview`. No equipment/halberd integrated.
+- Static validation: 63 JSON files parse; unique bone names, parent resolution/acyclic graph, finite positive cube dimensions, UV bounds, matching source/model geometry, RP geometry reference, BP/RP dependency UUID/version, texture decoding and archive CRC checks pass. Strict diff confirms only three cubes appended to `dl_sovereign_waist`; every other Pass27 bone and all pre-existing waist cubes are unchanged.
+- Pass29 remains a **candidate, NOT APPROVED**. Offline cuboid previews are diagnostic only and do not apply hierarchical bone transforms. Blockbench GUI import and Minecraft runtime are NOT TESTED. The complete editable source ZIP preserves the Pass27 source checkpoint; MCADDON and separate BP/RP MCPACKs are verified local deliverables.
+- Release record: `source/releases/dread_lord_legendary_base_pass_29/`.
