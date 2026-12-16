@@ -288,5 +288,8 @@ Repository: https://github.com/hero1230X/Gravebound-Rise-of-the-Necromancer
 ### 2026-12-16 — Pass01 rejected; clean body reconstruction started
 - User inspected Pass01 in Blockbench and reported missing hands and insufficient visual distinction from Champion. Pass01 is rejected; do not patch or present it as acceptable.
 - Root cause confirmed in builder: it retained Champion torso/limb geometry and overlaid box armour; existing hand/forearm hierarchy had inconsistent pivots. Static JSON/cube checks failed to catch visual defects.
-- Pass02 exploration retains only skull/jaw/antler identity and reconstructs body/limbs/hands/cloth. First structural draft still reads too blocky and is NOT ready for user review or runtime testing.
-- Required quality gate: complete hands clearly visible; genuinely redesigned anatomy and silhouette; visually refined armour; all four views checked; Blockbench GUI import before release.
+- Pass02 was superseded after it remained too blocky. Pass03–Pass06 are successive clean-body design iterations; Champion torso/limbs/cloth are excluded and the skull/jaw/antler identity is retained.
+- Pass06 corrects the neck/head transform issue by removing the inherited neck geometry, lowering the head assembly and rebuilding a compact gorget; the head is parented directly to the root to avoid inherited-parent offset.
+- Pass06 currently has 36 bones / 274 cubes, separate articulated hands, rebuilt torso/armour/legs/cloth, and no weapon. Offline JSON/hierarchy/cube/UV checks pass. Preview images are geometry diagnostics only.
+- Pass06 is still a DESIGN ITERATION, NOT APPROVED. Blockbench GUI import and Minecraft runtime are NOT TESTED. Do not start halberd integration until the base body is visually accepted.
+- Required quality gate remains: clearly visible hands, convincing Legendary silhouette, coherent neck/head connection, refined armour, all four views and Blockbench GUI import.
