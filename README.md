@@ -5,7 +5,7 @@ Repository source and project records for the Minecraft Bedrock add-on.
 ## Current workstreams (2026-12-16)
 
 - **Approved Legion 1.0.12:** Bone Guard Standard, Advanced, Elite Cult Knight and the frozen Dread Bastion R12 Champion. This remains the approved runtime package; no Legendary has been merged into it.
-- **Dread Executioner Legendary — The Dread Lord:** user-directed active workstream. Legendary Base Body Pass27 is the latest separate visual-test candidate (43 bones / 241 cubes); summon `/summon gravebound:dread_lord_legendary_preview`. Pass26 was rejected for facial blocks, leg armour gaps and poor refinement. Pass27 rebuilds the Champion skull/jaw, antler-root integration, neck, cuirass and contiguous leg armour. Halberd remains separate and deferred. Blockbench import and Bedrock runtime are not tested.
+- **Dread Executioner Legendary — The Dread Lord:** user-directed active workstream. Legendary Base Body Pass28 is the latest separate visual-test candidate (43 bones / 231 cubes); summon `/summon gravebound:dread_lord_legendary_preview`. Pass26 was rejected for facial blocks, leg armour gaps and poor refinement. Pass27 rebuilt the skull/jaw and continuous leg assemblies; Pass28 further integrates crown/antler roots, shortens the muzzle, refines the tapered thorax/chest and reshapes arm armour. Halberd remains separate and deferred. Blockbench import and Bedrock runtime are not tested.
 - **Dread Executioner Champion / Pass13:** preserved as the immutable source baseline; its separate-halberd runtime approval and later flourish/overhead execution animation remain separate gates.
 - **Dread Bastion Legendary:** user-approved concept, **Sovereign of the Last Gate**, implemented as a separate preview candidate in Pass02. Pass01 is retained as a historical checkpoint. Pass02 is statically validated but not Blockbench-imported or Minecraft-runtime-approved.
 
@@ -85,3 +85,10 @@ The consolidated Pass02 source archive is an additive bundle of the v2.42.14 bas
 - Candidate release record: `source/releases/dread_lord_legendary_base_pass_27/`.
 - 43 bones / 241 cubes; static validation passed. NOT APPROVED until Blockbench review; Minecraft runtime NOT TESTED.
 - Pass26 is rejected and preserved as an immutable checkpoint. Pass27 source ZIP, MCADDON, BP/RP MCPACKs and SHA-256 manifest are archived in the ChatGPT Library.
+
+
+### Dread Lord Legendary Base Body Pass28
+
+- Candidate release record: `source/releases/dread_lord_legendary_base_pass_28/`.
+- 43 bones / 231 cubes; static validation passed. NOT APPROVED until Blockbench review; Minecraft runtime NOT TESTED.
+- Complete editable Pass28 source ZIP is archived in the Library. Package files are verified local deliverables; binary Library uploads were throttled.
