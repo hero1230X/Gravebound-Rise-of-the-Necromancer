@@ -315,3 +315,8 @@ Repository: https://github.com/hero1230X/Gravebound-Rise-of-the-Necromancer
 - Pass15 replaced the monolithic torso mass with overlapping tapered volumes and lateral rib contours, but exposed an upper chest/gorget continuity gap. Pass16 adds a layered upper-chest foundation, angled clavicle transitions and small side-seam connections.
 - Pass16 is the latest iteration: 40 bones / 293 cubes. Offline JSON, hierarchy, cube-size, UV, texture and package integrity checks pass. Hero/four-view previews remain offline diagnostics only.
 - Pass16 is NOT APPROVED. Blockbench GUI import and Minecraft runtime are NOT TESTED. The chest still reads too slab-like in the offline hero view and needs further proportion/surface refinement. Halberd remains separate and deferred.
+
+
+### 2026-12-16 — Dread Lord Pass17 torso silhouette rebuild
+- Pass17 replaces the remaining broad torso masses with stepped upper-thorax, pectoral, lower-rib and waist volumes; adds sloped lateral transitions while retaining the separately layered pectoral shells and sternum keel.
+- Pass17 is the latest iteration: 40 bones / 296 cubes. Offline JSON, hierarchy, cube-size, UV, texture and package integrity checks pass. The offline hero preview still reads blocky; this is NOT approved. Blockbench GUI import and Minecraft runtime remain NOT TESTED. Halberd remains separate.
