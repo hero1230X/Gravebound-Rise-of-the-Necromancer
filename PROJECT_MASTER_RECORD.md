@@ -740,5 +740,9 @@ The user approved a Legendary direction combining regal sovereign and monstrous 
 Design record: `source/docs/DREAD_EXECUTIONER_LEGENDARY_DREAD_LORD_DESIGN.md`. Pass01 release record: `source/releases/dread_executioner_legendary_dread_lord_pass_01/README.md`.
 
 
-## Dread Lord Pass01 rejection and restart (2026-12-16)
-Pass01 is rejected following the user's Blockbench inspection. It retained Champion torso/limb geometry and used rectangular armour overlays; inherited hand/forearm pivots caused poor hand presentation. Static structural checks were insufficient. Do not treat Pass01 as accepted or use it as the new model foundation. Pass02 is a fresh body reconstruction retaining only the Champion skull/jaw/antler identity. Its first structural draft remains too blocky and is not ready for user review. The body must pass complete visible-hand, distinct silhouette, anatomy/armour refinement, four-view and Blockbench GUI checks before any equipment work.
+## Dread Lord Pass01 rejection and clean reconstruction (2026-12-16)
+Pass01 is rejected following the user's Blockbench inspection. It retained Champion torso/limb geometry and used rectangular armour overlays; inherited hand/forearm pivots caused poor hand presentation. Static structural checks were insufficient. Do not treat Pass01 as accepted or use it as the new model foundation. Pass02 was also superseded because its first clean-body draft remained too blocky.
+
+Pass03–Pass06 are successive fresh body iterations retaining only the Champion skull/jaw/antler identity. Pass06 removes inherited Champion neck geometry, lowers the head assembly, parents the head directly to the root to avoid the previous transform offset, and rebuilds a compact gorget. It contains 36 bones / 274 cubes and explicit separate hand chains. Offline JSON, hierarchy, cube and UV checks pass. Its preview is an offline geometry diagnostic only.
+
+**Pass06 remains a design iteration, NOT APPROVED.** Blockbench GUI import and Minecraft Bedrock runtime are NOT TESTED. The Legendary halberd remains separate and must not be attached until the base body is visually accepted. Acceptance requires a convincing Legendary silhouette, clear hands, a coherent head/neck connection, refined armour, all four views and Blockbench GUI import.
