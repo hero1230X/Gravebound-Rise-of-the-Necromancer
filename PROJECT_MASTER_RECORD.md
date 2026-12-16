@@ -795,11 +795,3 @@ Pass23 retains Pass22's torso, chest, skull and gorget, then tapers thigh/greave
 - Complete editable source ZIP includes the immutable Pass27 source checkpoint and reproducible repair script. MCADDON and separate BP/RP MCPACKs are verified local deliverables; GitHub stores the release documentation/audit/checksums, not the binary packages.
 - Release record: `source/releases/dread_lord_legendary_base_pass_29/`.
 
-
-- Pass28 was explicitly rejected and was not used as a source.
-- Pass29 is a surgical repair candidate based directly on Pass27. Exactly one bone changed (`dl_sovereign_waist`), with two dark pelvis/hip bridge cubes added to close the lower-torso/hip discontinuity. All other Pass27 geometry is preserved.
-- 43 bones / 243 cubes. Geometry identifier: `geometry.gravebound.dread_lord_legendary_base_pass29`.
-- Summon: `/summon gravebound:dread_lord_legendary_preview`.
-- Static JSON/hierarchy/cube/UV/texture/archive checks and strict one-bone geometry diff passed. NOT APPROVED. Offline cuboid preview does not apply hierarchical bone transforms. Blockbench GUI import and Minecraft runtime are NOT TESTED.
-- Halberd remains separate and deferred.
-- Release record: `source/releases/dread_lord_legendary_base_pass_29/`.
