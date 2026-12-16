@@ -761,3 +761,6 @@ Pass18 is the latest iteration (40 bones / 306 cubes): narrower faceted pectoral
 
 
 Pass19–Pass22 are body-only iterations. Pass19 replaced oversized torso slabs with stepped ribcage/mid-torso/waist volumes, lateral contours, paired pectorals and rib lames. Pass20 improved chest readability with brighter steel shells, inset plates, silver ridges, clavicle accents and an engraved steel tile. Pass21 modestly enlarged the Champion-derived skull/jaw and rebuilt the pauldrons as tapered sloped shells. Pass22 added restrained facial bone structure and paired gorget wings. Pass22 is current (43 bones / 307 cubes); offline structural, UV, texture, pack-reference and ZIP checks pass. Preview images are offline cuboid diagnostics only. **Pass22 is NOT APPROVED**; Blockbench GUI import and Minecraft runtime are NOT TESTED. The halberd remains separate.
+
+
+Pass23 retains Pass22's torso, chest, skull and gorget, then tapers thigh/greave cores through knee and ankle, adds articulated knee caps and shaped toe caps, and strengthens the separate hands with knuckle guards and short skeletal claw tips. Pass23 is current (43 bones / 339 cubes); offline structural, UV, texture, pack-reference and ZIP checks pass, but previews are offline cuboid diagnostics only. **Pass23 is NOT APPROVED**; Blockbench GUI import and Minecraft runtime are NOT TESTED. Halberd remains separate.
