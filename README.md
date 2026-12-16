@@ -37,7 +37,7 @@ The consolidated Pass02 source archive is an additive bundle of the v2.42.14 bas
 
 - Entity: `gravebound:dread_lord_legendary_preview`
 - Summon: `/summon gravebound:dread_lord_legendary_preview`
-- Base Body Pass01: 51 bones / 520 cubes; 19 added bones / 110 added cubes; 15% vertical scale increase.
+- Base Body Pass01: 51 bones / 524 cubes; 19 added bones / 114 added cubes; 15% vertical and 10% horizontal scale increase.
 - Pass01 is a static visual preview only. It has no Legendary halberd attachment, attack animations, combat AI, abilities or progression integration.
 - Offline static validation passed. Blockbench GUI import and Minecraft Bedrock runtime are not tested.
 - See `source/docs/DREAD_EXECUTIONER_LEGENDARY_DREAD_LORD_DESIGN.md` and `source/releases/dread_executioner_legendary_dread_lord_pass_01/README.md`.
