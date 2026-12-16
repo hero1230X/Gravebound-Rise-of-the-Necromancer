@@ -54,3 +54,15 @@ For chronology see PROJECT_TIMELINE.md; for full design/technical history see PR
 - Static checks: 61 JSON files parsed; geometry hierarchy/unique bones/parent references/cube bounds/UVs pass; BP/RP version and dependency pair; all four ZIP CRC checks pass. Original Champion atlas pixel data in UV region y=0..191 is preserved exactly.
 - Verification boundary: Blockbench GUI import NOT TESTED; Minecraft Bedrock runtime NOT TESTED; no Legendary halberd, attack animations, combat AI, abilities or progression are implemented.
 - Next: refine/accept base body, then model separate Legendary halberd; only afterward add animation and gameplay.
+
+
+## Dread Lord Legendary Base Body Pass01 — REJECTED
+- User's Blockbench inspection found missing hands and inadequate visual distinction from Champion.
+- Root cause: Champion torso and limbs were retained and rectangular armour overlays were added; hand/forearm pivots were inconsistent. Existing static checks did not evaluate visual quality.
+- Pass01 is rejected and must not be patched forward or represented as approved.
+
+## Dread Lord Legendary Base Body Pass02 — IN PROGRESS, NOT READY
+- A clean geometry draft retains the Champion skull/jaw/antler identity and reconstructs torso, arms, hands, waist, legs and cloth.
+- Explicit palms, four finger segments and thumbs are present in the structural draft.
+- Current draft still looks too blocky; no user delivery/runtime test requested yet.
+- Next: refine anatomy and armour forms, improve silhouette, inspect all four views, then verify Blockbench import. Keep halberd separate.
