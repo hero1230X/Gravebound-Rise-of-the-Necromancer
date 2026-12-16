@@ -19,3 +19,11 @@
 - Approved Legion 1.0.12 remains statically validated and awaits user-side Android runtime acceptance.
 - Dread Bastion Legendary Sovereign Pass02 remains separate and not runtime approved.
 - Dread Executioner Champion Pass13 remains preserved; halberd presentation work is separate from the Dread Lord body.
+
+
+## Dread Lord Pass29 — 2026-12-16
+
+- Pass28 rejected; Pass27 retained as surgical-repair baseline, not approved.
+- Pass29 adds exactly two pelvis bridge cubes to one existing waist bone; no other model geometry changed.
+- 43 bones / 243 cubes. Static and strict geometry-diff checks pass. Not approved; Blockbench GUI import and Minecraft runtime not tested.
+- Release record: `source/releases/dread_lord_legendary_base_pass_29/`.
