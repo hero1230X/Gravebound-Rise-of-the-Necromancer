@@ -12,6 +12,6 @@ Approved direction: regal sovereign / monstrous beast-warrior hybrid. Preserve t
 - Source: preserved Dread Executioner Halberd Pass13.
 - Preview: `gravebound:dread_lord_legendary_preview`.
 - Summon: `/summon gravebound:dread_lord_legendary_preview`.
-- 51 bones / 520 cubes; 19 added bones / 110 added cubes; 15% vertical scale; dedicated 512×512 atlas.
+- 51 bones / 524 cubes; 19 added bones / 114 added cubes; 15% vertical and 10% horizontal scale; dedicated 512×512 atlas.
 - Body-only preview; halberd remains separate and unattached.
 - Static validation passed. Blockbench GUI import and Bedrock runtime are NOT TESTED.
