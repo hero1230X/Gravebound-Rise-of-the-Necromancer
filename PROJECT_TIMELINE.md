@@ -11,7 +11,7 @@ Repository: https://github.com/hero1230X/Gravebound-Rise-of-the-Necromancer
 ### Current source and candidate status
 - Pass28 is explicitly rejected. Never use it as a source or working baseline.
 - Pass27 is the working baseline for surgical repairs only. It is not approved.
-- **Pass29 is the latest surgical repair candidate**, based directly on Pass27. It preserves all Pass27 geometry except exactly two new dark pelvis/hip bridge cubes added to the existing `dl_sovereign_waist` bone. Strict geometry diff: one changed bone; 43 bones / 243 cubes.
+- **Pass29 is the latest surgical repair candidate**, based directly on Pass27. It preserves all Pass27 geometry except exactly three overlapping pelvis/hip under-armour cubes appended to the existing `dl_sovereign_waist` bone. Strict geometry diff: one changed bone; 43 bones / 244 cubes.
 - Pass29 addresses the visible lower-torso/hip discontinuity by overlapping the existing torso core above and both thigh cores below. The skull, hinged jaw, antlers, crown, neck, torso, cuirass, shoulders, arms, hands, legs, tabard and mantle are otherwise unchanged.
 - Summon: `/summon gravebound:dread_lord_legendary_preview`.
 - The halberd remains a separate asset and is deferred until the base body is approved.
