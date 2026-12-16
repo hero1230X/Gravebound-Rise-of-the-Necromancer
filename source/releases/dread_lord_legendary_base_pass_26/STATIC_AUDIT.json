@@ -1,0 +1,27 @@
+{
+  "candidate": "The Dread Lord Legendary Base Body Pass 26",
+  "status": "CANDIDATE — NOT APPROVED",
+  "geometry_identifier": "geometry.gravebound.dread_lord_legendary_base_pass26",
+  "bone_count": 43,
+  "cube_count": 360,
+  "json_file_count": 63,
+  "checks": {
+    "all_json_files_parse": "PASS",
+    "unique_bone_names": "PASS",
+    "parent_resolution": "PASS",
+    "bone_parent_graph_acyclic": "PASS",
+    "finite_positive_cubes": "PASS",
+    "uv_bounds": "PASS",
+    "texture_decode": "PASS",
+    "preview_entity_geometry_reference": "PASS",
+    "bp_rp_dependency_uuid": "PASS",
+    "bp_rp_dependency_version": "PASS",
+    "standalone_mcpack_crc": "PASS",
+    "nested_mcaddon_crc": "PASS",
+    "source_zip_contains_pass23_checkpoint": "PASS",
+    "source_zip_contains_rebuild_scripts": "PASS",
+    "blockbench_gui_import": "NOT TESTED",
+    "minecraft_runtime": "NOT TESTED"
+  },
+  "equipment": "No weapon/equipment integrated; halberd remains separate."
+}
