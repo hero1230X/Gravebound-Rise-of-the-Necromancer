@@ -4,40 +4,30 @@ Repository: https://github.com/hero1230X/Gravebound-Rise-of-the-Necromancer
 
 > **READ THIS FIRST BEFORE CONTINUING ANY PROJECT WORK.** This is the single chronological source of truth for recent work, the current active task, completed/approved work, rejected experiments, and next steps. Do not choose a workstream by looking at whichever old technical document happens to be open. Follow the **Current active work** section.
 
-## 1. Current active work — Dread Executioner Legendary base-body modelling
+## 1. Current active work — Dread Executioner Legendary base-body repair
 
-**Active workstream: Dread Executioner Legendary — The Dread Lord.** The user explicitly redirected work to this Legendary design on 2026-12-16. This explicit direction supersedes the prior Approved Legion runtime-acceptance pointer. Do not switch back unless the user directs it.
+**Active workstream: The Dread Lord — Legendary Base Body.** The user explicitly directed continuation on 2026-12-16. Do not switch workstreams.
 
-### Required scope and order
-1. Build the complete Legendary base body first.
-2. Preserve the Pass 13 Champion's beast-skull identity, hinged jaw and recognizable branching antlers.
-3. Apply the approved Dread Lord direction: crown-integrated antlers, ornamental segmented armour, silver filigree primary / carved bone secondary / restrained crimson Blood Omen focal details, dark-violet hybrid split tabard and rear mantle.
-4. Keep the halberd as a separate equipment asset. Do not extract, attach, or redesign equipment during the base-body pass.
-5. Only after the body is reviewed should the separate Legendary halberd, animations, Blood Omen presentation and gameplay be developed.
-
-### Source and current milestone
-- Authoritative starting source: additive archive `Gravebound_Complete_Source_v2.42.14_plus_Dread_Executioner_Pass_13.zip` (16,297,167 bytes), Library file ID `file_00000000a710821185e5abbc9ff482d6`.
-- Pass 13 contains the separate Champion body and halberd assets. The original Pass 13 package remains preserved; do not overwrite it.
-- Pass01 was rejected after Blockbench inspection; Pass02 was superseded as too blocky. Pass03–Pass23 remain historical iterations, with Pass23 preserved as an immutable source checkpoint.
-- **Pass26 is the latest body-only visual-test candidate**, rebuilt through Pass24–Pass26. It has 43 bones / 360 cubes, a rebuilt beast-skull volume, broadened tapered torso, segmented chest, shoulder/arm continuity, refined lower limbs and broad split rear mantle. The separate halberd remains deferred.
-- Pass26 passed offline JSON, hierarchy/acyclic graph, cube, UV, texture, geometry-reference, BP/RP dependency and nested package integrity checks. It is **NOT APPROVED** until reviewed in Blockbench. Blockbench GUI import and Minecraft runtime are NOT TESTED.
-- Preview identifier: `gravebound:dread_lord_legendary_preview`.
+### Current source and candidate status
+- Pass28 is explicitly rejected. Never use it as a source or working baseline.
+- Pass27 is the working baseline for surgical repairs only. It is not approved.
+- **Pass29 is the latest surgical repair candidate**, based directly on Pass27. It preserves all Pass27 geometry except exactly two new dark pelvis/hip bridge cubes added to the existing `dl_sovereign_waist` bone. Strict geometry diff: one changed bone; 43 bones / 243 cubes.
+- Pass29 addresses the visible lower-torso/hip discontinuity by overlapping the existing torso core above and both thigh cores below. The skull, hinged jaw, antlers, crown, neck, torso, cuirass, shoulders, arms, hands, legs, tabard and mantle are otherwise unchanged.
 - Summon: `/summon gravebound:dread_lord_legendary_preview`.
-- Pass 01 has offline JSON, hierarchy, cube, UV, texture, manifest/dependency and archive-integrity checks. The custom geometry diagnostic is not a Blockbench render.
-- Blockbench GUI import and Minecraft Bedrock runtime are **NOT TESTED**. No weapon, attack animation, Legendary ability or progression integration is claimed.
+- The halberd remains a separate asset and is deferred until the base body is approved.
 
-### Next steps
-1. Continue rebuilding Pass02 until the full body has convincing anatomy, complete visible hands, a clearly distinct Legendary silhouette and refined armour forms. Do not deliver the current blocky draft.
-2. Validate the complete model from front, three-quarter, side and rear, including Blockbench import and actual bone pivot relationships.
-3. Keep the Legendary halberd separate and begin it only after the base body is accepted.
-3. Add presentation animations and Blood Omen state effects after geometry approval.
-4. Add gameplay/abilities only after the visual and equipment baselines are accepted.
-5. Keep Android Bedrock runtime, Content Log, clipping and performance as separate acceptance gates.
+### Required workflow
+1. Use Pass27 as the immutable source baseline for further surgical changes; do not rebuild or redesign the model.
+2. Change only the exact defect under review. Compare geometry diffs against Pass27 and reject unrelated changes.
+3. Preserve the approved Dread Lord design direction and the Champion beast-skull identity.
+4. Review actual Blockbench hierarchy, pivots and appearance before claiming visual correctness. The offline cuboid preview does not apply hierarchical bone transforms and is not a Blockbench or Minecraft render.
+5. Blockbench GUI import and Minecraft runtime remain separate, uncompleted acceptance gates.
+6. Begin the separate halberd only after the base body is accepted.
 
 ### Paused workstreams
-- **Approved Legion 1.0.12** remains assembled and statically validated; Android runtime acceptance and the reported 42 Content Log warnings remain outstanding. It is paused, not discarded.
-- **Dread Bastion Legendary — Sovereign of the Last Gate** remains a separate Pass02 candidate; do not alter it during Dread Lord work.
-- **Dread Executioner Pass 13 Champion** remains preserved as the source baseline; do not overwrite it.
+- Approved Legion 1.0.12 remains assembled and statically validated; Android runtime acceptance and the reported 42 Content Log warnings remain outstanding.
+- Dread Bastion Legendary — Sovereign of the Last Gate remains a separate preserved workstream.
+- Dread Executioner Pass13 Champion remains the preserved source baseline; do not overwrite it.
 
 ## 2. Recent chronological timeline
 
@@ -366,3 +356,11 @@ Repository: https://github.com/hero1230X/Gravebound-Rise-of-the-Necromancer
 - Static validation: 63 JSON files parse; unique names, parent resolution/acyclic graph, finite positive cubes, UV bounds, BP/RP dependency UUID/version, preview geometry reference and archive CRC pass. Explicit lower-leg core overlap checks pass on both sides (thigh/greave 0.55, knee/thigh 0.92, knee/greave 1.35, greave/boot 0.40 model units); antler crown socket/root overlap check passes.
 - Pass28 is a **candidate, NOT APPROVED**. Offline cuboid previews are not Blockbench renders. Blockbench GUI import and Minecraft runtime are NOT TESTED. The complete Pass28 source ZIP (including Pass27 checkpoint and builder script) was successfully uploaded to Library. MCADDON/MCPACK Library uploads were throttled; verified local deliverables are available in this chat. GitHub contains release documentation and static audit, not binary packages.
 - Release record: `source/releases/dread_lord_legendary_base_pass_28/`.
+
+
+### 2026-12-16 — Dread Lord Legendary Base Body Pass29 (surgical repair)
+- Pass28 was explicitly rejected by the user and was not used as a source.
+- Pass29 was built directly from Pass27. Only `dl_sovereign_waist` changed: exactly two dark pelvis/hip bridge cubes were added to close the lower-torso/hip discontinuity. All other Pass27 geometry was preserved. Result: 43 bones / 243 cubes.
+- Strict geometry diff passed: one changed bone only. JSON, hierarchy, cube, UV, texture and final archive integrity checks passed.
+- Candidate remains NOT APPROVED. Offline cuboid previews do not apply hierarchical bone transforms; Blockbench GUI import and Minecraft runtime are NOT TESTED.
+- Release record: `source/releases/dread_lord_legendary_base_pass_29/`. Summon: `/summon gravebound:dread_lord_legendary_preview`. Halberd remains separate.
