@@ -68,3 +68,6 @@ The consolidated Pass02 source archive is an additive bundle of the v2.42.14 bas
 
 - Pass19–Pass22 progressively rebuilt the torso, chest armour, skull presentation, pauldrons and neck transition. Pass19 introduced stepped torso masses and segmented ribs; Pass20 improved steel chest plates and material definition; Pass21 enlarged the beast skull/jaw modestly and refined pauldrons; Pass22 added facial bone structure and gorget wings (43 bones / 307 cubes).
 - Pass22 is the latest candidate, NOT APPROVED. Offline structural/packaging checks pass; previews are offline diagnostics only. Blockbench GUI import and Minecraft runtime are NOT TESTED. Halberd remains separate.
+
+
+- Pass23 refines lower-body anatomy with tapered thighs/greaves, articulated knee caps and shaped toe caps, and strengthens hands with knuckle guards and short skeletal claw tips (43 bones / 339 cubes). Offline structural/package checks pass; preview remains an offline diagnostic. Pass23 is NOT APPROVED; Blockbench GUI import and Minecraft runtime are NOT TESTED. Halberd remains separate.
