@@ -307,3 +307,11 @@ Repository: https://github.com/hero1230X/Gravebound-Rise-of-the-Necromancer
 - Pass11 restores the full Pass09 torso volume and rebuilds the visible chest surface with a continuous foundation, faceted pectoral plates, overlapping rib plates and a central sternum keel. Secondary cuirass overlays are simplified and the proven gorget proportions are restored.
 - Pass11 is the latest design iteration: 40 bones / 275 cubes. Offline JSON, hierarchy, cube-size and UV checks pass; previews remain offline diagnostics, not Blockbench/Minecraft renders.
 - Pass11 is NOT APPROVED. Blockbench GUI import and Minecraft runtime are NOT TESTED. Halberd remains separate and deferred until base-body visual acceptance.
+
+
+### 2026-12-16 — Dread Lord Pass12–Pass16 silhouette and depth iterations
+- Pass12 replaced the broad flat chest slab with paired pectoral shells, sternum keel and rib lames; reduced shoulder mass and tapered waist. Pass13 modestly enlarged the beast skull, refined the gorget and segmented arm armour. Both remain historical iterations.
+- Pass14 identified and corrected a root depth issue: front-facing chest/limb armour had been embedded behind core geometry. The armour was moved forward on the model's -Z front axis.
+- Pass15 replaced the monolithic torso mass with overlapping tapered volumes and lateral rib contours, but exposed an upper chest/gorget continuity gap. Pass16 adds a layered upper-chest foundation, angled clavicle transitions and small side-seam connections.
+- Pass16 is the latest iteration: 40 bones / 293 cubes. Offline JSON, hierarchy, cube-size, UV, texture and package integrity checks pass. Hero/four-view previews remain offline diagnostics only.
+- Pass16 is NOT APPROVED. Blockbench GUI import and Minecraft runtime are NOT TESTED. The chest still reads too slab-like in the offline hero view and needs further proportion/surface refinement. Halberd remains separate and deferred.
