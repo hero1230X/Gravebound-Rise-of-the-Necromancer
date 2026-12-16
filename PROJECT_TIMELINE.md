@@ -293,3 +293,10 @@ Repository: https://github.com/hero1230X/Gravebound-Rise-of-the-Necromancer
 - Pass06 currently has 36 bones / 274 cubes, separate articulated hands, rebuilt torso/armour/legs/cloth, and no weapon. Offline JSON/hierarchy/cube/UV checks pass. Preview images are geometry diagnostics only.
 - Pass06 is still a DESIGN ITERATION, NOT APPROVED. Blockbench GUI import and Minecraft runtime are NOT TESTED. Do not start halberd integration until the base body is visually accepted.
 - Required quality gate remains: clearly visible hands, convincing Legendary silhouette, coherent neck/head connection, refined armour, all four views and Blockbench GUI import.
+
+
+### 2026-12-16 — Dread Lord Pass07–Pass09 visual refinement
+- Pass07–Pass09 supersede Pass06 as successive clean-body iterations. The Champion skull/jaw/antler identity is retained; Champion torso/limbs are not reused.
+- Pass09 is current: 40 bones / 281 cubes; faceted pectoral shells, sternum insignia, sloped pauldrons, rebuilt hip/thigh/greave/foot armour, widened split tabard and separate visible hand geometry.
+- Pass09 offline JSON, hierarchy, cube-size and UV checks pass. Hero/four-view previews are offline geometry diagnostics only.
+- Pass09 remains NOT APPROVED. Blockbench GUI import and Minecraft runtime are NOT TESTED. Halberd remains separate and deferred until the base body is visually accepted.
