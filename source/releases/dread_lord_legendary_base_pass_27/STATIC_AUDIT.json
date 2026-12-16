@@ -1,0 +1,36 @@
+{
+  "candidate": "Dread Lord Legendary Base Body Pass27",
+  "status": "CANDIDATE — NOT APPROVED",
+  "geometry_identifier": "geometry.gravebound.dread_lord_legendary_base_pass27",
+  "bone_count": 43,
+  "cube_count": 241,
+  "json_file_count": 61,
+  "bp_rp_version": [1, 0, 32],
+  "checks": {
+    "all_json_parse": "PASS",
+    "unique_bone_names": "PASS",
+    "parent_resolution": "PASS",
+    "acyclic_parent_graph": "PASS",
+    "cube_geometry_finite_positive": "PASS",
+    "uv_bounds": "PASS",
+    "texture_decode": "PASS",
+    "bp_rp_dependency_uuid_version": "PASS",
+    "preview_geometry_reference": "PASS",
+    "bp_mcpack_crc": "PASS",
+    "rp_mcpack_crc": "PASS",
+    "nested_mcaddon_crc": "PASS",
+    "source_zip_crc": "PASS",
+    "blockbench_gui_import": "NOT TESTED",
+    "minecraft_runtime": "NOT TESTED"
+  },
+  "repairs": [
+    "restored Champion skull and hinged jaw geometry with Dread Lord atlas UV remapping",
+    "removed small dangling facial fragments and added inset eye sockets/fitted cheek muzzle",
+    "repositioned antler roots and added overlapping crown-root collars",
+    "widened neck and gorget transition",
+    "reshaped torso and rebuilt pectoral/rib cuirass",
+    "rebuilt thigh, knee, greave and boot as overlapping continuous assemblies",
+    "removed redundant neck guards and isolated hip trim"
+  ],
+  "equipment": "none; halberd remains separate"
+}
