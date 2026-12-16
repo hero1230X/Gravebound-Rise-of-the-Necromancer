@@ -307,3 +307,10 @@ This document records recurring assistant mistakes from the Gravebound model/equ
 - Follow-up four-view inspection of the Pass27 diagnostic showed the antler bases still appeared separated from the skull crown due to depth placement and insufficient overlap on the visible face.
 - Prevention: do not infer attachment from Y/X overlap alone. Check depth (Z) overlap between antler root cubes, crown socket geometry and skull surfaces. Bring crown sockets to the same visible depth plane, then check front/three-quarter/rear views. Record structural overlap checks and keep actual Blockbench import separate.
 - Pass28 brings antler roots forward and adds forward-facing crown sockets with verified positive Y/Z overlap. This is a static geometric check only; Blockbench GUI import and Minecraft runtime remain NOT TESTED.
+
+
+## 24. Rebuilding instead of making surgical repairs (Dread Lord Pass27–Pass28)
+
+**Failure:** After the user asked for a few corrections, the assistant repeatedly treated each pass as a broad redesign. Pass28 changed the face, antler placement and arm armour while failing to solve the body's visible discontinuity. The user explicitly rejected Pass28.
+
+**Prevention:** When a user identifies a small set of defects, freeze the latest working baseline and patch only those components. Before delivery, run a structural diff against that baseline and require the changed-bone/component list to match the requested scope. Any unrelated geometry, UV, pivot, material or hierarchy change is a regression and must be reverted. A candidate is not approved merely because static checks pass. For this workstream, Pass28 is rejected; Pass27 is the repair baseline; Pass29 changed only `dl_sovereign_waist` with two pelvis bridge cubes.
