@@ -42,3 +42,15 @@ For chronology see PROJECT_TIMELINE.md; for full design/technical history see PR
 - Static geometry/UV/hierarchy/animation/item/attachable/manifest/package checks pass.
 - New abilities remain design-only. Not Blockbench-imported or Bedrock-runtime-tested; no grip, clipping, particle, Content Log or Android acceptance claims.
 - Complete additive source ZIP includes v2.42.14 baseline, Executioner Pass13, Approved Legion 1.0.12/R12 Champion, Sovereign Pass01 and Pass02. Caveat: not a full snapshot of every later GitHub main-branch change.
+
+
+## Dread Executioner Legendary — The Dread Lord, Base Body Pass 01 (2026-12-16)
+- User explicitly directed modelling of the Legendary form and required the complete base body first; halberd/equipment remains separate and deferred.
+- Approved direction: regal sovereign / monstrous beast hybrid; crown antlers; ornamental segmented armour; hybrid split tabard and flowing rear mantle; silver filigree primary, carved bone secondary, restrained crimson Blood Omen focal details.
+- Source: `Gravebound_Complete_Source_v2.42.14_plus_Dread_Executioner_Pass_13.zip` (Pass13 Champion preserved unchanged).
+- Pass01 candidate: 51 bones / 520 cubes; 19 added bones / 110 added cubes; 15% vertical scale; dedicated 512×512 texture atlas.
+- Preview: `gravebound:dread_lord_legendary_preview`; summon: `/summon gravebound:dread_lord_legendary_preview`.
+- Deliverables: MCADDON, separate BP/RP MCPACKs, complete editable source ZIP, Bedrock geometry JSON + texture, offline hero/multiview previews, README, static audit and SHA-256 manifest.
+- Static checks: 61 JSON files parsed; geometry hierarchy/unique bones/parent references/cube bounds/UVs pass; BP/RP version and dependency pair; all four ZIP CRC checks pass. Original Champion atlas pixel data in UV region y=0..191 is preserved exactly.
+- Verification boundary: Blockbench GUI import NOT TESTED; Minecraft Bedrock runtime NOT TESTED; no Legendary halberd, attack animations, combat AI, abilities or progression are implemented.
+- Next: refine/accept base body, then model separate Legendary halberd; only afterward add animation and gameplay.
