@@ -764,3 +764,12 @@ Pass19–Pass22 are body-only iterations. Pass19 replaced oversized torso slabs 
 
 
 Pass23 retains Pass22's torso, chest, skull and gorget, then tapers thigh/greave cores through knee and ankle, adds articulated knee caps and shaped toe caps, and strengthens the separate hands with knuckle guards and short skeletal claw tips. Pass23 is current (43 bones / 339 cubes); offline structural, UV, texture, pack-reference and ZIP checks pass, but previews are offline cuboid diagnostics only. **Pass23 is NOT APPROVED**; Blockbench GUI import and Minecraft runtime are NOT TESTED. Halberd remains separate.
+
+
+## Dread Lord Legendary Base Body — Pass26 rejection and Pass27 candidate (2026-12-16)
+
+- **Pass26 is rejected.** User identified dangling white facial blocks, gaps between leg armour and overall unrefined presentation. Do not return to Pass26 or describe its geometry as ready for review.
+- Pass27 is a body-only rebuild. It reuses the exact preserved Pass13 Champion skull and jaw cube geometry (with UVs remapped to the Dread Lord atlas), removes tiny facial fragments that appeared to hang from the face, adds dark inset eye sockets and cheek/muzzle integration, repositions antler root geometry and adds overlapping crown-root collars, widens the neck/gorget bridge, reshapes the tapered torso and layered pectoral/rib cuirass, and rebuilds leg cores/knee/greave/boot as overlapping contiguous forms. Hands, antlers, split tabard and rear mantle remain separate geometry/bones. No halberd/equipment is attached.
+- Pass27 geometry: 43 bones / 241 cubes; geometry ID `geometry.gravebound.dread_lord_legendary_base_pass27`; preview summon `/summon gravebound:dread_lord_legendary_preview`; BP/RP version 1.0.32.
+- Static checks and package integrity passed as recorded in `source/releases/dread_lord_legendary_base_pass_27/STATIC_AUDIT.json`. This is not Blockbench GUI import or Minecraft runtime verification. User must review the exact model in Blockbench before the halberd work begins.
+- Complete source ZIP contains the Pass26 checkpoint, Pass27 build script, BP/RP editable trees, geometry, texture, previews and docs; it is archived in the ChatGPT Library. The GitHub release record documents the verified package hashes; binary assets have not been committed to GitHub.
