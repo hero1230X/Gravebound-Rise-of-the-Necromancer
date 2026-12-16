@@ -1,0 +1,28 @@
+{
+  "candidate": "The Dread Lord — Legendary Base Body Pass01",
+  "status": "FIRST STATIC MODEL CANDIDATE — NOT RUNTIME APPROVED",
+  "source": "Dread Executioner Halberd Pass13",
+  "geometry_identifier": "geometry.gravebound.dread_lord_legendary_base",
+  "bones": 51,
+  "cubes": 520,
+  "added_bones": 19,
+  "added_cubes": 110,
+  "vertical_scale": 1.15,
+  "texture": "512x512 dedicated atlas",
+  "json_files_parsed": 61,
+  "checks": [
+    "unique bone names",
+    "all parent references resolve",
+    "positive finite cube dimensions",
+    "all UVs within 512x512",
+    "BP/RP version match",
+    "BP dependency UUID/version matches RP header",
+    "BP/RP/MCADDON/source ZIP CRC pass",
+    "original Champion atlas UV region y=0..191 preserved pixel-identically"
+  ],
+  "blockbench_import": "NOT TESTED",
+  "minecraft_runtime": "NOT TESTED",
+  "equipment": "separate halberd not attached in base-body pass",
+  "summon_command": "/summon gravebound:dread_lord_legendary_preview",
+  "errors": []
+}
