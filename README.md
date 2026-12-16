@@ -54,3 +54,7 @@ The consolidated Pass02 source archive is an additive bundle of the v2.42.14 bas
 - Pass10 tested a narrower torso but exposed gaps and detached-looking chest plates in its offline preview; rejected as a visual direction.
 - Pass11 is the latest iteration (40 bones / 275 cubes): restores the full torso volume, adds a continuous chest foundation with faceted pectorals, overlapping ribs and a central sternum keel, simplifies secondary overlays and restores proven gorget proportions. Offline structural checks pass; previews are diagnostics only. Pass11 is NOT APPROVED. Blockbench GUI import and Minecraft runtime are NOT TESTED.
 - Keep the halberd separate until the base body is visually accepted.
+
+
+- Pass12–Pass13 refined chest segmentation, shoulder mass, skull scale, gorget and arm articulation. Pass14 fixed a depth-placement error where front-facing armour was embedded behind the body/limb cores. Pass15 replaced the monolithic torso with tapered overlapping volumes but exposed an upper-chest/gorget gap. Pass16 adds a layered upper-chest foundation, angled clavicle transitions and side-seam connections (40 bones / 293 cubes).
+- Pass16 is the latest iteration but is NOT APPROVED: the chest still reads too slab-like in the offline diagnostic. Offline structural/package checks pass; Blockbench GUI import and Minecraft runtime are NOT TESTED. Keep the halberd separate until the base body is visually accepted.
