@@ -64,9 +64,12 @@ For chronology see PROJECT_TIMELINE.md; for full design/technical history see PR
 ## Dread Lord Legendary Base Body Pass02 — SUPERSEDED
 - The first clean-body draft remained too blocky and was replaced by later iterations.
 
-## Dread Lord Legendary Base Body Pass06 — CURRENT DESIGN ITERATION, NOT APPROVED
-- Pass03–Pass06 progressively refine the independent Legendary body while preserving only the Champion skull/jaw/antler identity.
-- Pass06: 36 bones / 274 cubes; independent torso, armour, arms, hands, legs, tabard and mantle. Head assembly lowered and parented directly to root; inherited Champion neck cubes removed and compact gorget rebuilt.
-- Offline JSON, hierarchy, cube-size and UV checks pass. Offline preview is diagnostic only.
+## Dread Lord Legendary Base Body Pass06 — SUPERSEDED BY LATER ITERATIONS
+- Pass06 established the corrected head/neck hierarchy and clean body reconstruction.
+
+## Dread Lord Legendary Base Body Pass09 — CURRENT DESIGN ITERATION, NOT APPROVED
+- Pass07–Pass09 progressively refine the independent Legendary body while preserving the Champion skull/jaw/antler identity only.
+- Pass09: 40 bones / 281 cubes; faceted pectoral shells, sternum insignia, sloped pauldrons, rebuilt hip/thigh/greave/foot armour, widened split tabard, separate hands, refined crown and head/neck bridge.
+- Offline JSON, hierarchy, cube-size and UV checks pass. Previews are offline geometry diagnostics only.
 - Blockbench GUI import NOT TESTED; Minecraft runtime NOT TESTED. Halberd remains separate and deferred.
-- Next: inspect and refine the silhouette/material read, then Blockbench GUI import. Do not claim acceptance or start equipment integration yet.
+- Next: continue visual refinement and inspect all four views; then Blockbench GUI import. Do not claim acceptance or start equipment integration yet.
