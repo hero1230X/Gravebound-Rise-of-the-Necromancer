@@ -73,3 +73,10 @@ For chronology see PROJECT_TIMELINE.md; for full design/technical history see PR
 - Offline JSON, hierarchy, cube-size and UV checks pass. Previews are offline geometry diagnostics only.
 - Blockbench GUI import NOT TESTED; Minecraft runtime NOT TESTED. Halberd remains separate and deferred.
 - Next: continue visual refinement and inspect all four views; then Blockbench GUI import. Do not claim acceptance or start equipment integration yet.
+
+
+## Dread Lord Legendary Base Body Pass10–Pass11 — CURRENT ITERATION, NOT APPROVED
+- Pass10 tested a narrower tapered torso, but offline preview showed gaps and detached-looking chest plates; rejected as a visual direction.
+- Pass11 restores the full torso volume and rebuilds the chest surface with a continuous foundation, faceted pectorals, overlapping ribs and central sternum keel. Secondary cuirass overlays simplified; proven gorget proportions restored.
+- Pass11: 40 bones / 275 cubes. Offline JSON/hierarchy/cube-size/UV checks pass. Previews are offline diagnostics only.
+- Blockbench GUI import NOT TESTED; Minecraft runtime NOT TESTED. Halberd remains separate and deferred.
