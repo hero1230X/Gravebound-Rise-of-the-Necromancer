@@ -23,4 +23,16 @@ for p in paths:
     waist['cubes'].extend(additions)
     g['description']['identifier']='geometry.gravebound.dread_lord_legendary_base_pass29'
     p.write_text(json.dumps(d,indent=2)+'\n')
-print('Pass29 repair applied to both geometry copies.')
+rp_entity=root/'RP/entity/dread_lord_legendary_preview.entity.json'
+e=json.loads(rp_entity.read_text()); e['minecraft:client_entity']['description']['geometry']['default']='geometry.gravebound.dread_lord_legendary_base_pass29'; rp_entity.write_text(json.dumps(e,indent=2)+'\n')
+rp_manifest=json.loads((root/'RP/manifest.json').read_text())
+for pack in ('BP','RP'):
+    p=root/pack/'manifest.json'; m=json.loads(p.read_text())
+    m['header']['name']=m['header']['name'].replace('Pass 27','Pass 29')
+    m['header']['description']='Dread Lord Legendary base-body surgical repair candidate Pass29. Only pelvis-to-thigh continuity corrected; no equipment.'
+    m['header']['version']=[1,0,34]; m['modules'][0]['version']=[1,0,34]
+    if pack=='BP':
+        for dep in m.get('dependencies',[]):
+            if dep.get('uuid')==rp_manifest['header']['uuid']: dep['version']=[1,0,34]
+    p.write_text(json.dumps(m,indent=2)+'\n')
+print('Pass29 repair applied to geometry, RP entity reference and synchronized BP/RP manifests.')
