@@ -23,3 +23,12 @@ Pass10 is structurally and mathematically checked, but it is NOT runtime-approve
 Static JSON/geometry checks, Blockbench application import, and Minecraft Bedrock runtime acceptance are separate gates. Never claim runtime success from static validation. Preserve approved models and historical passes. Batch work and conserve the user's message attempts; ask only for essential runtime feedback.
 
 For chronology see PROJECT_TIMELINE.md; for full design/technical history see PROJECT_MASTER_RECORD.md.
+
+
+## Pass 13 source-archive integration — 2026-12-16
+- Added the Pass 13 Dread Executioner package and editable RP/BP trees to a new additive source ZIP.
+- Archive: `Gravebound_Complete_Source_v2.42.14_plus_Dread_Executioner_Pass_13.zip` (16,297,167 bytes).
+- 58 JSON files parse; nested and outer ZIP CRC, BP/RP manifest/dependency pairing and required Executioner assets pass.
+- Includes the Champion preview and separate halberd; summon: `/summon gravebound:dread_executioner_champion_preview`.
+- Pass 13 is not runtime-approved. Flourish and overhead execution are not included; Android/Bedrock and Blockbench validation remain outstanding.
+- Important: the archive is v2.42.14 baseline plus Pass 13, not a snapshot of every later GitHub source-tree change. Do not label it the latest repository-wide complete source snapshot.
