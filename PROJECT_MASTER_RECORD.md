@@ -752,3 +752,6 @@ Pass10 tested a narrower tapered torso but produced gaps and detached-looking ch
 
 
 Pass12–Pass16 are successive body-only visual iterations. Pass12 introduced paired sloped pectorals, sternum keel, rib lames and reduced shoulder mass. Pass13 refined skull scale, gorget and arm segmentation. Pass14 fixed a root depth issue where front-facing armour was embedded behind the torso/limb cores. Pass15 replaced the monolithic torso mass with tapered volumes and lateral rib contours but exposed an upper chest/gorget continuity gap. Pass16 adds a layered upper-chest foundation, angled clavicle transitions and side-seam connections. Pass16 is current (40 bones / 293 cubes); offline structural and package checks pass, but previews are diagnostics only. **Pass16 is NOT APPROVED**: the chest still reads too slab-like in the offline hero view. Blockbench GUI import and Minecraft runtime are NOT TESTED. The halberd remains separate.
+
+
+Pass17 is the latest iteration: it replaces remaining broad torso masses with stepped upper-thorax, pectoral, lower-rib and waist volumes and sloped lateral transitions (40 bones / 296 cubes). Offline structural and package checks pass, but the offline hero preview still reads blocky. Pass17 is NOT APPROVED; Blockbench GUI import and Minecraft runtime are NOT TESTED. Halberd remains separate.
