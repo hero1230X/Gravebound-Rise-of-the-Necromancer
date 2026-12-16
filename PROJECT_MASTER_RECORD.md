@@ -738,3 +738,7 @@ The user approved a Legendary direction combining regal sovereign and monstrous 
 **Base Body Pass01:** created as an additive static preview candidate from the Pass13 Champion source. 51 bones / 524 cubes, including 19 new bones / 110 new cubes; 15% vertical and 10% horizontal scale; dedicated 512×512 atlas. Preview: `gravebound:dread_lord_legendary_preview`; summon: `/summon gravebound:dread_lord_legendary_preview`. Offline structural, UV, texture, manifest/dependency and archive CRC checks passed. Blockbench GUI import and Minecraft runtime remain untested. No weapon, attack animation, abilities or progression integration are included.
 
 Design record: `source/docs/DREAD_EXECUTIONER_LEGENDARY_DREAD_LORD_DESIGN.md`. Pass01 release record: `source/releases/dread_executioner_legendary_dread_lord_pass_01/README.md`.
+
+
+## Dread Lord Pass01 rejection and restart (2026-12-16)
+Pass01 is rejected following the user's Blockbench inspection. It retained Champion torso/limb geometry and used rectangular armour overlays; inherited hand/forearm pivots caused poor hand presentation. Static structural checks were insufficient. Do not treat Pass01 as accepted or use it as the new model foundation. Pass02 is a fresh body reconstruction retaining only the Champion skull/jaw/antler identity. Its first structural draft remains too blocky and is not ready for user review. The body must pass complete visible-hand, distinct silhouette, anatomy/armour refinement, four-view and Blockbench GUI checks before any equipment work.
