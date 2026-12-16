@@ -1,0 +1,38 @@
+{
+  "design": "Dread Executioner — Blood Omen Sovereign Legendary",
+  "revision": "Refined Fit 02",
+  "source_model": "Dread_Executioner_Champion_Body_WeaponSeparated.bbmodel",
+  "geometry": {
+    "original_elements_preserved": 410,
+    "new_elements": 71,
+    "total_elements": 481,
+    "original_rig_groups": 32
+  },
+  "corrections": [
+    "Repositioned front armour shells against original Champion bone surface envelopes; previous candidate had several pieces embedded behind body surfaces.",
+    "Compressed excessive depth spread in layered armour while retaining plate order.",
+    "Extended shoulder mantle yoke to clear front and rear body envelopes.",
+    "Moved rear mantle spine plates and clasps beyond original rear surfaces.",
+    "Preserved antler crown placement because its brow pieces already cleared the local skull surface."
+  ],
+  "static_checks": {
+    "original_geometry_unchanged": true,
+    "original_rig_groups_unchanged": true,
+    "unique_element_uuids": true,
+    "all_elements_have_one_outliner_owner": true,
+    "positive_cube_dimensions": true,
+    "uvs_in_512x512_bounds": true,
+    "embedded_texture_matches_external_png": true,
+    "original_texture_top_256_rows_pixel_exact": true,
+    "front_armour_clearance_model_units": 0.12,
+    "rear_armour_clearance_min_model_units": 0.12,
+    "zip_crc": "passed"
+  },
+  "not_performed": [
+    "Blockbench GUI import/render",
+    "animation playback",
+    "Minecraft Bedrock runtime"
+  ],
+  "status": "Best static-fit candidate for Blockbench inspection; not visually or runtime approved.",
+  "note": "The actual .bbmodel, PNG and ZIP are delivered as conversation files; this repository audit records the verified design checks."
+}
