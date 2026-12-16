@@ -331,5 +331,5 @@ Repository: https://github.com/hero1230X/Gravebound-Rise-of-the-Necromancer
 - Pass19 replaced the oversized overlapping torso slabs with stepped upper-ribcage, mid-torso and waist volumes, lateral contours, paired pectoral shells and segmented rib lames.
 - Pass20 improved chest readability with brighter steel pectoral shells, inset plates, silver ridges, angled clavicle accents and a dedicated engraved steel texture tile.
 - Pass21 modestly enlarged the Champion-derived skull/jaw and rebuilt pauldrons as tapered sloped layered shells. Pass22 added restrained cheekbone/brow/nasal/jaw facial structure and paired gorget wings to connect the neck into the shoulder line.
-- Pass22 is latest: 43 bones / 304 cubes. Offline JSON, hierarchy, cube-size, UV, texture, pack-reference and ZIP integrity checks pass. Preview renderer remains an offline cuboid diagnostic only.
+- Pass22 is latest: 43 bones / 307 cubes. Offline JSON, hierarchy, cube-size, UV, texture, pack-reference and ZIP integrity checks pass. Preview renderer remains an offline cuboid diagnostic only.
 - Pass22 is NOT APPROVED. Blockbench GUI import and Minecraft runtime are NOT TESTED. The torso and head still need visual review; no halberd integration has started.
