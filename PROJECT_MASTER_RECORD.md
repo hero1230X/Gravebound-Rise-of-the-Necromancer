@@ -773,3 +773,12 @@ Pass23 retains Pass22's torso, chest, skull and gorget, then tapers thigh/greave
 - Pass27 geometry: 43 bones / 241 cubes; geometry ID `geometry.gravebound.dread_lord_legendary_base_pass27`; preview summon `/summon gravebound:dread_lord_legendary_preview`; BP/RP version 1.0.32.
 - Static checks and package integrity passed as recorded in `source/releases/dread_lord_legendary_base_pass_27/STATIC_AUDIT.json`. This is not Blockbench GUI import or Minecraft runtime verification. User must review the exact model in Blockbench before the halberd work begins.
 - Complete source ZIP contains the Pass26 checkpoint, Pass27 build script, BP/RP editable trees, geometry, texture, previews and docs; it is archived in the ChatGPT Library. The GitHub release record documents the verified package hashes; binary assets have not been committed to GitHub.
+
+
+## Dread Lord Legendary Base Body — Pass28 candidate (2026-12-16)
+
+- Pass26 remains rejected for dangling facial blocks, leg armour gaps and poor refinement. Pass27 was an intermediate rebuild; Pass28 is the current candidate.
+- Pass28 further integrates antler roots into forward-facing crown sockets, shortens the muzzle, reshapes the stepped/tapered thorax and waist, increases the visible silver pectoral armour, and refines upper-arm/forearm shells. It retains the rebuilt continuous leg assemblies, separate hands, hinged jaw, split tabard and rear mantle. The halberd remains separate.
+- Geometry: 43 bones / 231 cubes; `geometry.gravebound.dread_lord_legendary_base_pass28`; BP/RP 1.0.33; summon `/summon gravebound:dread_lord_legendary_preview`.
+- Static audit passed 63 JSON files, hierarchy, cube/UV checks, manifest dependency, geometry reference and package CRC. Both leg assemblies have positive core overlaps at thigh/knee/greave/boot transitions; antler-root/crown-socket AABB overlap also passes. These are structural checks only.
+- Blockbench GUI import and Minecraft runtime are NOT TESTED. Pass28 is not approved until the exact geometry and texture are reviewed in Blockbench. Complete source ZIP with immutable Pass27 checkpoint and Pass28 build script is archived in Library. Binary package uploads were throttled by Library after the source ZIP succeeded; local package files are verified and delivered separately.
