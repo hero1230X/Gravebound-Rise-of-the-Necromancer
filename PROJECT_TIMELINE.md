@@ -257,3 +257,15 @@ Repository: https://github.com/hero1230X/Gravebound-Rise-of-the-Necromancer
 - Pass 13 presentation includes cloth idle, intimidating idle and two-hand halberd guard. Flourish and overhead execution are not included. Blockbench import and Minecraft runtime remain unverified; do not call this runtime-approved.
 - Delivered: `Gravebound_Complete_Source_v2.42.14_plus_Dread_Executioner_Pass_13.zip`, 16,297,167 bytes, SHA-256 `d8e7c09a343d79b7b6da5d56c94d49e90649c526f22ec68653d4bf15538160b1`.
 - Baseline caveat: this archive adds Pass 13 to the older v2.42.14 complete-source baseline; it does not contain every later change tracked in the current GitHub source tree. A current repository-wide source snapshot is still outstanding.
+
+
+## 2026-12-16 — Dread Bastion Legendary: Sovereign of the Last Gate, Pass 02
+- User approved the theoretical Sovereign concept and authorized implementation.
+- Created a separate Legendary preview model based on the frozen Dread Bastion R12 Champion; the Champion's production geometry, atlas and equipment are not modified.
+- Pass01 is retained as an immutable first candidate. Pass02 refines the Citadel Mantle into an open braced gate, facets the Imperial Keystone, refines the Crown of the Last Gate, reshapes the Last Gate Aegis crest and rebuilds the Imperial Verdict as a thicker warhammer head.
+- Preview ID: gravebound:dread_bastion_legendary_preview; summon: /summon gravebound:dread_bastion_legendary_preview.
+- BP/RP 1.0.14; minimum engine [1,26,60] (does not exclude the user's previously reported 1.26.66.1 client; runtime remains untested).
+- Static validation: 18 JSON files, 40-bone/457-cube body, 30-bone/41-cube Aegis, 30-bone/43-cube Verdict; UV, hierarchy, animation refs, attachable anchors, texture dimensions, manifests/dependency and nested package integrity pass.
+- Complete additive source archive built with the v2.42.14 baseline, Executioner Pass13, Approved Legion 1.0.12/R12 Champion, and Sovereign Pass01/Pass02.
+- Not tested: Blockbench import, Minecraft Bedrock runtime, grip/clipping, particle rendering, animation playback in retail client, Content Log or Android performance. Do not mark runtime-approved or merge into production evolution system yet.
+- Archive caveat: current complete ZIP is an additive collection of preserved baselines/workstreams, not a byte-for-byte snapshot of every later GitHub main-branch change.
