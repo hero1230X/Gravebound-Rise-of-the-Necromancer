@@ -2,7 +2,7 @@
 ## In-game animation design and rig contract
 
 Date: 2026-12-18  
-Status: chosen visual candidate; Pass 01 hand attachable + Sovereign idle statically implemented; runtime review pending  
+Status: chosen visual candidate; Pass 04 legendary presence refinement and particle alias correction statically implemented; runtime review pending  
 Frozen source: v60 B Primal Sovereign character + v63 Greatblade  
 Isolated Pass 01 preview entity: `gravebound:primal_sovereign_legendary_preview`.
 
@@ -211,3 +211,24 @@ The v63 package's static model audit passes its declared checks. This design doc
 - Static validation: 15 JSON files parse; 57 unique bones; all parent references resolve; parent graph is acyclic; host rig is an exact 49-bone copy; 1,024 total geometry cubes; positive finite cube dimensions; UV extents within 512×512; exact texture byte preservation; entity/item/attachable/render-controller/geometry references; BP→RP UUID/version; animation/controller bone references; BP/RP MCPACK, nested MCADDON and source ZIP CRC checks all pass.
 - **Not tested:** Blockbench GUI import, Minecraft Bedrock runtime, real hand-following/alignment, culling/clipping, Content Log or Android performance.
 - Delivery source ZIP: `Primal_Sovereign_v63_Pass_01_Source.zip`; MCADDON: `Primal_Sovereign_v63_Pass_01.mcaddon`.
+
+
+## 11. Pass 03 — Sovereign Presence foundation
+
+- 5.2-second body idle across 21 existing bones, separate 2.6-second Greatblade channel pulse, and seven custom particle emitters.
+- Body effects use chest, eye, crown and foot locators; weapon effects use its blade guard, soul-channel and tip locators.
+- Five custom 64×64 particle sprites were added, with a restrained Blood Omen crimson / cold violet / ivory palette.
+- Geometry and original v60/v63 textures remain frozen.
+- Pass 03 is superseded by Pass 04 due to a missing client-entity particle alias.
+
+## 12. Pass 04 — Legendary Presence refinement and alias closure correction
+
+- Added the missing body particle alias `core_pulse` → `gravebound:primal_sovereign_core_pulse`. The 5.2-second body animation already triggered this effect at `soul_core`, but Pass 03's client entity had not registered the short name. This is now explicitly validated.
+- Refined the body presence motion without changing the rig: more deliberate torso/chest breathing, stronger head authority and jaw tension, slightly clearer shoulder/forearm/hand settling, and delayed mantle/tail counterbalance.
+- The separate Greatblade stays attached to `rightItem`; the right arm/hand motion now has a clearer idle cadence while retaining the right-hand carry.
+- Chest-core scale pulse increased to 1.13 and the expanding Blood Omen ring was enlarged/lengthened. Crown wisps, soul motes, eye cinders and Greatblade channel wisps are slightly more visible, with steady-emitter capacity sum 21.
+- The body remains 49 bones / 262 cubes; the attached weapon hierarchy remains 57 bones / 1,024 cubes; original body and weapon textures remain byte-identical.
+- Pass 04 is BP/RP version 1.0.3. Preview summon remains `/summon gravebound:primal_sovereign_legendary_preview ~ ~ ~`.
+- Static validation passes: 24 JSON files; entity/item/attachable references; manifest/dependency versions; bone hierarchy and cycles; cube dimensions and UV bounds; body/weapon animation targets; particle alias closure across animation timelines and controllers; locator closure; 64×64 particle textures; original texture hashes; nested MCPACK/MCADDON/source archive CRC.
+- **Not tested:** Blockbench GUI import, Minecraft Bedrock playback, actual particle appearance, weapon following during animation, clipping/culling, Content Log or Android performance. Runtime review remains mandatory before calling the animation visually approved.
+
