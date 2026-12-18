@@ -1,6 +1,6 @@
 # PROJECT CONTINUITY — READ THE TIMELINE FIRST
 
-Before every task, read [PROJECT_TIMELINE.md](PROJECT_TIMELINE.md). It is the single chronological source of truth for recent work, active task, file map and next steps. The active user-directed task is **Legendary Executioner v63 B — Primal Sovereign Pass 04 runtime review**. Preserve the selected v60 character and v63 Greatblade exactly; Pass 04 presentation refinement and the core-pulse alias fix are statically built, and user-side Bedrock review is the next gate.
+Before every task, read [PROJECT_TIMELINE.md](PROJECT_TIMELINE.md). It is the single chronological source of truth for recent work, active task, file map and next steps. The active user-directed task is **Legendary Executioner v63 B — Primal Sovereign Pass 05 runtime review**. Pass 04 was rejected by the user's in-game review; preserve Pass 05 as a static-pass candidate until the user verifies it in Bedrock. Preserve the selected v60 character and v63 Greatblade exactly; Pass 04 presentation refinement and the core-pulse alias fix are statically built, and user-side Bedrock review is the next gate.
 
 ---
 
@@ -362,3 +362,15 @@ Static verification: 27 JSON files parsed; 6 geometries; 346 total geometry bone
 - Frozen host anchors: rightItem [1.85,19.2,-3.72]; left hand [-1.95,12.9,-3.72]. Check the inverse root transform so the left hand lies on the shaft centreline. The item is attached by the main hand; the left-hand contact is geometric alignment only, not an independent engine constraint.
 - Use oriented-box/SAT checks for diagonal weapon-vs-body clearance; broad AABB overlap can report false positives. Specifically check head, jaw and antlers. Still distinguish mathematical pose checks from Minecraft runtime rendering.
 - Pass09 is superseded and must not be presented as a test candidate. Pass10 is structurally and mathematically checked, but Blockbench import and Minecraft runtime are still required before approval. Do not add flourish/attack animations until user approves the weapon.
+
+
+## 2D. Primal Sovereign v63 Pass 05 — weapon-driven presence and host-rig blade magic
+
+- Pass 04 was rejected after user-side Minecraft review: Greatblade looked idle, body motion was not substantially visible, and effects appeared glitchy/unrefined. Do not defend Pass 04 as visually successful.
+- The copied-host-skeleton / parented-item-bone method is the user-confirmed successful Test 02–04 architecture. Preserve it. The Greatblade mesh root parents to rightItem at [7.7,18.3,-3.4]; keep the mesh separate and preserve the exact rebasing.
+- Root cause in Pass 04's authored presentation: right upper arm peaked at 2.2°, right hand at 0.7°, and the weapon-specific animation only scaled the soul channel by 7.5%. Bone/emitter counts are not evidence of visible animation or effect quality.
+- Pass 05 adds a 2.4-second one-shot reveal transitioning to a 5.2-second presence loop. The reveal drives the host right shoulder/upper-arm/forearm/hand chain; the separate Greatblade should follow through the proven copied skeleton. This is presentation only, not a gameplay attack or damage event.
+- Pass 05 adds three non-rendering host rightItem locators for blade guard/soulflow/tip particles. Blade particle emission is driven by the host client entity/controller, not the attachable. Keep the three locator offsets tied to the exact rightItem pivot and the weapon mesh's corresponding locator positions.
+- Preserve all 262 body cubes, 762 weapon cubes, body/weapon pivots, UVs, original body/weapon textures and right-hand-only carry. The body geometry may contain only the three explicitly documented locator metadata additions; do not alter visible geometry or force a two-handed grip.
+- Pass 05 static audit: 40 checks passed, 0 failures. This does NOT prove Blockbench GUI import or Minecraft runtime. User-side Android Bedrock review is required for reveal playback, visible idle, actual Greatblade follow-through, particle placement/readability, clipping, Content Log and performance.
+- Pass 05 package version [1,0,4]. Keep the complete source ZIP, MCADDON, separate BP/RP MCPACKs and detached SHA256SUMS together. Do not label Pass 05 runtime-approved until the user confirms the exact package in game.
