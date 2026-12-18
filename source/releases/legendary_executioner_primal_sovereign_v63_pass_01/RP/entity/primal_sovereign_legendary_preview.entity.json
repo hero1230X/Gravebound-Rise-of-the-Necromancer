@@ -1,0 +1,30 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "gravebound:primal_sovereign_legendary_preview",
+      "materials": {
+        "default": "entity_alphatest"
+      },
+      "textures": {
+        "default": "textures/entity/primal_sovereign/base"
+      },
+      "geometry": {
+        "default": "geometry.gravebound.primal_sovereign_v60_b_body"
+      },
+      "render_controllers": [
+        "controller.render.gravebound_primal_sovereign"
+      ],
+      "enable_attachables": true,
+      "animations": {
+        "primal_sovereign_presentation": "controller.animation.gravebound.primal_sovereign_presentation",
+        "primal_sovereign_idle": "animation.gravebound.primal_sovereign_idle"
+      },
+      "scripts": {
+        "animate": [
+          "primal_sovereign_presentation"
+        ]
+      }
+    }
+  }
+}
