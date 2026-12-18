@@ -1,6 +1,6 @@
 # Primal Sovereign v63 — Pass 02
 
-This is a correction pass for the selected v60 B Primal Sovereign + v63 Greatblade. It preserves the body and weapon geometry and source textures.
+This is a correction pass for the selected v60 B Primal Sovereign + v63 Greatblade. It preserves the body and weapon geometry and source textures. Pack version: BP/RP 1.0.1.
 
 ## What changed
 
@@ -23,3 +23,10 @@ Observe body motion, tail/mantle motion, Greatblade sway, chest pulse, eye spark
 ## Verification boundary
 
 15 JSON files parse, animation bone names and particle locators resolve, direct animation and aura aliases are wired, and BP/RP/MCADDON/source ZIP CRC checks pass. This is **static validation only**. Bedrock runtime playback, particle rendering, weapon sway/clipping, Content Log and Android performance remain unverified.
+
+
+## Local package
+
+- Installable add-on: `Primal_Sovereign_v63_Pass_02.mcaddon` (BP/RP 1.0.1).
+- Source archive: `Primal_Sovereign_v63_Pass_02_Source.zip`.
+- Binary model/texture assets and archives are delivered in the ChatGPT conversation; GitHub stores the text configuration, animation, controller, audit and release notes.
