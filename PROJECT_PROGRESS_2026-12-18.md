@@ -9,6 +9,22 @@
 - Right-hand anchor: `rightItem`, child of `calamity_right_hand`, pivot [7.7,18.3,-3.4].
 - The frozen left-hand pivot cannot naturally reach the short Greatblade grip; keep a right-hand carry and do not force a two-hand pose.
 
+### Pass 04 runtime result — rejected
+The user imported Pass 04 into Minecraft and reported that the Greatblade remained idle, the body had no substantial visible animation (only a faint intermittent sphere/pulse near the leg was noticed), and the effects looked glitchy/unrefined. Pass 04 is rejected as a presentation failure; its static audit did not predict actual visual quality.
+
+### Pass 05 — weapon-driven presence + host-rig blade magic
+- Installable add-on: `Primal_Sovereign_v63_Pass_05.mcaddon` (BP/RP 1.0.4).
+- Complete source: `Primal_Sovereign_v63_Pass_05_Source.zip`; separate BP/RP MCPACKs included.
+- Adds a 2.4s one-shot Sovereign Reveal, then a 5.2s weighted presence loop. The right arm chain drives the host `rightItem` anchor so the separate Greatblade follows the animated hand; this is a presentation flourish, not a combat/damage animation.
+- Moves blade particle emission to three new non-rendering host `rightItem` locators (guard, soulflow, tip), avoiding dependence on attachable particle locators. Adds a custom 64×64 tapered violet/cyan blade-wisp sprite and improves bounded particle readability.
+- Preserves all body and Greatblade cubes, both original base textures, the separate attachable architecture, and the exact right-hand anchor. Only three locator metadata entries were added to the host body geometry.
+- Static audit: 40 checks passed, 0 failures. Exact entity/item/attachable/geometry/render-controller chain, copied skeleton fields, parent graph, anchor rebasing, animation targets, loop seam, reveal-to-idle continuity, particle aliases/locators, texture identity, archive CRC and SHA-256 checked.
+- Package SHA-256: `3eb8dce73328202bdf0ea41b8b38386d5f35dc5d50a1df78081cf940bb578666`.
+- Source ZIP SHA-256: `44f28f22d1812fc6c893aaf446f236418f0f9e3eff3e4c2b04d405d47915c367`.
+- BP MCPACK SHA-256: `57d4920484a549cdb0c7b0c916380ce9df3187cc60747c47406b17fbafbbca50`.
+- RP MCPACK SHA-256: `38e692f9b138cb5df29863838c1367e0dfd46056946d4e8aa091307bb18f80e4`.
+- Static only: Blockbench GUI import and Minecraft runtime were not performed. Actual animation playback, weapon follow-through, particle appearance, clipping, Content Log and Android performance remain unverified.
+
 ### Pass 01 — attachable + first idle
 - Separate hand attachable and initial 3.6-second loop created.
 - User reported the animation was effectively not visible and the weapon looked static.
@@ -24,7 +40,7 @@
 - Five 64×64 particle sprites. Original body and Greatblade textures remain byte-identical.
 - **Defect found:** the chest animation triggered the short particle alias `core_pulse`, but the body client entity had no `core_pulse` mapping.
 
-### Latest build — Pass 04: Legendary Presence refinement + alias correction
+### Previous build — Pass 04: Legendary Presence refinement + alias correction (runtime rejected; superseded by Pass 05)
 - Installable add-on: `Primal_Sovereign_v63_Pass_04.mcaddon` (BP/RP 1.0.3).
 - Source package: `Primal_Sovereign_v63_Pass_04_Source.zip`.
 - Added the missing client-entity alias: `core_pulse: gravebound:primal_sovereign_core_pulse`. Audits now validate all effect aliases across animation timelines and controllers, both for the body and attachable.
@@ -58,4 +74,4 @@
 - [Project timeline](PROJECT_TIMELINE.md)
 
 ### Runtime boundary and next gate
-Blockbench GUI import and Minecraft Bedrock runtime have not been performed. Actual body animation playback, core-ring/eye/crown particles, Greatblade movement with the animated right arm, culling/clipping, Content Log and Android performance are unverified. User-side Bedrock review of Pass 04 is the next gate. Do not begin locomotion/combat animation or call the presentation approved until the user confirms the in-game result.
+Blockbench GUI import and Minecraft Bedrock runtime have not been performed for Pass 05. Actual reveal/idle playback, Greatblade follow-through, particle appearance, culling/clipping, Content Log and Android performance are unverified. User-side Bedrock review of Pass 05 is the next gate. Do not begin locomotion/combat animation or call the presentation approved until the user confirms the in-game result.
