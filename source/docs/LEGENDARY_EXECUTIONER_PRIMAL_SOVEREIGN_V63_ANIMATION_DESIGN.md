@@ -232,3 +232,24 @@ The v63 package's static model audit passes its declared checks. This design doc
 - Static validation passes: 24 JSON files; entity/item/attachable references; manifest/dependency versions; bone hierarchy and cycles; cube dimensions and UV bounds; body/weapon animation targets; particle alias closure across animation timelines and controllers; locator closure; 64×64 particle textures; original texture hashes; nested MCPACK/MCADDON/source archive CRC.
 - **Not tested:** Blockbench GUI import, Minecraft Bedrock playback, actual particle appearance, weapon following during animation, clipping/culling, Content Log or Android performance. Runtime review remains mandatory before calling the animation visually approved.
 
+
+
+## 9. Pass 05 presentation correction — 2026-12-18
+
+Pass 04 was rejected after the user's Minecraft runtime review: the Greatblade appeared idle, the body motion was not substantially visible, and the only noticed effect was a faint intermittent pulse near the leg. The effects were described as glitchy and unrefined.
+
+### Forensic conclusion
+- The copied-host-skeleton / parented-item-bone attachable chain is not to be replaced. It matches the user-confirmed Test 02–04 method: the 49 host bones are copied, the Greatblade mesh root parents to rightItem, the anchor is [7.7, 18.3, -3.4], and the weapon cubes/pivots are rebased by that exact anchor.
+- Pass 04's authored body motion was too restrained for the requested presentation: right upper arm max 2.2°, right hand max 0.7°. The weapon-specific animation only scaled the soul-channel bone by 7.5%; it did not provide a visible whole-weapon presentation movement.
+- Particle output was too sparse and small. The prior blade particles also relied on attachable geometry locators. Pass 05 moves blade emission to host-entity locators on rightItem, which follows the same hand transform as the separate attachable.
+
+### Pass 05 architecture
+- controller.animation.gravebound.primal_sovereign_intro plays a 2.4-second one-shot reveal and transitions to the 5.2-second looping Sovereign Presence animation.
+- The reveal drives the right shoulder, upper arm, forearm and hand as a single chain. The Greatblade remains a separate attachable and follows through the copied host skeleton. This is a preview presentation flourish, not an attack or damage event.
+- The idle retains weighted torso/head/tail/mantle presence and a small right-arm sway; it is not a locomotion or combat set.
+- Three metadata-only locators were added to the host rightItem bone: primal_blade_guard_spark, primal_blade_soulflow, and primal_blade_tip_wake. Their offsets are copied from the corresponding weapon locator offsets because both weapon and host item-anchor pivots are [7.7, 18.3, -3.4].
+- Blade particles are now emitted by the host client entity/controller from those locators. The attachable no longer owns blade particle emission. The weapon's own animation remains confined to the soul-channel pulse.
+- Body and Greatblade cubes, the original body/weapon textures, all bone pivots and the separate item/attachable architecture are preserved. Only host locator metadata and presentation assets/configuration change.
+
+### Pass 05 verification boundary
+The Pass 05 static audit reports 40 checks passed and 0 failures, including entity/item/attachable/render-controller/geometry references, copied skeleton fields, anchor rebasing, animation targets, loop seam, reveal-to-idle endpoint continuity, particle aliases/locators, source texture identity and archive integrity. It is NOT Blockbench GUI-import verified or Minecraft-runtime verified. User-side Bedrock review remains mandatory for animation playback, actual weapon follow-through, particle appearance, clipping, Content Log and Android performance.
