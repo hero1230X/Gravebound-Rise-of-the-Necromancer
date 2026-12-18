@@ -1,0 +1,56 @@
+{
+  "pass": "Primal Sovereign v63 Pass 02",
+  "status": "STATIC_VALIDATION_PASS_RUNTIME_NOT_TESTED",
+  "animated_bone_count": 20,
+  "animated_bones": [
+    "calamity_pelvis",
+    "calamity_torso",
+    "calamity_neck",
+    "calamity_head",
+    "calamity_jaw",
+    "calamity_left_shoulder",
+    "calamity_left_upper_arm",
+    "calamity_left_forearm",
+    "calamity_right_shoulder",
+    "calamity_right_upper_arm",
+    "calamity_right_forearm",
+    "calamity_right_hand",
+    "calamity_mantle_left",
+    "calamity_mantle_right",
+    "calamity_rear_tails",
+    "calamity_tail_base",
+    "calamity_tail_mid_1",
+    "calamity_tail_mid_2",
+    "calamity_tail_mid_3",
+    "calamity_tail_tip"
+  ],
+  "direct_animation_alias": "primal_sovereign_idle",
+  "direct_script_invocation": true,
+  "aura_controller": "controller.animation.gravebound.primal_sovereign_arcane_aura",
+  "particle_effects": {
+    "soul_aura": "minecraft:obsidian_glow_dust_particle",
+    "soul_pulse": "minecraft:evoker_spell",
+    "eye_spark": "minecraft:endrod",
+    "blade_ember": "minecraft:dragon_breath_trail"
+  },
+  "locators": [
+    "soul_core",
+    "left_eye_arcane",
+    "right_eye_arcane",
+    "greatblade_hilt"
+  ],
+  "checks": {
+    "json_parse": "PASS (15 files)",
+    "animation_bone_names": "PASS",
+    "particle_locators": "PASS",
+    "animation_script_aliases": "PASS",
+    "archive_crc": "PASS"
+  },
+  "not_tested": [
+    "Bedrock runtime",
+    "Android particles",
+    "weapon sway/clipping",
+    "Content Log",
+    "Blockbench GUI import"
+  ]
+}
