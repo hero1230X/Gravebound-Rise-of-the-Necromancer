@@ -1,0 +1,29 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "Gravebound — Primal Sovereign v63 Pass 01 (RP)",
+    "description": "Isolated preview: frozen v60 Primal Sovereign body, v63 Greatblade hand attachable and Sovereign idle.",
+    "uuid": "0914cb17-87da-43a0-8a57-04036e896c69",
+    "version": [
+      1,
+      0,
+      0
+    ],
+    "min_engine_version": [
+      1,
+      26,
+      70
+    ]
+  },
+  "modules": [
+    {
+      "type": "resources",
+      "uuid": "efc5056f-babc-4fb4-acf8-36201767d158",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ]
+}
