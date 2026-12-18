@@ -1,0 +1,24 @@
+{
+  "pass": "Primal Sovereign v63 Pass 04",
+  "bug_found_in_pass_03": {
+    "animation_event": {
+      "animation": "animation.gravebound.primal_sovereign_presence",
+      "effect_alias": "core_pulse",
+      "locator": "soul_core"
+    },
+    "missing_client_entity_alias": true,
+    "impact": "The chest heartbeat timeline event had no short-name mapping in the client entity, so the custom core-ring particle could not be resolved from that event."
+  },
+  "correction": {
+    "file": "Resource_Pack/entity/primal_sovereign_legendary_preview.entity.json",
+    "description_particle_effects": {
+      "core_pulse": "gravebound:primal_sovereign_core_pulse"
+    }
+  },
+  "validation": {
+    "timeline_alias_closure": "PASS",
+    "controller_alias_closure": "PASS",
+    "all_particle_identifiers_resolve": "PASS",
+    "all_particle_locators_resolve": "PASS"
+  }
+}
