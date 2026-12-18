@@ -1,0 +1,26 @@
+{
+  "format_version": "1.10.0",
+  "animation_controllers": {
+    "controller.animation.gravebound.primal_sovereign_arcane_aura": {
+      "initial_state": "sovereign_idle",
+      "states": {
+        "sovereign_idle": {
+          "particle_effects": [
+            {
+              "effect": "soul_aura",
+              "locator": "soul_core"
+            },
+            {
+              "effect": "eye_spark",
+              "locator": "left_eye_arcane"
+            },
+            {
+              "effect": "eye_spark",
+              "locator": "right_eye_arcane"
+            }
+          ]
+        }
+      }
+    }
+  }
+}
