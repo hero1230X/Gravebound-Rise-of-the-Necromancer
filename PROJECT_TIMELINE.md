@@ -36,7 +36,8 @@ Repository: https://github.com/hero1230X/Gravebound-Rise-of-the-Necromancer
 - Static validation: 24 JSON files including audit/manifests; all IDs, item/attachable/geometry chain, BP→RP dependencies, 49/57-bone hierarchies, acyclic parent graphs, cube dimensions, finite values, UV bounds, animation target bones, particle alias closure, locators, 64×64 particle textures, source texture hashes and BP/RP/MCADDON/source ZIP CRCs pass.
 - Package: Primal_Sovereign_v63_Pass_04.mcaddon; source archive: Primal_Sovereign_v63_Pass_04_Source.zip.
 - GitHub record: source/releases/legendary_executioner_primal_sovereign_v63_pass_04/.
-- Not tested: Blockbench GUI import, Minecraft Bedrock playback, particle appearance, actual weapon follow-through, clipping/culling, Content Log or Android performance. User-side runtime inspection is the next gate; do not call Pass 04 runtime-approved.
+- User-side Minecraft runtime result: **Pass 04 rejected.** The user reported the Greatblade remained idle, body movement was not substantially visible, only a faint intermittent pulse near the leg was noticed, and effects looked glitchy/unrefined. This overrides the earlier static-only expectation; do not present Pass 04 as visually successful.
+- Not tested: Blockbench GUI import, exact Content Log diagnostics, particle renderer details, clipping/culling diagnosis or Android performance. Pass 05 is the replacement static-pass candidate.
 
 ### Pass 03 — Sovereign Presence foundation (2026-12-18)
 - Added 21-bone body presence animation, separate Greatblade channel pulse, and seven custom particle emitters using chest, eye, crown, foot and blade locators.
