@@ -1,0 +1,41 @@
+{
+  "pass": "Primal Sovereign v63 Pass 05",
+  "status": "STATIC_VALIDATION_PASS_RUNTIME_NOT_TESTED",
+  "json_files": 23,
+  "body_bones": 49,
+  "body_cubes": 262,
+  "attachable_bones": 57,
+  "attachable_cubes": 1024,
+  "body_geometry_cube_data": "BYTE_VALUE_IDENTICAL_TO_V60_SOURCE",
+  "body_texture_byte_identical": true,
+  "weapon_mesh_cube_data": "PRESERVED_WITH_EXACT_ANCHOR_REBASE",
+  "weapon_texture_byte_identical": true,
+  "body_skeleton_copy": "EXACT_PARENT_PIVOT_ROTATION_MATCH",
+  "weapon_anchor": [7.7, 18.3, -3.4],
+  "host_blade_locators": "ALL_THREE_RESOLVE_INSIDE_REBASED_WEAPON_BOUNDS",
+  "animation_loop_seam": "PASS",
+  "intro_to_idle_pose_continuity": "PASS",
+  "steady_particle_budget_effective": 27,
+  "BP_RP_dependency": "PASS",
+  "archive_CRC": "PASS",
+  "body_rig_metadata_additions": [
+    "primal_blade_guard_spark",
+    "primal_blade_soulflow",
+    "primal_blade_tip_wake"
+  ],
+  "not_tested": [
+    "Blockbench GUI import",
+    "Minecraft Bedrock runtime",
+    "actual animation playback",
+    "particle renderer appearance",
+    "weapon clipping/hand fit during reveal",
+    "Content Log",
+    "Android performance"
+  ],
+  "sha256": {
+    "Primal_Sovereign_v63_Pass_05.mcaddon": "3eb8dce73328202bdf0ea41b8b38386d5f35dc5d50a1df78081cf940bb578666",
+    "Primal_Sovereign_v63_Pass_05_BP.mcpack": "57d4920484a549cdb0c7b0c916380ce9df3187cc60747c47406b17fbafbbca50",
+    "Primal_Sovereign_v63_Pass_05_RP.mcpack": "38e692f9b138cb5df29863838c1367e0dfd46056946d4e8aa091307bb18f80e4",
+    "Primal_Sovereign_v63_Pass_05_Source.zip": "44f28f22d1812fc6c893aaf446f236418f0f9e3eff3e4c2b04d405d47915c367"
+  }
+}
