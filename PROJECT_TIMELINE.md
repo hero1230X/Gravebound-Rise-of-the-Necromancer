@@ -1,37 +1,62 @@
 # Gravebound — Project Timeline, File Index and Forward Plan
-Last consolidated: 2026-12-16
+Last consolidated: 2026-12-18
 Repository: https://github.com/hero1230X/Gravebound-Rise-of-the-Necromancer
 
 > **READ THIS FIRST BEFORE CONTINUING ANY PROJECT WORK.** This is the single chronological source of truth for recent work, the current active task, completed/approved work, rejected experiments, and next steps. Do not choose a workstream by looking at whichever old technical document happens to be open. Follow the **Current active work** section.
 
-## 1. Current active work — Legendary Executioner v63 B: Primal Sovereign animation development
+## 1. Current active work — Legendary Executioner v63 B: Primal Sovereign, Pass 01 runtime review
 
-**Active workstream: the user-selected Legendary Executioner v63 B — Primal Sovereign.** The user confirmed this is the chosen candidate and directed animation design plus GitHub archival on 2026-12-18. This direction supersedes the previously paused Executioner and Dread Lord routing for the current task. Do not substitute an older rejected model or the discarded beast-form experiment.
+**Active workstream: user-selected Legendary Executioner v63 B — Primal Sovereign.** The user confirmed this is the chosen candidate on 2026-12-18. Do not substitute an older rejected model, Dread Lord branch, or discarded beast-form experiment.
 
 ### Frozen candidate
-- Uploaded source package: `Legendary_Executioner_v63_B_Primal_Sovereign_Blockbench_Files.zip`.
+- Original source package: `Legendary_Executioner_v63_B_Primal_Sovereign_Blockbench_Files.zip`.
 - Character source: v60 B Primal Sovereign; 49 bones / 262 cubes; 512×512 atlas.
 - Weapon source: v63 Greatblade; separate 8-bone geometry / 762 cubes; 512×512 atlas.
-- Character geometry and texture hashes match the locked source recorded in the package manifest.
-- Combined character + Greatblade geometry is preview-only, not a production attachable.
-- Static package/archive checks pass. Blockbench GUI import and Minecraft runtime remain untested.
-- Audit and animation design: `source/releases/legendary_executioner_primal_sovereign_v63/` and `source/docs/LEGENDARY_EXECUTIONER_PRIMAL_SOVEREIGN_V63_ANIMATION_DESIGN.md`.
+- Character geometry/texture and weapon geometry/texture remain immutable during animation work.
 
-### Required next work
-1. Preserve v60 character geometry/texture and v63 Greatblade geometry/texture byte-for-byte during animation work.
-2. Resolve production weapon attachment first: copy the exact 49-bone host skeleton into the attachable and parent the Greatblade mesh root to `rightItem`, which is parented to `calamity_right_hand` at [7.7, 18.3, -3.4]. Rebase weapon coordinates into that anchor's local space. The combined preview parents the weapon to `calamity_root` and does not prove hand-following.
-3. Confirm the left hand can maintain visible support contact on the grip during idle, locomotion and attacks.
-4. Implement animations in order: Sovereign idle; walk/run; target acquisition/ready stance; Greatblade sweep; Sovereign's Sentence overhead execution; hurt/death; optional threat flourish.
-5. Keep the two-hand grip stable, make attacks weighty and readable, and do not add swing trails until the weapon path and attachment are verified.
-6. Keep preview entity non-combat unless the user separately requests AI/damage integration.
-7. Validate static JSON, bone references, animation/controller aliases and package integrity. Treat Blockbench import and Android Bedrock runtime as separate acceptance gates.
+### Pass 01 — hand attachable + Sovereign idle
+- Separate isolated preview MCADDON built at BP/RP 1.0.0, minimum engine [1,26,70].
+- Preview entity: `gravebound:primal_sovereign_legendary_preview`.
+- Summon: `/summon gravebound:primal_sovereign_legendary_preview ~ ~ ~`.
+- Equipment item/attachable: `gravebound:primal_sovereign_greatblade_v63`, main-hand slot.
+- Character geometry: 49 bones / 262 cubes; source texture byte-identical.
+- Weapon attachable geometry: exact 49-bone host skeleton + 8 weapon bones = 57 bones; 262 host cubes + 762 weapon cubes = 1,024 cubes.
+- Weapon mesh parent bone is first and intentionally references copied `rightItem`, parented to `calamity_right_hand` at [7.7,18.3,-3.4]. All weapon cube origins and explicit pivots are rebased by that exact anchor. The forward parent reference follows the proven copied-host-skeleton recipe; parent graph is checked for resolution and cycles.
+- Sovereign idle: 3.6-second loop, 12 animated bones (torso, neck, head, jaw, mantle, rear cloth and five tail segments). Arms, hands and `rightItem` remain untouched during idle.
+- Static audit: 15 JSON files parse; identifier/path chain, BP→RP dependency, unique bones, parent integrity, 1,024 cube count, positive dimensions, finite coordinates, 512×512 UV bounds, texture byte identity, animation references and nested archive CRCs pass.
+- MCADDON SHA-256: `0b97b1b0bfdb526f565dbd09cb05c21ad62ceb7b4c3a01739b50eb396e4edce5`.
+- Source ZIP SHA-256: `e58604a99b5f0af26db5251e97bc697894528c49588a4950ae0e5f7f61dd9016`.
+- GitHub record and text configuration files: `source/releases/legendary_executioner_primal_sovereign_v63_pass_01/`; animation design: `source/docs/LEGENDARY_EXECUTIONER_PRIMAL_SOVEREIGN_V63_ANIMATION_DESIGN.md`.
+- GitHub stores the pass documentation, audit/hash records, manifests and text BP/RP configs. Binary geometry/textures and downloadable archives are delivered separately; do not claim those binary objects are in the repository.
+
+### Important grip constraint
+The original v60 left-hand pivot is [-7.4,18.3,-1.8], while the v63 Greatblade's short grip is positioned at the right-hand anchor [7.7,18.3,-3.4] and spans about 6.2 model units. A natural left-hand support cannot be reached with the frozen geometry. Pass 01 therefore uses a stable right-hand carry; do not force an implausible two-handed reach or alter the chosen model. Revisit only if a valid contact pose can be demonstrated without model redesign.
+
+### Current next work
+1. User-side Android Bedrock import and test of Pass 01: body visible, Greatblade renders in the right hand, it follows the hand, idle plays, no clipping/culling, Content Log status.
+2. If automatic equipment assignment fails, isolate rendering from assignment with direct main-hand item assignment and report exact result. Do not guess offsets.
+3. After explicit runtime review, implement walk/run with stable right-hand carry.
+4. Then author Greatblade sweep and Sovereign's Sentence overhead attack as one-hand actions using the frozen rig. Effects/trails only after weapon path and clearance are verified.
+5. Add hurt/death and optional threat flourish after attack transitions are stable.
+6. Treat Blockbench GUI import, Bedrock runtime, Content Log and Android performance as separate acceptance gates. Current Pass 01 is static-pass only.
 
 ### Paused / preserved workstreams
-- Dread Lord Legendary base-body work remains a separate preserved candidate/workstream; do not silently merge its geometry or direction into Primal Sovereign.
+- Dread Lord Legendary base-body work remains a separate preserved candidate/workstream.
 - Dread Bastion remains separate and preserved.
-- Approved Legion / Bone Guard progression remains separate. Preserve its approved assets and existing runtime verification boundary.
+- Approved Legion / Bone Guard progression remains separate. Preserve each approved design and its existing verification boundary.
 
 ## 2. Recent chronological timeline
+
+### 2026-12-18 — Primal Sovereign v63 Pass 01: main-hand attachable + Sovereign idle
+- Built isolated BP/RP preview package: `Primal_Sovereign_v63_Pass_01.mcaddon`; source ZIP: `Primal_Sovereign_v63_Pass_01_Source.zip`.
+- Added copied-host-skeleton Greatblade attachable with exact v60 49-bone host skeleton; mesh root parents to `rightItem` at [7.7,18.3,-3.4]. Weapon geometry preserves 8 weapon mesh bones/762 cubes; full attachable geometry 57 bones/1,024 cubes.
+- Added `gravebound:primal_sovereign_legendary_preview` with auto-equipped separate main-hand `gravebound:primal_sovereign_greatblade_v63`.
+- Added 3.6-second idle on 12 bones; hands and `rightItem` deliberately untouched.
+- Exact frozen source texture hashes match v60/v63; static validation passes 15 JSON files, identifier/dependency/path checks, bone hierarchy, cube dimensions, finite values, UV bounds, animation/controller references, and nested BP/RP/MCADDON CRC.
+- Key grip correction: left hand [-7.4,18.3,-1.8] cannot naturally reach the short Greatblade handle at the right-hand anchor [7.7,18.3,-3.4]. Pass01 is intentionally a right-hand carry; do not force a two-hand reach or alter the chosen model.
+- GitHub pass directory: `source/releases/legendary_executioner_primal_sovereign_v63_pass_01/`; animation design updated with this correction. Text configurations, audit and hashes are committed. Binary geometry/textures/MCADDON remain separately delivered, not GitHub binary uploads.
+- Not tested: Blockbench GUI import, Minecraft runtime/hand-following, culling/clipping, Content Log and Android performance. Next gate is user-side Android runtime review before locomotion/attacks.
+
 
 ### 2026-12-18 — Legendary Executioner v63 B: Primal Sovereign selected; audit and animation design archived
 - User selected the v63 B Primal Sovereign candidate as the definitive Legendary Executioner visual; all geometry and texture are frozen during animation work.
