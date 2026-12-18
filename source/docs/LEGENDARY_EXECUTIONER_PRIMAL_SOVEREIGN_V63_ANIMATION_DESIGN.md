@@ -2,9 +2,9 @@
 ## In-game animation design and rig contract
 
 Date: 2026-12-18  
-Status: chosen visual candidate; animation design approved for implementation planning  
+Status: chosen visual candidate; Pass 01 hand attachable + Sovereign idle statically implemented; runtime review pending  
 Frozen source: v60 B Primal Sovereign character + v63 Greatblade  
-Entity identity: reserve the existing preview entity until the production Legendary entity identifier is selected.
+Isolated Pass 01 preview entity: `gravebound:primal_sovereign_legendary_preview`.
 
 ## 1. Non-negotiable preservation rules
 
@@ -43,7 +43,7 @@ Important pivots recovered from the exact geometry:
 - Right-item anchor: [7.7, 18.3, -3.4], parent `calamity_right_hand`
 - Tail pivots are already distributed through a five-bone articulated chain; preserve their authored default rotations as the baseline pose.
 
-The rig has no dedicated left-hand item anchor. The left hand is the support hand and must be animated to remain in contact with the Greatblade grip during two-handed actions. Do not invent a `leftItem` bone without a demonstrated equipment requirement.
+The rig has no dedicated left-hand item anchor. Exact source inspection shows the left-hand pivot `[-7.4, 18.3, -1.8]` is far across the torso from the short Greatblade grip, which is located around the right-hand anchor `[7.7, 18.3, -3.4]` and spans only about 6.2 model units along its grip. A natural two-hand support pose is not achievable from the frozen rig and grip without changing approved geometry or inventing an awkward reach. **Do not force a two-hand pose.** Pass 01 keeps the Greatblade as a right-hand carry and leaves the left arm unanimated. Revisit a two-hand grip only if a valid contact position can be demonstrated without altering the chosen model.
 
 ## 3. Combat and presentation identity
 
@@ -68,7 +68,7 @@ Purpose: communicate command and contained violence while keeping the weapon gri
 - Subtle jaw tension through `calamity_jaw`; do not make the mouth chatter.
 - Slow, low-amplitude tail counterbalance through `calamity_tail_base` → `calamity_tail_tip`, with a delayed wave rather than all segments moving together.
 - Minimal cloth/mantle settling through `calamity_mantle_left`, `calamity_mantle_right`, and `calamity_rear_tails`.
-- Keep both hands, arms and Greatblade in the stable ready pose. The idle must not loosen the grip or move the weapon through the body.
+- Keep both arms and hands in a stable pose; the right hand/`rightItem` attachment remains fixed during idle. Do not move the weapon through the body.
 
 Loop seam must be exact: all animated bones return to their starting transforms at 3.6 seconds.
 
@@ -79,7 +79,7 @@ Purpose: make the Sovereign feel heavy without making it slow or clumsy.
 - Pelvis counter-rotation is restrained; torso remains comparatively stable.
 - Tail follows the pelvis with delayed counter-sway.
 - The weapon remains carried in a controlled diagonal ready position.
-- The right hand remains the weapon anchor; left arm/hand maintain the support grip.
+- The right hand remains the weapon anchor. Keep the left arm in a natural non-gripping counterpose; do not reach across the torso for a false support grip.
 - Avoid exaggerated arm pumping that would pull either hand away from the weapon.
 
 ### C. Aggressive pursuit — run loop, 0.88–0.96 seconds
@@ -96,7 +96,7 @@ Purpose: a short readable transition from idle to attack readiness.
 
 - Head locks onto the target.
 - Torso settles forward slightly.
-- Shoulders set; both hands tighten around the weapon.
+- Shoulders set; the right hand stabilizes the weapon while the left arm settles into a natural counterbalance pose.
 - Tail stiffens and settles behind the body.
 - End on a stable attack-ready pose that can blend into an attack.
 
@@ -106,7 +106,7 @@ Purpose: the regular signature melee strike; a broad, powerful lateral/diagonal 
 Phases:
 1. Preparation (0.18–0.24 s): shift weight to the rear leg and rotate torso/shoulders away from the strike.
 2. Acceleration (0.16–0.22 s): hips and torso lead; shoulders and arms follow. The right hand drives the weapon anchor.
-3. Cutting arc (0.16–0.20 s): both hands remain on the grip; left hand tracks the shaft without sliding or separating.
+3. Cutting arc (0.16–0.20 s): the right hand drives the attached Greatblade; the left arm counterbalances without pretending to touch the short handle.
 4. Follow-through (0.12–0.18 s): weapon passes the target line; torso rotation decelerates.
 5. Recovery (0.22–0.28 s): controlled return to ready stance.
 
@@ -117,7 +117,7 @@ Purpose: the Legendary Executioner's defining armour-breaking / priority-target 
 
 Phases:
 1. Weight-set (0.20–0.25 s): feet plant; pelvis lowers slightly; torso braces.
-2. Two-hand lift (0.42–0.50 s): both shoulders and arms raise the Greatblade overhead as one heavy load. Left hand remains visibly on the support section.
+2. One-hand lift (0.42–0.50 s): the right shoulder, arm and hand raise the Greatblade through a controlled arc. The left arm counterbalances and must not be animated into a grip position it cannot reach.
 3. Apex commitment (0.10–0.14 s): brief held pose; head remains locked on target.
 4. Downward execution (0.16–0.22 s): torso and arms drive the weapon down; no instant teleport or excessively fast full-body snap.
 5. Impact hold (0.18–0.24 s): short readable compression / recoil. Weapon stays attached; do not hide the blade inside the body or floor.
@@ -151,7 +151,7 @@ Before implementing or accepting weapon-driven attack animation:
 2. Copy the exact 49-bone host hierarchy, preserving names, parent links, pivots and rotations.
 3. Parent the Greatblade mesh root to copied `rightItem`.
 4. Rebase all weapon cube origins and explicit pivots into the `rightItem` local coordinate space using the exact anchor pivot [7.7, 18.3, -3.4]. Preserve cube dimensions, UVs and weapon sub-bone structure.
-5. Keep the left hand posed as a support hand on the shaft. Confirm the handle contact point from a proper Blockbench hierarchy render and then in Bedrock.
+5. Preserve the single-hand right-item carry in Pass 01. Check that the attachable follows the right hand and clears the body. Do not invent left-hand grip contact; the frozen left-hand pivot cannot reach the authored short handle.
 6. Verify the attachable/item/equipment/render-controller identifier chain and the host entity's `enable_attachables` setting.
 7. Test idle, walk, run, sweep and overhead lift with the attached weapon before accepting the animation set.
 
@@ -197,3 +197,17 @@ Do not use the static combined preview as evidence that the attachable works. Do
 ## 9. Verification boundary
 
 The v63 package's static model audit passes its declared checks. This design document is an animation specification, not evidence that animations have been authored or tested. The current model package has not been verified by Blockbench GUI import or Minecraft Bedrock runtime. Keep these states separate in all future records.
+
+
+## 10. Pass 01 implementation record — 2026-12-18
+
+- Built an isolated Bedrock BP/RP preview package: `Primal_Sovereign_v63_Pass_01.mcaddon`.
+- Preview summon: `/summon gravebound:primal_sovereign_legendary_preview ~ ~ ~`.
+- Character source geometry/texture remain byte-identical to the v60 selected candidate except the isolated preview geometry identifier is renamed.
+- Created a production-form main-hand attachable geometry with the exact copied 49-bone host skeleton. The weapon mesh parent is first in the bone array and points forward to copied `rightItem`, following the proven copied-skeleton pattern. Its pivot is [7.7,18.3,-3.4], and all weapon cube origins and explicit cube pivots are translated by the same anchor.
+- Retained all 8 Greatblade source bones and 762 weapon cubes, and all 49 host bones and 262 character cubes. Attachment geometry totals 57 bones / 1,024 cubes.
+- Added a 3.6-second looping Sovereign idle targeting 12 existing bones: torso, neck, head, jaw, both mantle tails, rear tails and five articulated tail segments. Arms, hands and `rightItem` are not animated, preserving the hand-mounted weapon's idle stability.
+- **Grip correction:** the initially proposed two-hand support was not physically supported by the frozen source rig. The right-hand anchor sits at [7.7,18.3,-3.4], whereas the left-hand pivot is [-7.4,18.3,-1.8]; the authored handle is too short to span that gap. Pass 01 therefore implements a right-hand carry. A future two-hand posture requires an independently proven valid grip solution, not a forced limb reach.
+- Static validation: 15 JSON files parse; 57 unique bones; all parent references resolve; parent graph is acyclic; host rig is an exact 49-bone copy; 1,024 total geometry cubes; positive finite cube dimensions; UV extents within 512×512; exact texture byte preservation; entity/item/attachable/render-controller/geometry references; BP→RP UUID/version; animation/controller bone references; BP/RP MCPACK, nested MCADDON and source ZIP CRC checks all pass.
+- **Not tested:** Blockbench GUI import, Minecraft Bedrock runtime, real hand-following/alignment, culling/clipping, Content Log or Android performance.
+- Delivery source ZIP: `Primal_Sovereign_v63_Pass_01_Source.zip`; MCADDON: `Primal_Sovereign_v63_Pass_01.mcaddon`.
