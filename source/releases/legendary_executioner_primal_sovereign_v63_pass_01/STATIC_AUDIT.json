@@ -1,0 +1,92 @@
+{
+  "pass": "Primal Sovereign v63 Pass 01",
+  "status": "STATIC_PASS_RUNTIME_NOT_TESTED",
+  "entity_identifier": "gravebound:primal_sovereign_legendary_preview",
+  "item_identifier": "gravebound:primal_sovereign_greatblade_v63",
+  "character": {
+    "source_version": "v60 B Primal Sovereign",
+    "bones": 49,
+    "cubes": 262,
+    "texture_dimensions": [
+      512,
+      512
+    ],
+    "geometry_source_sha256": "07077b43bd327135d5b21a6e6e3fd30f58b78ac22352d59b2f880347a9799b01",
+    "texture_sha256": "fbbed317a0dd2fdf85ea2d84a5270ee9b4f4167b43558ad5c949d9727dfe8c27",
+    "source_texture_byte_identical": true
+  },
+  "weapon": {
+    "source_version": "v63 Greatblade",
+    "mesh_bones": 8,
+    "cubes": 762,
+    "texture_dimensions": [
+      512,
+      512
+    ],
+    "geometry_source_sha256": "7d3f152a3f7e77aa1b2cc5f8397600556e0619cc0414a9c9ddcd5ca5862c0d3f",
+    "texture_sha256": "3a253cb4e027fc333e898f252f12cfca10920d37b990fcc30f2540d5ab229100",
+    "source_texture_byte_identical": true
+  },
+  "attachable": {
+    "geometry_bones_including_host": 57,
+    "geometry_cubes_including_host": 1024,
+    "weapon_mesh_bones": 8,
+    "parent_mesh_root": "primal_sovereign_greatblade_parent",
+    "parent": "rightItem",
+    "rightItem_parent": "calamity_right_hand",
+    "rightItem_pivot": [
+      7.7,
+      18.3,
+      -3.4
+    ],
+    "forward_parent_reference_intentional": true,
+    "all_bone_parents_resolve": true,
+    "parent_graph_acyclic": true,
+    "cube_origins_and_explicit_pivots_rebased_by_anchor": true
+  },
+  "animation": {
+    "identifier": "animation.gravebound.primal_sovereign_idle",
+    "length_seconds": 3.6,
+    "loop": true,
+    "animated_bones": [
+      "calamity_head",
+      "calamity_jaw",
+      "calamity_mantle_left",
+      "calamity_mantle_right",
+      "calamity_neck",
+      "calamity_rear_tails",
+      "calamity_tail_base",
+      "calamity_tail_mid_1",
+      "calamity_tail_mid_2",
+      "calamity_tail_mid_3",
+      "calamity_tail_tip",
+      "calamity_torso"
+    ],
+    "right_and_left_hands_and_rightItem_untouched": true
+  },
+  "checks": {
+    "json_parse": "PASS (15 files)",
+    "bp_to_rp_dependency": "PASS",
+    "entity_item_attachable_identifiers": "PASS",
+    "geometry_texture_render_controller_references": "PASS",
+    "host_skeleton_exactly_copied": "PASS",
+    "unique_bone_names": "PASS",
+    "parent_resolution_and_cycle_check": "PASS",
+    "cube_counts_and_dimensions": "PASS",
+    "finite_coordinates": "PASS",
+    "uv_extents_within_512_atlas": "PASS",
+    "texture_dimensions_and_byte_identity": "PASS",
+    "animation_bone_references_and_controller_aliases": "PASS",
+    "bp_mcpack_crc": "PASS",
+    "rp_mcpack_crc": "PASS",
+    "mcaddon_nested_pack_crc": "PASS"
+  },
+  "not_tested": [
+    "Blockbench GUI import",
+    "Minecraft Bedrock runtime",
+    "actual right-hand follow and weapon orientation",
+    "weapon culling/clipping at runtime",
+    "Content Log",
+    "Android performance"
+  ]
+}
