@@ -4,8 +4,9 @@
 - `Primal_Sovereign_v63_Pass_05.mcaddon` — installable BP+RP archive.
 - `Primal_Sovereign_v63_Pass_05_BP.mcpack` — behavior pack.
 - `Primal_Sovereign_v63_Pass_05_RP.mcpack` — resource pack.
-- `Primal_Sovereign_v63_Pass_05_Source.zip` — complete editable source tree, assets, manifests, README, static audit and nested packs.
-- `SHA256SUMS.json` — detached checksums.
+- `Primal_Sovereign_v63_Pass_05_Source.zip` — cleaned source tree, assets, manifests, README, static audit and nested Pass 05 packs. Stale Pass 04 archives/audit removed.
+- `SHA256_MANIFEST.json` — hashes for all files inside the cleaned source ZIP.
+- `RELEASE_RECHECK.md` — notes on the independent release-integrity recheck.
 
 ## Important source members
 - `Resource_Pack/animations/primal_sovereign.animation.json` — reveal + presence loop.
@@ -21,6 +22,9 @@
 - MCADDON: `3eb8dce73328202bdf0ea41b8b38386d5f35dc5d50a1df78081cf940bb578666`
 - BP MCPACK: `57d4920484a549cdb0c7b0c916380ce9df3187cc60747c47406b17fbafbbca50`
 - RP MCPACK: `38e692f9b138cb5df29863838c1367e0dfd46056946d4e8aa091307bb18f80e4`
-- Source ZIP: `44f28f22d1812fc6c893aaf446f236418f0f9e3eff3e4c2b04d405d47915c367`
+- Cleaned source ZIP: `3d55b800e682ca23bc7d47e2c8b8a7fd80160caece2d9d9da1bf4679bf36ca20`
 
-The GitHub record contains the release documentation and audit. The exact binary packages/source archive are supplied separately as verified downloadable artifacts.
+## Verification boundary
+24 independent grouped static release-integrity checks passed, 0 failed. This includes archive CRC, JSON parsing, manifest/dependency/identifier closure, body and weapon geometry counts, copied host rig and rightItem anchor, animation and particle alias/locator closure, and removal of stale Pass 04 files from the source archive.
+
+Minecraft runtime and Blockbench GUI import remain untested. Do not interpret this static recheck as visual or runtime approval.
