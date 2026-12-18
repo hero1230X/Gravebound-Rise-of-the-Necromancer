@@ -1,0 +1,39 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "Gravebound — Primal Sovereign v63 Pass 01 (BP)",
+    "description": "Isolated summon-only presentation preview for Primal Sovereign v63.",
+    "uuid": "fd6f412c-fa52-4c8d-9902-7a44e3c6cb90",
+    "version": [
+      1,
+      0,
+      0
+    ],
+    "min_engine_version": [
+      1,
+      26,
+      70
+    ]
+  },
+  "modules": [
+    {
+      "type": "data",
+      "uuid": "4ebba235-16d1-4094-9804-2e197572e6d4",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ],
+  "dependencies": [
+    {
+      "uuid": "0914cb17-87da-43a0-8a57-04036e896c69",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ]
+}
