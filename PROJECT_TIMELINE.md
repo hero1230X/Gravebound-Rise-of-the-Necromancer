@@ -14,6 +14,17 @@ Repository: https://github.com/hero1230X/Gravebound-Rise-of-the-Necromancer
 - Weapon source: v63 Greatblade; separate 8-bone geometry / 762 cubes; 512×512 atlas.
 - Character geometry/texture and weapon geometry/texture remain immutable during animation work.
 
+### Pass 02 — visible idle + arcane presentation correction (2026-12-18)
+- User reported Pass 01 animations were not visibly playing and the magical model animations/effects had been omitted.
+- Root cause found in the authored pass: the idle was routed only through a controller-to-animation alias chain, adding unnecessary indirection; additionally, most original keyframe rotations were below one degree and therefore visually imperceptible in a degree-based animation system.
+- Pass 02 calls `primal_sovereign_idle` directly from `scripts.animate`, with the arcane aura in a separate controller.
+- Idle now animates 20 bones, including right shoulder/upper arm/forearm/hand, so the right-hand-parented Greatblade moves with the arm. Motion remains a subtle idle sway, not a combat attack.
+- Added locators to chest core, both eyes and Greatblade hilt; added ambient chest/eye particles and timed soul pulses / blade-trail sparks using vanilla particle IDs: `minecraft:obsidian_glow_dust_particle`, `minecraft:evoker_spell`, `minecraft:endrod`, `minecraft:dragon_breath_trail`.
+- GitHub Pass 02 directory: `source/releases/legendary_executioner_primal_sovereign_v63_pass_02/`; it includes README, actual animation JSON, aura controller JSON, client entity wiring and static audit.
+- Local downloadable package: `Primal_Sovereign_v63_Pass_02.mcaddon`; source archive: `Primal_Sovereign_v63_Pass_02_Source.zip`.
+- Static checks: 15 JSON files parse; animation bones and particle locators resolve; direct idle and aura aliases are wired; BP/RP/MCADDON/source ZIP CRC pass.
+- Not tested: actual Bedrock playback, particles on Android, weapon sway/clipping, Content Log or Blockbench GUI import. User-side Android test remains mandatory. This pass is not runtime-approved.
+
 ### Pass 01 — hand attachable + Sovereign idle
 - Separate isolated preview MCADDON built at BP/RP 1.0.0, minimum engine [1,26,70].
 - Preview entity: `gravebound:primal_sovereign_legendary_preview`.
