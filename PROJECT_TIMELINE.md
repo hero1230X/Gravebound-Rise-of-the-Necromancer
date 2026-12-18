@@ -4,32 +4,49 @@ Repository: https://github.com/hero1230X/Gravebound-Rise-of-the-Necromancer
 
 > **READ THIS FIRST BEFORE CONTINUING ANY PROJECT WORK.** This is the single chronological source of truth for recent work, the current active task, completed/approved work, rejected experiments, and next steps. Do not choose a workstream by looking at whichever old technical document happens to be open. Follow the **Current active work** section.
 
-## 1. Current active work — Dread Executioner Legendary base-body repair
+## 1. Current active work — Legendary Executioner v63 B: Primal Sovereign animation development
 
-**Active workstream: The Dread Lord — Legendary Base Body.** The user explicitly directed continuation on 2026-12-16. Do not switch workstreams.
+**Active workstream: the user-selected Legendary Executioner v63 B — Primal Sovereign.** The user confirmed this is the chosen candidate and directed animation design plus GitHub archival on 2026-12-18. This direction supersedes the previously paused Executioner and Dread Lord routing for the current task. Do not substitute an older rejected model or the discarded beast-form experiment.
 
-### Current source and candidate status
-- Pass28 is explicitly rejected. Never use it as a source or working baseline.
-- Pass27 is the working baseline for surgical repairs only. It is not approved.
-- **Pass29 is the latest surgical repair candidate**, based directly on Pass27. It preserves all Pass27 geometry except exactly three overlapping pelvis/hip under-armour cubes appended to the existing `dl_sovereign_waist` bone. Strict geometry diff: one changed bone; 43 bones / 244 cubes.
-- Pass29 addresses the visible lower-torso/hip discontinuity by overlapping the existing torso core above and both thigh cores below. The skull, hinged jaw, antlers, crown, neck, torso, cuirass, shoulders, arms, hands, legs, tabard and mantle are otherwise unchanged.
-- Summon: `/summon gravebound:dread_lord_legendary_preview`.
-- The halberd remains a separate asset and is deferred until the base body is approved.
+### Frozen candidate
+- Uploaded source package: `Legendary_Executioner_v63_B_Primal_Sovereign_Blockbench_Files.zip`.
+- Character source: v60 B Primal Sovereign; 49 bones / 262 cubes; 512×512 atlas.
+- Weapon source: v63 Greatblade; separate 8-bone geometry / 762 cubes; 512×512 atlas.
+- Character geometry and texture hashes match the locked source recorded in the package manifest.
+- Combined character + Greatblade geometry is preview-only, not a production attachable.
+- Static package/archive checks pass. Blockbench GUI import and Minecraft runtime remain untested.
+- Audit and animation design: `source/releases/legendary_executioner_primal_sovereign_v63/` and `source/docs/LEGENDARY_EXECUTIONER_PRIMAL_SOVEREIGN_V63_ANIMATION_DESIGN.md`.
 
-### Required workflow
-1. Use Pass27 as the immutable source baseline for further surgical changes; do not rebuild or redesign the model.
-2. Change only the exact defect under review. Compare geometry diffs against Pass27 and reject unrelated changes.
-3. Preserve the approved Dread Lord design direction and the Champion beast-skull identity.
-4. Review actual Blockbench hierarchy, pivots and appearance before claiming visual correctness. The offline cuboid preview does not apply hierarchical bone transforms and is not a Blockbench or Minecraft render.
-5. Blockbench GUI import and Minecraft runtime remain separate, uncompleted acceptance gates.
-6. Begin the separate halberd only after the base body is accepted.
+### Required next work
+1. Preserve v60 character geometry/texture and v63 Greatblade geometry/texture byte-for-byte during animation work.
+2. Resolve production weapon attachment first: copy the exact 49-bone host skeleton into the attachable and parent the Greatblade mesh root to `rightItem`, which is parented to `calamity_right_hand` at [7.7, 18.3, -3.4]. Rebase weapon coordinates into that anchor's local space. The combined preview parents the weapon to `calamity_root` and does not prove hand-following.
+3. Confirm the left hand can maintain visible support contact on the grip during idle, locomotion and attacks.
+4. Implement animations in order: Sovereign idle; walk/run; target acquisition/ready stance; Greatblade sweep; Sovereign's Sentence overhead execution; hurt/death; optional threat flourish.
+5. Keep the two-hand grip stable, make attacks weighty and readable, and do not add swing trails until the weapon path and attachment are verified.
+6. Keep preview entity non-combat unless the user separately requests AI/damage integration.
+7. Validate static JSON, bone references, animation/controller aliases and package integrity. Treat Blockbench import and Android Bedrock runtime as separate acceptance gates.
 
-### Paused workstreams
-- Approved Legion 1.0.12 remains assembled and statically validated; Android runtime acceptance and the reported 42 Content Log warnings remain outstanding.
-- Dread Bastion Legendary — Sovereign of the Last Gate remains a separate preserved workstream.
-- Dread Executioner Pass13 Champion remains the preserved source baseline; do not overwrite it.
+### Paused / preserved workstreams
+- Dread Lord Legendary base-body work remains a separate preserved candidate/workstream; do not silently merge its geometry or direction into Primal Sovereign.
+- Dread Bastion remains separate and preserved.
+- Approved Legion / Bone Guard progression remains separate. Preserve its approved assets and existing runtime verification boundary.
 
 ## 2. Recent chronological timeline
+
+### 2026-12-18 — Legendary Executioner v63 B: Primal Sovereign selected; audit and animation design archived
+- User selected the v63 B Primal Sovereign candidate as the definitive Legendary Executioner visual; all geometry and texture are frozen during animation work.
+- Inspected the 5,008,594-byte uploaded Blockbench source ZIP, all included geometry/texture/audit/manifest files, and front/rear/side/three-quarter previews. Archive CRC passed.
+- Character: v60 geometry 49 bones / 262 cubes; texture 512×512. Character geometry and texture hashes match the locked package manifest.
+- Greatblade: v63 separate geometry 8 bones / 762 cubes; texture 512×512. Combined 57-bone / 1,024-cube model is explicitly preview-only.
+- Static checks pass for JSON parsing, unique bone names, parent references, positive cube dimensions, finite values, texture dimensions, UV origin bounds, SHA-256 manifest and archive CRC.
+- Important attachment follow-up: standalone Greatblade is rooted independently; combined preview roots the weapon to `calamity_root`, not the character's `rightItem` anchor. Build the production attachable using the copied-host-skeleton / parented-item-bone method; parent to `rightItem` (child of `calamity_right_hand`, pivot [7.7,18.3,-3.4]) and rebase exact coordinates.
+- Visual follow-ups: inspect actual Bedrock texture readability before any recolour; observe Android performance with the 762-cube Greatblade after attachable integration.
+- Added v63 audit, hash manifest, release README and detailed 49-bone animation design under `source/releases/legendary_executioner_primal_sovereign_v63/` and `source/docs/LEGENDARY_EXECUTIONER_PRIMAL_SOVEREIGN_V63_ANIMATION_DESIGN.md`.
+- Animation set specified: 3.6s Sovereign idle; 1.2s walk; 0.88–0.96s pursuit run; target acquisition; Greatblade sweep; 1.65–1.9s overhead execution; hurt/death; optional restrained threat flourish.
+- Not yet implemented or runtime verified: production attachable, animation JSON/controllers, Blockbench import, Minecraft runtime, Content Log and Android performance.
+- Binary source package remains in the user's ChatGPT Library; this commit archives the audit/design records and source hashes, not the 5 MB ZIP binary itself.
+
+
 
 ### 2026-12-16 — Dread Executioner Legendary: The Dread Lord, Base Body Pass 01
 - User approved the Dread Lord hybrid sovereign/beast direction, crown antlers, ornamental armour, hybrid mantle/tabard and the combined ornamentation hierarchy (silver filigree primary, bone ornamentation secondary, restrained crimson Blood Omen focal points).
