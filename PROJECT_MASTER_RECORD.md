@@ -795,3 +795,20 @@ Pass23 retains Pass22's torso, chest, skull and gorget, then tapers thigh/greave
 - Complete editable source ZIP includes the immutable Pass27 source checkpoint and reproducible repair script. MCADDON and separate BP/RP MCPACKs are verified local deliverables; GitHub stores the release documentation/audit/checksums, not the binary packages.
 - Release record: `source/releases/dread_lord_legendary_base_pass_29/`.
 
+
+
+## 14. Legendary Executioner v63 B — Primal Sovereign Pass 01 (2026-12-18)
+
+The user selected v63 B Primal Sovereign as the definitive Legendary Executioner candidate. Preserve the v60 body and v63 Greatblade. Pass 01 builds an isolated Bedrock preview with a separate Greatblade attachable and the first Sovereign idle.
+
+- Preview entity: `gravebound:primal_sovereign_legendary_preview`; summon `/summon gravebound:primal_sovereign_legendary_preview ~ ~ ~`.
+- Item/attachable: `gravebound:primal_sovereign_greatblade_v63`, mainhand.
+- Character: 49 bones / 262 cubes, 512×512. Greatblade: 8 mesh bones / 762 cubes, 512×512.
+- Attach geometry includes the exact 49-bone host skeleton; 57 bones / 1,024 cubes total. Weapon mesh root first references the later copied `rightItem` bone, child of `calamity_right_hand`, pivot [7.7,18.3,-3.4]. Weapon cube origins and explicit pivots are rebased by the exact hand anchor.
+- Idle: 3.6-second loop across 12 torso/head/jaw/mantle/rear-cloth/tail bones; arms/hands/rightItem remain untouched.
+- Grip correction: the selected left-hand pivot [-7.4,18.3,-1.8] cannot naturally reach the short Greatblade grip at the right-hand anchor. Pass 01 uses a right-hand carry. Do not force a two-hand reach or alter the frozen candidate.
+- Static validation passed: 15 JSON files; IDs/paths; BP→RP dependency; parent resolution/cycle; unique bones; 1,024 cube count; dimensions/finite coordinates; UV bounds; original texture byte preservation; animation/controller references; nested archive CRC.
+- MCADDON SHA-256: `0b97b1b0bfdb526f565dbd09cb05c21ad62ceb7b4c3a01739b50eb396e4edce5`. Source ZIP SHA-256: `e58604a99b5f0af26db5251e97bc697894528c49588a4950ae0e5f7f61dd9016`.
+- Not tested: Blockbench GUI import, Bedrock runtime, actual hand-following, grip/culling/clipping, Content Log, Android performance. User-side Android review is next. After that: walk/run; sweep; Sovereign's Sentence; hurt/death; optional flourish/effects.
+- Release documentation and text configs: `source/releases/legendary_executioner_primal_sovereign_v63_pass_01/`. Full progress: `PROJECT_PROGRESS_2026-12-18.md`.
+
