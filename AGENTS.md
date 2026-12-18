@@ -1,6 +1,6 @@
 # PROJECT CONTINUITY — READ THE TIMELINE FIRST
 
-Before every task, read [PROJECT_TIMELINE.md](PROJECT_TIMELINE.md). It is the single chronological source of truth for recent work, active task, file map and next steps. The active user-directed task is **Legendary Executioner v63 B — Primal Sovereign animation development and archival**. Preserve the selected v60 character and v63 Greatblade exactly; follow the timeline's current-workstream section when older notes or release documents conflict.
+Before every task, read [PROJECT_TIMELINE.md](PROJECT_TIMELINE.md). It is the single chronological source of truth for recent work, active task, file map and next steps. The active user-directed task is **Legendary Executioner v63 B — Primal Sovereign Pass 01 runtime review**. Preserve the selected v60 character and v63 Greatblade exactly; Pass 01 hand attachable + idle is statically built, and user-side Bedrock review is the next gate.
 
 ---
 
@@ -34,6 +34,19 @@ These rules are mandatory. Read this file and `source/docs/ASSISTANT_FAILURE_LOG
 - Height target is approximately 15–20% above Champion while remaining broad and proportionate. Check the complete silhouette from front, side and rear; do not equate cube count with visual quality.
 - Pass01 preview command: `/summon gravebound:dread_lord_legendary_preview`.
 - Static geometry diagnostics are not Blockbench screenshots or Bedrock runtime proof. Record Blockbench GUI import and Minecraft runtime as NOT TESTED until actually performed.
+
+## 2B. Legendary Executioner v63 B — Primal Sovereign Pass 01
+
+- The chosen visual candidate is frozen: v60 B Primal Sovereign character + v63 Greatblade. Do not redesign, recolour, rescale, or replace either during animation work.
+- Exact source: character 49 bones / 262 cubes / 512×512; Greatblade 8 bones / 762 cubes / 512×512.
+- Pass 01 preview entity: `gravebound:primal_sovereign_legendary_preview`. Summon: `/summon gravebound:primal_sovereign_legendary_preview ~ ~ ~`.
+- Separate item/attachable: `gravebound:primal_sovereign_greatblade_v63`; mainhand slot.
+- Pass 01 attachable includes the exact 49-bone v60 host skeleton. The weapon mesh parent is first and intentionally references copied `rightItem`, which is parented to `calamity_right_hand` at [7.7,18.3,-3.4]. Rebase every weapon cube origin and explicit cube pivot by that exact anchor. This forward reference is the documented/proven copied-host-skeleton pattern; validate all parents resolve and graph is acyclic, not array order.
+- Pass 01 Sovereign idle is a 3.6-second loop on 12 non-arm bones. Do not animate arms/hands/`rightItem` in idle; keep the right-hand attachment steady.
+- **Single-hand grip constraint:** the left-hand pivot [-7.4,18.3,-1.8] is too far from the short Greatblade grip at the right-hand anchor [7.7,18.3,-3.4]. Do not force an impossible two-hand reach, create a fake left-hand anchor, or change the frozen model. Current approved implementation uses a right-hand carry.
+- Pass 01 static audit passes JSON, IDs/paths, BP→RP dependency, copied-skeleton hierarchy, parent cycles, cube dimensions/UV bounds, texture byte identity, animation references and archive CRCs.
+- Pass 01 is **NOT** Blockbench GUI-import verified or Minecraft-runtime verified. The next gate is user-side Android Bedrock inspection of body rendering, Greatblade attachable/hand-following, idle playback, clipping/culling and Content Log. Only after that review should locomotion and attacks be implemented.
+- Preserve separate historical assets and never claim static validation proves visual rendering, attachment movement, Android performance or runtime success.
 
 ## 3. Equipment / attachable engineering
 - Treat each weapon and shield as a separate attachable asset unless the user explicitly asks otherwise. Do not bake held weapons into the creature body.
