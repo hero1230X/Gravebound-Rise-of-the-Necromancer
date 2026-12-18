@@ -1,6 +1,6 @@
 # Timeline and active task routing
 
-**Read [PROJECT_TIMELINE.md](PROJECT_TIMELINE.md) before starting any work.** The active user-directed task is Legendary Executioner v63 B — Primal Sovereign animation development and archival, selected by the user on 2026-12-18. Preserve the chosen v60 character and v63 Greatblade; resolve the production hand attachment before weapon-driven attacks. See [PROJECT_TIMELINE.md](PROJECT_TIMELINE.md) for current routing.
+**Read [PROJECT_TIMELINE.md](PROJECT_TIMELINE.md) before starting any work.** The active user-directed task is Legendary Executioner v63 B — Primal Sovereign Pass 04 runtime review. Preserve the chosen v60 character and v63 Greatblade exactly; verify the refined body/weapon animation and corrected chest-core particle wiring in Bedrock before advancing to locomotion and combat. See [PROJECT_TIMELINE.md](PROJECT_TIMELINE.md) for current routing.
 
 ---
 
@@ -824,4 +824,25 @@ The user reported that Pass 01 animation did not visibly play and that magical m
 - GitHub files: `source/releases/legendary_executioner_primal_sovereign_v63_pass_02/` (README, animation JSON, controller JSON, client entity wiring, audit).
 - Local build: `Primal_Sovereign_v63_Pass_02.mcaddon`; source ZIP: `Primal_Sovereign_v63_Pass_02_Source.zip`.
 - Static validation passes JSON parsing, animation-bone and particle-locator resolution, script aliases and archive CRC. Actual Bedrock/Android playback, particles, weapon sway/clipping, Content Log and Blockbench GUI import remain untested. Do not call Pass 02 runtime-approved until user verifies it in-game.
+
+
+
+## 16. Primal Sovereign v63 Pass 03 — Sovereign Presence foundation (2026-12-18)
+
+- Preserved the chosen v60 B Primal Sovereign body and v63 Greatblade geometry/textures.
+- Added a 5.2-second body presence animation across 21 existing bones, a separate 2.6-second Greatblade soul-channel pulse, and seven custom particle emitters for chest motes/core pulse, crown wake, eye cinders, foot grave ash, blade wisps and sparks.
+- Added five custom 64×64 particle sprites. Static validation passed source geometry, parent hierarchy, particle emitters and texture preservation. Bedrock runtime was not tested.
+- Pass 03 was superseded after its chest animation fired the short alias `core_pulse` without registering that alias on the client entity. See Pass 04 correction below.
+
+## 17. Primal Sovereign v63 Pass 04 — Legendary Presence refinement and alias closure (2026-12-18)
+
+- Added the missing body client-entity particle alias `core_pulse: gravebound:primal_sovereign_core_pulse`, fixing the Pass 03 chest heartbeat event's unresolved short name.
+- Strengthened the 5.2-second, 21-bone Sovereign Presence loop (torso/chest breathing, head authority, jaw, shoulders/forearms/hand, mantle and articulated tail counterbalance) while preserving the character geometry, Greatblade mesh and source textures.
+- Increased the chest-core scale pulse to 1.13 and clarified the expanding Blood Omen ring. Crown wisps, soul motes, eye cinders and Greatblade soul-channel wisps were modestly enhanced, with steady emitter maximum-capacity sum 21.
+- Kept the weapon as a separate copied-host-skeleton attachable parented to `rightItem`; the left-hand grip constraint remains unchanged.
+- BP/RP version 1.0.3; summon: `/summon gravebound:primal_sovereign_legendary_preview ~ ~ ~`.
+- Static audit: 24 JSON files; manifest/dependency, entity/item/attachable chain, geometry/bone graph, positive dimensions/finite coordinates/UV bounds, animation target bones, complete particle alias closure across timelines/controllers, particle locators, 64×64 sprite dimensions, original texture hashes and package CRC pass.
+- MCADDON SHA-256: `765247a63defdd143243fc8fb8121d34b907b882230da3c15b19c250669e95b3`. Source ZIP SHA-256: `c080ceea7e9a82e42987a7a241d07938a1fe69ca03d12565faa9dd0e06e09bd9`.
+- GitHub release record: `source/releases/legendary_executioner_primal_sovereign_v63_pass_04/`.
+- Not tested: Blockbench GUI import, Minecraft Bedrock playback, particle appearance, weapon follow-through, clipping/culling, Content Log or Android performance. Pass 04 remains a static-pass runtime-review candidate until user confirms the in-game result.
 
