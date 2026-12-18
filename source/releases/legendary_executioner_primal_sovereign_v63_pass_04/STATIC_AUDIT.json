@@ -1,26 +1,40 @@
 {
   "pass": "Primal Sovereign v63 Pass 04 — Legendary Presence Refinement",
   "status": "STATIC_VALIDATION_PASS_RUNTIME_NOT_TESTED",
-  "pack_version": [1, 0, 3],
+  "pack_version": [
+    1,
+    0,
+    3
+  ],
   "entity_identifier": "gravebound:primal_sovereign_legendary_preview",
   "character": {
     "source": "v60 B Primal Sovereign",
     "bones": 49,
     "cubes": 262,
-    "texture_dimensions": [512, 512],
+    "texture_dimensions": [
+      512,
+      512
+    ],
     "texture_byte_identical": true
   },
   "weapon": {
     "source": "v63 Greatblade",
     "mesh_bones": 8,
     "cubes": 762,
-    "texture_dimensions": [512, 512],
+    "texture_dimensions": [
+      512,
+      512
+    ],
     "texture_byte_identical": true,
     "attachable_total_bones": 57,
     "attachable_total_cubes": 1024,
     "weapon_mesh_parent": "rightItem",
     "rightItem_parent": "calamity_right_hand",
-    "rightItem_pivot": [7.7, 18.3, -3.4]
+    "rightItem_pivot": [
+      7.7,
+      18.3,
+      -3.4
+    ]
   },
   "animation": {
     "body": "animation.gravebound.primal_sovereign_presence",
@@ -34,9 +48,32 @@
   "magic": {
     "particle_emitters": 7,
     "particle_alias_closure_body_and_attachable": "PASS",
-    "body_locators": ["greatblade_hilt", "left_eye_arcane", "right_eye_arcane", "soul_core", "sovereign_crown_wake", "sovereign_left_foot_ash", "sovereign_right_foot_ash"],
-    "weapon_locators": ["blade_guard_spark", "blade_soulflow", "blade_tip_wake"],
-    "attachable_available_locators": ["blade_guard_spark", "blade_soulflow", "blade_tip_wake", "greatblade_hilt", "left_eye_arcane", "right_eye_arcane", "soul_core", "sovereign_crown_wake", "sovereign_left_foot_ash", "sovereign_right_foot_ash"],
+    "body_locators": [
+      "greatblade_hilt",
+      "left_eye_arcane",
+      "right_eye_arcane",
+      "soul_core",
+      "sovereign_crown_wake",
+      "sovereign_left_foot_ash",
+      "sovereign_right_foot_ash"
+    ],
+    "weapon_locators": [
+      "blade_guard_spark",
+      "blade_soulflow",
+      "blade_tip_wake"
+    ],
+    "attachable_available_locators": [
+      "blade_guard_spark",
+      "blade_soulflow",
+      "blade_tip_wake",
+      "greatblade_hilt",
+      "left_eye_arcane",
+      "right_eye_arcane",
+      "soul_core",
+      "sovereign_crown_wake",
+      "sovereign_left_foot_ash",
+      "sovereign_right_foot_ash"
+    ],
     "steady_max_particle_budget_sum": 21
   },
   "checks": {
@@ -55,14 +92,14 @@
     "original_character_and_weapon_textures": "BYTE_IDENTICAL",
     "BP_MCPACK_CRC": "PASS",
     "RP_MCPACK_CRC": "PASS",
-    "outer_MCAD DON_nested_CRC": "PASS",
-    "source_ZIP_CRC": "PASS"
+    "source_ZIP_CRC": "PASS",
+    "outer_MCADON_nested_CRC": "PASS"
   },
   "package_sha256": {
     "mcaddon": "765247a63defdd143243fc8fb8121d34b907b882230da3c15b19c250669e95b3",
     "bp_mcpack": "c51938f6f555d102bffda9dc7374b7824fa94e87549e0b82fa4c108aa7c28a1e",
     "rp_mcpack": "c322eb09067f71eccd32ebfc69d0277a944b1307fe2e39b8a12690f940734234",
-    "source_zip": "c080ceea7e9a82e42987a7a241d07938a1fe69ca03d12565faa9dd0e06e09bd9"
+    "source_zip": "c17b86094bd599965fdaa3c205d6bd11f5140cfbc8cfa7a855ed568ae801b763"
   },
   "not_tested": [
     "Blockbench GUI import",
