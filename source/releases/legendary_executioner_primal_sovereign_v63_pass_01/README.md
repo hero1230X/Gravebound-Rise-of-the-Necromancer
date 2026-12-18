@@ -10,7 +10,7 @@ Import `Primal_Sovereign_v63_Pass_01.mcaddon` and activate both packs.
 /summon gravebound:primal_sovereign_legendary_preview ~ ~ ~
 ```
 
-The preview entity equips `gravebound:primal_sovereign_greatblade_v63` through its equipment table.
+The preview entity equips `gravebound:primal_sovereign_greatblade_v63` through its equipment table. If the body appears but the Greatblade does not, isolate rendering from automatic equipment assignment with:\n\n```mcfunction\n/replaceitem entity @e[type=gravebound:primal_sovereign_legendary_preview,c=1] slot.weapon.mainhand 0 gravebound:primal_sovereign_greatblade_v63 1\n```
 
 ## Implementation
 
