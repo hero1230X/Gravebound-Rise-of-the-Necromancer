@@ -1,0 +1,15 @@
+{
+  "package": "Legendary Executioner v63 B Primal Sovereign",
+  "archive_filename": "Legendary_Executioner_v63_B_Primal_Sovereign_Blockbench_Files.zip",
+  "archive_size_bytes": 5008594,
+  "archive_crc": "PASS",
+  "files": {
+    "Legendary_Executioner_v60_B_Primal_Sovereign.geo.json": "07077b43bd327135d5b21a6e6e3fd30f58b78ac22352d59b2f880347a9799b01",
+    "Legendary_Executioner_v60_B_Primal_Sovereign_Texture.png": "fbbed317a0dd2fdf85ea2d84a5270ee9b4f4167b43558ad5c949d9727dfe8c27",
+    "Legendary_Executioner_v63_B_Primal_Sovereign_Greatblade.geo.json": "7d3f152a3f7e77aa1b2cc5f8397600556e0619cc0414a9c9ddcd5ca5862c0d3f",
+    "Legendary_Executioner_v63_B_Primal_Sovereign_Greatblade_Texture.png": "3a253cb4e027fc333e898f252f12cfca10920d37b990fcc30f2540d5ab229100",
+    "PREVIEW_ONLY_Executioner_v60_with_Greatblade_v63.geo.json": "2ae571669bfb95fcba7d316c6e3a4dd85d0678c0751905348cbaf9fb0ff8c135",
+    "PREVIEW_ONLY_Executioner_v60_with_Greatblade_v63_Texture.png": "95785d27f51c7d226d3ef86ce41672e195473c71087ee5984919aed88d87211e"
+  },
+  "note": "Hashes copied from the uploaded package manifest; source ZIP integrity checked locally."
+}
