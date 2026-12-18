@@ -1,0 +1,32 @@
+{
+  "format_version": "1.26.70",
+  "minecraft:entity": {
+    "description": {
+      "identifier": "gravebound:primal_sovereign_legendary_preview",
+      "is_spawnable": false,
+      "is_summonable": true,
+      "is_experimental": false
+    },
+    "components": {
+      "minecraft:health": {
+        "value": 300,
+        "max": 300
+      },
+      "minecraft:collision_box": {
+        "width": 1.8,
+        "height": 2.8
+      },
+      "minecraft:physics": {},
+      "minecraft:persistent": {},
+      "minecraft:equipment": {
+        "table": "loot_tables/entities/primal_sovereign_preview_equipment.json",
+        "slot_drop_chance": [
+          {
+            "slot": "slot.weapon.mainhand",
+            "drop_chance": 0
+          }
+        ]
+      }
+    }
+  }
+}
