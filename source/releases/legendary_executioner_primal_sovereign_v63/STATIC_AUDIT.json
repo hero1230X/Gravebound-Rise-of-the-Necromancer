@@ -1,0 +1,70 @@
+{
+  "status": "PASS_WITH_FOLLOW_UPS",
+  "candidate": "Legendary Executioner v63 B Primal Sovereign",
+  "character": {
+    "version": "v60",
+    "bones": 49,
+    "cubes": 262,
+    "geometry_identifier": "geometry.gravebound.dread_executioner_legendary_v60_b_primal_sovereign",
+    "texture_dimensions": [
+      512,
+      512
+    ],
+    "geometry_sha256": "07077b43bd327135d5b21a6e6e3fd30f58b78ac22352d59b2f880347a9799b01",
+    "texture_sha256": "fbbed317a0dd2fdf85ea2d84a5270ee9b4f4167b43558ad5c949d9727dfe8c27",
+    "locked_source_byte_identical": true
+  },
+  "weapon": {
+    "version": "v63",
+    "bones": 8,
+    "cubes": 762,
+    "geometry_identifier": "geometry.gravebound.executioner_primal_sovereign_greatblade_v63",
+    "texture_dimensions": [
+      512,
+      512
+    ],
+    "geometry_sha256": "7d3f152a3f7e77aa1b2cc5f8397600556e0619cc0414a9c9ddcd5ca5862c0d3f",
+    "texture_sha256": "3a253cb4e027fc333e898f252f12cfca10920d37b990fcc30f2540d5ab229100"
+  },
+  "combined_fit_preview": {
+    "bones": 57,
+    "cubes": 1024,
+    "preview_only": true,
+    "weapon_root_parent": "calamity_root",
+    "production_attachable": false
+  },
+  "attachment": {
+    "rightItem_parent": "calamity_right_hand",
+    "rightItem_pivot": [
+      7.7,
+      18.3,
+      -3.4
+    ],
+    "production_attachable_verified": false,
+    "follow_up": "Build copied-host-skeleton attachable; parent weapon mesh root to rightItem; rebase exact coordinates."
+  },
+  "static_checks": {
+    "json_parse": "PASS",
+    "unique_bone_names": "PASS",
+    "parent_references": "PASS",
+    "positive_cube_dimensions": "PASS",
+    "finite_geometry_values": "PASS",
+    "texture_dimensions": "PASS",
+    "uv_origin_bounds": "PASS",
+    "archive_crc": "PASS",
+    "sha256_manifest": "PASS"
+  },
+  "visual_followups": [
+    "Check actual Bedrock texture readability before recolouring; current preview exposure is very dark.",
+    "Observe Android performance with 762-cube weapon after attachable integration."
+  ],
+  "not_tested": [
+    "Blockbench GUI import",
+    "Minecraft Bedrock runtime",
+    "weapon hand-following",
+    "left-hand grip",
+    "animation playback",
+    "Content Log",
+    "Android performance"
+  ]
+}
