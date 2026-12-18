@@ -82,7 +82,7 @@ The original v60 left-hand pivot is [-7.4,18.3,-1.8], while the v63 Greatblade's
 - Frozen: v60 character 49 bones / 262 cubes and v63 Greatblade 8 weapon bones / 762 cubes; original body and weapon texture bytes unchanged. BP/RP version 1.0.3.
 - Static validation: 24 JSON files; BP→RP manifest/dependency, entity/item/attachable chain, exact host skeleton / 57-bone attachable, acyclic parent graphs, positive cube dimensions, finite coordinates, UV bounds, animation bones, complete particle alias closure for timeline/controller references, locators, 64×64 particle textures, source texture hashes and nested pack/source archive CRC passed.
 - MCADDON SHA-256: 765247a63defdd143243fc8fb8121d34b907b882230da3c15b19c250669e95b3.
-- Source ZIP SHA-256: c080ceea7e9a82e42987a7a241d07938a1fe69ca03d12565faa9dd0e06e09bd9.
+- Source ZIP SHA-256: c17b86094bd599965fdaa3c205d6bd11f5140cfbc8cfa7a855ed568ae801b763.
 - Release record: source/releases/legendary_executioner_primal_sovereign_v63_pass_04/.
 - Not tested: Blockbench GUI import, Minecraft Bedrock animation/particle playback, actual weapon follow-through, clipping/culling, Content Log or Android performance. Pass 04 awaits user's in-game review.
 
