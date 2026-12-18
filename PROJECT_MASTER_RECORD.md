@@ -812,3 +812,16 @@ The user selected v63 B Primal Sovereign as the definitive Legendary Executioner
 - Not tested: Blockbench GUI import, Bedrock runtime, actual hand-following, grip/culling/clipping, Content Log, Android performance. User-side Android review is next. After that: walk/run; sweep; Sovereign's Sentence; hurt/death; optional flourish/effects.
 - Release documentation and text configs: `source/releases/legendary_executioner_primal_sovereign_v63_pass_01/`. Full progress: `PROJECT_PROGRESS_2026-12-18.md`.
 
+
+
+## 15. Primal Sovereign v63 Pass 02 — visible idle and arcane effects correction (2026-12-18)
+
+The user reported that Pass 01 animation did not visibly play and that magical model effects were missing. Pass 02 addresses both.
+
+- The previous idle was called only through a controller-to-animation alias chain, and its rotations were mostly sub-degree values. Bedrock rotations are degrees, making those movements almost imperceptible. Pass 02 invokes the raw idle directly in `scripts.animate` and keeps the aura in a separate controller.
+- Idle animates 20 bones, including the right shoulder, upper arm, forearm and hand; the attached Greatblade now follows a restrained idle sway.
+- Added chest-core, left-eye, right-eye and hilt locators; ambient aura and timed particles use vanilla identifiers: obsidian glow dust, evoker spell, end rod and dragon breath trail.
+- GitHub files: `source/releases/legendary_executioner_primal_sovereign_v63_pass_02/` (README, animation JSON, controller JSON, client entity wiring, audit).
+- Local build: `Primal_Sovereign_v63_Pass_02.mcaddon`; source ZIP: `Primal_Sovereign_v63_Pass_02_Source.zip`.
+- Static validation passes JSON parsing, animation-bone and particle-locator resolution, script aliases and archive CRC. Actual Bedrock/Android playback, particles, weapon sway/clipping, Content Log and Blockbench GUI import remain untested. Do not call Pass 02 runtime-approved until user verifies it in-game.
+
