@@ -1,6 +1,6 @@
 # PROJECT CONTINUITY — READ THE TIMELINE FIRST
 
-Before every task, read [PROJECT_TIMELINE.md](PROJECT_TIMELINE.md). It is the single chronological source of truth for recent work, active task, file map and next steps. The active user-directed task is **Legendary Executioner v63 B — Primal Sovereign Pass 01 runtime review**. Preserve the selected v60 character and v63 Greatblade exactly; Pass 01 hand attachable + idle is statically built, and user-side Bedrock review is the next gate.
+Before every task, read [PROJECT_TIMELINE.md](PROJECT_TIMELINE.md). It is the single chronological source of truth for recent work, active task, file map and next steps. The active user-directed task is **Legendary Executioner v63 B — Primal Sovereign Pass 04 runtime review**. Preserve the selected v60 character and v63 Greatblade exactly; Pass 04 presentation refinement and the core-pulse alias fix are statically built, and user-side Bedrock review is the next gate.
 
 ---
 
@@ -47,6 +47,18 @@ These rules are mandatory. Read this file and `source/docs/ASSISTANT_FAILURE_LOG
 - Pass 01 static audit passes JSON, IDs/paths, BP→RP dependency, copied-skeleton hierarchy, parent cycles, cube dimensions/UV bounds, texture byte identity, animation references and archive CRCs.
 - Pass 01 is **NOT** Blockbench GUI-import verified or Minecraft-runtime verified. The next gate is user-side Android Bedrock inspection of body rendering, Greatblade attachable/hand-following, idle playback, clipping/culling and Content Log. Only after that review should locomotion and attacks be implemented.
 - Preserve separate historical assets and never claim static validation proves visual rendering, attachment movement, Android performance or runtime success.
+
+## 2C. Primal Sovereign v63 Pass 04 — legendary presence and particle alias closure
+
+- Pass 04 is the latest presentation candidate; it supersedes Pass 03 for user-side testing. It preserves the frozen v60 B character and v63 Greatblade geometry/textures byte-for-byte.
+- Pack version 1.0.3; preview entity remains `gravebound:primal_sovereign_legendary_preview`.
+- Pass 03 omitted the `core_pulse` alias from the body client entity even though the body animation timeline fired that alias at `soul_core`. Pass 04 adds `core_pulse: gravebound:primal_sovereign_core_pulse`. Future audits must validate every effect alias used by entity animation timelines, body animation controllers, attachable timelines and attachable controllers against their matching entity/attachable particle-effect maps.
+- Pass 04 uses a 5.2-second, 21-bone Sovereign Presence loop; the separate Greatblade channel pulse remains 2.6 seconds. Seven custom particle emitters remain bounded (sum of maximum steady-emitter capacities: 21).
+- Chest core, eye, crown, foot and Greatblade locators are the only attachment points for these ambient effects. Keep particles restrained and Android-conscious; do not convert the design into a full-body particle cloud.
+- Do not alter approved model geometry or base textures as part of animation/magic refinement. The Greatblade stays a separate attachable parented to `rightItem`; the frozen left-hand pivot still cannot reach the authored short grip, so do not force a two-handed pose.
+- Pass 04 static validation: 24 JSON files; manifests/dependency, entity/item/attachable chain, unique names/parent acyclicity, geometry dimensions/UV bounds, animation bone references, particle alias and locator closure, original texture hashes, 64×64 particle sprites, and nested archive CRCs pass.
+- Pass 04 is NOT Blockbench GUI-import verified or Minecraft-runtime verified. The next gate is user-side Android Bedrock review of breathing/head/tail movement, chest ring pulse, eyes/crown/foot magic, Greatblade channel energy and right-hand follow-through. Check Content Log and particle/weapon clipping. Do not claim visual success until the user verifies it in game.
+- Pass 04 files: `Primal_Sovereign_v63_Pass_04.mcaddon`, `Primal_Sovereign_v63_Pass_04_Source.zip`. GitHub release record: `source/releases/legendary_executioner_primal_sovereign_v63_pass_04/`.
 
 ## 3. Equipment / attachable engineering
 - Treat each weapon and shield as a separate attachable asset unless the user explicitly asks otherwise. Do not bake held weapons into the creature body.
