@@ -1,0 +1,21 @@
+{
+  "format_version": "1.20.30",
+  "minecraft:attachable": {
+    "description": {
+      "identifier": "gravebound:primal_sovereign_greatblade_v63",
+      "materials": {
+        "default": "entity_alphatest"
+      },
+      "textures": {
+        "default": "textures/entity/equipment/primal_sovereign/greatblade"
+      },
+      "geometry": {
+        "default": "geometry.gravebound.primal_sovereign_greatblade_v63_attachable"
+      },
+      "render_controllers": [
+        "controller.render.gravebound_primal_sovereign_equipment"
+      ],
+      "item": "gravebound:primal_sovereign_greatblade_v63"
+    }
+  }
+}
