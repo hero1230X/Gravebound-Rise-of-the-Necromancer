@@ -1,6 +1,6 @@
 # Timeline and active task routing
 
-**Read [PROJECT_TIMELINE.md](PROJECT_TIMELINE.md) before starting any work.** The active task is Dread Executioner Legendary — The Dread Lord, base-body modelling, explicitly directed by the user on 2026-12-16. Pass13 Champion remains the preserved source baseline; build the Legendary body first and keep equipment separate. Approved Legion 1.0.12 remains preserved and awaits Android runtime acceptance. See [PROJECT_TIMELINE.md](PROJECT_TIMELINE.md) for current routing.
+**Read [PROJECT_TIMELINE.md](PROJECT_TIMELINE.md) before starting any work.** The active user-directed task is Legendary Executioner v63 B — Primal Sovereign animation development and archival, selected by the user on 2026-12-18. Preserve the chosen v60 character and v63 Greatblade; resolve the production hand attachment before weapon-driven attacks. See [PROJECT_TIMELINE.md](PROJECT_TIMELINE.md) for current routing.
 
 ---
 
