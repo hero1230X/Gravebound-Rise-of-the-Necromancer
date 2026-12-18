@@ -4,7 +4,7 @@ Repository: https://github.com/hero1230X/Gravebound-Rise-of-the-Necromancer
 
 > **READ THIS FIRST BEFORE CONTINUING ANY PROJECT WORK.** This is the single chronological source of truth for recent work, the current active task, completed/approved work, rejected experiments, and next steps. Do not choose a workstream by looking at whichever old technical document happens to be open. Follow the **Current active work** section.
 
-## 1. Current active work — Legendary Executioner v63 B: Primal Sovereign, Pass 04 runtime review
+## 1. Current active work — Legendary Executioner v63 B: Primal Sovereign, Pass 05 runtime review
 
 **Active workstream: user-selected Legendary Executioner v63 B — Primal Sovereign.** The user confirmed this is the chosen candidate on 2026-12-18. Do not substitute an older rejected model, Dread Lord branch, or discarded beast-form experiment.
 
@@ -13,6 +13,18 @@ Repository: https://github.com/hero1230X/Gravebound-Rise-of-the-Necromancer
 - Character source: v60 B Primal Sovereign; 49 bones / 262 cubes; 512×512 atlas.
 - Weapon source: v63 Greatblade; separate 8-bone geometry / 762 cubes; 512×512 atlas.
 - Character geometry/texture and weapon geometry/texture remain immutable during animation work.
+
+### Pass 05 — weapon-driven presence and host-rig blade magic (2026-12-18)
+- Pass 04 was **rejected after the user's Bedrock runtime review**: the Greatblade looked idle, body motion was not visibly substantial, and the only noticed effect was a faint intermittent pulse near the leg; the effects looked glitchy/unrefined.
+- Forensic audit found the attachment chain itself follows the project's user-confirmed copied-host-skeleton / parented-item-bone pattern: 49 copied host bones, mesh root parented to `rightItem`, exact anchor [7.7,18.3,-3.4], and exact anchor-relative rebasing. Do not replace this proven architecture.
+- Actual motion was under-authored: Pass 04's right upper arm peaked at 2.2°, hand at 0.7°, and the Greatblade animation only scaled its soul-channel bone by 7.5%; it contained no visible whole-weapon flourish. The body animation was a single idle loop, not a reveal/animation sequence.
+- Pass 05 adds a 2.4-second one-shot Sovereign Reveal that drives the right shoulder/upper-arm/forearm/hand chain so the separate Greatblade is carried by the animated host hand, then transitions into a 5.2-second weighted presence loop. This is a presentation preview, not a combat attack or damage event.
+- Blade particles are now emitted from three metadata-only locators on the host `rightItem` bone (guard, soulflow, tip), rather than relying on attachable particle locators. A new 64×64 tapered violet/cyan blade-wisp sprite and stronger bounded soul effects improve intended readability.
+- Frozen body cubes (49 bones / 262 cubes), Greatblade mesh (8 weapon bones / 762 cubes), and both original textures remain unchanged. Body geometry adds only three non-rendering locator entries; the attachable retains its exact copied skeleton fields and anchor. No two-handed grip is introduced.
+- Static audit: 40 checks passed, 0 failures; 23 source JSON files; exact host skeleton/anchor, parent graph, item/attachable/geometry/render-controller chain, animation targets and seams, intro-to-idle continuity, particle aliases/locators, source textures, nested archive CRCs and SHA-256 values verified.
+- BP/RP version 1.0.4. Package: `Primal_Sovereign_v63_Pass_05.mcaddon`; source ZIP: `Primal_Sovereign_v63_Pass_05_Source.zip`; separate BP/RP MCPACKs included.
+- GitHub record: `source/releases/legendary_executioner_primal_sovereign_v63_pass_05/`.
+- **Not tested:** Blockbench GUI import or Minecraft Bedrock runtime. Actual reveal playback, blade follow-through, particle appearance, clipping, Content Log and Android performance remain unverified. Pass 05 is a static-pass candidate, not runtime-approved.
 
 ### Pass 04 — Legendary Presence refinement and alias closure fix (2026-12-18)
 - User asked for further refinement so the chosen model reads unmistakably as a Legendary undead. Body/weapon geometry and original textures remain frozen.
@@ -61,12 +73,12 @@ Repository: https://github.com/hero1230X/Gravebound-Rise-of-the-Necromancer
 The original v60 left-hand pivot is [-7.4,18.3,-1.8], while the v63 Greatblade's short grip is positioned at the right-hand anchor [7.7,18.3,-3.4] and spans about 6.2 model units. A natural left-hand support cannot be reached with the frozen geometry. Pass 01 therefore uses a stable right-hand carry; do not force an implausible two-handed reach or alter the chosen model. Revisit only if a valid contact pose can be demonstrated without model redesign.
 
 ### Current next work
-1. User-side Android Bedrock import and review of **Pass 04**. Check: obvious breathing/head/mantle/tail movement; chest-core ring pulse; eye cinders; crown wisps; soul motes; low foot ash; Greatblade channel energy and right-hand follow-through.
-2. Verify the chest-core pulse ring appears. Pass 04 fixes Pass 03's missing core_pulse client-entity alias; if the ring still does not show, inspect the Resource Pack Content Log and report the exact identifier/error.
-3. Check that the Greatblade stays aligned during the moving right arm and that the aura/particle effects do not clip, cull, overwhelm the screen or hurt Android performance.
-4. After Pass 04 is visually accepted in Bedrock, implement walk/run with stable right-hand carry, then Greatblade sweep and Sovereign's Sentence as deliberate one-hand attacks.
+1. User-side Android Bedrock import and review of **Pass 05**. Check the one-shot Sovereign Reveal, the subsequent weighted idle, visible right-hand/Greatblade follow-through, chest-core ring, eyes/crown/soul motes, blade wisps at guard/soulflow/tip, and whether effects remain clean.
+2. Inspect the Resource Pack Content Log if any effect is missing, displaced, flickering or malformed. The blade particle emitters now use host-entity rightItem locators; verify they track the blade through the reveal.
+3. Check that the Greatblade stays aligned through the reveal and that particles do not clip, cull, overwhelm the screen or hurt Android performance.
+4. After Pass 05's presentation and attachment are visually accepted in Bedrock, implement walk/run with stable right-hand carry, then Greatblade sweep and Sovereign's Sentence as deliberate one-hand attacks.
 5. Add attack trails and impact magic only after the attack path is proven; then add hurt/death and optional threat flourish.
-6. Treat Blockbench GUI import, Bedrock runtime, Content Log and Android performance as separate acceptance gates. Pass 04 is static-pass only.
+6. Treat Blockbench GUI import, Bedrock runtime, Content Log and Android performance as separate acceptance gates. Pass 05 is static-pass only; Pass 04 is runtime-rejected.
 
 ### Paused / preserved workstreams
 - Dread Lord Legendary base-body work remains a separate preserved candidate/workstream.
