@@ -28,6 +28,10 @@ Pass 05 follows the user's runtime rejection of Pass 04. It preserves the approv
 `/summon gravebound:primal_sovereign_legendary_preview ~ ~ ~`
 
 ## Verification boundary
-40 static checks passed, 0 failed. This includes the entity/item/attachable/geometry/render-controller chain, copied skeleton fields, anchor rebasing, parent graph, animation targets, idle loop seam, reveal-to-idle continuity, particle aliases/locators, source texture identity, BP→RP dependency, nested archive CRC and SHA-256.
+An independent release-integrity recheck passed 24 grouped checks with 0 failures. See PASS_05_STATIC_AUDIT.json for the exact check list. This includes the entity/item/attachable/geometry/render-controller chain, copied skeleton fields, anchor rebasing, parent graph, animation targets, idle loop seam, reveal-to-idle continuity, particle aliases/locators, source texture identity, BP→RP dependency, nested archive CRC and SHA-256.
 
 Not tested: Blockbench GUI import, Minecraft Bedrock playback, actual Greatblade follow-through, particle appearance, clipping/culling, Content Log or Android performance. Do not call Pass 05 runtime-approved until the exact package is imported and reviewed in Bedrock.
+
+
+## Release recheck
+The source ZIP was cleaned to remove stale Pass 04 archives and audit files. An independent release-integrity recheck passed 24 grouped static checks with 0 failures. Minecraft runtime and Blockbench GUI import remain untested.
