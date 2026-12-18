@@ -1,0 +1,81 @@
+{
+  "pass": "Primal Sovereign v63 Pass 03 — Sovereign Presence",
+  "status": "STATIC_VALIDATION_PASS_RUNTIME_NOT_TESTED",
+  "package_version": [
+    1,
+    0,
+    2
+  ],
+  "character": {
+    "source": "v60 B Primal Sovereign",
+    "bones": 49,
+    "cubes": 262,
+    "texture": "512x512",
+    "source_texture_byte_identical": true
+  },
+  "weapon": {
+    "source": "v63 Greatblade",
+    "weapon_mesh_bones": 8,
+    "weapon_cubes": 762,
+    "texture": "512x512",
+    "source_texture_byte_identical": true,
+    "attachable_bones_including_host": 57,
+    "attachable_cubes_including_host": 1024,
+    "attachment_parent": "rightItem",
+    "rightItem_parent": "calamity_right_hand",
+    "rightItem_pivot": [
+      7.7,
+      18.3,
+      -3.4
+    ]
+  },
+  "animations": {
+    "body": {
+      "identifier": "animation.gravebound.primal_sovereign_presence",
+      "duration_seconds": 5.2,
+      "animated_bones": 21
+    },
+    "weapon": {
+      "identifier": "animation.gravebound.primal_sovereign_blade_channel_pulse",
+      "duration_seconds": 2.6,
+      "animated_bones": 1
+    }
+  },
+  "magic": {
+    "custom_particle_emitters": 7,
+    "custom_particle_sprites": 5,
+    "body_effects": [
+      "soul mote drift",
+      "crown wake",
+      "chest-core expanding sigil ring",
+      "eye cinders",
+      "low-count foot grave ash"
+    ],
+    "weapon_effects": [
+      "blade soul-channel wisps",
+      "blade guard sparks",
+      "blade-tip wake"
+    ]
+  },
+  "checks": {
+    "json_parse": "PASS (24 files)",
+    "manifest_and_dependency": "PASS",
+    "copied_host_skeleton_and_hierarchy": "PASS",
+    "animation_bones_and_aliases": "PASS",
+    "particle_aliases_and_locators": "PASS",
+    "one_emitter_shape_per_particle": "PASS",
+    "source_texture_hashes": "PASS",
+    "cube_counts": "PASS",
+    "nested_archive_crc": "PASS"
+  },
+  "not_tested": [
+    "Blockbench GUI import",
+    "Minecraft Bedrock runtime",
+    "visual animation playback",
+    "custom particle rendering",
+    "weapon hand-following during idle",
+    "clipping/culling",
+    "Content Log",
+    "Android performance"
+  ]
+}
