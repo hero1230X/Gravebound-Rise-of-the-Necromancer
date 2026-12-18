@@ -1,6 +1,6 @@
 # PROJECT CONTINUITY — READ THE TIMELINE FIRST
 
-Before every task, read [PROJECT_TIMELINE.md](PROJECT_TIMELINE.md). It is the single chronological source of truth for recent work, active task, file map and next steps. The active workstream is **Approved Legion consolidation — Bone Guard Standard, Advanced, Elite and the frozen Dread Bastion R12 Pass08**. Dread Executioner is excluded from this milestone. Follow the timeline's priority rule when older notes or release documents appear to point elsewhere.
+Before every task, read [PROJECT_TIMELINE.md](PROJECT_TIMELINE.md). It is the single chronological source of truth for recent work, active task, file map and next steps. The active user-directed task is **Legendary Executioner v63 B — Primal Sovereign animation development and archival**. Preserve the selected v60 character and v63 Greatblade exactly; follow the timeline's current-workstream section when older notes or release documents conflict.
 
 ---
 
