@@ -842,7 +842,7 @@ The user reported that Pass 01 animation did not visibly play and that magical m
 - Kept the weapon as a separate copied-host-skeleton attachable parented to `rightItem`; the left-hand grip constraint remains unchanged.
 - BP/RP version 1.0.3; summon: `/summon gravebound:primal_sovereign_legendary_preview ~ ~ ~`.
 - Static audit: 24 JSON files; manifest/dependency, entity/item/attachable chain, geometry/bone graph, positive dimensions/finite coordinates/UV bounds, animation target bones, complete particle alias closure across timelines/controllers, particle locators, 64×64 sprite dimensions, original texture hashes and package CRC pass.
-- MCADDON SHA-256: `765247a63defdd143243fc8fb8121d34b907b882230da3c15b19c250669e95b3`. Source ZIP SHA-256: `c080ceea7e9a82e42987a7a241d07938a1fe69ca03d12565faa9dd0e06e09bd9`.
+- MCADDON SHA-256: `765247a63defdd143243fc8fb8121d34b907b882230da3c15b19c250669e95b3`. Source ZIP SHA-256: `c17b86094bd599965fdaa3c205d6bd11f5140cfbc8cfa7a855ed568ae801b763`.
 - GitHub release record: `source/releases/legendary_executioner_primal_sovereign_v63_pass_04/`.
 - Not tested: Blockbench GUI import, Minecraft Bedrock playback, particle appearance, weapon follow-through, clipping/culling, Content Log or Android performance. Pass 04 remains a static-pass runtime-review candidate until user confirms the in-game result.
 
