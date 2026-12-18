@@ -75,3 +75,12 @@ The user imported Pass 04 into Minecraft and reported that the Greatblade remain
 
 ### Runtime boundary and next gate
 Blockbench GUI import and Minecraft Bedrock runtime have not been performed for Pass 05. Actual reveal/idle playback, Greatblade follow-through, particle appearance, culling/clipping, Content Log and Android performance are unverified. User-side Bedrock review of Pass 05 is the next gate. Do not begin locomotion/combat animation or call the presentation approved until the user confirms the in-game result.
+
+### Pass 05 release-integrity recheck — 2026-12-18
+- Independently reopened and CRC-tested the installable Pass 05 MCADDON and standalone BP/RP MCPACKs; all three archives pass.
+- Rechecked BP/RP version 1.0.4 and dependency UUID/version, BP/RP entity identifier, attachable-to-item identifier, copied host rig and rightItem parent/anchor, all body/weapon animation bone references, controller/timeline particle aliases, and locator references.
+- 24 grouped static release-integrity checks passed; 0 failed. This is source/package closure, not a runtime or visual test.
+- Found and corrected a release hygiene defect: the original Pass 05 source ZIP accidentally included stale Pass 04 audit and binary archives. The cleaned ZIP contains no Pass 04 files.
+- Cleaned source ZIP SHA-256: `3d55b800e682ca23bc7d47e2c8b8a7fd80160caece2d9d9da1bf4679bf36ca20`.
+- The MCADDON/BP/RP package bytes were not changed by this source-archive cleanup. Minecraft runtime, Blockbench GUI import, weapon follow-through, particle rendering, clipping, Content Log and Android performance remain unverified.
+- GitHub record: `source/releases/legendary_executioner_primal_sovereign_v63_pass_05/`.
