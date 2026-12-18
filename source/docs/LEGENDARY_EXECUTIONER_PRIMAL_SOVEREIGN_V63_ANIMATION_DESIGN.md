@@ -15,7 +15,7 @@ Isolated Pass 01 preview entity: `gravebound:primal_sovereign_legendary_preview`
 - Combined fit-preview geometry is inspection-only. It is not the production attachable.
 - The animation rig must target the exact v60 bone names listed below. Do not reuse the older Dread Executioner Pass 13 / Concept 30 animation aliases or bone names; that was a different 32-bone rig and a different halberd.
 - Preserve the separate-asset architecture. The Greatblade must not be baked into the character geometry.
-- No AI, damage, finisher, loot, equipment, or progression changes are part of the animation-only work unless separately requested.
+- No combat AI, damage, finisher, loot drops, or progression changes are part of Pass 01. The isolated preview's main-hand equipment table exists only to exercise the separate Greatblade attachable.
 
 ## 2. Exact character rig map
 
@@ -185,7 +185,7 @@ Do not use the static combined preview as evidence that the attachable works. Do
 
 - Character appearance and texture remain byte-identical to the chosen source.
 - Weapon appears in the right hand and follows the hand anchor.
-- Left hand remains visibly in contact with the grip during idle, walk, run, sweep and overhead lift.
+- Right hand remains the weapon grip; the left arm stays in a natural non-gripping counterpose. Do not force contact the frozen rig cannot reach.
 - No face, crest, shoulder, torso, tail, floor or leg clipping during the attack arc.
 - Feet plant and do not skate excessively.
 - Tail and mantle do not intersect the weapon or body in a distracting way.
