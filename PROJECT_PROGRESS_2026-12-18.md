@@ -17,7 +17,7 @@
 - Added 3.6-second looping idle targeting 12 torso/head/jaw/mantle/rear-cloth/tail bones. Arms, hands and `rightItem` are untouched during idle.
 - Static checks pass: 15 JSON files, identifier and texture/geometry/render-controller references, BP→RP dependency, copied host skeleton, unique bones, resolved parents and acyclic graph, positive cube dimensions, finite coordinates, UV bounds within 512×512, texture byte identity, animation/controller references, BP/RP package CRC and nested MCADDON CRC.
 - MCADDON SHA-256: `0b97b1b0bfdb526f565dbd09cb05c21ad62ceb7b4c3a01739b50eb396e4edce5`.
-- Source ZIP SHA-256: `e58604a99b5f0af26db5251e97bc697894528c49588a4950ae0e5f7f61dd9016`.
+- Source ZIP SHA-256: `8becd7f62427085edd5f0f8a5794897df87c271f2b84891861e7269e84ca481f`.
 
 ### Grip correction
 The left-hand pivot [-7.4,18.3,-1.8] cannot naturally reach the short v63 Greatblade grip at the right-hand anchor [7.7,18.3,-3.4]. A fake two-handed reach would require changing the frozen body/weapon or creating an implausible pose. Pass 01 therefore uses a stable right-hand carry. Do not force a left-hand support animation.
