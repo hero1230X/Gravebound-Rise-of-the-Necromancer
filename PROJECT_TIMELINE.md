@@ -25,7 +25,7 @@ Repository: https://github.com/hero1230X/Gravebound-Rise-of-the-Necromancer
 - Sovereign idle: 3.6-second loop, 12 animated bones (torso, neck, head, jaw, mantle, rear cloth and five tail segments). Arms, hands and `rightItem` remain untouched during idle.
 - Static audit: 15 JSON files parse; identifier/path chain, BP→RP dependency, unique bones, parent integrity, 1,024 cube count, positive dimensions, finite coordinates, 512×512 UV bounds, texture byte identity, animation references and nested archive CRCs pass.
 - MCADDON SHA-256: `0b97b1b0bfdb526f565dbd09cb05c21ad62ceb7b4c3a01739b50eb396e4edce5`.
-- Source ZIP SHA-256: `e58604a99b5f0af26db5251e97bc697894528c49588a4950ae0e5f7f61dd9016`.
+- Source ZIP SHA-256: `8becd7f62427085edd5f0f8a5794897df87c271f2b84891861e7269e84ca481f`.
 - GitHub record and text configuration files: `source/releases/legendary_executioner_primal_sovereign_v63_pass_01/`; animation design: `source/docs/LEGENDARY_EXECUTIONER_PRIMAL_SOVEREIGN_V63_ANIMATION_DESIGN.md`.
 - GitHub stores the pass documentation, audit/hash records, manifests and text BP/RP configs. Binary geometry/textures and downloadable archives are delivered separately; do not claim those binary objects are in the repository.
 
