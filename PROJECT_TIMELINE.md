@@ -4,7 +4,7 @@ Repository: https://github.com/hero1230X/Gravebound-Rise-of-the-Necromancer
 
 > **READ THIS FIRST BEFORE CONTINUING ANY PROJECT WORK.** This is the single chronological source of truth for recent work, the current active task, completed/approved work, rejected experiments, and next steps. Do not choose a workstream by looking at whichever old technical document happens to be open. Follow the **Current active work** section.
 
-## 1. Current active work — Legendary Executioner v63 B: Primal Sovereign, Pass 01 runtime review
+## 1. Current active work — Legendary Executioner v63 B: Primal Sovereign, Pass 04 runtime review
 
 **Active workstream: user-selected Legendary Executioner v63 B — Primal Sovereign.** The user confirmed this is the chosen candidate on 2026-12-18. Do not substitute an older rejected model, Dread Lord branch, or discarded beast-form experiment.
 
@@ -13,6 +13,23 @@ Repository: https://github.com/hero1230X/Gravebound-Rise-of-the-Necromancer
 - Character source: v60 B Primal Sovereign; 49 bones / 262 cubes; 512×512 atlas.
 - Weapon source: v63 Greatblade; separate 8-bone geometry / 762 cubes; 512×512 atlas.
 - Character geometry/texture and weapon geometry/texture remain immutable during animation work.
+
+### Pass 04 — Legendary Presence refinement and alias closure fix (2026-12-18)
+- User asked for further refinement so the chosen model reads unmistakably as a Legendary undead. Body/weapon geometry and original textures remain frozen.
+- Pass 04 catches and fixes a concrete Pass 03 defect: the body animation timeline called the core_pulse particle alias at soul_core, but the client entity did not register that alias. Pass 04 maps core_pulse to gravebound:primal_sovereign_core_pulse and adds strict alias-closure validation across animation timelines and controllers for both body and attachable.
+- Refined the 5.2-second Sovereign Presence loop: slightly stronger torso/chest breathing, head authority, jaw/shoulder/forearm/hand settling, mantle and articulated tail counterbalance. It retains 21 existing body bones; the right-hand-mounted Greatblade follows the right-arm chain.
+- Increased the chest-core pulse to 1.13 scale and made the expanding Blood Omen ring more legible. Crown wisps, soul motes, eye cinders and Greatblade soul-channel wisps are more visible while remaining capped: the combined maximum across steady emitters is 21 active particles.
+- Pass 04 BP/RP version 1.0.3. Original character 49-bone/262-cube model and weapon 8-bone/762-cube mesh, both textures, attachment anchor and copied host skeleton are preserved.
+- Preview summon: /summon gravebound:primal_sovereign_legendary_preview ~ ~ ~.
+- Static validation: 24 JSON files including audit/manifests; all IDs, item/attachable/geometry chain, BP→RP dependencies, 49/57-bone hierarchies, acyclic parent graphs, cube dimensions, finite values, UV bounds, animation target bones, particle alias closure, locators, 64×64 particle textures, source texture hashes and BP/RP/MCADDON/source ZIP CRCs pass.
+- Package: Primal_Sovereign_v63_Pass_04.mcaddon; source archive: Primal_Sovereign_v63_Pass_04_Source.zip.
+- GitHub record: source/releases/legendary_executioner_primal_sovereign_v63_pass_04/.
+- Not tested: Blockbench GUI import, Minecraft Bedrock playback, particle appearance, actual weapon follow-through, clipping/culling, Content Log or Android performance. User-side runtime inspection is the next gate; do not call Pass 04 runtime-approved.
+
+### Pass 03 — Sovereign Presence foundation (2026-12-18)
+- Added 21-bone body presence animation, separate Greatblade channel pulse, and seven custom particle emitters using chest, eye, crown, foot and blade locators.
+- Added five 64×64 particle sprites; body and Greatblade textures remained unchanged.
+- Pass 03 was superseded by Pass 04 after the missing core_pulse client-entity alias was found and corrected.
 
 ### Pass 02 — visible idle + arcane presentation correction (2026-12-18)
 - User reported Pass 01 animations were not visibly playing and the magical model animations/effects had been omitted.
@@ -44,12 +61,12 @@ Repository: https://github.com/hero1230X/Gravebound-Rise-of-the-Necromancer
 The original v60 left-hand pivot is [-7.4,18.3,-1.8], while the v63 Greatblade's short grip is positioned at the right-hand anchor [7.7,18.3,-3.4] and spans about 6.2 model units. A natural left-hand support cannot be reached with the frozen geometry. Pass 01 therefore uses a stable right-hand carry; do not force an implausible two-handed reach or alter the chosen model. Revisit only if a valid contact pose can be demonstrated without model redesign.
 
 ### Current next work
-1. User-side Android Bedrock import and test of Pass 01: body visible, Greatblade renders in the right hand, it follows the hand, idle plays, no clipping/culling, Content Log status.
-2. If automatic equipment assignment fails, isolate rendering from assignment with direct main-hand item assignment and report exact result. Do not guess offsets.
-3. After explicit runtime review, implement walk/run with stable right-hand carry.
-4. Then author Greatblade sweep and Sovereign's Sentence overhead attack as one-hand actions using the frozen rig. Effects/trails only after weapon path and clearance are verified.
-5. Add hurt/death and optional threat flourish after attack transitions are stable.
-6. Treat Blockbench GUI import, Bedrock runtime, Content Log and Android performance as separate acceptance gates. Current Pass 01 is static-pass only.
+1. User-side Android Bedrock import and review of **Pass 04**. Check: obvious breathing/head/mantle/tail movement; chest-core ring pulse; eye cinders; crown wisps; soul motes; low foot ash; Greatblade channel energy and right-hand follow-through.
+2. Verify the chest-core pulse ring appears. Pass 04 fixes Pass 03's missing core_pulse client-entity alias; if the ring still does not show, inspect the Resource Pack Content Log and report the exact identifier/error.
+3. Check that the Greatblade stays aligned during the moving right arm and that the aura/particle effects do not clip, cull, overwhelm the screen or hurt Android performance.
+4. After Pass 04 is visually accepted in Bedrock, implement walk/run with stable right-hand carry, then Greatblade sweep and Sovereign's Sentence as deliberate one-hand attacks.
+5. Add attack trails and impact magic only after the attack path is proven; then add hurt/death and optional threat flourish.
+6. Treat Blockbench GUI import, Bedrock runtime, Content Log and Android performance as separate acceptance gates. Pass 04 is static-pass only.
 
 ### Paused / preserved workstreams
 - Dread Lord Legendary base-body work remains a separate preserved candidate/workstream.
@@ -57,6 +74,18 @@ The original v60 left-hand pivot is [-7.4,18.3,-1.8], while the v63 Greatblade's
 - Approved Legion / Bone Guard progression remains separate. Preserve each approved design and its existing verification boundary.
 
 ## 2. Recent chronological timeline
+
+### 2026-12-18 — Primal Sovereign v63 Pass 04: legendary presence refinement and particle alias closure
+- Corrected a real Pass 03 wiring defect: the body animation fired effect alias core_pulse at soul_core, but the client entity's particle alias map omitted it. Pass 04 adds core_pulse: gravebound:primal_sovereign_core_pulse.
+- Strengthened the Sovereign Presence idle while preserving the chosen character and Greatblade: chest/torso breathing, skull/head presence, jaw tension, shoulder/forearm/hand settling, mantle and tail counterbalance. The attached weapon follows the right-hand chain in the authored animation; runtime follow-through is not yet verified.
+- Increased chest-core pulse to 1.13 scale and made the expanding Blood Omen ring more legible. Crown wisp, soul motes, eye cinders and Greatblade channel wisps were modestly enhanced with a steady-emitter aggregate cap of 21 particles.
+- Frozen: v60 character 49 bones / 262 cubes and v63 Greatblade 8 weapon bones / 762 cubes; original body and weapon texture bytes unchanged. BP/RP version 1.0.3.
+- Static validation: 24 JSON files; BP→RP manifest/dependency, entity/item/attachable chain, exact host skeleton / 57-bone attachable, acyclic parent graphs, positive cube dimensions, finite coordinates, UV bounds, animation bones, complete particle alias closure for timeline/controller references, locators, 64×64 particle textures, source texture hashes and nested pack/source archive CRC passed.
+- MCADDON SHA-256: 765247a63defdd143243fc8fb8121d34b907b882230da3c15b19c250669e95b3.
+- Source ZIP SHA-256: c080ceea7e9a82e42987a7a241d07938a1fe69ca03d12565faa9dd0e06e09bd9.
+- Release record: source/releases/legendary_executioner_primal_sovereign_v63_pass_04/.
+- Not tested: Blockbench GUI import, Minecraft Bedrock animation/particle playback, actual weapon follow-through, clipping/culling, Content Log or Android performance. Pass 04 awaits user's in-game review.
+
 
 ### 2026-12-18 — Primal Sovereign v63 Pass 01: main-hand attachable + Sovereign idle
 - Built isolated BP/RP preview package: `Primal_Sovereign_v63_Pass_01.mcaddon`; source ZIP: `Primal_Sovereign_v63_Pass_01_Source.zip`.
