@@ -34,6 +34,6 @@ Blockbench GUI import and Minecraft Bedrock runtime have not been performed. Gre
 ### GitHub
 - [Pass 01 release record](source/releases/legendary_executioner_primal_sovereign_v63_pass_01/)
 - [Pass 01 animation design](source/docs/LEGENDARY_EXECUTIONER_PRIMAL_SOVEREIGN_V63_ANIMATION_DESIGN.md)
-- [Project timeline](../PROJECT_TIMELINE.md)
+- [Project timeline](PROJECT_TIMELINE.md)
 
 GitHub includes text BP/RP configuration, animation/controller, attachable definition, audit and hashes. Binary geometry/textures and the installable archives are delivered separately in this conversation.
