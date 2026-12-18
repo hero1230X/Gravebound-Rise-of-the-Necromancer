@@ -26,6 +26,16 @@ Repository: https://github.com/hero1230X/Gravebound-Rise-of-the-Necromancer
 - GitHub record: `source/releases/legendary_executioner_primal_sovereign_v63_pass_05/`.
 - **Not tested:** Blockbench GUI import or Minecraft Bedrock runtime. Actual reveal playback, blade follow-through, particle appearance, clipping, Content Log and Android performance remain unverified. Pass 05 is a static-pass candidate, not runtime-approved.
 
+
+### Pass 05 release-integrity recheck — 2026-12-18
+- Independently reopened and CRC-tested the installable Pass 05 MCADDON and standalone BP/RP MCPACKs; all three archives pass.
+- Rechecked BP/RP version 1.0.4 and dependency UUID/version, BP/RP entity identifier, attachable-to-item identifier, copied host rig and rightItem parent/anchor, all body/weapon animation bone references, controller/timeline particle aliases, and locator references.
+- 24 grouped static release-integrity checks passed; 0 failed. This is source/package closure, not a runtime or visual test.
+- Found and corrected a release hygiene defect: the original Pass 05 source ZIP accidentally included stale Pass 04 audit and binary archives. The cleaned ZIP contains no Pass 04 files.
+- Cleaned source ZIP SHA-256: `3d55b800e682ca23bc7d47e2c8b8a7fd80160caece2d9d9da1bf4679bf36ca20`.
+- The MCADDON/BP/RP package bytes were not changed by this source-archive cleanup. Minecraft runtime, Blockbench GUI import, weapon follow-through, particle rendering, clipping, Content Log and Android performance remain unverified.
+- GitHub record: `source/releases/legendary_executioner_primal_sovereign_v63_pass_05/`.
+
 ### Pass 04 — Legendary Presence refinement and alias closure fix (2026-12-18)
 - User asked for further refinement so the chosen model reads unmistakably as a Legendary undead. Body/weapon geometry and original textures remain frozen.
 - Pass 04 catches and fixes a concrete Pass 03 defect: the body animation timeline called the core_pulse particle alias at soul_core, but the client entity did not register that alias. Pass 04 maps core_pulse to gravebound:primal_sovereign_core_pulse and adds strict alias-closure validation across animation timelines and controllers for both body and attachable.
