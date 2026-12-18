@@ -1,0 +1,14 @@
+{
+  "package": "Primal Sovereign v63 Pass 01",
+  "original_character_geometry": "07077b43bd327135d5b21a6e6e3fd30f58b78ac22352d59b2f880347a9799b01",
+  "original_character_texture": "fbbed317a0dd2fdf85ea2d84a5270ee9b4f4167b43558ad5c949d9727dfe8c27",
+  "original_weapon_geometry": "7d3f152a3f7e77aa1b2cc5f8397600556e0619cc0414a9c9ddcd5ca5862c0d3f",
+  "original_weapon_texture": "3a253cb4e027fc333e898f252f12cfca10920d37b990fcc30f2540d5ab229100",
+  "pass01_character_geometry": "578a7b18303a335cd93d820f9528e6bb20eb6c41d347a974ef19f16b6b5499ab",
+  "pass01_weapon_attachable_geometry": "785a8651700ac2a85094eb8a25eacd6f5fc82731fa652bce51a38ca644175495",
+  "idle_animation": "06cb8ba8b84991a83bc734c5293d6d8f7b7f091d844a68979625e00efb60e5a2",
+  "mcaddon": "0b97b1b0bfdb526f565dbd09cb05c21ad62ceb7b4c3a01739b50eb396e4edce5",
+  "bp_mcpack": "400b2652652280b71a11d191a895b32be9406b0ebc80316a57720c2084d9c879",
+  "rp_mcpack": "e55e63d48edaa25feda10f9d164da791aa505b321e86fedad548ad0312f8582e",
+  "source_zip": "e58604a99b5f0af26db5251e97bc697894528c49588a4950ae0e5f7f61dd9016"
+}
