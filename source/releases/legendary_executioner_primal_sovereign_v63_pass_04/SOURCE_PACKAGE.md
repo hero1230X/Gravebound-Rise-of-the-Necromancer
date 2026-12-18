@@ -7,7 +7,7 @@
 - MCADDON size: 450,612 bytes
 - MCADDON SHA-256: `765247a63defdd143243fc8fb8121d34b907b882230da3c15b19c250669e95b3`
 - Source ZIP size: 1,367,140 bytes
-- Source ZIP SHA-256: `c080ceea7e9a82e42987a7a241d07938a1fe69ca03d12565faa9dd0e06e09bd9`
+- Source ZIP SHA-256: `c17b86094bd599965fdaa3c205d6bd11f5140cfbc8cfa7a855ed568ae801b763`
 
 The source ZIP includes extracted BP/RP trees, unchanged v60/v63 geometry and textures, the Pass 04 animation and controller source, seven custom particle emitters and five 64x64 particle textures, the static audit and SHA-256 manifest.
 
