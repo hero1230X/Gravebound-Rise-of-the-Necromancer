@@ -851,3 +851,10 @@ The user reported that Pass 01 animation did not visibly play and that magical m
 ## 2026-12-20 — Approved Legion 1.0.13: Primal Sovereign integrated
 
 The approved Primal Sovereign v63 Pass21 model and separate Greatblade were added as model five to the frozen Approved Legion 1.0.12 four-model baseline. Existing Standard, Advanced, Elite Cult Knight, and Dread Bastion R12 Pass08 production content is preserved byte-for-byte (59/59 files). Integrated release version 1.0.13; 145 static checks passed, zero failed. Runtime and Blockbench GUI import remain untested. Release record: `source/releases/approved_legion_asset_collection/RELEASE_1.0.13.md`.
+
+
+## 2026-12-20 — Approved Legion 1.0.14: Champion restoration
+
+Corrected the previous omission: the Dread Executioner Champion is a distinct Champion-stage design, and Primal Sovereign is its Legendary-stage evolution. Both now belong in the Approved Legion. Release 1.0.14 restores the Pass10 Champion body, separate two-handed halberd, BP entity/item/loot chain, RP client entity/attachable, animation controllers, Blood Omen particles, geometry and textures. Champion summon: `/summon gravebound:dread_executioner_champion_preview`.
+
+The merge is additive. Existing 1.0.13 production files (excluding intentionally versioned BP/RP manifests) were checked byte-for-byte unchanged. Static audit: 117 passed, 0 failed. No Blockbench GUI import or Minecraft runtime test was performed. The weapon attaches to the right-hand item bone; left-hand alignment is geometric only. See `source/releases/approved_legion_asset_collection/RELEASE_1.0.14.md`.
