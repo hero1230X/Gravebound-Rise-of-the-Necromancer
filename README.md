@@ -97,3 +97,17 @@ The consolidated Pass02 source archive is an additive bundle of the v2.42.14 bas
 ## Current Dread Lord modelling status — 2026-12-16
 
 Pass28 is rejected. Pass27 is the working baseline for surgical repairs only. Pass29 is the latest candidate: it preserves all Pass27 geometry except three overlapping pelvis/hip under-armour cubes added to `dl_sovereign_waist` to close the waist-to-hip/upper-thigh discontinuity (43 bones / 244 cubes). Summon: `/summon gravebound:dread_lord_legendary_preview`. It is NOT APPROVED. The offline preview does not apply hierarchical bone transforms; Blockbench GUI import and Minecraft runtime are NOT TESTED. The halberd remains separate. See `source/releases/dread_lord_legendary_base_pass_29/README.md`.
+
+
+## Approved Legion 1.0.14 — Dread Executioner Champion restored (2026-12-20)
+
+The Approved Legion is now a **six-model** collection. Release 1.0.14 restores the separate Dread Executioner Champion and its Pass10 two-handed halberd alongside the upgraded Primal Sovereign Legendary. The Champion is not a replacement for the Legendary, and the Legendary is not a replacement for the Champion.
+
+- Champion entity: `gravebound:dread_executioner_champion_preview`
+- Champion summon: `/summon gravebound:dread_executioner_champion_preview`
+- Equipment: separate `gravebound:dread_executioner_halberd` item/attachable.
+- Pass10 attachment correction: single weapon root bound with `q.item_slot_to_bone_name(context.item_slot)`; 66 weapon cubes and eight Blood Omen locators retained.
+- 1.0.13's five existing models were preserved byte-for-byte in production content; only pack manifests/dependencies were versioned to 1.0.14 and Champion-exclusive assets were added.
+- Static audit: 117 passed, 0 failed. Blockbench GUI import and Minecraft runtime are NOT tested. Main-hand attachment is to the rightItem bone; left-hand shaft fit is geometric, not a second-hand constraint.
+- Installable MCADDON, standalone BP/RP MCPACKs and complete editable source ZIP were delivered separately in the ChatGPT conversation; binary archives are not claimed as GitHub uploads.
+- Release record: `source/releases/approved_legion_asset_collection/RELEASE_1.0.14.md`.
