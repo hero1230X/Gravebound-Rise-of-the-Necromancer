@@ -43,3 +43,12 @@ Blockbench GUI import and Minecraft Bedrock runtime were not tested. The attack 
 
 ## Deliverables
 The integrated MCADDON, standalone BP/RP MCPACKs, complete editable source ZIP, static audit and SHA-256 manifest are supplied with the ChatGPT delivery for this release. The package hashes are recorded in the accompanying SHA256 manifest.
+
+## Package checksums
+
+- MCADDON SHA-256: `07e729db364db78f0ae075937a21e3fba3942374736dd958300c60f792dec7af`
+- Editable source ZIP SHA-256: `9f3098f20424e41aa991e3e8c93dad91762b2c43e724804b8f03f889cfbcac33`
+- BP MCPACK SHA-256: `e482d5b19b6ae7c2ab93857fc168ba86b4befd0309194a8d6ef6a1631d35b7cb`
+- RP MCPACK SHA-256: `8e28bd75678eb03b7ae27970be853681a00cf2af419779d71ce90ff52e67a57f`
+
+The installable binaries and complete source archive are delivered as conversation attachments; this repository commit records the release metadata and verification results.
