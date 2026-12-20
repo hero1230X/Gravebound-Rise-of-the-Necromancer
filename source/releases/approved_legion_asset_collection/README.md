@@ -1,6 +1,6 @@
 # Approved Legion Asset Collection
 
-This is the consolidation workspace for Bone Guard Standard → Advanced → Elite and Dread Bastion Champion. Dread Executioner is excluded from this milestone, even though the source archive includes its preview assets; no Executioner attack animations are included.
+This is the consolidation workspace for the six-model Approved Legion: Bone Guard Standard → Advanced → Elite, Dread Bastion Champion, Dread Executioner Champion with its separate two-handed halberd, and Primal Sovereign Legendary (the Executioner's upgraded form). Champion and Legendary are distinct models and both remain in the collection.
 
 ## Newly recovered Test14 source
 The exact user-uploaded archive `Gravebound_Bone_Guard_Full_Progression_12_Cult_Knight_Test_14_Source.zip` was extracted on `automation/import-test14-source` and PR #56 was merged into `main` at `03871f1647e58855f33113146d9819a8e8b843b1`. The recovered source is now in `source/imports/test14/`.
