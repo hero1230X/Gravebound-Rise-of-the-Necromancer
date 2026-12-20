@@ -846,3 +846,8 @@ The user reported that Pass 01 animation did not visibly play and that magical m
 - GitHub release record: `source/releases/legendary_executioner_primal_sovereign_v63_pass_04/`.
 - Not tested: Blockbench GUI import, Minecraft Bedrock playback, particle appearance, weapon follow-through, clipping/culling, Content Log or Android performance. Pass 04 remains a static-pass runtime-review candidate until user confirms the in-game result.
 
+
+
+## 2026-12-20 — Approved Legion 1.0.13: Primal Sovereign integrated
+
+The approved Primal Sovereign v63 Pass21 model and separate Greatblade were added as model five to the frozen Approved Legion 1.0.12 four-model baseline. Existing Standard, Advanced, Elite Cult Knight, and Dread Bastion R12 Pass08 production content is preserved byte-for-byte (59/59 files). Integrated release version 1.0.13; 145 static checks passed, zero failed. Runtime and Blockbench GUI import remain untested. Release record: `source/releases/approved_legion_asset_collection/RELEASE_1.0.13.md`.
