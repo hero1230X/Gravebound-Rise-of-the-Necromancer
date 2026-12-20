@@ -43,3 +43,18 @@ A local locator-hash cross-check matched the expected R12 locator audit hash. Th
 ## 2026-12-20 — Approved Legion 1.0.13 additive model integration
 
 Approved Primal Sovereign v63 Pass21 was added as the fifth model. The four existing models remain preserved; all 59 existing production content files compare byte-identical to the 1.0.12 baseline. Integrated BP/RP manifests and dependency are synchronized at 1.0.13. 145 static checks passed, zero failed. Blockbench GUI import and Minecraft runtime are not tested. See `RELEASE_1.0.13.md`.
+
+
+## 2026-12-20 — Approved Legion 1.0.14: Dread Executioner Champion restored
+
+The collection now contains six models:
+1. Bone Guard Standard
+2. Bone Guard Advanced
+3. Bone Guard Elite Cult Knight
+4. Dread Bastion Champion
+5. **Dread Executioner Champion** — original Champion-stage body with separate two-handed halberd
+6. **Primal Sovereign Legendary** — upgraded Legendary-stage form of the Executioner
+
+The Champion was restored from the Pass10 source package. Its Pass10 attachable correction uses a single item-slot-bound weapon root, preserves the 66-cube halberd and restores eight Blood Omen locators. No old shared Bone Guard or Bastion files from the Champion source package were allowed to overwrite the newer approved master assets.
+
+Release 1.0.14 static audit: 117 passed, 0 failed. Blockbench GUI import and Minecraft runtime remain untested. See `RELEASE_1.0.14.md`.
