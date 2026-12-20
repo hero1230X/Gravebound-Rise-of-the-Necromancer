@@ -38,3 +38,8 @@ A local locator-hash cross-check matched the expected R12 locator audit hash. Th
 - Version 1.0.12; BP/RP manifests/dependency synchronized.
 - Runtime and Blockbench import not tested. The reported 42 Content Log warnings remain undiagnosed pending the actual log.
 - See `RELEASE_README.md`, `STATIC_AUDIT.md`, `PACKAGE_SHA256SUMS.txt` and `BUILD_NOTES.md`.
+
+
+## 2026-12-20 — Approved Legion 1.0.13 additive model integration
+
+Approved Primal Sovereign v63 Pass21 was added as the fifth model. The four existing models remain preserved; all 59 existing production content files compare byte-identical to the 1.0.12 baseline. Integrated BP/RP manifests and dependency are synchronized at 1.0.13. 145 static checks passed, zero failed. Blockbench GUI import and Minecraft runtime are not tested. See `RELEASE_1.0.13.md`.
