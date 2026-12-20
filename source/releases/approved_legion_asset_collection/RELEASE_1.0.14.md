@@ -65,6 +65,6 @@ No Blockbench GUI import or Minecraft Bedrock runtime test has been performed. R
 - MCADDON: `3b325e8d4a489f1c8f5a3a0bc4058aa89d446cd869dcb8d90d997e324ac08081`
 - BP MCPACK: `3e0d9c4b57723faa0f9731599176e4e012c505cdcafdf0d778ff8639bfe727c5`
 - RP MCPACK: `bd2ca99a3511ff02cd5c87ed5896d3222d87949f34535820489c9a2bfe6abde3`
-- Source ZIP: `c0cdc53925a9aeb33e28ef0af6d5c65674c1ac913d51e9a53d054d178f08469e`
+- Source ZIP: `641c69d6d85b35cae63ba46414dd6fcf732f4b0aa50cf2de24bccc6458c0ef64`
 
-The installable binaries and complete source ZIP are delivered in the ChatGPT conversation. This GitHub record documents the release; it does not claim that the binary archives are committed as GitHub assets.
+The installable binaries, complete source ZIP, and the two editable Blockbench files (Champion body and separate halberd) are delivered in the ChatGPT conversation. This GitHub record documents the release; it does not claim that the binary archives are committed as GitHub assets.
