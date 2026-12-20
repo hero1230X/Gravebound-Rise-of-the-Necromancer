@@ -1,6 +1,6 @@
 # Timeline and active task routing
 
-**Read [PROJECT_TIMELINE.md](PROJECT_TIMELINE.md) before starting any work.** The active user-directed task is Legendary Executioner v63 B — Primal Sovereign Pass 04 runtime review. Preserve the chosen v60 character and v63 Greatblade exactly; verify the refined body/weapon animation and corrected chest-core particle wiring in Bedrock before advancing to locomotion and combat. See [PROJECT_TIMELINE.md](PROJECT_TIMELINE.md) for current routing.
+**Read [PROJECT_TIMELINE.md](PROJECT_TIMELINE.md) before starting any work.** The Approved Legion consolidation is now at 1.0.14 with the Dread Executioner Champion restored as a separate Champion-stage model beside its Primal Sovereign Legendary evolution. Preserve both designs independently. The immediate acceptance gate is user-side Blockbench/Minecraft review of the restored Champion and its separate halberd; do not claim runtime approval before that review.
 
 ---
 
